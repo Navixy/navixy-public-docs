@@ -139,8 +139,11 @@ A stop line leaves the **Distance**, **Driving time**, **Avg speed**, and **Max 
 Click a line in the log to open its panel at the side of the page. The panel has the title **Trip** or **Stop**, with the asset and the GPS device under it. The panel shows the following:
 
 * The figures: **Start** and **End**, with the date and the time, and **Duration**. A trip panel also shows **Driving time**, **Distance**, **Avg speed**, and **Max speed**.
-* A map. For a trip, it shows a start pin with a play sign and an end pin with a flag. For a stop, it shows one pin with a parking sign.
+* A map. For a trip, it shows the track of the trip, a start pin with a play sign, and an end pin with a flag. For a stop, it shows one pin with a parking sign.
+* **Speed**: For a trip, a line of the speed during the trip.
 * The coordinates: **Start point** and **End point** for a trip, or **Position** for a stop.
+
+The track has gaps where the GPS device sent no position for more than 5 minutes. A trip older than 3 months has no track.
 
 ## See also
 
