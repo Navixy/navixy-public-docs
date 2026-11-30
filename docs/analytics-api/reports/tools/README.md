@@ -1,4 +1,5 @@
 ---
+noIndex: true
 description: >-
   The Reports tools for integrations and AI agents: report types and assets,
   report summaries, and links to reports, with a Navixy Console API key.

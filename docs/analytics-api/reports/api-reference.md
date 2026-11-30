@@ -1,4 +1,5 @@
 ---
+noIndex: true
 description: >-
   The complete reference of the API of Navixy Reports: every operation with its
   request and responses, and the response models.

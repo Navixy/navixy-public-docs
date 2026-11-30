@@ -1,4 +1,5 @@
 ---
+noIndex: true
 description: >-
   Choose how to start with the Analytics API: the API with a session token for
   your own requests, or the tools with an API key for integrations.

@@ -1,4 +1,5 @@
 ---
+noIndex: true
 description: >-
   Read the dashboards and periods that a token can use, then what every panel
   of a dashboard shows for a period: units, rows, lines, and periods.

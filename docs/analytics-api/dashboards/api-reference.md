@@ -1,4 +1,5 @@
 ---
+noIndex: true
 description: >-
   Dashboards API reference: the API operations that list the dashboards,
   read a definition, panel data, and permissions, and their models.

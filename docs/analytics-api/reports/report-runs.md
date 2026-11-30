@@ -1,4 +1,5 @@
 ---
+noIndex: true
 description: >-
   Run a whole Navixy report for a period and a set of assets with the Reports
   API: its trips, stops, sensor series, and driving violations.

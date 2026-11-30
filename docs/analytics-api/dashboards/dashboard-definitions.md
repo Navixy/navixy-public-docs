@@ -1,4 +1,5 @@
 ---
+noIndex: true
 description: >-
   Dashboards API operations: list the dashboards that a session may open, read the
   definition of a dashboard, and read what the session may do.

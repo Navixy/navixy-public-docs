@@ -1,4 +1,5 @@
 ---
+noIndex: true
 description: >-
   Every panel of Live status, Trips, and Conditions in the Dashboards API: its
   ID, its type, its API row fields, and its tool values with units.

@@ -1,4 +1,5 @@
 ---
+noIndex: true
 description: >-
   Read Navixy report data from your own code: the API for whole reports in
   a signed-in session, and the tools for integrations.

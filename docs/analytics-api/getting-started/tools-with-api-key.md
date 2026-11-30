@@ -1,4 +1,5 @@
 ---
+noIndex: true
 description: >-
   Make your first requests with the tools of the Analytics API: get an access
   token from an API key, get a report summary, and read dashboard data.

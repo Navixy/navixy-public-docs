@@ -1,4 +1,5 @@
 ---
+noIndex: true
 description: >-
   Dashboards API operation: read the rows of one dashboard panel for a period, and the
   units of the values in each row.

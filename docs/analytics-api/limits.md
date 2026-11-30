@@ -1,4 +1,5 @@
 ---
+noIndex: true
 description: >-
   The limits of the Analytics API: the limits of each API request, the daily
   limit and request limits of the tools, and the lifetime of the tokens.

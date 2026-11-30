@@ -1,4 +1,5 @@
 ---
+noIndex: true
 description: >-
   List the report types of a workspace with the API of Reports, and read one,
   with the actions that your role allows for each.

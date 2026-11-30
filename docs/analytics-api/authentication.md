@@ -1,4 +1,5 @@
 ---
+noIndex: true
 description: >-
   How to authenticate with the Analytics API: a session token from a signed-in
   browser for the API, and an access token from an API key for the tools.

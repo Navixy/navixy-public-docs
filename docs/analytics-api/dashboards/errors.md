@@ -1,4 +1,5 @@
 ---
+noIndex: true
 description: >-
   The errors that only Navixy Dashboards returns, for the API operations and
   for the tools, and how to handle them.

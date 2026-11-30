@@ -1,4 +1,5 @@
 ---
+noIndex: true
 description: >-
   Read the track of a trip with the API of Reports: the positions and speeds that
   the GPS device sent from the start to the end of the trip.

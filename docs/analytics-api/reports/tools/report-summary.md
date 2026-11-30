@@ -1,4 +1,5 @@
 ---
+noIndex: true
 description: >-
   Get the summary of a Navixy report for a period and a set of assets: the
   figures of the Summary tab, for all assets and for each asset or sensor.

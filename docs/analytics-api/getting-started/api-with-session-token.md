@@ -1,4 +1,5 @@
 ---
+noIndex: true
 description: >-
   Make your first requests with the API of Navixy Reports and Dashboards: copy
   the session token, run a report, and read the rows of a dashboard panel.

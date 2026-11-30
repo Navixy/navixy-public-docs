@@ -1,4 +1,5 @@
 ---
+noIndex: true
 description: >-
   The errors that only Navixy Reports returns, for the API routes and for the
   tools: report parameters, report types, trips, and report data.

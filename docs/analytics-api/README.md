@@ -1,4 +1,5 @@
 ---
+noIndex: true
 description: >-
   Read report and dashboard data from your own code: the 2 approaches of the
   Analytics API, the API and the tools, and which one to use.

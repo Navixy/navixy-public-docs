@@ -1,4 +1,5 @@
 ---
+noIndex: true
 description: >-
   List the assets that a report run can include, and check what your
   token allows in Navixy Reports.

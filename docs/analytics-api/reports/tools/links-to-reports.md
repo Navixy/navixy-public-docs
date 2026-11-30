@@ -1,4 +1,5 @@
 ---
+noIndex: true
 description: >-
   Create a link that opens a Navixy report in Location Intelligence with the
   period, the assets, and the view that you chose.

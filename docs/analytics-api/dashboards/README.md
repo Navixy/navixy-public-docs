@@ -1,4 +1,5 @@
 ---
+noIndex: true
 description: >-
   What your code can read from Navixy Dashboards, and its 2 approaches: API
   operations with a session token, and tools with an API key.

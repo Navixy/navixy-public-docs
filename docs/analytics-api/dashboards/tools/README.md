@@ -1,4 +1,5 @@
 ---
+noIndex: true
 description: >-
   Dashboards tools reference: the tool operations that list the dashboards
   and periods and get dashboard data with an API key, and their models.
