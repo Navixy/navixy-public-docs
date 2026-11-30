@@ -52,14 +52,14 @@ The movement status shows whether an asset is driving or standing. Navixy sets i
 | Status on the dashboard | Meaning |
 | --- | --- |
 | **Moving** | The speed is at or above the device's moving threshold, 3 km/h by default. |
-| **Idle** | The ignition is on, but the asset is stopped or parked. |
+| **Idling** | The ignition is on, but the asset is stopped or parked. |
 | **Stopped** | The asset has stood still for less than the device's parking time, for example at a traffic light. |
-| **Parked** | The asset has stood still for the device's parking time or longer, 5 minutes by default. |
-| **Unknown** | The asset is **Offline**, or none of its messages has a position. |
+| **Parked** | The asset has stood still for the device's parking time or longer, 5 minutes by default. An asset that has no position yet is also **Parked**. |
+| **Offline** | The last message is more than 2 days old, or the asset has sent no message. This is the same rule as **Offline** in [Connection status](#connection-status). |
 
-A message without a position, such as a sensor reading, doesn't change the movement status. The movement status also doesn't change while no message arrives: an asset that stopped and then went silent stays **Stopped** and doesn't become **Parked**. After 2 days without a message, the asset is **Offline**, and its movement status is **Unknown**.
+A message without a position, such as a sensor reading, doesn't change the movement status. The movement status also doesn't change while no message arrives: an asset that stopped and then went silent stays **Stopped** and doesn't become **Parked**. After 2 days without a message, the movement status is **Offline**.
 
-**Parked** on this dashboard is what [Trips](trips.md) calls a stop between two trips. **Stopped** is a short halt inside a trip. **Idle** needs the ignition to be on, the same rule that **Top 10 assets by idle time** on Trips uses.
+**Parked** on this dashboard is what [Trips](trips.md) calls a stop between two trips. **Stopped** is a short halt inside a trip. **Idling** needs the ignition to be on, the same rule that **Top 10 assets by idling time** on Trips uses.
 
 **Movement distribution** shows the number of assets with each status as a bar chart. **Movement** shows the same numbers as a donut chart. If you need only one of them, hide the other, as described in [Dashboard tools](dashboard-tools.md).
 
@@ -98,7 +98,8 @@ The average line in **Average and max speed** counts every message with a speed 
 | **Asset label** | The asset's name. An asset without a name appears as its ID. |
 | **Last updated** | The time of the last message. |
 | **Offline category** | How long ago **Last updated** was: "24+ hours", "3+ days", "7+ days", "14+ days", or "30+ days". It shows "—" when **Last updated** is less than 24 hours ago. |
-| **Last connection status**, **Last movement status** | The latest connection and movement status of the asset. The values are the same as in [Connection status](#connection-status) and [Movement status](#movement-status). |
+| **Last connection status** | The latest connection status of the asset, with the same values as in [Connection status](#connection-status). |
+| **Last movement status** | The last known movement status of the asset: **Moving**, **Idling**, **Stopped**, or **Parked**, as in [Movement status](#movement-status). An **Offline** asset keeps the movement status of its last position. An asset without a position shows **Unknown**. |
 | **Speed**, **Altitude**, **Heading** | The speed, the height above sea level, and the direction of travel from the latest position. The heading appears as a compass arrow and direction, such as "↗ NE". |
 | **HDOP** | GPS accuracy of the latest position. HDOP (horizontal dilution of precision) is a number that the GPS device reports: the lower it is, the more accurate the position. |
 | **Latitude**, **Longitude** | The latest position. |

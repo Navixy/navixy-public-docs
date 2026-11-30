@@ -19,7 +19,7 @@ Here's what you can do:
 * Find the assets that drove, stood, or sped the most, in [Rankings of assets](#rankings-of-assets).
 * Look up a single trip, in [Asset trip details](#asset-trip-details).
 
-Choose the period in the period menu: 1, 6, 12, or 24 hours, or 7, 14, or 31 days. **Total assets** counts the fleet and doesn't depend on the period. **Top 10 assets by idle time** and **Top 10 assets by engine hours** count the time inside the period. Every other panel counts the trips that started in that period.
+Choose the period in the period menu: 1, 6, 12, or 24 hours, or 7, 14, or 31 days. **Total assets** counts the fleet and doesn't depend on the period. **Top 10 assets by idling time** and **Top 10 assets by engine hours** count the time inside the period. Every other panel counts the trips that started in that period.
 
 Navixy builds trips every 4 hours. So over a period of a few hours, the panels that count trips can show 0 while your vehicles drive.
 
@@ -66,12 +66,12 @@ Five bar charts each show the 10 assets with the highest value:
 | **Top 10 assets by distance** | The distance of all trips. |
 | **Top 10 assets by trips** | The number of trips. |
 | **Top 10 assets by speed** | The highest speed on any trip. |
-| **Top 10 assets by idle time** | The time when the ignition was on while the asset stood still, in hours. |
+| **Top 10 assets by idling time** | The time when the ignition was on while the asset stood still, in hours. |
 | **Top 10 assets by engine hours** | The time when the ignition was on, in hours. |
 
-**Top 10 assets by idle time** and **Top 10 assets by engine hours** count the time from the GPS device's messages. Each message counts until the next message, for up to 6 minutes. So a gap between two messages adds at most 6 minutes. **Top 10 assets by idle time** uses the same rule as the **Idle** status on [Live status](live-status.md#movement-status).
+**Top 10 assets by idling time** and **Top 10 assets by engine hours** count the time from the GPS device's messages. Each message counts until the next message, for up to 6 minutes. So a gap between two messages adds at most 6 minutes. **Top 10 assets by idling time** uses the same rule as the **Idling** status on [Live status](live-status.md#movement-status).
 
-The rankings by distance, speed, idle time, and engine hours leave out assets with a value of 0.
+The rankings by distance, speed, idling time, and engine hours leave out assets with a value of 0.
 
 ## Asset trip details
 
