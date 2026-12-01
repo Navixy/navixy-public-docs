@@ -57,7 +57,7 @@ You assign a geo object to an asset through a **Reference** field on the asset's
 To assign the depot to a vehicle, follow these steps:
 
 1. Click **Assets** on the sidebar.
-2. Click the **Vehicle** tab, point at the table header, and click <picture><source srcset="../../.gitbook/assets/icons/edit-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../.gitbook/assets/icons/edit.svg" alt="Edit asset type" data-size="line"></picture> next to the type name. A panel titled **Edit asset type** opens.
+2. Click the **Vehicle** tab, click <picture><source srcset="../../.gitbook/assets/icons/expand_more-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../.gitbook/assets/icons/expand_more.svg" alt="Open type menu" data-size="line"></picture> on the tab, and click **Edit asset type**. A panel titled **Edit asset type** opens.
 3. Under **Custom fields**, click **Add field**.
 4. Select **Reference**.
 5. In the field's name box, labelled **Reference**, enter a name, for example, Home depot.

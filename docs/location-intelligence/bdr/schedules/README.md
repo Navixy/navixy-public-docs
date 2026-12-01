@@ -25,14 +25,14 @@ Your role decides which schedules you see on this page, and whether you can crea
 
 **Schedules** is where you view, create, edit, and delete the schedules in your workspace, and turn them on or off. To open it, click **Schedules** on the sidebar.
 
-<figure><img src="../../.gitbook/assets/image (3).png" alt="The Schedules page. A table lists the schedules of the workspace, one row per schedule, with a checkbox and the Name, Description, Pattern, and Status columns. The Status column has a toggle in each row. The table header has a search icon and a Create schedule button. A bar under the table shows how many schedules are selected and the pagination controls."><figcaption><p>The Schedules page with the schedules of a workspace</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/image (3).png" alt="The Schedules page. A table lists the schedules of the workspace, one row per schedule, with a checkbox and the Name, Description, Pattern, and Status columns. The Status column has a toggle in each row. The table header has a search field and a Create schedule button. A bar under the table shows how many schedules are selected and the pagination controls."><figcaption><p>The Schedules page with the schedules of a workspace</p></figcaption></figure>
 
 Here's what you can do:
 
 * Add schedules: Click **Create schedule** to open the schedule editor.
-* View the schedules in your workspace: The table has one row for each schedule. **Pattern** shows how often the first time slot is scheduled, such as daily or on weekdays. To find a schedule by its name, click <picture><source srcset="../../.gitbook/assets/icons/search-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../.gitbook/assets/icons/search.svg" alt="Search" data-size="line"></picture> above the table and enter part of the name.
+* View the schedules in your workspace: The table has one row for each schedule. **Pattern** shows how often the first time slot is scheduled, such as daily or on weekdays. To find a schedule by its name, enter part of the name in the search field above the table.
 * Turn a schedule on or off: Click the **Status** toggle, then confirm with **Enable** or **Disable**. A disabled schedule doesn't run until you enable it again.
-* Manage schedules: Open a schedule in the editor with <picture><source srcset="../../.gitbook/assets/icons/edit-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../.gitbook/assets/icons/edit.svg" alt="Edit" data-size="line"></picture> or remove it with <picture><source srcset="../../.gitbook/assets/icons/delete_outline-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../.gitbook/assets/icons/delete_outline.svg" alt="Delete" data-size="line"></picture>. A deleted schedule can't be restored, so disable it instead if you may need it again.
+* Manage schedules: Open a schedule in the editor with <picture><source srcset="../../.gitbook/assets/icons/edit-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../.gitbook/assets/icons/edit.svg" alt="Edit" data-size="line"></picture> or remove it with <picture><source srcset="../../.gitbook/assets/icons/delete-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../.gitbook/assets/icons/delete.svg" alt="Delete" data-size="line"></picture>. A deleted schedule can't be restored, so disable it instead if you may need it again.
 
 ## Schedule editor
 

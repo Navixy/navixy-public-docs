@@ -44,7 +44,7 @@ You can redraw a shape at any time. To open the shape editor without opening the
 
 A field added to a geo object type appears on every geo object of that type, including the ones that already exist. Every type starts with two built-in fields, **Title** and **Geo data**, which are required and can't be removed.
 
-1. On the **Geo objects** page, open the tab of the geo object type, point at the table header, and click <picture><source srcset="../../.gitbook/assets/icons/edit-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../.gitbook/assets/icons/edit.svg" alt="Edit geo object type" data-size="line"></picture> next to the type name.
+1. On the **Geo objects** page, open the tab of the geo object type. Click <picture><source srcset="../../.gitbook/assets/icons/expand_more-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../.gitbook/assets/icons/expand_more.svg" alt="Open type menu" data-size="line"></picture> on it, then click **Edit geo object type**.
 2. Under **Custom fields**, click **Add field**.
 3. Select a [field type](README.md#custom-field-types).
 4. In the field's name box, labelled with the field type, enter a name for the field.
@@ -68,7 +68,7 @@ A tags field accepts several tags at once, because **Multiple selection** is on 
 
 You assign a geo object to an asset through a [**Reference** field](README.md#custom-field-types) in the asset's type. If the asset type has no such field yet, follow steps 1 to 6 to add it. The field will then appear on every asset of that type, empty until someone fills it in.
 
-1. On the **Assets** page, open the tab of the asset type, point at the table header, and click <picture><source srcset="../../.gitbook/assets/icons/edit-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../.gitbook/assets/icons/edit.svg" alt="Edit asset type" data-size="line"></picture> next to the type name.
+1. On the **Assets** page, open the asset type's tab, click <picture><source srcset="../../.gitbook/assets/icons/expand_more-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../.gitbook/assets/icons/expand_more.svg" alt="Open type menu" data-size="line"></picture> on it, and click **Edit asset type**.
 2. Under **Custom fields**, click **Add field**.
 3. Select **Reference**.
 4. In the field's name box, labelled **Reference**, enter a name, for example, Home depot.

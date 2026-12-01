@@ -45,7 +45,7 @@ If you connect a sensor to the same input number on the new device, its reading 
 
 A group is a set of assets you handle together, and an asset can be in any number of groups.
 
-1. On the **Assets** page, check that the asset groups panel is open. If it isn't, click <picture><source srcset="../../.gitbook/assets/icons/keyboard_double_arrow_left-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../.gitbook/assets/icons/keyboard_double_arrow_left.svg" alt="Show the asset groups panel" data-size="line"></picture> in the table header.
+1. On the **Assets** page, check that the asset groups panel is open. If it isn't, click <picture><source srcset="../../.gitbook/assets/icons/dock_to_right-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../.gitbook/assets/icons/dock_to_right.svg" alt="Show asset groups" data-size="line"></picture> in the table header.
 2. In the **Create asset group** entry, click <picture><source srcset="../../.gitbook/assets/icons/add-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../.gitbook/assets/icons/add.svg" alt="Create asset group" data-size="line"></picture>.
 3. In **Name**, replace the default text with the group's name. You can also choose a color for the group.
 4. Under **Select assets to add**, choose the assets the group starts with. You can leave this empty and add them later.
@@ -65,7 +65,7 @@ Use this for assets that already exist, whichever type they are.
 
 A field added to an asset type appears on every asset of that type, including the ones that already exist. Every type starts with one built-in field, **Name**, which is required and can't be removed.
 
-1. On the **Assets** page, open the tab of the asset type, then point at the table header and click <picture><source srcset="../../.gitbook/assets/icons/edit-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../.gitbook/assets/icons/edit.svg" alt="Edit asset type" data-size="line"></picture> next to the type name.
+1. On the **Assets** page, open the asset type's tab, click <picture><source srcset="../../.gitbook/assets/icons/expand_more-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../.gitbook/assets/icons/expand_more.svg" alt="Open type menu" data-size="line"></picture> on it, and click **Edit asset type**.
 2. Under **Custom fields**, click **Add field**.
 3. Select a field type. The thirteen types are listed in [Assets](README.md#custom-field-types).
 4. In the field's name box, labelled with the field type, enter a name for the field.
@@ -89,8 +89,8 @@ A tags field accepts several tags at once, so you don't need to turn on **Multip
 ## Delete an asset
 
 1. On the **Assets** page, open the tab of the asset type.
-2. Click <picture><source srcset="../../.gitbook/assets/icons/delete_outline-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../.gitbook/assets/icons/delete_outline.svg" alt="Delete" data-size="line"></picture> at the end of the row.
-3. Confirm.
+2. Click <picture><source srcset="../../.gitbook/assets/icons/delete-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../.gitbook/assets/icons/delete.svg" alt="Delete" data-size="line"></picture> at the end of the row.
+3. In the confirmation window, click **Delete asset**.
 
 A deleted asset can't be restored. Its device is released and can be assigned to another asset.
 

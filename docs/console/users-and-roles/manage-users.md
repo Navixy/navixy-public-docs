@@ -114,7 +114,7 @@ The sign-out can take up to 1 hour to reach every device. If Console can't get t
 
 ## Remove a member
 
-Removing a member revokes all their roles in the organization, and they lose access to it. You can't undo it, but you can invite the person again. To remove a member, you need the Owner role or a role that includes the **Console** product. You can't remove a member whose roles give more access rights than yours. You also can't remove yourself, the organization's only Owner, or a person who belongs to no other organization.
+Removing a member revokes all their roles in the organization, and they lose access to it. You can't undo it, but you can invite the person again. If this was the person's only organization, they keep their Navixy account but can't open a workspace until another organization invites them. To remove a member, you need the Owner role or a role that includes the **Console** product. You can't remove a member whose roles give more access rights than yours. You also can't remove yourself, the organization's only Owner, or a person who belongs to no other organization.
 
 To remove a member, follow these steps:
 
