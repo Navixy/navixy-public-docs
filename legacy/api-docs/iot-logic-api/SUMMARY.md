@@ -18,7 +18,7 @@
   * [Merging external system data into a flow](navixy-iot-guide/merging-external-data-into-a-flow.md)
 * [Websocket access to Data Stream Analyzer](Websocket-access-for-DSA.md)
 
-## RESOURCES
+## Resources
 
 * [API reference](resources/api-reference/README.md)
   * ```yaml
@@ -32,7 +32,7 @@
           spec: iot-logic
     ```
 
-## TECHNOLOGIES
+## Technologies
 
 * [Navixy Generic Protocol](Technologies/navixy-generic-protocol/navixy-generic-protocol.md)
   * [Transport layer](Technologies/navixy-generic-protocol/transport-layer.md)
