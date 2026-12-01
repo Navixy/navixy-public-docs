@@ -88,6 +88,8 @@ A role gives access to each report type separately. It can give you one or both 
 
 To run a report, you need both permissions. A report type that you can't see isn't in the Reports menu, so you can't run it either. If you can see a report type but not run it, its page shows this message instead of the report: "You can see this report but not run it. Running it takes a role with the run permission, which is granted in Console."
 
+In Console, a role gives access to Reports when it includes the **Reports** product with the **Standard reporting** feature. Each report type is a **Report template**: **View** lets you see it, and **execute** lets you run it.
+
 The [report types with a lock](manage-reports.md#report-types-with-a-lock) appear in the Reports menu for everyone, whatever their role.
 
 A report includes only the assets that your roles let you see in **Assets**. For each asset, it includes only the data of the GPS devices that your roles let you see. If your roles let you see no asset, every report shows **No data yet**.
