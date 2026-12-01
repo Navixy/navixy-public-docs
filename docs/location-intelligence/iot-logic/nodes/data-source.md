@@ -34,13 +34,23 @@ One flow can have several **Data Source** nodes, each with its own devices and i
 
 A **Data Source** node can connect to more than one node, but the flow keeps the work of only one of those paths. To process the same devices in two ways, branch with an **IF/THEN Logic** node instead. See [Nodes](README.md) to learn how nodes connect and why only one path's work is kept.
 
+<figure><img src="../../.gitbook/assets/iot-logic-data-source-multi-output.png" alt="A Data Source node named Trucks with two outgoing connections: one to an IF/THEN Logic node named Speeding, and one straight to an Output Endpoint node named Tracking. Speeding's then branch leads to a Device Action node, and its else branch to the same Output Endpoint node."><figcaption>One Data Source node connected to two nodes</figcaption></figure>
+
 {% hint style="warning" %}
 A device may be attached to two **Data Source** nodes in the same flow only if their paths never meet. If they do, the flow doesn't save, and the save error names the node where the paths meet.
 {% endhint %}
 
 ## Data Source settings
 
+{% columns %}
+{% column width="58%" valign="middle" %}
 In the node settings, you choose the devices that send data into the flow.
+{% endcolumn %}
+
+{% column width="42%" %}
+<figure><img src="../../.gitbook/assets/iot-logic-data-source-form.png" alt="The Data Source node settings: the name Trucks, the device search, and the All and Selected tabs, with two devices selected on the All tab."><figcaption>The devices of a Data Source node</figcaption></figure>
+{% endcolumn %}
+{% endcolumns %}
 
 | Field | What it does |
 | --- | --- |

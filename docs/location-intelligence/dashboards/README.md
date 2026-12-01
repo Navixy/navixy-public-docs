@@ -11,7 +11,7 @@ tags:
 
 Dashboards answers the questions that a fleet team asks every day about the whole fleet. Which assets stopped reporting this morning, which vehicles drove the most in the last 14 days, and which GPS device batteries are losing charge? Its ready-to-use views show the whole fleet from the data that your GPS devices send, so you don't build or set up anything. They complement [Tracking](../tracking/), which shows where each asset is now.
 
-<figure><img src="../.gitbook/assets/dashboards-live-status.png" alt="The Live status dashboard for a fleet of 4 assets. The numbers at the top show 4 assets in total, 3 online, 1 offline, and 0 with the status GPS not updated or Other. Below them, a donut chart shows the same split, next to a table of the assets that haven't reported the longest, with the time of their last message."><figcaption>Live status, the first of the three dashboards</figcaption></figure>
+<figure><img src="../.gitbook/assets/dashboards-live-status.png" alt="The Live status dashboard for a fleet of 29 assets. The numbers at the top show 29 assets in total, 25 online, 1 offline, 0 with the status GPS not updated, and 3 with the status Other. Below them, a donut chart shows the same split, next to a table of the assets that haven't reported the longest, with the time of their last message."><figcaption>Live status, the first of the three dashboards</figcaption></figure>
 
 {% hint style="info" %}
 **Ask about your dashboards**

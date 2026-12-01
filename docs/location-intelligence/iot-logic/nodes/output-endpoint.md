@@ -34,9 +34,21 @@ Every flow needs at least one **Output Endpoint** node. A flow with no **Output 
 
 Several paths can lead into one **Output Endpoint** node if no two of them are [live](../how-flows-work.md#live-paths) for the same message. For example, the then and else branches of one **IF/THEN Logic** node can share an **Output Endpoint** node.
 
+<figure><img src="../../.gitbook/assets/iot-logic-output-endpoint-multi-source.png" alt="An IF/THEN Logic node named Speeding. Its then branch leads to a Device Action node named Notify the driver and to an Output Endpoint node named Tracking. Its else branch leads to the same Output Endpoint node."><figcaption>The then and else branches share one Output Endpoint node</figcaption></figure>
+
 ## How to configure an Output Endpoint node
 
-The node sends the result to the Navixy platform, where the rest of your Location Intelligence tools read it. **Mode** has one option, **Default endpoint**, which is already selected. Beyond the name, there is nothing to set. To configure the node, follow these steps:
+{% columns %}
+{% column width="58%" valign="middle" %}
+The node sends the result to the Navixy platform, where the rest of your Location Intelligence tools read it. **Mode** has one option, **Default endpoint**, which is already selected. Beyond the name, there is nothing to set.
+{% endcolumn %}
+
+{% column width="42%" %}
+<figure><img src="../../.gitbook/assets/iot-logic-output-endpoint-form.png" alt="The Output Endpoint node settings: the name Tracking, and Mode set to Default endpoint."><figcaption>The name is the only setting</figcaption></figure>
+{% endcolumn %}
+{% endcolumns %}
+
+To configure the node, follow these steps:
 
 {% stepper %}
 {% step %}

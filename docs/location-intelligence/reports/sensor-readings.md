@@ -40,13 +40,17 @@ The download menu of this report offers two tables, each as **CSV** or **Excel (
 
 ## Which values the report includes
 
-The report includes every numeric value that a GPS device sends. Each value appears under the key that the GPS device sends for it, such as `fuel_level` or `lls_level_0`. The report also includes the battery level, the battery voltage, the board voltage, and the odometer. Values that are only 0 or 1 are included too, except digital inputs and outputs.
+The report includes every numeric value that a GPS device sends. Each value appears under the key that the GPS device sends for it, such as `fuel_level` or `lls_level_0`. The report also includes the battery level, the battery voltage, the board voltage, and the odometer. Values that are only 0 or 1 are included too, such as `ignition`, except digital inputs and outputs.
+
+A Teltonika device sends its values as numbered elements. The report shows each element under its own key, such as `avl_io_66`. When Navixy has its own name for the value, the report shows the value a second time under that name, such as `board_voltage_mv`. Both rows have the same readings.
 
 The report doesn't include the following:
 
-* GPS values: Speed, satellites, and altitude
+* The speed, the satellites, and the altitude of a position
 * Digital inputs and outputs, such as a door sensor connected to an input
 * Text values and fault codes
+
+A GPS device can also send a GPS value as a separate numeric value, and the report includes it. For example, a Teltonika device sends the GPS accuracy (HDOP) as `hdop`, and the speed as `avl_io_24`.
 
 Sensor values don't depend on the position. The report includes the values from every message, including a message without a position or with a position that trips don't use. For this reason, the report can have values for a period in which [Trips and stops](trips-and-stops.md) has no trip.
 

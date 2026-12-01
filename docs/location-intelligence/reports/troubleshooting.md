@@ -81,7 +81,9 @@ A trip that crosses midnight appears in full on the day when it started.
 
 ## A sensor has an unfamiliar name or no unit
 
-Sensor readings shows each sensor under the key that the GPS device sends, such as `fuel_level` or `temperature_2`. The key comes from the GPS device, and Reports shows no other name for the sensor. To find out what a key means, check the documentation of the GPS device.
+Sensor readings shows each sensor under the key that the GPS device sends, such as `fuel_level` or `temperature_2`. The key comes from the GPS device, and Reports shows no label for it. To find out what a key means, check the documentation of the GPS device.
+
+A Teltonika device sends numbered keys, such as `avl_io_66`. Some of its values appear twice: under the numbered key, and under the name that Navixy gives the value, such as `board_voltage_mv`. See [Which values the report includes](sensor-readings.md#which-values-the-report-includes).
 
 The **Unit** column shows the unit that the GPS device reports. When the GPS device reports no unit, the report shows the value without a unit. In the chart, such values are under **Readings with no unit**.
 

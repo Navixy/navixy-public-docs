@@ -36,6 +36,8 @@ Both branches end at an **Output Endpoint** node, and they can share one **Outpu
 
 ## Where it sits in a flow
 
+<figure><img src="../../.gitbook/assets/iot-logic-logic-node-in-flow.png" alt="A Data Source node named Trucks connected to an IF/THEN Logic node named Speeding. The then branch leads to a Device Action node named Notify the driver, and the else branch to an Output Endpoint node named Tracking."><figcaption>A command for speeding vehicles, the platform for the rest</figcaption></figure>
+
 The node has one connection in and two connections out. Put it after the **Initiate Attribute** nodes whose values the condition reads, so that the values exist when the node checks the condition.
 
 {% hint style="warning" %}

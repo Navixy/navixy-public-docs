@@ -45,7 +45,7 @@ To ask for a report, follow these steps:
 
 The report opens and runs for the proposal's period and assets. **Apply** changes the report on the page in the same way. On a narrow screen, the panel closes so that the report shows.
 
-<figure><img src="../.gitbook/assets/reports-ask-proposal.png" alt="The Ask panel with the question &quot;Sensor readings for CarForNotification yesterday&quot;. The reply says that the report is set up and ready to open. Under the reply, a proposal shows the report type Sensor readings, the day Nov 9, 2026, and the asset CarForNotification, with the Open report button. The question box at the bottom of the panel has the language mark EN and the microphone."><figcaption><p>A proposal in the Ask panel: the report type, the period, and the assets, with Open report</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/reports-ask-proposal.png" alt="The Ask panel with the question &quot;Sensor readings for BG-04 Truck yesterday&quot;. The reply, from Report builder, says that the report is set up. Under the reply, a proposal shows the report type Sensor readings, the day Nov 30, 2026, and the asset BG-04 Truck (FMB140), with the Open report button. The question box at the bottom of the panel has the language mark EN and the microphone."><figcaption><p>A proposal in the Ask panel: the report type, the period, and the assets, with Open report</p></figcaption></figure>
 
 Ask starts from the report that the page shows. You can ask for a change to that report, such as "Add Truck 7" or "The same for last week". The proposal keeps everything that you don't name.
 

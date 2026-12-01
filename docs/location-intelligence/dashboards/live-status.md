@@ -11,7 +11,7 @@ tags:
 
 **Live status** shows the current state of every asset in your workspace that has a GPS device. Use it during a shift to see which assets report, which of them move, and which stopped reporting. It's the first dashboard in [Dashboards](./).
 
-<figure><img src="../.gitbook/assets/dashboards-live-status.png" alt="The Live status dashboard for a fleet of 4 assets. The numbers at the top show 4 assets in total, 3 online, 1 offline, and 0 with the status GPS not updated or Other. Below them, a donut chart shows the same split, next to a table of the assets that haven't reported the longest, with the time of their last message."><figcaption>Live status for a fleet of 4 assets, 3 of them online</figcaption></figure>
+<figure><img src="../.gitbook/assets/dashboards-live-status.png" alt="The Live status dashboard for a fleet of 29 assets. The numbers at the top show 29 assets in total, 25 online, 1 offline, 0 with the status GPS not updated, and 3 with the status Other. Below them, a donut chart shows the same split, next to a table of the assets that haven't reported the longest, with the time of their last message."><figcaption>Live status for a fleet of 29 assets, 25 of them online</figcaption></figure>
 
 Here's what you can do:
 
