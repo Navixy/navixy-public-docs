@@ -153,3 +153,7 @@ redirects:
   products/business-data-repository/api-reference/workspaces/members: console/api-reference/members.md
   products/business-data-repository/api-reference/actors: business-data-repository/api-reference/actors/users.md
   products/business-data-repository/api-reference/actors/integrations: authentication/README.md
+  # The Users page was published under the Actors page, at .../api-reference/actors/users, before
+  # the Actors page was deleted; the website's redirect map still points there (TD-544)
+  business-data-repository/api-reference/actors/users: business-data-repository/api-reference/actors/users.md
+  products/business-data-repository/api-reference/actors/users: business-data-repository/api-reference/actors/users.md
