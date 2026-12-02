@@ -209,7 +209,7 @@ For example, a mapping can send the commands of a trailer sensor to the tractor 
 ### How Navixy sends the commands
 
 * The node sends its commands on every message that reaches it, not only when a value changes. While a condition stays true, a device that reports every 10 seconds receives a command every 10 seconds.
-* A message that answers a command doesn't trigger the node. Neither does a message that arrives late or that Navixy processes a second time.
+* A message that answers a command doesn't trigger the node. Neither does a message that Navixy processes a second time.
 * Each action sends one command to each target device. One message sends at most 100 commands, counted across all flows, and Navixy drops the rest.
 * Navixy adds the commands to the command queue of the device. A `setOutput` command waits up to 3 days for an offline device, and a `rawCommand` waits up to 1 hour. At most 100 commands wait for one device, and Navixy refuses and loses a newer one. A command that is the same as one already waiting isn't added again.
 * The queue sends `setOutput` commands first, so a `setOutput` command can reach the device before an earlier `rawCommand` that is still waiting.
@@ -369,7 +369,7 @@ Placeholders follow these rules:
 ### How Navixy sends the request
 
 * The node sends one request for every message that reaches it, not only when a value changes. While a condition stays true, a device that reports every 10 seconds triggers a request every 10 seconds.
-* A message that answers a command triggers the node too. A message that arrives late, or that Navixy processes a second time, doesn't.
+* A message that answers a command triggers the node too. A message that Navixy processes a second time doesn't.
 * Navixy sends the request after it stores the values of the message.
 * Navixy sends the body in UTF-8 and doesn't check that it is valid JSON.
 * The request has the headers of the node, the headers that the HTTP library adds, such as `Host` and `Content-Length`, and the header `X-Navixy-Webhook`, whose value is the ID of the flow. Without a `Content-Type` header in the node, the request has `Content-Type: application/json`, also when the body is empty. When the node has two headers with the same name, the request has both.

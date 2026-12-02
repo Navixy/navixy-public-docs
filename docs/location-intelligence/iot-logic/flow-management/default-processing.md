@@ -17,7 +17,7 @@ The device sends its data. The platform receives it, stores it, and shows it in 
 
 The same is true for a device whose only flow is switched off. While the flow is switched off, it adds nothing, and the readings of the device still arrive.
 
-One rule applies to every device, with or without a flow: a message older than one already received from the same device is left out, and doesn't reach the platform. A device that uploads stored messages after reconnecting can lose some of them. See [Messages from a device are missing](../troubleshooting/README.md#messages-from-a-device-are-missing).
+A device that uploads stored messages after reconnecting doesn't lose them, with or without a flow. A message older than one already received from the same device reaches the platform too.
 
 ## What a flow adds
 
