@@ -9,6 +9,8 @@ tags:
 
 The IoT Logic start page lists every flow in your workspace and is where you create, open, and remove them.
 
+<figure><img src="../../.gitbook/assets/iot-logic-start.png" alt="The IoT Logic start page: the Flow templates gallery at the top, the Mapping table button in the top right corner, and the Created flows table below with the Upload flow and Create flow buttons. Each flow row shows its name, last update date, number of connected devices, and status switch, with the download icon and the menu at the end."><figcaption><p>The flow list</p></figcaption></figure>
+
 ## Created flows
 
 The table lists every flow in the workspace.

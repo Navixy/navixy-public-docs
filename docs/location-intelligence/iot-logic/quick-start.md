@@ -107,6 +107,8 @@ The **Output Endpoint** node ends the path and sends the enriched message to the
 
 The node needs no settings. The new attribute appears in Tracking alongside the device's own readings. See [Output Endpoint](nodes/output-endpoint.md).
 
+<figure><img src="../.gitbook/assets/iot-logic-quick-start-flow.png" alt="The finished flow on the canvas: a Data Source node named Reefer trucks connected to an Initiate Attribute node named Fahrenheit, which is connected to an Output Endpoint node named To platform."><figcaption><p>The finished flow: devices, the calculation, and the platform</p></figcaption></figure>
+
 ## 5. Save the flow
 
 1. Click **Save flow** on the canvas. A message confirms the save.

@@ -12,7 +12,7 @@ tags:
 
 Data Stream Analyzer shows the latest values that arrive from the devices connected to a flow, live. It is where you check that a flow does what you built it to do, and the first place to look when it doesn't.
 
-<figure><img src="../.gitbook/assets/iot-logic-data-stream-analyzer.png" alt="Data Stream Analyzer open in the flow editor, with the attribute groups on the Attributes tab and the Latest attribute values table showing the latest value of each attribute for three devices."><figcaption>Values arriving from connected devices</figcaption></figure>
+<figure><img src="../.gitbook/assets/iot-logic-data-stream-analyzer.png" alt="Data Stream Analyzer open in the flow editor, with the attribute groups on the Attributes tab and the Latest attribute values table showing the latest value of each attribute for two devices, Truck 01 and Truck 02. Exclude attributes with no value is on."><figcaption>Values arriving from connected devices</figcaption></figure>
 
 {% hint style="info" %}
 **Access**
@@ -61,7 +61,7 @@ A group appears only when a selected device sends something in it. Attributes th
 
 The **Latest attribute values** table has one column for each device that you selected and one row for each attribute. Each cell shows the most recent value of that attribute from that device. The table refreshes every 5 seconds, so a new value can take a few seconds to appear.
 
-<figure><img src="../.gitbook/assets/iot-logic-data-stream-analyzer-detail.png" alt="The Latest attribute values table with the speed row expanded, showing the most recent values of that attribute for each of three devices, with updates paused."><figcaption>Earlier values of one attribute</figcaption></figure>
+<figure><img src="../.gitbook/assets/iot-logic-data-stream-analyzer-detail.png" alt="The Latest attribute values table with the temperature row expanded, showing the most recent values of that attribute, from index 0 down, for each of two devices, with updates paused."><figcaption>Earlier values of one attribute</figcaption></figure>
 
 * **Last update**, under each device name, shows how long ago the device's last message arrived.
 * Hover over a value to see when it was recorded. **Message time** is when the device recorded it, and **Server time** is when the Navixy platform received it.

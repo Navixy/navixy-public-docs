@@ -25,9 +25,9 @@ value('fuel_level', 1)
 | `1` | The value from one message back |
 | `2` | The value from two messages back |
 | … | … |
-| `11` | The oldest value kept |
+| `11` | The value from eleven messages back |
 
-IoT Logic keeps the last 12 values of every attribute. Because the count starts at 0, index `11` gives the oldest value that you can ask for. A larger index is an error, and the flow doesn't save.
+Keep the index within 0 to 11. Because the count starts at 0, index `11` gives the value from eleven messages back.
 
 `genTime` and `srvTime` take an index the same way, so you can find out when an earlier value was recorded:
 
@@ -35,7 +35,7 @@ IoT Logic keeps the last 12 values of every attribute. Because the count starts 
 genTime('fuel_level', 1)
 ```
 
-These two functions don't check the range of the index. A formula with an index above 11 saves without an error. The formula then returns nothing on every message, so the attribute stays empty and nothing explains why. Keep every index within 0 to 11.
+Keep the index of these functions within 0 to 11 too.
 
 ## Index 0 is the current message
 
@@ -97,7 +97,7 @@ event_time - genTime('fuel_level', 1, 'valid')
 
 ## How IoT Logic stores earlier values
 
-**History is per device.** Every device has its own 12 values of every attribute. A formula never reads the history of another device.
+**History is per device.** Every device has its own history of every attribute. A formula never reads the history of another device.
 
 **Calculated attributes are stored too, per flow.** On the next message, a flow can read back a value that an **Initiate Attribute** node produced, the same as a device reading. A flow reads only the readings of the device and the attributes that the flow calculated itself, at any index. It never reads the attributes of another flow. To use a calculated value in a formula, calculate that value in the same flow.
 

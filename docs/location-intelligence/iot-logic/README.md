@@ -18,7 +18,7 @@ IoT Logic is a tool in the Navixy platform for processing data without writing c
 
 **Derive values the device never sent.** A sensor reports a raw count, and what the business needs is liters, a percentage, or degrees Fahrenheit. A formula converts it on every message. From then on, the message has the new value next to the reading that it came from.
 
-**Compare a reading against the ones before it.** A flow keeps the last 12 values of every attribute, so a formula can look back rather than only at what just arrived. This history is the difference between knowing that fuel is at 40 liters and knowing that it fell 40 liters since the last message.
+**Compare a reading against the ones before it.** A flow keeps earlier values of every attribute, so a formula can look back rather than only at what just arrived. This history is the difference between knowing that fuel is at 40 liters and knowing that it fell 40 liters since the last message.
 
 **Send data down different paths depending on what it says.** A message that meets a condition goes one way and the rest go another. One flow can calculate a value only for the vehicles that are speeding, or mark each speeding message so that Tracking shows it.
 

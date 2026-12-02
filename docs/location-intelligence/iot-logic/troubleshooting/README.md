@@ -125,6 +125,8 @@ The tab is available only for a flow that has no unsaved changes and is switched
 
 When you switch off a flow, the calculations of that flow stop. The device's own readings still reach the Navixy platform, unchanged.
 
+Tracking keeps showing the last value that the flow calculated for each attribute. That value doesn't change while the flow is off, so an old value next to current readings is a sign that the flow is off.
+
 If a dashboard stopped showing a value, the missing value is the calculated attribute, not the device's data.
 
 ## A device command doesn't arrive

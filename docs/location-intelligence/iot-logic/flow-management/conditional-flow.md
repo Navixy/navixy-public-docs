@@ -74,6 +74,8 @@ Connect two paths to the node:
 
 Both paths end at the same node. The flow allows this connection because only one of the two paths is live for any message: a message is either over the limit or not.
 
+<figure><img src="../../.gitbook/assets/iot-logic-conditional-flow.png" alt="The finished flow on the canvas: Reefer trucks connects to Conversions, and Conversions to Over limit. The then branch of Over limit, in green, goes to Excursion, and Excursion goes to To platform. The else branch, in red, goes straight to To platform."><figcaption><p>The finished flow: both branches end at the same Output Endpoint node</p></figcaption></figure>
+
 {% hint style="info" %}
 Two branches that are both live must not meet. Here the two branches can't both be live, because the then and else branches are alternatives. Two branches that fan out from the same node and rejoin would fail the save, with **Two live paths reach this node, so one path's work would be lost**.
 {% endhint %}
