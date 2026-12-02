@@ -80,7 +80,7 @@ Drilling into the vehicle frame is strictly prohibited when fitting the mounting
 
 * Loosen the bracket at the fuel injector inlet
 * Manually pump the fuel with the help of a low-pressure fuel pump
-* Make sure that there is no air coming from the the injector inlet
+* Make sure that there is no air coming from the injector inlet
 * Fasten the bracket
 
 11. **To assess the fuel line pressure at various operating modes of the engine, such as idle or maximum speed, utilize a manometer.** This data can then be compared to the previous readings obtained prior to installation. It is essential to ensure that any deviation observed does not exceed 5%.

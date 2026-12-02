@@ -101,7 +101,7 @@ For instance, Teltonika requires different CAN module for cars (LV-CAN 200) and 
 
 5. Ask the CAN module vendor to supply a connection diagram for your vehicle brand, model and year of manufacture. Usually it takes not more than 30 min to find the right diagram.
 6. Connect the CAN module the way it is shown in the diagram.
-7. Use a a mini-USB to USB cable to connect the CAN module to the dashboard and the laptop with pre-downloaded setup software.
+7. Use a mini-USB to USB cable to connect the CAN module to the dashboard and the laptop with pre-downloaded setup software.
 8. Insert the number given in the diagram to set up the CAN module.
 9. Disconnect the CAN module from the laptop and connect it to the GPS device.
 10. Perform a lite tank calibration.
