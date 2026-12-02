@@ -20,6 +20,8 @@ Navixy highly recommends using an SMS center (SMSC) for outgoing messages and le
 * [https://www.infobip.com/](https://www.infobip.com/)
 * [https://www.tyntec.com/](https://www.tyntec.com/)
 
+Webex Interact only sends SMS. It doesn't receive incoming SMS or delivery reports. For details, see [Webex Interact](../configuration/sms-gateway-configuration/webex-interact.md).
+
 2. **Any service or device working over SMPP protocol.** SMPP is an alternative to HTTP API and is widely used by different SMS services world-wide. If your preferred service support SMPP v3.4, then we can work with it. To connect SMPP service or device with our platform, we need the following information:
 
 * Mandatory parameters:

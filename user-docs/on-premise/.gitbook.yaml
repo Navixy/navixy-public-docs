@@ -22,7 +22,7 @@ redirects:
   on-premise/how-to-guide/configuration/sms-gateway-configuration: overview/how-to-guide/configuration/sms-gateway-configuration/README.md
   on-premise/how-to-guide/configuration/sms-gateway-configuration/smpp: overview/how-to-guide/configuration/sms-gateway-configuration/smpp.md
   on-premise/how-to-guide/configuration/sms-gateway-configuration/sms-traffic: overview/how-to-guide/configuration/sms-gateway-configuration/sms-traffic.md
-  on-premise/how-to-guide/configuration/sms-gateway-configuration/textlocal: overview/how-to-guide/configuration/sms-gateway-configuration/textlocal.md
+  on-premise/how-to-guide/configuration/sms-gateway-configuration/textlocal: overview/how-to-guide/configuration/sms-gateway-configuration/webex-interact.md
   on-premise/how-to-guide/configuration/sms-gateway-configuration/twilio: overview/how-to-guide/configuration/sms-gateway-configuration/twilio.md
   on-premise/how-to-guide/configuration/sms-gateway-configuration/tyntec: overview/how-to-guide/configuration/sms-gateway-configuration/tyntec.md
   on-premise/how-to-guide/configuration/sms-gateway-configuration/vonage: overview/how-to-guide/configuration/sms-gateway-configuration/vonage.md
@@ -99,3 +99,7 @@ redirects:
   on-premise/how-to-guide/troubleshooting/working-with-logs: overview/how-to-guide/troubleshooting/working-with-logs/README.md
   on-premise/how-to-guide/troubleshooting/working-with-logs/extended-logging: overview/how-to-guide/troubleshooting/working-with-logs/extended-logging.md
   on-premise/how-to-guide/troubleshooting/working-with-logs/service-logs-storage-settings: overview/how-to-guide/troubleshooting/working-with-logs/service-logs-storage-settings.md
+  # Textlocal page replaced by the Webex Interact page (TD-509, 2026-12).
+  # GitBook publishes the overview/ files under readme/, so both forms are listed.
+  overview/how-to-guide/configuration/sms-gateway-configuration/textlocal: overview/how-to-guide/configuration/sms-gateway-configuration/webex-interact.md
+  readme/how-to-guide/configuration/sms-gateway-configuration/textlocal: overview/how-to-guide/configuration/sms-gateway-configuration/webex-interact.md

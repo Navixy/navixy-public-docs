@@ -46,7 +46,7 @@
         * [SMPP](overview/how-to-guide/configuration/sms-gateway-configuration/smpp.md)
         * [Twilio](overview/how-to-guide/configuration/sms-gateway-configuration/twilio.md)
         * [Vonage](overview/how-to-guide/configuration/sms-gateway-configuration/vonage.md)
-        * [Textlocal](overview/how-to-guide/configuration/sms-gateway-configuration/textlocal.md)
+        * [Webex Interact](overview/how-to-guide/configuration/sms-gateway-configuration/webex-interact.md)
         * [Tyntec](overview/how-to-guide/configuration/sms-gateway-configuration/tyntec.md)
         * [SMS Traffic](overview/how-to-guide/configuration/sms-gateway-configuration/sms-traffic.md)
         * [Yeastar](overview/how-to-guide/configuration/sms-gateway-configuration/yeastar.md)
