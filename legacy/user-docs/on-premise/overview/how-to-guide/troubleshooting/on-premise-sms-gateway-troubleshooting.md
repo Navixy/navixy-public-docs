@@ -72,6 +72,8 @@ The most common errors in SMS gateway operation are as follows:
 
 All of the above problems can be clearly identified based on log entries.
 
+If messages aren't delivered and the log has no error, look for lines with `DUMMY transmit`. These lines mean that the active gateway is a Textlocal gateway, or a gateway with the provider `dummy`. Textlocal no longer sends messages, because its service moved to Webex Interact. Since Standalone build 2026.10, the platform drops every SMS that it sends through a Textlocal gateway, and it shows no error. To fix this, replace the Textlocal gateway with the [Webex Interact gateway](../configuration/sms-gateway-configuration/webex-interact.md).
+
 {% hint style="danger" %}
 Certain SMS gateways have been observed to remove the initial double space in an SMS message. However, it is important to note that this space is necessary for activating certain devices, such as Teltonika. If you encounter difficulties while activating your devices, we recommend reaching out to your SMS gateway provider to verify their support for double spaces.
 {% endhint %}

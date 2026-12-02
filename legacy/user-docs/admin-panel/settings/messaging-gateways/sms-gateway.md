@@ -22,7 +22,7 @@ The page consists of two sections:
 Navixy can integrate with three types of SMS gateways:
 
 1. **Popular global service providers**\
-   Navixy is integrated with several popular global service providers through their APIs, including [Twilio](https://www.twilio.com/), [Vonage](https://www.vonage.com/) (formerly Nexmo), [Webex](https://app.webexinteract.com/) (formerly Textlocal), [Infobip](https://www.infobip.com/), [Tyntec](https://www.tyntec.com/), and others. These service providers offer worldwide coverage, though some may have a stronger presence in certain regions to provide better connectivity and pricing. When selecting a messaging provider, Navixy recommends considering these providers first.
+   Navixy is integrated with several popular global service providers through their APIs, including [Twilio](https://www.twilio.com/), [Vonage](https://www.vonage.com/) (formerly Nexmo), [Webex Interact](https://www.webexinteract.com/) (formerly Textlocal), [Infobip](https://www.infobip.com/), [Tyntec](https://www.tyntec.com/), and others. These service providers offer worldwide coverage, though some may have a stronger presence in certain regions to provide better connectivity and pricing. When selecting a messaging provider, Navixy recommends considering these providers first.
 2. **SMS centers that work with the common SMPP protocol**\
    Navixy can work with any SMS center that uses the SMPP protocol. SMPP is used by a number of SMS centers worldwide. If your preferred service supports SMPP v3.4, Navixy can easily integrate with it.
 3. **Hardware gateway devices**\
@@ -94,9 +94,8 @@ or
 
 <details>
 
-<summary><strong>Webex (ex-Textlocal)</strong></summary>
+<summary><strong>Webex Interact (ex-Textlocal)</strong></summary>
 
-* Login
-* API key
+* Access token
 
 </details>

@@ -13,7 +13,7 @@ To learn more about each gateway type, please refer to the corresponding page:
 * [SMPP](smpp.md)
 * [Twilio](twilio.md)
 * [Vonage](vonage.md)
-* [Textlocal](textlocal.md)
+* [Webex Interact](webex-interact.md)
 * [Tyntec](tyntec.md)
 * [SMS Traffic](sms-traffic.md)
 * [Yeastar](yeastar.md)

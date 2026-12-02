@@ -86,4 +86,4 @@ For example, if you send an SMS command to a device with a leading space, such a
 
 Specifically, this issue was confirmed with Teltonika and Ruptela devices when the password for protecting configuration is not set on the device.
 
-To avoid this issue, we recommend using alternative SMS connectivity provides, such as [Vonage](vonage.md) or [Textlocal](textlocal.md).
+To avoid this issue, use another SMS provider, such as [Vonage](vonage.md).
