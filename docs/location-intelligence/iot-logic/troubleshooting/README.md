@@ -95,11 +95,13 @@ The formula runs. The arithmetic isn't what you meant.
 
 ## Messages from a device are missing
 
-Readings from a period are absent.
+Readings from a period are absent, most often after the device was offline.
 
-Readings that a device stored while offline and sent when it reconnected aren't lost. IoT Logic processes a message that arrives after a newer one from the same device, and the message reaches the platform.
+IoT Logic discards a message that arrives after a newer message was already processed. A device can store readings while it is offline and send them together when it reconnects. That device loses the readings that are older than a reading that IoT Logic already handled.
 
-Readings can be missing for many devices at once, for a short period. IoT Logic skips a message when the Navixy platform can't identify which device the message came from, for example during a platform slowdown. No flow runs on a skipped message, and the message isn't stored. The same applies to a message with a value that the platform can't read. No flow setting changes this behavior. If readings are missing across many devices for the same period, contact Navixy.
+Dropping a late message isn't configurable. It applies to the whole message rather than to one attribute, and to every device, including devices in no flow.
+
+Readings can also be missing for many devices at once, for a short period. IoT Logic skips a message when the Navixy platform can't identify which device the message came from, for example during a platform slowdown. No flow runs on a skipped message, and the message isn't stored. The same applies to a message with a value that the platform can't read. No flow setting changes this behavior. If readings are missing across many devices for the same period, contact Navixy.
 
 ## The flow can't be switched on
 

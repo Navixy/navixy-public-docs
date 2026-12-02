@@ -72,7 +72,7 @@ Two live paths must not meet at one node: the flow doesn't save. Two live paths 
 
 ## What happens when a device has no flow
 
-A device that belongs to no flow, or whose only flow is switched off, still reaches the platform. Its message passes through unchanged, with no calculated attributes added. A message older than one already received from the same device reaches the platform too, with or without a flow.
+A device that belongs to no flow, or whose only flow is switched off, still reaches the platform. Its message passes through unchanged, with no calculated attributes added. A message older than one already received from the same device is left out, with or without a flow.
 
 ## What a flow can't do
 
@@ -81,4 +81,4 @@ A device that belongs to no flow, or whose only flow is switched off, still reac
 * **A formula reads the timestamps of the message.** It reads them through `event_time`, rather than the current time.
 * **Each calculated attribute belongs to one flow per device.** Two flows that share a device can't both produce `temp_celsius`. Two flows that cover separate fleets can. See [Attribute names](expressions/attributes.md).
 * **A Webhook node sends and finishes.** The response of the other system doesn't come back into the flow.
-* **A late message is calculated out of sequence.** A device that stores readings while offline can send them after IoT Logic has handled a newer reading. IoT Logic still processes each late message and sends it on to the platform. A formula that reads earlier values then reads the newest values of the device, not the values recorded before the late message. See [Earlier values](expressions/history.md).
+* **A late message is left out.** IoT Logic handles the messages of each device in the order that they were recorded. A reading that arrives after IoT Logic has handled a newer reading is left out rather than applied out of sequence. A device that stores readings while offline and sends them in a burst loses the readings that arrive too late. See [Troubleshooting](troubleshooting/).
