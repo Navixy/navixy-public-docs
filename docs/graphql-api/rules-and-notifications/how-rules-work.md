@@ -62,6 +62,20 @@ The position values have different names in a rule and in an IoT Logic expressio
 
 The rule checks the calculated value only while the flow is turned on and the device is in the flow. To list the attribute names that the flows calculate for your devices, use the `deviceAttributes` query of IoT Logic. See [Find the attribute names of your devices](../iot-logic/guides/reading-flows-and-device-data.md#find-the-attribute-names-of-your-devices).
 
+### Raw elements of Teltonika devices
+
+A Teltonika device sends its values as numbered elements. An equation can compare one element directly: `field` is `avl_io`, and `index` is the element number. For example, element 66 is `field: "avl_io"` and `index: 66`. When Navixy also gives the element a name, such as `board_voltage`, you can compare either one.
+
+A raw element differs from a named parameter in these ways:
+
+* Navixy compares the value as the device sends it, with no scaling and no unit. For example, element 66 is in millivolts and `board_voltage` is in volts, so a threshold of `12` on element 66 means 12 millivolts.
+* When a sensor has no reading, the device sends a special code in the element, and the rule compares this code like a reading.
+* The same element number can mean different things on different Teltonika product lines. A rule over assets with devices of several product lines can compare different values.
+* The value is a number or text, such as a VIN, as the device sends it.
+* An equation on `avl_io` matches only Teltonika devices.
+
+A rule event shows the value of such an equation under `avl_io` and the element number, without a unit.
+
 ### Threshold types and operators
 
 The threshold's `value` has exactly one of five fields: `number`, `boolean`, `string`, `timestamp`, or `duration`. The type decides the operators that the equation accepts:

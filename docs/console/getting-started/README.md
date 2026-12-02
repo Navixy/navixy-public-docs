@@ -130,13 +130,13 @@ To invite a user, follow these steps:
 1. Go to **Users and roles** and click **Invite user**. The **Invite user** page opens.
 2. Enter the **Email addresses** to invite, one per line or separated by commas.
 3. Under **Access**, select one or more **Roles** that every invited person receives, such as **Admin**.
-4. Under **Product to open**, select the product that opens when the person accepts the invitation. The list shows the products that the selected roles give access to. Later sign-ins aren't affected.
+4. Under **Product to open**, select the product that opens when the person accepts the invitation. The list shows the products that the selected roles give access to. It leaves out the products that you can't open on their own, such as **Billing** and **IAM**. Later sign-ins aren't affected.
 5.  Under **Security profile**, keep **Standard** for your own employees, or select **Limited** or **Protected** for contractors.
 
     <div data-gb-custom-block data-tag="hint" data-style="info" class="hint hint-info"><p>A security profile sets how strict the sign-in rules are for that person, such as how long a session lasts. To change it after the person accepts the invitation, open their details on the <strong>Users</strong> tab and select a profile under <strong>Security profile</strong>.</p></div>
 6. Click **Send invitation**, then click **Done**.
 
-The invitation appears on the **Invitations** tab with the status **Pending**, and the person appears on the **Users** tab with the status **Invited**. They become a member when they accept, and their status changes to **Active**.
+The invitation appears on the **Invitations** tab with the status **Pending**. The person becomes a member when they accept, and appears on the **Users** tab with the status **Active**.
 
 To accept, the person clicks the link in the invitation email. A person without a Navixy account fills in their profile and creates a password on the **Set up your Console account** page. A person with an account signs in. If their account has no password yet, for example because they didn't finish registering, the **Create your password** page opens first. Either way, the product selected under **Product to open** will open directly without any registration steps.
 

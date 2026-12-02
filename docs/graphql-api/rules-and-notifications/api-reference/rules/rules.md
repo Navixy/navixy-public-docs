@@ -133,8 +133,11 @@ A paginated list of RulesRule items.
 The fields a parameter equation may name for the assets in `assetIds`, or for every asset the caller may read when
   `assetIds` is omitted or empty: the comparable fields tracking holds for their devices, plus `speed`, `altitude` and
   `heading` when they have a device, whether or not a position ever arrived. Sorted by field, index, type and unit; a
-  field reported with two types or units appears once for each. An id the caller may not read, or of another
-  workspace, contributes nothing. The list holds what the devices have reported, not every field they can report, and
+  field reported with two types or units appears once for each. A Teltonika device's raw element is listed as `avl_io`
+  with the protocol's element id as `index`, beside the named field where one exists; its value is as the device sent
+  it, without scaling or a unit, and a rule on it works for that protocol only. An id the caller may not read, or of
+  another workspace, contributes nothing. The list holds what the devices have reported, not every field they can
+  report, and
   carries no titles, which belong to the field dictionary of the telemetry contract; SERVICE_UNAVAILABLE when
   tracking's readings are off or cannot be read.
 

@@ -20,7 +20,7 @@ To invite a user, follow these steps:
 1. Go to **Users and roles** and click **Invite user**. The **Invite user** page opens.
 2. In **Email addresses**, enter the address of each person that you want to invite. Put each address on its own line, or separate the addresses with commas. You can invite up to 100 addresses at once.
 3. Under **Access**, select one or more **Roles**. Every person that you invite at once receives all the selected roles. The list shows only active roles that give no more access rights than your own roles.
-4. Under **Product to open**, select the product that opens when the person accepts the invitation. The list shows the products that the selected roles give access to. Later sign-ins aren't affected.
+4. Under **Product to open**, select the product that opens when the person accepts the invitation. The list shows the products that the selected roles give access to. It leaves out the products that you can't open on their own, such as **Billing** and **IAM**. Later sign-ins aren't affected.
 5. Under **Security profile**, keep **Standard** for your own employees. For contractors and for people from other companies, select **Limited** or **Protected**.
 6. Click **Send invitation**.
 
@@ -28,7 +28,7 @@ The page shows the result for each address. An address that already belongs to a
 
 If you leave the page while an address that you entered has no sent invitation, Console asks whether to discard it. Click **Keep editing** to return to the page or **Discard invitations** to leave.
 
-The invitation appears on the **Invitations** tab with the status **Pending**, and the person appears on the **Users** tab with the status **Invited**. Navixy sends the person an email with a link to accept the invitation. When they accept, their status changes to **Active**.
+The invitation appears on the **Invitations** tab with the status **Pending**. Navixy sends the person an email with a link to accept the invitation. When they accept, the **Users** tab shows them with the status **Active**.
 
 An invitation has an expiration date, shown under **Sent** on the **Invitations** tab. If the person doesn't accept it in time, its status changes to **Expired**. To give them access, invite them again.
 
