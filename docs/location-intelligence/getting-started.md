@@ -58,6 +58,14 @@ If the device sends no data within 2 minutes, its page shows "Device not connect
 
 A GPS device reports its position but doesn't know whether it's installed in a van or who drives that van. In **Assets**, you describe the van as an asset: something that your business tracks, such as a vehicle, a person, or a container. The asset uses the position of the device assigned to it, so the map shows the van, not the device. A device can be assigned to one asset at a time, though an asset can have several devices.
 
+You can also follow a device without an asset: the device list in **Tracking** shows each GPS device at its own position. An asset gives you more:
+
+* Your own properties in the form of custom fields
+* Asset groups to organize the list and color the asset names on the map
+* Notification rules, which check a device only through its asset
+* Reports, which you run for assets
+* A single place to view all devices assigned to a vehicle
+
 Every asset is based on an asset type, which is a template that decides which properties the asset has. Your workspace starts with three preset asset types: **Vehicle** for cars, vans, trucks, and equipment, **Workforce** for the people you track, and **Cargo** for containers, pallets, and parcels. This guide uses **Vehicle**. To build an asset type of your own, see [Create asset](bdr/assets/create-asset.md).
 
 To create the vehicle and assign the device to it, follow these steps:
@@ -78,6 +86,8 @@ The vehicle appears in the **Vehicle** tab of the **Assets** page with the devic
 
 Go to **Tracking**. The vehicle is listed under **Assets** and shown on the map at the last position that its device reported. If the device hasn't connected yet, the vehicle will show on the map as soon as the first data package arrives.
 
+To follow the device without the vehicle, click the panel title and select **By device**. The device list shows every device of your workspace, including the devices that have no asset.
+
 Add every other vehicle the same way: activate its device, then create the vehicle and assign the device to it.
 
 {% hint style="success" %}
@@ -89,6 +99,7 @@ You activated a GPS device, created a vehicle, and assigned the device to it. Th
 * [Activate a device](device-management/activate-device.md): Activate the next device and find what to do when a device doesn't connect.
 * [Create asset](bdr/assets/create-asset.md): Build an asset type of your own when the preset types don't fit what you track.
 * [Manage assets](bdr/assets/manage-assets.md): Reassign a device, group assets, and add a custom field to an asset type.
+* [Track assets](tracking/track-assets.md#find-a-gps-device-on-the-map): Find a GPS device on the map, including a device that has no asset.
 * [Manage devices](device-management/manage-devices.md): Find a device, rename it, and deactivate it.
 * [Assets](bdr/assets/): Learn how assets, asset types, and custom fields work.
 * [Device management](device-management/): Learn how devices, models, and activation work.

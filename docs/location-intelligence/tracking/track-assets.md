@@ -1,7 +1,7 @@
 ---
 description: >-
-  How to find and follow an asset, check its readings, view and replay trips
-  with charts, show geo objects, and go to a notification's position.
+  How to find and follow an asset or a GPS device, check its readings, view and
+  replay trips with charts, show geo objects, and go to a notification's position.
 tags:
   - how-to
   - beta
@@ -29,6 +29,23 @@ The map moves to the asset, and a small window with the asset's name and status 
 
 To see only some assets on the map, select their checkboxes in the list. Then click <picture><source srcset="../.gitbook/assets/icons/layers-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/layers.svg" alt="Open map settings" data-size="line"></picture> on the map toolbar and select **Show only selected assets**.
 
+## Find a GPS device on the map
+
+The device list shows every GPS device of your workspace, including the devices that aren't assigned to an asset. You can find a device by its name, its IMEI, or its SIM card's phone number.
+
+To find a device, follow these steps:
+
+1. Click **Tracking** on the sidebar.
+2. If the **Assets** panel is collapsed, click it.
+3. Click the panel title.
+4. Select **By device**. The panel will be titled **Devices**.
+5. To search, enter part of the device's name, IMEI, or phone number in the search field.
+6. Click the device's entry in the list.
+
+The map moves to the device, and a small window with the device's name and status opens next to its marker. To see which asset the device is assigned to, click **Show details**.
+
+To go back to your assets, click **Devices** and select **By type** or **By asset group**. Switching clears the selection and closes the details panel and the trip history.
+
 ## Follow an asset as it moves
 
 Following keeps the map centered on one asset while it moves, so the asset stays in view. It is a map setting, and it stays on until you turn it off.
@@ -50,7 +67,7 @@ The details panel shows what each device of an asset reports: its connection sta
 
 You can also click the asset's marker on the map and then click **Show details**.
 
-If the asset has more than one device, the panel has one section for each device.
+If the asset has more than one device, the panel has one section for each device. To check a device that isn't assigned to an asset, click <picture><source srcset="../.gitbook/assets/icons/info-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/info.svg" alt="Show details" data-size="line"></picture> on its entry in the device list. To learn how to find the device there, see [Find a GPS device on the map](#find-a-gps-device-on-the-map).
 
 Readings are listed under their titles. A reading that has no title is listed under its code name, such as **hw_mileage** for the odometer or **din channel 1** for the first input. To learn what they mean, see [Asset details](README.md#asset-details).
 
@@ -63,7 +80,7 @@ By default, each list entry shows the asset's groups and tags. You can also disp
 
 The field will appear in the asset's list entry. Click <picture><source srcset="../.gitbook/assets/icons/star-filled-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/star-filled.svg" alt="Hide the field for this asset in the list" data-size="line"></picture> again to remove it.
 
-Fields are added for one asset at a time, and only in this browser. Connection status, motion status, and readings can't be added to the list.
+Fields are added for one asset at a time, and only in this browser. Connection status, motion status, and readings can't be added to the list. In the device list, you can add a device's fields to its entry in the same way.
 
 ## View trip history
 
@@ -77,7 +94,7 @@ Trip history lists an asset's trips and stops for a period, with times, distance
 6. Optional: To see part of a day, set the times next to **Start** and **End**.
 7. Click **Apply**.
 
-The period goes back to today every time you open **Trip history**, and the longest period is 31 days. If you selected several assets, the panel shows one asset at a time. To switch to another one, click the asset's name at the top of the panel. If the asset made no trips in the period, the panel says so.
+To see a device's own trips, select the device in the device list instead. The period goes back to today every time you open **Trip history**, and the longest period is 31 days. If you selected several assets, the panel shows one asset at a time. To switch to another one, click the asset's name at the top of the panel. If the asset made no trips in the period, the panel says so.
 
 ## Show a trip on the map
 
@@ -101,7 +118,7 @@ A chart shows how one of the asset's readings changed during a trip, such as its
 5. In **Trip widgets**, select the readings that you want to see. Each of them will get its own chart in the player.
 6. Click a moment on a chart, or drag across the charts. The asset will move to that moment on the map. Each chart will show its value at that moment under its name.
 
-To change a chart's type, move it up or down, or remove it, click the chart's name. Navixy remembers your charts in this browser, so the next asset of the same asset type opens with the same charts. To learn what the charts show and how they are named, see [Trip widgets](README.md#trip-widgets).
+To change a chart's type, move it up or down, or remove it, click the chart's name. Navixy remembers your charts in this browser, so the next asset of the same asset type opens with the same charts. In the device list, the next device of the same model opens with the same charts. To learn what the charts show and how they are named, see [Trip widgets](README.md#trip-widgets).
 
 ## Show geo objects on the map
 

@@ -1,7 +1,7 @@
 ---
 description: >-
-  The Tracking page: the asset list, asset statuses, the map, map settings,
-  asset details, trip history, trip replay, trip widgets, and geo objects.
+  The Tracking page: the asset and device lists, statuses, the map, map
+  settings, details, trip history, trip replay, trip widgets, and geo objects.
 tags:
   - reference
   - beta
@@ -9,9 +9,9 @@ tags:
 
 # Tracking
 
-Tracking shows where your assets are and what their devices report, live on the map. Use it to see which vehicles are moving and which are parked, to check a trailer's last position and readings, or to review the trips a courier made today.
+Tracking shows where your assets and GPS devices are and what the devices report, live on the map. Use it to see which vehicles are moving and which are parked, to check a trailer's last position and readings, or to review the trips a courier made today.
 
-Tracking shows your workspace's assets created on the **Assets** page. An asset appears on the map at the position of its primary GPS device, so an asset without a device has no position. To learn how assets and devices work together, see [Assets](../bdr/assets/).
+Tracking shows your workspace's assets created on the **Assets** page. An asset appears on the map at the position of its primary GPS device, so an asset without a device has no position. Tracking can also list your workspace's GPS devices instead of the assets. Each device then appears at its own position, even when it isn't assigned to an asset. To learn how assets and devices work together, see [Assets](../bdr/assets/).
 
 This page describes the **Tracking** page, its panels, and its settings. To learn how to work with it, see [Track assets](track-assets.md).
 
@@ -23,7 +23,7 @@ The Tracking page is where you find your assets on the map, follow them as they 
 
 Here's what you can do:
 
-* Find assets: The **Assets** panel lists your assets by asset type or by asset group. You can search the list and click <picture><source srcset="../.gitbook/assets/icons/tune-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/tune.svg" alt="Filter and sort" data-size="line"></picture> to filter and sort it.
+* Find assets and devices: The **Assets** panel lists your assets by asset type or by asset group. It can also list your GPS devices. You can search the list and click <picture><source srcset="../.gitbook/assets/icons/tune-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/tune.svg" alt="Filter and sort" data-size="line"></picture> to filter and sort it.
 * See what your assets are doing: The bar over the map shows how many assets have each status. Click a status to see only the assets with that status.
 * See assets on the map: Every asset in the list has a marker that shows where it is and what it's doing. Click an asset in the list to center the map on it.
 * Check an asset's details: <picture><source srcset="../.gitbook/assets/icons/info-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/info.svg" alt="Show details" data-size="line"></picture> on a list entry opens the details panel. It shows the asset's devices, their status, their position, and their latest readings.
@@ -42,6 +42,7 @@ Click the panel title to choose how the list is organized:
 
 * **By type**: One tab per asset type. The **All** tab shows every asset under a heading for its type, and the panel is titled **Assets**.
 * **By asset group**: An **All** tab, then one tab per asset group, and the panel is titled **Asset groups**. An asset that belongs to several groups appears in each of them, and selecting it in one group selects it in all of them. The search in this view also finds group names and then lists every asset of the group.
+* **By device**: Your GPS devices instead of assets, and the panel is titled **Devices**. See [Device list](#device-list).
 
 Each list entry shows the asset's name, its status, and the custom fields you chose to show. The status is the one that the asset's marker has, with the speed while the asset is moving. By default, the fields are the asset's groups and its tags. To learn how to display another field, see [Track assets](track-assets.md#show-a-custom-field-in-the-asset-list).
 
@@ -57,9 +58,21 @@ Clicking an entry doesn't select the asset. To select assets, use their checkbox
 
 The icon shows a dot while a status filter or a sort order other than the default one applies. The filters and the sort order last until you close or reload the page.
 
+## Device list
+
+The device list shows every GPS device of your workspace, including the devices that aren't assigned to an asset. Use it to find a device by its IMEI or to check a device before you assign it. To show it, click the panel title and select **By device**. The panel is then titled **Devices**.
+
+The list has no tabs and no headings. The search finds a device by its name, an identifier such as the IMEI, or its SIM card's phone number. The list shows up to 1,000 devices.
+
+Each list entry shows the device's name, its status, and the fields you chose to show. A device has no fields in its entry by default. To learn how to show a field, see [Track assets](track-assets.md#show-a-custom-field-in-the-asset-list).
+
+The device list works the same way as the asset list. Clicking an entry opens the device, checkboxes select devices, and the status filter and the sort order apply. **More filters…** isn't available here. The map, the bar over the map, and the map settings work with devices instead of assets.
+
+Switching between assets and devices clears the selection and closes the small window, the details panel, and the trip history. The search and the status filter stay. Navixy remembers in your browser whether the panel shows assets or devices.
+
 ## Asset statuses
 
-Every asset has 2 statuses, which Navixy works out from the messages of its primary device. The details panel shows both statuses for each device of the asset. The list entry and the marker show one status that combines them.
+Every asset has 2 statuses, which Navixy works out from the messages of its primary device. The details panel shows both statuses for each device of the asset. The list entry and the marker show one status that combines them. In the device list, each device has the same statuses, worked out from its own messages.
 
 The **connection status** says whether the device is sending messages:
 
@@ -87,13 +100,13 @@ Navixy doesn't calculate ignition. **Idling** uses the ignition reading that the
 
 ## Assets by status
 
-The bar over the map counts your assets by status: moving, idling, stopped, parked, and offline. It counts the assets of the open tab that match your search. An asset without a device has no status. The bar doesn't count it, and the list hides it while a status filter applies.
+The bar over the map counts your assets by status: moving, idling, stopped, parked, and offline. It counts the assets of the open tab that match your search. An asset without a device has no status. The bar doesn't count it, and the list hides it while a status filter applies. In the device list, the bar counts the devices that match your search.
 
 Clicking a status shows only the assets with that status in the list and on the map. It also selects them and moves the map to fit them. Clicking the status again removes the filter and clears the selection. The bar is hidden when the window is too narrow for it.
 
 ## Map
 
-The map shows a marker for every asset in the list at the position of its primary device. It shows the assets of the open tab that match your search, so an asset that isn't in the list isn't on the map. Markers move as new positions arrive.
+The map shows a marker for every asset in the list at the position of its primary device. It shows the assets of the open tab that match your search, so an asset that isn't in the list isn't on the map. In the device list, the map shows a marker for every device in the list, with the device's name. Markers move as new positions arrive.
 
 A marker is a disc in the color of the asset's status, with the asset's name next to it. A marker drives to each new position, and it changes its status when it arrives there. So the marker can show a new status a moment later than the list.
 
@@ -129,9 +142,17 @@ Each reading is listed under its title. A reading that has no title is listed un
 
 <picture><source srcset="../.gitbook/assets/icons/edit-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/edit.svg" alt="Edit asset" data-size="line"></picture> in the panel header opens the asset editor, the same one as on the **Assets** page. You can't delete the asset from here, and its fields can't create new devices or records. To learn what its fields do, see [Assets](../bdr/assets/#asset-editor).
 
+## Device details
+
+The details panel of a device shows what the device reports, with the same rows as a device section in an asset's details panel. It also has the **Asset** row: the asset that the device is assigned to. The row is empty when the device isn't assigned to an asset.
+
+To open the panel, click <picture><source srcset="../.gitbook/assets/icons/info-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/info.svg" alt="Show details" data-size="line"></picture> on an entry in the device list. You can also click **Show details** in the small window next to the device's marker. **Trip history** at the bottom of the panel opens the device's trip history.
+
+You can't edit the device or its asset from this panel. <picture><source srcset="../.gitbook/assets/icons/star-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/star.svg" alt="Show the field for this device in the list" data-size="line"></picture> shows a row in the device's list entry, as for an asset. Pinned rows are saved for each device in this browser only.
+
 ## Trip history
 
-The **Trip history** panel lists an asset's trips and stops for the period you choose and shows the trips on the map. To open it, click **Trip history** in the **Assets** panel, in an asset's details panel, or in the small window next to a marker. The panel opens in the place of the **Geo objects** panel. It closes when you clear the selection, open a details panel, or apply a status filter.
+The **Trip history** panel lists an asset's or a device's trips and stops for the period that you choose. It also shows the trips on the map. To open it, click **Trip history** in the **Assets** panel, in a details panel, or in the small window next to a marker. The panel opens in the place of the **Geo objects** panel. It closes when you clear the selection, open a details panel, or apply a status filter.
 
 <figure><img src="../.gitbook/assets/tracking-trip-history.png" alt="The Tracking page with the Trip history panel open in the place of the Geo objects panel. The panel shows the asset&#x27;s name and status, the period buttons Today, Yesterday, and Last 7 days with a calendar icon, the Replay button, and the Color and Display menus. The Trips tab shows the period&#x27;s distance, driving time, and stopped time, then the start, the trips with their distance, duration, and speeds, and the stops between them. Each trip has a checkbox. On the map, the trips&#x27; tracks run between stop markers, and some markers show a number of stops. In the Assets panel, the asset is selected, and a bar at the bottom of the panel shows the number of selected assets and the Trip history button."><figcaption><p>Trip history for one asset, with its trips on the map</p></figcaption></figure>
 
@@ -153,7 +174,7 @@ Only stops of 5 minutes or more are listed. Shorter stops, such as at a traffic 
 
 Trip history builds trips from the usable positions that the device sent. A trip's distance is the sum of the straight-line distances between them. A trip starts when a new position is more than 100 m from where the device stopped or reports a speed above 3 km/h, and a gap in the data doesn't end it unless no position data arrives for more than 25 hours. When a device reports rarely, its route is a straight line between reports, so the distance is shorter than the distance driven, and a short stop between two reports isn't listed. How often a device sends positions is set on the device. Reports build trips by their own rules, so Tracking and Reports can show different trips for such a device.
 
-An asset's trips come from its primary device, so an asset with 2 GPS devices lists every trip once. If the asset made no trips in the period, the panel says so.
+An asset's trips come from its primary device, so an asset with 2 GPS devices lists every trip once. In the device list, a device's trip history shows the device's own trips, even when the device isn't an asset's primary device. If the asset or the device made no trips in the period, the panel says so.
 
 ### Trips on the map
 
@@ -211,7 +232,7 @@ Clicking a chart's name opens its options. You can move the chart up or down, re
 
 A reading that is either on or off has no chart type.
 
-Navixy remembers your charts, their order, and their types in your browser, for each asset type in the workspace. Every asset of that type opens with the same charts. Another person, or you on another computer, will start with the **Speed** chart only. If an asset's devices don't send a reading that you selected for its asset type, the player leaves that chart out. The **Trip widgets** list shows such readings in a separate group at the end, where you can clear them. **Reset to defaults** in the **Trip widgets** list removes every chart except **Speed** and restores the default chart types.
+Navixy remembers your charts, their order, and their types in your browser, for each asset type in the workspace. Every asset of that type, or every device of the same model in the device list, opens with the same charts. Another person, or you on another computer, will start with the **Speed** chart only. If an asset's devices don't send a reading that you selected for its asset type, the player leaves that chart out. The **Trip widgets** list shows such readings in a separate group at the end, where you can clear them. **Reset to defaults** in the **Trip widgets** list removes every chart except **Speed** and restores the default chart types.
 
 To learn how to add a chart, see [View an asset's readings during a trip](track-assets.md#view-an-assets-readings-during-a-trip).
 
@@ -229,6 +250,7 @@ Tracking is in the menu when your workspace includes it. If your workspace doesn
 
 * The **Assets** panel and the map show only the assets that your role lets you see.
 * The details panel of an asset shows only the devices that your role lets you see.
+* The device list shows only the devices that your role lets you see. If you don't have access to devices, the device list says so. You can still switch back to your assets.
 * The **Geo objects** panel lists only the geo objects that your role lets you see.
 * If you don't have access to asset types or geo object types, you will receive a warning in the **Assets** or **Geo objects** panel.
 * <picture><source srcset="../.gitbook/assets/icons/edit-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/edit.svg" alt="Edit asset" data-size="line"></picture> in the details panel is shown to everyone. Saving changes to the asset needs a role that lets you edit assets.
