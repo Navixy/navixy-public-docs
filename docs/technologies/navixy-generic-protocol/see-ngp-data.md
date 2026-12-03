@@ -105,7 +105,7 @@ Assign the NGP device to an asset, as [Assign a device to an asset](https://app.
 
 ### Through Navixy GraphQL API
 
-Read the device's current state with the [deviceStates](https://app.gitbook.com/s/eaPUYn5ATRhY1fALtOkq/products/tracking/api-reference/state#devicestates) query. The query returns the position, the newest saved packet's time, and the newest value of every attribute. Send it as an HTTP POST request to `https://nvx4.<REGION>.navixy.com/api/graphql`, where `<REGION>` is `eu` or `us`. The request needs an access token: see [Authentication](https://app.gitbook.com/s/eaPUYn5ATRhY1fALtOkq/authentication).
+Read the device's current state with the [deviceStates](https://app.gitbook.com/s/eaPUYn5ATRhY1fALtOkq/products/tracking/api-reference/state#devicestates) query. The query returns a page of device states in `nodes`, up to 100 devices. Each state has the position, the newest saved packet's time, and the newest value of every attribute. Send it as an HTTP POST request to `https://nvx4.<REGION>.navixy.com/api/graphql`, where `<REGION>` is `eu` or `us`. The request needs an access token: see [Authentication](https://app.gitbook.com/s/eaPUYn5ATRhY1fALtOkq/authentication).
 
 The query needs the device's UUID, such as `01a20e36-8953-8000-8001-44455643b575`. Navixy creates the UUID when you activate the device. It isn't the text that you send in `device_id`. The address of the device's page in Device management ends with the UUID.
 
@@ -114,27 +114,29 @@ The following query reads one device's position, readings, and latest events:
 ```graphql
 query DeviceData($deviceIds: [ID!]!) {
   tracking {
-    deviceStates(deviceIds: $deviceIds) {
-      updatedAt
-      position {
-        point { lat lng }
-        speed
-        fixType
-      }
-      readings {
-        code
-        channel
-        value {
-          ... on TrackingBoolValue { boolValue }
-          ... on TrackingIntValue { intValue }
-          ... on TrackingUIntValue { uintValue }
-          ... on TrackingFloatValue { floatValue }
-          ... on TrackingStringValue { stringValue }
+    deviceStates(filter: { deviceIds: $deviceIds }, first: 100) {
+      nodes {
+        updatedAt
+        position {
+          point { lat lng }
+          speed
+          fixType
         }
-      }
-      lastEvents {
-        vendorCode
-        occurredAt
+        readings {
+          code
+          channel
+          value {
+            ... on TrackingBoolValue { boolValue }
+            ... on TrackingIntValue { intValue }
+            ... on TrackingUIntValue { uintValue }
+            ... on TrackingFloatValue { floatValue }
+            ... on TrackingStringValue { stringValue }
+          }
+        }
+        lastEvents {
+          vendorCode
+          occurredAt
+        }
       }
     }
   }
@@ -156,7 +158,7 @@ curl -L \
   --header 'Authorization: Bearer <ACCESS_TOKEN>' \
   --header 'Content-Type: application/json' \
   --data '{
-    "query": "query DeviceData($deviceIds: [ID!]!) { tracking { deviceStates(deviceIds: $deviceIds) { updatedAt position { point { lat lng } speed fixType } readings { code channel value { ... on TrackingBoolValue { boolValue } ... on TrackingIntValue { intValue } ... on TrackingUIntValue { uintValue } ... on TrackingFloatValue { floatValue } ... on TrackingStringValue { stringValue } } } lastEvents { vendorCode occurredAt } } } }",
+    "query": "query DeviceData($deviceIds: [ID!]!) { tracking { deviceStates(filter: { deviceIds: $deviceIds }, first: 100) { nodes { updatedAt position { point { lat lng } speed fixType } readings { code channel value { ... on TrackingBoolValue { boolValue } ... on TrackingIntValue { intValue } ... on TrackingUIntValue { uintValue } ... on TrackingFloatValue { floatValue } ... on TrackingStringValue { stringValue } } } lastEvents { vendorCode occurredAt } } } } }",
     "variables": { "deviceIds": ["01a20e36-8953-8000-8001-44455643b575"] }
   }'
 ```
@@ -169,24 +171,26 @@ In this example, the device sent a packet with `event_id` 406 at 09:58. Then the
 {
   "data": {
     "tracking": {
-      "deviceStates": [
-        {
-          "updatedAt": "2026-11-25T10:00:00Z",
-          "position": {
-            "point": { "lat": 34.159296, "lng": -118.461413 },
-            "speed": 43,
-            "fixType": "FIX_3D"
-          },
-          "readings": [
-            { "code": "battery_level", "channel": null, "value": { "uintValue": "68" } },
-            { "code": "board_voltage", "channel": null, "value": { "floatValue": 13.9 } },
-            { "code": "ignition", "channel": null, "value": { "boolValue": true } }
-          ],
-          "lastEvents": [
-            { "vendorCode": "nvx3.406", "occurredAt": "2026-11-25T09:58:00Z" }
-          ]
-        }
-      ]
+      "deviceStates": {
+        "nodes": [
+          {
+            "updatedAt": "2026-11-25T10:00:00Z",
+            "position": {
+              "point": { "lat": 34.159296, "lng": -118.461413 },
+              "speed": 43,
+              "fixType": "FIX_3D"
+            },
+            "readings": [
+              { "code": "battery_level", "channel": null, "value": { "uintValue": "68" } },
+              { "code": "board_voltage", "channel": null, "value": { "floatValue": 13.9 } },
+              { "code": "ignition", "channel": null, "value": { "boolValue": true } }
+            ],
+            "lastEvents": [
+              { "vendorCode": "nvx3.406", "occurredAt": "2026-11-25T09:58:00Z" }
+            ]
+          }
+        ]
+      }
     }
   }
 }

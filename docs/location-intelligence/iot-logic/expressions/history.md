@@ -103,4 +103,4 @@ event_time - genTime('fuel_level', 1, 'valid')
 
 **A new attribute has no history.** The first message after you add an attribute has no earlier value of that attribute. A formula that reads index 1 produces nothing until the device has reported twice.
 
-**Out-of-order messages are dropped.** A message that is older than the last processed message from that device is discarded, so history never goes backwards. A device can store readings while it is offline and send them together later. Such a device loses each reading that arrives after a newer reading was already processed.
+**Late messages are stored, and `valid` skips them.** A device can store readings while it is offline and send them together later, after a newer reading was already processed. IoT Logic still processes each late message. Its formulas read the newest values of the device as earlier values, not the values recorded before the late message. Later messages count a late message with `all`, in the order that the messages arrived, and skip it with `valid`.
