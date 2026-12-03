@@ -1,4 +1,4 @@
-# Version: 0.17.37
+# Version: 0.17.38
 
 # @category: bdr/schedules
 """
@@ -1664,20 +1664,37 @@ input DeviceFilter {
   statusIds: [ID!]
   "Filter by vendors (OR within field)."
   vendorIds: [ID!]
-  "Partial match on device identifier value (case-insensitive contains)."
+  "Partial match on an identifier value, case-insensitive, matched like `FieldOperator.CONTAINS`."
   identifierContains: String @trim
   "Filter by inventories (OR within field)."
   inventoryIds: [ID!]
-  "Partial match on title (case-insensitive contains)."
+  "Partial match on title, case-insensitive, matched like `FieldOperator.CONTAINS`."
   titleContains: String @trim
   """
   Free-text search for a device list search box: a device matches when its title or any of its identifier values
-  contains the value (case-insensitive), or its activation SIM phone number contains it. The phone is stored as digits
-  only, so spaces and the characters `+`, `-`, `(`, `)` and `.` are dropped from the value before it is compared with
-  the phone. So `866104` finds a device by IMEI or by phone, and `+49 151` by phone. A value of only those characters
-  still matches by title and identifier.
+  contains the value (case-insensitive, matched like `FieldOperator.CONTAINS`), or its activation SIM phone
+  number contains it. The phone is stored as digits only, so spaces and the characters `+`, `-`, `(`, `)` and `.` are
+  dropped from the value before it is compared with the phone. So `866104` finds a device by IMEI or by phone, and
+  `+49 151` by phone. A value of only those characters still matches by title and identifier. `searchIn` narrows the
+  fields compared.
   """
   search: String @trim @dataClass(class: PERSONAL)
+  """
+  Fields `search` is compared with; a device matches when any of them contains the value. Null: all of them. An empty
+  list answers `VALIDATION_ERROR`.
+  """
+  searchIn: [DeviceSearchField!]
+}
+
+# @category: bdr/devices
+"A field `DeviceFilter.search` is compared with."
+enum DeviceSearchField {
+  "`Device.title`."
+  TITLE
+  "Any identifier value of the device."
+  IDENTIFIER
+  "The activation SIM phone number, `DeviceActivation.phone`."
+  PHONE
 }
 
 # @category: bdr/devices

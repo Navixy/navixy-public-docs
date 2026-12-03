@@ -476,10 +476,11 @@ Filtering options for devices.
 | `modelIds` | `[ID!]` | Filter by device models (OR within field). |
 | `statusIds` | `[ID!]` | Filter by statuses (OR within field). |
 | `vendorIds` | `[ID!]` | Filter by vendors (OR within field). |
-| `identifierContains` | `String` | Partial match on device identifier value (case-insensitive contains). |
+| `identifierContains` | `String` | Partial match on an identifier value, case-insensitive, matched like `FieldOperator.CONTAINS`. |
 | `inventoryIds` | `[ID!]` | Filter by inventories (OR within field). |
-| `titleContains` | `String` | Partial match on title (case-insensitive contains). |
-| `search` | `String` | Free-text search for a device list search box: a device matches when its title or any of its identifier values contains the value (case-insensitive), or its activation SIM phone number contains it. The phone is stored as digits only, so spaces and the characters `+`, `-`, `(`, `)` and `.` are dropped from the value before it is compared with the phone. So `866104` finds a device by IMEI or by phone, and `+49 151` by phone. A value of only those characters still matches by title and identifier. |
+| `titleContains` | `String` | Partial match on title, case-insensitive, matched like `FieldOperator.CONTAINS`. |
+| `search` | `String` | Free-text search for a device list search box: a device matches when its title or any of its identifier values contains the value (case-insensitive, matched like `FieldOperator.CONTAINS`), or its activation SIM phone number contains it. The phone is stored as digits only, so spaces and the characters `+`, `-`, `(`, `)` and `.` are dropped from the value before it is compared with the phone. So `866104` finds a device by IMEI or by phone, and `+49 151` by phone. A value of only those characters still matches by title and identifier. `searchIn` narrows the fields compared. |
+| `searchIn` | [[DeviceSearchField](#devicesearchfield)!] | Fields `search` is compared with; a device matches when any of them contains the value. Null: all of them. An empty list answers `VALIDATION_ERROR`. |
 
 </details>
 
@@ -1922,10 +1923,11 @@ Filtering options for devices.
 | `modelIds` | `[ID!]` | Filter by device models (OR within field). |
 | `statusIds` | `[ID!]` | Filter by statuses (OR within field). |
 | `vendorIds` | `[ID!]` | Filter by vendors (OR within field). |
-| `identifierContains` | `String` | Partial match on device identifier value (case-insensitive contains). |
+| `identifierContains` | `String` | Partial match on an identifier value, case-insensitive, matched like `FieldOperator.CONTAINS`. |
 | `inventoryIds` | `[ID!]` | Filter by inventories (OR within field). |
-| `titleContains` | `String` | Partial match on title (case-insensitive contains). |
-| `search` | `String` | Free-text search for a device list search box: a device matches when its title or any of its identifier values contains the value (case-insensitive), or its activation SIM phone number contains it. The phone is stored as digits only, so spaces and the characters `+`, `-`, `(`, `)` and `.` are dropped from the value before it is compared with the phone. So `866104` finds a device by IMEI or by phone, and `+49 151` by phone. A value of only those characters still matches by title and identifier. |
+| `titleContains` | `String` | Partial match on title, case-insensitive, matched like `FieldOperator.CONTAINS`. |
+| `search` | `String` | Free-text search for a device list search box: a device matches when its title or any of its identifier values contains the value (case-insensitive, matched like `FieldOperator.CONTAINS`), or its activation SIM phone number contains it. The phone is stored as digits only, so spaces and the characters `+`, `-`, `(`, `)` and `.` are dropped from the value before it is compared with the phone. So `866104` finds a device by IMEI or by phone, and `+49 151` by phone. A value of only those characters still matches by title and identifier. `searchIn` narrows the fields compared. |
+| `searchIn` | [[DeviceSearchField](#devicesearchfield)!] | Fields `search` is compared with; a device matches when any of them contains the value. Null: all of them. An empty list answers `VALIDATION_ERROR`. |
 
 ---
 
@@ -2209,6 +2211,20 @@ by hand, from `DeviceActivation.server` when it is set.
 | `SERVICE_UNAVAILABLE` | The installation cannot send activation SMS. |
 | `MODEL_NOT_SUPPORTED` | The platform cannot build the SMS for this device: its model or protocol has no such command, the installation publishes no server address, or the device lacks the identifier its protocol needs. |
 | `QUEUE_REFUSED` | The command queue refused an SMS, for example because the queue is full. The SMS queued before it stay queued. |
+
+---
+
+<a id="devicesearchfield"></a>
+
+### DeviceSearchField
+
+A field `DeviceFilter.search` is compared with.
+
+| Value | Description |
+| ----- | ----------- |
+| `TITLE` | `Device.title`. |
+| `IDENTIFIER` | Any identifier value of the device. |
+| `PHONE` | The activation SIM phone number, `DeviceActivation.phone`. |
 
 ---
 

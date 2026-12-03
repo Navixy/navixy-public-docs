@@ -65,11 +65,11 @@ Enter an **Organization name** of up to 128 characters. Use your company's name.
 {% endstep %}
 
 {% step %}
-**Set up your workspace**
+**Create your first workspace**
 
 A workspace stores your business data, such as devices and assets. Each workspace has its own products and tariff plan, so you can use separate workspaces for separate fleets, teams, or departments.
 
-The **Set up your workspace** page has two steps. The **Launch preview** panel beside them shows what you have chosen so far.
+The **Create your first workspace** page has two steps. The **Launch preview** panel beside them shows what you have chosen so far.
 
 1. **Profile**: Keep the selected profile. Profiles marked as **Legacy** can't be selected.
 2. **Products**: The standard set of Navixy products. They are already selected and marked as **Included**, so you don't need to change anything. Enter a **Workspace name** on this step too. It's required and can be up to 128 characters long. Every organization needs at least one workspace, and you can add more later. The workspace starts on the default tariff plan.
@@ -94,9 +94,9 @@ Your account belongs to one region. To open Navixy Console in another region, cl
 If you want to create another workspace, see [Create a workspace](../organization/manage-workspaces.md#create-a-workspace).
 
 {% hint style="warning" %}
-If the page **Setting up your organization** appears instead, the setup service didn't respond, but your account and your organization name were saved. Click **Retry setup**. The **Set up your workspace** page opens again. Check your choices, enter the **Workspace name**, and click **Launch**.
+If the page **Setting up your organization** appears instead, the setup service didn't respond, but your account and your organization name were saved. Click **Retry setup**. The **Create your first workspace** page opens again. Check your choices, enter the **Workspace name**, and click **Launch**.
 
-If you close the browser before you finish, sign in again. Registration resumes at the step where you stopped. Your password and your organization name are kept, but you make the choices on the **Set up your workspace** page again.
+If you close the browser before you finish, sign in again. Registration resumes at the step where you stopped. Your password and your organization name are kept, but you make the choices on the **Create your first workspace** page again.
 {% endhint %}
 
 ## 2. Check your products in the Console hub
