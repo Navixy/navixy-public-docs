@@ -30,6 +30,7 @@ Here's what you can do:
 * Review trip history: Select an asset, then click **Trip history** to see its trips and stops for a period of time.
 * Replay a trip: Click **Replay** in the **Trip history** panel to view how the asset was moving along its route and add trip widgets to visualize additional trip data, such as speed, mileage, or GSM signal quality.
 * Show geo objects: Select geo objects in the **Geo objects** panel to draw their shapes on the map.
+* Ask about your assets: Click <img src="../.gitbook/assets/icons/ai-assistant.svg" alt="AI Assistant" data-size="line"> on the right edge of the window and ask in plain language, for example "Which assets are moving?" To learn more, see [AI Assistant in Tracking and Business Data Repository](https://app.gitbook.com/s/QZR0A6r78SoqVYXZIB0p/navixy-ai-assistant/tracking-and-bdr).
 
 The **Assets** and **Geo objects** panels are collapsed when you open the page for the first time. Click a collapsed panel to open it. Navixy remembers in your browser which panels are open.
 

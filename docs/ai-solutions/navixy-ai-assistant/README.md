@@ -24,6 +24,7 @@ The assistant answers different questions in each product:
 | [Console](console.md) | Your organization and workspace: assets, users and access, billing, and how to use Navixy features. It also prepares changes that you approve, such as a new asset. | "Where are my assets right now?" |
 | [Reports](reports.md) | Building a report from a request in plain language and your report totals | "Trips of all my assets yesterday" |
 | [Dashboards](dashboards.md) | The figures on your dashboards and how they changed since the previous period | "Which assets are offline?" |
+| [Tracking and Business Data Repository](tracking-and-bdr.md) | Your assets: where they are, their trips, sensor readings, and safety events. It also prepares new assets, asset types, and geo object types for you to create in one click. | "Which assets are moving?" |
 
 ## What the assistant can see
 
@@ -32,7 +33,7 @@ These points apply to the assistant in every product:
 * It works in your own account and sees only what your roles allow. To learn more about roles and access rights, see [Users and roles](https://app.gitbook.com/s/9BfYVQ80Aby5RbZ9vQVj/users-and-roles) in the Console documentation.
 * It runs on a language model, and a language model can make mistakes. Check important answers in Navixy before you act on them.
 
-Each product has its own rules for questions and conversations: how many questions you can ask, whether you can go back to an earlier conversation, and how long the assistant keeps a conversation. To learn the rules for a product, see [AI Assistant in Console](console.md), [Ask AI in Reports](reports.md), or [Ask AI in Dashboards](dashboards.md).
+Each product has its own rules for questions and conversations. They decide how many questions you can ask, whether you can go back to an earlier conversation, and how long the assistant keeps a conversation. To learn the rules for a product, open its page from the table in [What you can ask](#what-you-can-ask).
 
 ## AI Assistant in Navixy 3
 
@@ -49,4 +50,5 @@ To ask about your fleet from Claude, Cursor, or another AI client that you alrea
 * [AI Assistant in Console](console.md): Learn what the assistant answers in Console and which changes it prepares for you.
 * [Ask AI in Reports](reports.md): Learn how to ask for a report in plain language.
 * [Ask AI in Dashboards](dashboards.md): Learn which questions the assistant answers about your dashboards.
+* [AI Assistant in Tracking and Business Data Repository](tracking-and-bdr.md): Learn what the assistant answers about your assets and which drafts it prepares.
 * [Use Navixy documentation with AI](../use-navixy-documentation-with-ai.md): Give your AI client access to the Navixy documentation.

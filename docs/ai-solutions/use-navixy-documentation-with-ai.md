@@ -177,5 +177,5 @@ If the response includes links to specific Navixy documentation pages, the conne
 
 ## See also
 
-* [Navixy MCP Overview](README.md): Learn which Navixy AI tools there are and how to choose between them.
+* [AI solutions](README.md): Learn which Navixy AI tools there are and how to choose between them.
 * [Navixy AI Assistant](navixy-ai-assistant/README.md): Ask the chat built into Navixy about your fleet.

@@ -43,7 +43,7 @@ Show me the route that Volvo FH 4521 took yesterday afternoon, with its stops.
 
 ### Check driving safety and sensor history
 
-The AI client lists the harsh acceleration, harsh braking, harsh turns, and SOS alarms that GPS devices reported. Not every device model reports these events. It also reads how fuel level, temperature, and tire pressure changed over a period. Speeding isn't included. Sensor history comes from trips only, so a parked vehicle has no history for that time.
+The AI client lists the harsh acceleration, harsh braking, harsh turns, and SOS alarms that GPS devices reported. Not every device model reports these events. It also reads how any reading of a device changed over a period, such as the fuel level, a temperature, or the board voltage. For each reading, it gets the lowest, highest, and average value. Speeding isn't included. Sensor history comes from trips only, so a parked vehicle has no history for that time.
 
 ```
 Did Volvo FH 4521 have any harsh braking this month?
@@ -115,7 +115,7 @@ Creating, renaming, and other changes happen at once. These changes wait for a p
 * Every device activation
 * Any change after the daily limit is reached
 
-When a change needs approval, the AI client gives you a link to the approval page in Navixy. A person whose role allows making this change opens the link, signs in again, and approves or rejects it. After the approval, ask the AI client to continue. The approval and change must both happen within 24 hours of the request. After that, the request expires, and you should ask the AI client again.
+When a change needs approval, the AI client gives you a link to the approval page in Navixy. A person whose role allows making this change opens the link, signs in again if Navixy asks for it, and approves or rejects it. After the approval, ask the AI client to continue. The approval and change must both happen within 24 hours of the request. After that, the request expires, and you should ask the AI client again.
 
 The AI client can't do all operations available in the Navixy UI:
 

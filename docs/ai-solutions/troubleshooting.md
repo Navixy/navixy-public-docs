@@ -109,7 +109,8 @@ If the AI client shows an HTTP status from Navixy MCP Server, this table gives t
 | 403 | The key's role doesn't cover the workspace in the address, the key needs a second sign-in step that a key can't give, or your organization doesn't have access to Navixy MCP Server. | Check the workspace ID and the key's role. Contact Navixy if both are right. |
 | 404 | The address isn't a workspace's server address. | Check the address and the workspace ID. |
 | 429 | The key sent too many requests. | Wait a minute and try again. |
-| 502, 503 | The sign-in with the key is unavailable. | Try again later. Contact Navixy if the error repeats. |
+| 502 | Navixy couldn't check the key. | Try again later. Contact Navixy if the error repeats. |
+| 503 | The sign-in with the key is unavailable for a moment. | Try again in a few seconds. Contact Navixy if the error repeats. |
 
 ## See also
 

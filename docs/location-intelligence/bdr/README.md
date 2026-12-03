@@ -22,6 +22,8 @@ Business Data Repository is the Navixy product for your business data. It has th
 
 **Mark the places and hours that matter.** Draw depots, customer sites, and delivery zones on the map. Describe shifts, opening hours, and service windows as schedules. Then assign them where they belong: a home depot to a van, working hours to a driver, opening hours to a depot.
 
+**Ask about your assets in plain language.** Click <img src="../.gitbook/assets/icons/ai-assistant.svg" alt="AI Assistant" data-size="line"> on the right edge of the window to open AI Assistant. Ask it where your assets are, which of them are offline, or how a reading changed. It can also prepare a new asset or asset type for you to create. To learn more, see [AI Assistant in Tracking and Business Data Repository](https://app.gitbook.com/s/QZR0A6r78SoqVYXZIB0p/navixy-ai-assistant/tracking-and-bdr).
+
 ## Who it is for
 
 Business Data Repository is for the people who set up and run a fleet in Navixy: fleet managers, dispatchers, and the teams that prepare workspaces for their customers. It works closely with [Device management](../device-management/) and [Tracking](../tracking/). You activate GPS devices in Device management, assign them to assets here, and see the assets on the map in Tracking. An asset appears on the map only once it has a primary device.
