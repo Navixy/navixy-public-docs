@@ -1,4 +1,6 @@
 ---
+hidden: true
+noIndex: true
 description: >-
   Write SQL queries for Dashboard Studio panels: parameters, periods of time,
   and the result that each panel type needs.
@@ -8,10 +10,6 @@ tags:
 ---
 
 # Write SQL queries
-
-{% hint style="info" %}
-IoT Query Premium is coming soon. This page describes how it works at release. To learn when it becomes available for your organization, [contact Navixy](https://navixy.com/en/contact?utm_source=navixy-docs\&utm_campaign=iot-query-premium).
-{% endhint %}
 
 Every panel of a Dashboard Studio dashboard runs one SQL query. The result of that query must have the shape that the panel type reads. This guide shows how to write such queries:
 

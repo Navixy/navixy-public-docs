@@ -3,14 +3,10 @@ description: >-
   Connect a Streamlit app to IoT Query Premium and show your data in it.
 tags:
   - guide
-  - preview
+  - beta
 ---
 
 # Connect Streamlit
-
-{% hint style="info" %}
-IoT Query Premium is coming soon. This page describes how it works at release. To learn when it becomes available for your organization, [contact Navixy](https://navixy.com/en/contact?utm_source=navixy-docs\&utm_campaign=iot-query-premium).
-{% endhint %}
 
 Streamlit turns a Python script into a web app, and the `clickhouse-connect` Python driver connects the script to IoT Query Premium. In this guide, you write a small app that shows the distance that each asset drove per day. A slider in the app sets the number of days. This guide is for Python developers who build their own apps on IoT Query Premium data. Before you start, test your connection details as described in [Connection setup](../connection-setup.md#test-the-connection).
 

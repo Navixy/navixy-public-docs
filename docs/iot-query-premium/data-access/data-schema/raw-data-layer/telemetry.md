@@ -4,14 +4,10 @@ description: >-
   odometer, and sensor values of each message that your GPS devices send.
 tags:
   - reference
-  - preview
+  - beta
 ---
 
 # telemetry database
-
-{% hint style="info" %}
-IoT Query Premium is coming soon. This page describes how it works at release. To learn when it becomes available for your organization, [contact Navixy](https://navixy.com/en/contact?utm_source=navixy-docs\&utm_campaign=iot-query-premium).
-{% endhint %}
 
 The `telemetry` database has the messages that your GPS devices send to Navixy: the time, position, speed, odometer, and the value of every sensor in the message. It belongs to the [raw data layer](./), so each row is a message as the device sent it. Navixy calculates nothing from other messages. This page describes the columns of `telemetry.records`, explains how sensor values are stored, and gives example queries. It is for developers and analysts who need every data point or a sensor that the [transformation layer](../transformation-layer/) doesn't aggregate.
 
@@ -90,8 +86,8 @@ The following query returns the latest position of each device that sent a messa
 SELECT
     device_id,
     max(event_time) AS last_seen,
-    argMax(latitude, event_time) AS latitude,
-    argMax(longitude, event_time) AS longitude,
+    argMax(latitude, event_time) AS last_latitude,
+    argMax(longitude, event_time) AS last_longitude,
     argMax(speed_e1, event_time) / 10 AS speed_kmh
 FROM telemetry.records
 WHERE event_time >= now() - INTERVAL 1 HOUR
@@ -101,7 +97,7 @@ GROUP BY device_id
 
 The result has one row per device:
 
-| device_id | last_seen | latitude | longitude | speed_kmh |
+| device_id | last_seen | last_latitude | last_longitude | speed_kmh |
 | --- | --- | --- | --- | --- |
 | 5f0c2b8e-1d3a-4c7e-9a41-2e6b7d8f9a10 | 2026-09-28 14:02:31.000 | 52.370216 | 4.895168 | 42 |
 | 9b7e1c4d-6a2f-4e8b-b3c5-0d1f2a3b4c5d | 2026-09-28 14:01:57.000 | 52.090737 | 5.12142 | 0 |

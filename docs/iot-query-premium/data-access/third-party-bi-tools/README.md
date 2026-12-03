@@ -5,14 +5,10 @@ description: >-
   before you connect one.
 tags:
   - guide
-  - preview
+  - beta
 ---
 
 # Use third-party BI tools
-
-{% hint style="info" %}
-IoT Query Premium is coming soon. This page describes how it works at release. To learn when it becomes available for your organization, [contact Navixy](https://navixy.com/en/contact?utm_source=navixy-docs\&utm_campaign=iot-query-premium).
-{% endhint %}
 
 IoT Query Premium is a ClickHouse database, so any BI tool with a ClickHouse connector can read it. This page compares four tools that connect directly: Power BI, Apache Superset, Grafana, and Streamlit. It lists what you need before you connect a tool and links to a guide for each tool. It is step 3 of the developer path through [Private Telematics Lakehouse](../). It is for developers and data engineers who set up a BI tool for their team. Before you start, test your connection as described in [Connection setup](../connection-setup.md).
 

@@ -5,14 +5,10 @@ description: >-
   calculation.
 tags:
   - fundamentals
-  - preview
+  - beta
 ---
 
 # Raw data layer
-
-{% hint style="info" %}
-IoT Query Premium is coming soon. This page describes how it works at release. To learn when it becomes available for your organization, [contact Navixy](https://navixy.com/en/contact?utm_source=navixy-docs\&utm_campaign=iot-query-premium).
-{% endhint %}
 
 The raw data layer stores your data as it arrives in IoT Query Premium, before Navixy calculates anything from it. It has two databases: `core_bdr` for business data and `telemetry` for what your GPS devices send. This page explains what the raw data layer contains and when to query it instead of the [transformation layer](../transformation-layer/). It is for developers and analysts who need data at its most detailed.
 

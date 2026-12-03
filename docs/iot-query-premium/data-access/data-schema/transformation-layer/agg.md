@@ -5,14 +5,10 @@ description: >-
   columns and example queries.
 tags:
   - reference
-  - preview
+  - beta
 ---
 
 # agg database
-
-{% hint style="info" %}
-IoT Query Premium is coming soon. This page describes how it works at release. To learn when it becomes available for your organization, [contact Navixy](https://navixy.com/en/contact?utm_source=navixy-docs\&utm_campaign=iot-query-premium).
-{% endhint %}
 
 The `agg` database has tables that Navixy calculates from the messages in `telemetry`: sensor values in 5-minute periods, the state of digital inputs and outputs per minute, and the positions of devices inside geo objects. It belongs to the [transformation layer](./), together with the [report database](report.md). This page describes each table and its columns, and ends with example queries. It is for developers and analysts who build charts of sensor values and reports on geo objects.
 

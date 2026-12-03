@@ -5,16 +5,12 @@ description: >-
   ClickHouse query needs.
 tags:
   - fundamentals
-  - preview
+  - beta
 ---
 
 # Data schema
 
-{% hint style="info" %}
-IoT Query Premium is coming soon. This page describes how it works at release. To learn when it becomes available for your organization, [contact Navixy](https://navixy.com/en/contact?utm_source=navixy-docs\&utm_campaign=iot-query-premium).
-{% endhint %}
-
-IoT Query Premium organizes its tables in two layers. The two layers use four ClickHouse databases. This page explains what each layer is for, how the tables of different databases join, and the rules that every query needs. It is step 2 of the developer path through [Private Telematics Lakehouse](../), and it is the reference for anyone who writes SQL in Dashboard Studio. Before you start, connect to IoT Query Premium as described in [Connection setup](../connection-setup.md).
+IoT Query Premium organizes its tables in two layers. The two layers use four ClickHouse databases. This page explains what each layer is for, how the tables of different databases join, and the rules that every query needs. It is step 2 of the developer path through [Private Telematics Lakehouse](../), and it is the reference for every SQL query on these tables. Before you start, connect to IoT Query Premium as described in [Connection setup](../connection-setup.md).
 
 ## Two layers of data
 

@@ -3,14 +3,10 @@ description: >-
   Connect Power BI to IoT Query Premium and load the tables you need.
 tags:
   - guide
-  - preview
+  - beta
 ---
 
 # Connect Power BI
-
-{% hint style="info" %}
-IoT Query Premium is coming soon. This page describes how it works at release. To learn when it becomes available for your organization, [contact Navixy](https://navixy.com/en/contact?utm_source=navixy-docs\&utm_campaign=iot-query-premium).
-{% endhint %}
 
 Power BI connects to IoT Query Premium through its ClickHouse connector, which uses the ClickHouse ODBC driver. In this guide, you connect Power BI Desktop and load the trips table. Then you build a chart of the distance that your assets drive per day. This guide is for analysts and developers who build Power BI reports. Before you start, test your connection details as described in [Connection setup](../connection-setup.md#test-the-connection).
 

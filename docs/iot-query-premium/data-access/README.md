@@ -5,20 +5,16 @@ description: >-
 tags:
   - overview
   - fundamentals
-  - preview
+  - beta
 ---
 
 # Private Telematics Lakehouse
-
-{% hint style="info" %}
-IoT Query Premium is coming soon. This page describes how it works at release. To learn when it becomes available for your organization, [contact Navixy](https://navixy.com/en/contact?utm_source=navixy-docs\&utm_campaign=iot-query-premium).
-{% endhint %}
 
 Private Telematics Lakehouse (PTL) gives technical teams direct SQL access to the telematics and business data of their workspace. It is the data part of IoT Query Premium. Reports and Dashboards in Location Intelligence show fixed views of this kind of data. PTL gives you the data itself, to query with your own tools, combine with other data, or build an application on.
 
 ## What you can do with PTL
 
-**Query the data with your own tools.** When your company already has a data warehouse or a business intelligence (BI) tool, connect it to PTL, or connect a SQL client or your own application, and read the tables directly. Dashboard Studio, BI tools, and your own applications read the same tables, so each of them calculates its results from the same data. See [Connection setup](connection-setup.md) and [Use third-party BI tools](third-party-bi-tools/).
+**Query the data with your own tools.** When your company already has a data warehouse or a business intelligence (BI) tool, connect it to PTL, or connect a SQL client or your own application, and read the tables directly. BI tools, SQL clients, and your own applications read the same tables, so each of them calculates its results from the same data. See [Connection setup](connection-setup.md) and [Use third-party BI tools](third-party-bi-tools/).
 
 **Use telematics and business data together.** For example, you can group trips by a custom field that your company keeps on each asset. The positions and sensor values of your GPS devices are in the same place as your assets, geo objects, and custom fields. One query can join them. [Data schema](data-schema/#how-tables-join) shows how the tables join.
 
@@ -33,7 +29,7 @@ PTL is for the technical teams that use the data outside the platform's screens:
 * BI specialists connect the BI tools that their company already uses.
 * Solution architects plan how the data fits into the company's other systems.
 
-Analysts who write queries in Dashboard Studio read the same tables, so the facts on this page apply to them too.
+Analysts who write queries in a BI tool read the same tables, so the facts on this page apply to them too.
 
 ## Core concepts
 

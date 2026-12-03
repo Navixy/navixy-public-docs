@@ -1,4 +1,6 @@
 ---
+hidden: true
+noIndex: true
 description: >-
   Describe what you want to see, and the Dashboard Studio assistant builds the
   dashboard and its queries for you.
@@ -8,10 +10,6 @@ tags:
 ---
 
 # Build dashboard with AI
-
-{% hint style="info" %}
-IoT Query Premium is coming soon. This page describes how it works at release. To learn when it becomes available for your organization, [contact Navixy](https://navixy.com/en/contact?utm_source=navixy-docs\&utm_campaign=iot-query-premium).
-{% endhint %}
 
 The AI assistant of Dashboard Studio builds a dashboard from a description in plain language. You describe what you want to monitor, answer a few questions, and check the result on a canvas that runs every panel against your own data. This guide takes you from the first message to a saved dashboard. This guide is for analysts and managers who know what they want to see but don't know which tables or queries they need.
 

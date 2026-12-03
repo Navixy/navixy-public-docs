@@ -5,14 +5,10 @@ description: >-
   fields.
 tags:
   - reference
-  - preview
+  - beta
 ---
 
 # core_bdr database
-
-{% hint style="info" %}
-IoT Query Premium is coming soon. This page describes how it works at release. To learn when it becomes available for your organization, [contact Navixy](https://navixy.com/en/contact?utm_source=navixy-docs\&utm_campaign=iot-query-premium).
-{% endhint %}
 
 `core_bdr` is the database of business data in IoT Query Premium: a copy of [Business Data Repository](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/bdr) for your workspace. It has the workspace, its devices, assets, asset groups, geo objects, schedules, catalogs, and custom fields that you manage in Location Intelligence. This page lists its tables by category, with the columns that queries use most, and ends with example queries. It is for developers and analysts who join business data to telemetry or to calculated tables. `core_bdr` belongs to the [raw data layer](./).
 

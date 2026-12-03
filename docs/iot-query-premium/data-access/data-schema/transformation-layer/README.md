@@ -5,14 +5,10 @@ description: >-
   them.
 tags:
   - fundamentals
-  - preview
+  - beta
 ---
 
 # Transformation layer
-
-{% hint style="info" %}
-IoT Query Premium is coming soon. This page describes how it works at release. To learn when it becomes available for your organization, [contact Navixy](https://navixy.com/en/contact?utm_source=navixy-docs\&utm_campaign=iot-query-premium).
-{% endhint %}
 
 Navixy calculates the tables of the transformation layer for you from the [raw data layer](../raw-data-layer/). The tables cover trips and stops, sensor values in 5-minute periods, digital inputs per minute, and the positions of devices in geo objects. This page lists the tables and explains when to query them instead of the raw data. It is for developers and analysts who choose which tables to query.
 

@@ -4,14 +4,10 @@ description: >-
   and a first test query that confirms your access to the data.
 tags:
   - reference
-  - preview
+  - beta
 ---
 
 # Connection setup
-
-{% hint style="info" %}
-IoT Query Premium is coming soon. This page describes how it works at release. To learn when it becomes available for your organization, [contact Navixy](https://navixy.com/en/contact?utm_source=navixy-docs\&utm_campaign=iot-query-premium).
-{% endhint %}
 
 IoT Query Premium is a ClickHouse database that you connect to with your own client or application. This page lists the connection details, the clients that work with ClickHouse, and a test query that confirms that you can read your data. It is step 1 of the developer path through [Private Telematics Lakehouse](./), for developers and data engineers. Before you start, get IoT Query Premium and your connection details as described in [Getting started](../getting-started.md).
 

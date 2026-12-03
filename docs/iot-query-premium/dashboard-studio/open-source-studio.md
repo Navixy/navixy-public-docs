@@ -1,4 +1,6 @@
 ---
+hidden: true
+noIndex: true
 description: >-
   Run your own copy of Dashboard Studio from its open-source code and connect
   it to IoT Query Premium.
@@ -8,10 +10,6 @@ tags:
 ---
 
 # Open-source Dashboard Studio
-
-{% hint style="info" %}
-IoT Query Premium is coming soon. This page describes how it works at release. To learn when it becomes available for your organization, [contact Navixy](https://navixy.com/en/contact?utm_source=navixy-docs\&utm_campaign=iot-query-premium).
-{% endhint %}
 
 Dashboard Studio is open source, under the Mozilla Public License 2.0. You can run your own copy, change its interface, and build it into your own application. For example, you can show dashboards under your brand or inside your own portal. This guide takes you from the source code to a local copy that reads IoT Query Premium data. It also points to the deployment guide for a server. It is for development teams that run and change their own copy.
 

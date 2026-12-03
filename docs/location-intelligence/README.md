@@ -66,7 +66,7 @@ You can export a dashboard to PDF, or a single panel to CSV or Excel. [Ask AI](h
 
 ### IoT Query Premium
 
-[IoT Query Premium](https://app.gitbook.com/o/YVLWhgAwCZPoU5vlRsCs/s/75iUkTidqKcVcd2J49aB/), which gives you SQL access to your data, is coming soon.
+[IoT Query Premium](https://app.gitbook.com/o/YVLWhgAwCZPoU5vlRsCs/s/75iUkTidqKcVcd2J49aB/) lets you query the business data and the device data of your workspace with SQL. You can connect your own business intelligence (BI) tools, such as Power BI or Grafana, to its tables.
 
 ## How the products can work together
 

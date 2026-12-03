@@ -49,7 +49,7 @@ Reports is for the people who manage a fleet and are responsible for it:
 
 A report gives each of them one record of what happened over a period, in one table. They don't have to check each vehicle on the map.
 
-Reports has a set of ready report types. To build your own reports and dashboards from the same kind of data, use [IoT Query Premium](https://app.gitbook.com/o/YVLWhgAwCZPoU5vlRsCs/s/75iUkTidqKcVcd2J49aB/). Its AI assistant builds a dashboard from a request in plain language.
+Reports has a set of ready report types. To build your own reports and dashboards from the same kind of data, use [IoT Query Premium](https://app.gitbook.com/o/YVLWhgAwCZPoU5vlRsCs/s/75iUkTidqKcVcd2J49aB/). You query its tables with SQL from your own BI tool.
 
 ## Core concepts
 

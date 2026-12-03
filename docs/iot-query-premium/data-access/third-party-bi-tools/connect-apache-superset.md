@@ -4,14 +4,10 @@ description: >-
   its tables.
 tags:
   - guide
-  - preview
+  - beta
 ---
 
 # Connect Apache Superset
-
-{% hint style="info" %}
-IoT Query Premium is coming soon. This page describes how it works at release. To learn when it becomes available for your organization, [contact Navixy](https://navixy.com/en/contact?utm_source=navixy-docs\&utm_campaign=iot-query-premium).
-{% endhint %}
 
 Apache Superset connects to IoT Query Premium through the `clickhouse-connect` Python driver. In this guide, you add IoT Query Premium as a database in Superset and run a query in SQL Lab. Then you turn the result into a chart of the distance that each asset drove in the last 7 days. This guide is for developers and data engineers who maintain a Superset server. Before you start, test your connection details as described in [Connection setup](../connection-setup.md#test-the-connection).
 

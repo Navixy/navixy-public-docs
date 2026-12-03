@@ -1,4 +1,6 @@
 ---
+hidden: true
+noIndex: true
 description: >-
   Create a report in Dashboard Studio from a SQL query, with parameters that
   the reader chooses.
@@ -8,10 +10,6 @@ tags:
 ---
 
 # Create report
-
-{% hint style="info" %}
-IoT Query Premium is coming soon. This page describes how it works at release. To learn when it becomes available for your organization, [contact Navixy](https://navixy.com/en/contact?utm_source=navixy-docs\&utm_campaign=iot-query-premium).
-{% endhint %}
 
 A report shows the result of one SQL query in three views: a data table, a chart, and a location map. In this guide, you create a report of stops. The reader of the report runs it for any period, asset, and minimum stop length that they choose. At the end, you have a saved report with parameters that anyone can run and export. This guide is for analysts who build reports in Dashboard Studio.
 

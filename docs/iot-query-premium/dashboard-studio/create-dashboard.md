@@ -1,4 +1,6 @@
 ---
+hidden: true
+noIndex: true
 description: >-
   Create a dashboard in Dashboard Studio: add panels, write their queries, and
   arrange the layout.
@@ -8,10 +10,6 @@ tags:
 ---
 
 # Create dashboard
-
-{% hint style="info" %}
-IoT Query Premium is coming soon. This page describes how it works at release. To learn when it becomes available for your organization, [contact Navixy](https://navixy.com/en/contact?utm_source=navixy-docs\&utm_campaign=iot-query-premium).
-{% endhint %}
 
 This guide takes you from an empty sidebar to a dashboard with panels that show your data. At the end, you have a saved dashboard with a panel, its query, and a layout that you arranged. It is for analysts who build dashboards in Dashboard Studio. To describe a dashboard in plain language instead, see [Build dashboard with AI](build-dashboard-with-ai.md).
 

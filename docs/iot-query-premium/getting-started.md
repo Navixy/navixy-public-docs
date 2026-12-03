@@ -4,17 +4,13 @@ description: >-
   connection details, and run a first query to check that they work.
 tags:
   - guide
-  - preview
+  - beta
 ---
 
 
 # Getting started
 
-{% hint style="info" %}
-IoT Query Premium is coming soon. The steps on this page apply once it is available for your organization. To learn when that is, [contact Navixy](https://navixy.com/en/contact?utm_source=navixy-docs\&utm_campaign=iot-query-premium).
-{% endhint %}
-
-This guide shows how to get access to IoT Query Premium and run a first query on the data of your workspace. At the end, you have your connection details, you know that they work, and you know which part of this documentation to read next. This guide is for everyone who starts with IoT Query Premium. Its readers are administrators who arrange access, developers who connect their own tools, and analysts who build dashboards in Dashboard Studio.
+This guide shows how to get access to IoT Query Premium and run a first query on the data of your workspace. At the end, you have your connection details, you know that they work, and you know which part of this documentation to read next. This guide is for everyone who starts with IoT Query Premium. Its readers are administrators who arrange access, developers who connect their own tools, and analysts who build dashboards in their BI tools.
 
 
 Before you start, you need one of the following:
@@ -59,7 +55,7 @@ WHERE deleted_at IS NULL
 | --- |
 | 42 |
 
-A number greater than 0 means that your connection works and that your business data is in IoT Query Premium. Navixy copies your business data from Business Data Repository into IoT Query Premium. A result of 0 without an error means that the connection works and that the first copy of your business data isn't finished. Run the query again later. If the query returns an error, see [Connection setup](data-access/connection-setup.md#connection-errors).
+A number greater than 0 means that your connection works and that your business data is in IoT Query Premium. Navixy copies your business data from Business Data Repository into IoT Query Premium. A result of 0 without an error means that the connection works and that your workspace has no assets yet. If the query returns an error, see [Connection setup](data-access/connection-setup.md#connection-errors).
 
 ## 4. Connect your own tools
 

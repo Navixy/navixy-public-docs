@@ -4,14 +4,10 @@ description: >-
   its tables.
 tags:
   - guide
-  - preview
+  - beta
 ---
 
 # Connect Grafana
-
-{% hint style="info" %}
-IoT Query Premium is coming soon. This page describes how it works at release. To learn when it becomes available for your organization, [contact Navixy](https://navixy.com/en/contact?utm_source=navixy-docs\&utm_campaign=iot-query-premium).
-{% endhint %}
 
 Grafana connects to IoT Query Premium through the ClickHouse data source plugin for Grafana. In this guide, you install the plugin and add IoT Query Premium as a data source. Then you build a panel that shows the hourly fuel level of one asset. This guide is for developers and operations teams who monitor GPS device data in Grafana. Before you start, test your connection details as described in [Connection setup](../connection-setup.md#test-the-connection).
 

@@ -48,7 +48,7 @@ Dashboards is for teams that look after a whole fleet rather than a single vehic
 
 Each person sees the assets that their roles let them see. They can open Dashboards in the office on a computer or in the field on a phone. Each person arranges the panels for their own job, in their own browser.
 
-To choose your own metrics and build your own dashboards, use Dashboard Studio, the AI dashboard builder of [IoT Query Premium](https://app.gitbook.com/s/75iUkTidqKcVcd2J49aB/), which is coming soon. You describe a dashboard in plain language, and its AI assistant builds it, so you can start without writing SQL.
+To choose your own metrics and build your own dashboards, use [IoT Query Premium](https://app.gitbook.com/s/75iUkTidqKcVcd2J49aB/). It gives you the data of your workspace as SQL tables, which you read from your own BI tool, such as Power BI or Grafana.
 
 ## Core concepts
 

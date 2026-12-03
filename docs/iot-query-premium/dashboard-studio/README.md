@@ -1,4 +1,6 @@
 ---
+hidden: true
+noIndex: true
 description: >-
   Build fleet dashboards by describing them to an AI assistant or by writing
   SQL, then arrange the panels and export reports to Excel, CSV, or PDF.
@@ -8,10 +10,6 @@ tags:
 ---
 
 # Dashboard Studio
-
-{% hint style="info" %}
-IoT Query Premium is coming soon. This page describes how it works at release. To learn when it becomes available for your organization, [contact Navixy](https://navixy.com/en/contact?utm_source=navixy-docs\&utm_campaign=iot-query-premium).
-{% endhint %}
 
 Dashboard Studio builds the fleet dashboards that no ready-made view has, such as the distance of each asset group per week, from IoT Query Premium data. You describe what you want to see in plain language and the AI assistant builds the dashboard, or you write the SQL queries yourself. Dashboards in Location Intelligence shows a fixed set of views, and Dashboard Studio shows the views that you define.
 

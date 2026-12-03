@@ -4,14 +4,10 @@ description: >-
   how Navixy detects them, and the columns of report.trips_stops.
 tags:
   - reference
-  - preview
+  - beta
 ---
 
 # report database
-
-{% hint style="info" %}
-IoT Query Premium is coming soon. This page describes how it works at release. To learn when it becomes available for your organization, [contact Navixy](https://navixy.com/en/contact?utm_source=navixy-docs\&utm_campaign=iot-query-premium).
-{% endhint %}
 
 The `report` database has the trips and stops of your assets, which Navixy calculates from telemetry and business data. It belongs to the [transformation layer](./), together with the [agg database](agg.md). This page describes how Navixy detects trips and stops and lists the columns of `report.trips_stops`. It ends with an example query. It is for developers and analysts who build reports and dashboards on trips.
 
