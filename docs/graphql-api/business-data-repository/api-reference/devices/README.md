@@ -1650,6 +1650,7 @@ A specific device model produced by a vendor.
 | `meta` | [CatalogItemMeta](../catalogs/catalog-items.md#catalogitemmeta)! | Metadata about this item including description, origin, and display properties. |
 | `vendor` | [DeviceVendor](#devicevendor)! | The vendor that manufactures this model. |
 | `supported` | `Boolean!` | Whether the platform decodes this model's data. |
+| `identifierType` | [DeviceIdType](#deviceidtype) | The identifier type of this model's devices. Null for a workspace-created model. |
 
 ---
 

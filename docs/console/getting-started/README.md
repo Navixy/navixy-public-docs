@@ -31,7 +31,7 @@ Go to the [Navixy registration page](https://account.navixy.com/signup?utm_sourc
 {% step %}
 **Select a region**
 
-In **Region**, select where your organization's data is stored: **United States** or **European Union**. No region is selected until you choose one. Click **Continue**.
+In **Region**, select where your organization's data is stored: **United States** or **European Union**. Navixy suggests the region nearest to you, based on your IP address. Check it, and select the other region if you need it. Click **Continue**.
 
 The region applies to your organization and to every workspace in it. You can't change it after registration. Your developers need it to connect to [Navixy GraphQL API](https://app.gitbook.com/s/eaPUYn5ATRhY1fALtOkq/graphql-basics#endpoint-and-region).
 {% endstep %}
@@ -39,9 +39,9 @@ The region applies to your organization and to every workspace in it. You can't 
 {% step %}
 **Enter your email address**
 
-Enter your email address in **Email** and click **Register**.
+Enter your email address in **Email** and click **Sign up**.
 
-If your email address already has an account in another region, the page links to that region's sign-in page. To create a separate organization in the region that you selected, click **Register** again.
+If your email address already has an account in another region, the page links to that region's sign-in page. To create a separate organization in the region that you selected, click **Sign up** again.
 {% endstep %}
 
 {% step %}

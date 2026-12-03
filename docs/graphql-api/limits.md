@@ -74,8 +74,9 @@ A subscription keeps a connection open, so it has limits of its own. The transpo
 | --- | --- | --- |
 | Open WebSocket connections per caller | 12 | The server closes the new connection with code 4403 after its `connection_init` |
 | Subscriptions per WebSocket connection | 10 | The 11th subscription gets one `next` message with a [validation error](error-handling.md#validation-error-400), then `complete` |
-| Open subscriptions to `trackingAssetStates` per caller, over the WebSocket and server-sent events together | 12 | The new subscription ends with a [`RATE_LIMITED`](error-handling.md#error-codes) error |
+| Open subscriptions to `trackingAssetStates` and `trackingDeviceStates` per caller, counted together, over the WebSocket and server-sent events together | 12 | The new subscription ends with a [`RATE_LIMITED`](error-handling.md#error-codes) error |
 | Assets that one `trackingAssetStates` subscription follows | 1,000 | The subscription ends with a validation error |
+| Devices that one `trackingDeviceStates` subscription follows | 1,000 | The subscription ends with a validation error |
 | Open subscriptions to `notificationsEvents` per user, on each API server | 12 | The new subscription ends with a [`RATE_LIMITED`](error-handling.md#error-codes) error |
 | Time to send `connection_init` after the handshake | 10 seconds | The server closes the connection with code 4408 |
 | Time without any message from the client | 45 seconds | The server closes the connection with code 1001 |

@@ -61,7 +61,7 @@ trackingAssetStates(
 | `readingCodes` | [[Code](../../../core-api-reference/common.md#code)!] | Narrow the delivered readings to these codes, every channel included; any code can be named. Null — the default — delivers every reading the device has sent; an empty list delivers none. |
 | `eventCodes` | [[Code](../../../core-api-reference/common.md#code)!] | Deliver only these event codes. Empty list — the default — delivers none; null delivers all, which a stuck level alarm turns into a repeated object in every batch. The emitted snapshot type carries no arguments, so this input is the only place the filter can live. |
 | `includeInitialState` | `Boolean` | Emit the current state of everything followed before live updates begin, so a client does not have to query and subscribe separately and race between the two. Delivered in the same batches as live updates, not as one frame — a workspace-wide subscription would otherwise serialise its entire fleet into a single message. `assetIds` says which assets are followed and what the opening snapshot emits for a named asset that is not; with `false`, such an asset emits nothing. |
-| `batchWindowMs` | `Int` | Coalescing window in milliseconds. Updates for the same asset within one window collapse into one message, and messages are delivered as a batch. The server sets a minimum and a maximum, 1 000 and 5 000 ms by default; a value outside them refuses the subscription with `VALIDATION_ERROR` on `batchWindowMs`. |
+| `batchWindowMs` | `Int` | Coalescing window in milliseconds. Updates for the same asset within one window collapse into one message, and messages are delivered as a batch. The server sets a minimum and a maximum, 1 000 and 5 000 ms by default; a value outside them refuses the subscription with `VALIDATION_ERROR`. |
 
 </details>
 
@@ -86,16 +86,89 @@ receives one batch with `initialSnapshotComplete: true`, so a client's loading s
 
 ---
 
+### trackingDeviceStates
+
+Full state of each followed device, re-emitted whenever it reports. A device is followed whether
+  or not an asset carries it; `Device.asset` names the asset it is linked to.
+
+  Every message carries the whole state rather than a delta, so a client holds no state machine
+  and a reconnect needs no reconciliation. The emission is a batch — see
+  `TrackingDeviceStateBatch` — which is what carries the opening-snapshot markers and lets a
+  device report that it has left the subscription.
+
+  Acts on the workspace the caller's token names, captured when the stream opens.
+
+  The workspace needs Tracking enabled in Console; otherwise the subscription is refused with
+  `PRODUCT_DISABLED`. Every refusal comes before the stream opens.
+
+  A caller that already has as many streams open as its concurrent stream limit allows is refused
+  with `RATE_LIMITED`; its `trackingAssetStates` streams count against the same limit. A slot frees
+  when the server ends one of the caller's streams; for a connection that dropped without closing,
+  that happens only once the server notices the silence. Retry with a backoff.
+
+  Each subscription spends one request from the caller's rate limit, the same budget its HTTP
+  requests to `/graphql` spend. Over it the subscription is refused with `RATE_LIMITED`; retry
+  with a backoff.
+
+```graphql
+trackingDeviceStates(
+    input: TrackingDeviceStateSubscriptionInput!
+  ): TrackingDeviceStateBatch!
+```
+
+**Arguments**
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `input` | `TrackingDeviceStateSubscriptionInput!` | What to follow, and how much of each state to deliver. |
+
+**Input types:**
+
+<details>
+
+<summary>TrackingDeviceStateSubscriptionInput</summary>
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `deviceIds` | `[ID!]` | Devices to follow. Null means every device in the caller's workspace that the caller can see, linked to an asset or not, up to a server-side ceiling on how many one subscription may follow; over it the subscription is refused with `VALIDATION_ERROR` rather than silently truncated. A list counts the devices in it that the caller can see against the same ceiling; a client showing a workspace above the ceiling names its devices. An empty list follows no device. The set is live. A device that becomes visible after the subscription opened — created, or access granted — joins it at a later membership refresh of the stream, and its first appearance is an ordinary change carrying its full `state`. Growing past the ceiling this way closes the stream with `VALIDATION_ERROR`, the same answer the same size gets at open. A named id the caller cannot see, or that does not exist, is not refused: it emits nothing until it becomes visible, symmetric to `ACCESS_REVOKED` on the way out. There is no `UNLINKED` answer, because a device needs no asset to be followed (see `TrackingDeviceStateChange`). |
+| `readingCodes` | [[Code](../../../core-api-reference/common.md#code)!] | Narrow the delivered readings to these codes, every channel included; any code can be named. Null — the default — delivers every reading the device has sent; an empty list delivers none. |
+| `eventCodes` | [[Code](../../../core-api-reference/common.md#code)!] | Deliver only these event codes. Empty list — the default — delivers none; null delivers all, which a stuck level alarm turns into a repeated object in every batch. The emitted snapshot type carries no arguments, so this input is the only place the filter can live. |
+| `includeInitialState` | `Boolean` | Emit the current state of every followed device before live updates begin, so a client does not have to query and subscribe separately and race between the two. Delivered in the same batches as live updates, not as one frame. |
+| `batchWindowMs` | `Int` | Coalescing window in milliseconds. Updates for the same device within one window collapse into one message, and messages are delivered as a batch. The server sets a minimum and a maximum, 1 000 and 5 000 ms by default; a value outside them refuses the subscription with `VALIDATION_ERROR`. |
+
+</details>
+
+**Output types:**
+
+<details>
+
+<summary>TrackingDeviceStateBatch</summary>
+
+One emission on a device-state stream, on the same terms as `TrackingAssetStateBatch`: a
+subscription that matches nothing still receives one batch with `initialSnapshotComplete: true`.
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `changes` | [[TrackingDeviceStateChange](#trackingdevicestatechange)!]! |  |
+| `fromInitialSnapshot` | `Boolean!` | See `TrackingAssetStateBatch.fromInitialSnapshot`. |
+| `initialSnapshotComplete` | `Boolean!` | See `TrackingAssetStateBatch.initialSnapshotComplete`. |
+
+</details>
+
+---
+
 ## Objects
 
 <a id="trackingdevicestatesnapshot"></a>
 
 ### TrackingDeviceStateSnapshot
 
-What the subscription emits for one of an asset's devices, under
-`TrackingAssetStateSnapshot.devices`. Field for field the same state as `TrackingDeviceState`, with
-two differences: nothing here takes arguments — what a caller would have narrowed per field is
-narrowed once, in the subscription input — and `readings` is never null (see that field).
+What a subscription emits for one device: on `trackingAssetStates` under
+`TrackingAssetStateSnapshot.devices`, on `trackingDeviceStates` as
+`TrackingDeviceStateChange.state`. Both streams emit the same snapshot for the same device. Field
+for field the same state as `TrackingDeviceState`, with two differences: nothing here takes
+arguments — what a caller would have narrowed per field is narrowed once, in the subscription
+input — and `readings` is never null (see that field).
 
 A separate type, not the query one, so that what a stream delivers is fixed when it opens: the
 subscription input narrows readings once, in `readingCodes`, and nothing on this type takes
@@ -179,6 +252,41 @@ forbids, so it is a breaking change of the same kind as a new union member.
 
 ---
 
+<a id="trackingdevicestatebatch"></a>
+
+### TrackingDeviceStateBatch
+
+One emission on a device-state stream, on the same terms as `TrackingAssetStateBatch`: a
+subscription that matches nothing still receives one batch with `initialSnapshotComplete: true`.
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `changes` | [[TrackingDeviceStateChange](#trackingdevicestatechange)!]! |  |
+| `fromInitialSnapshot` | `Boolean!` | See `TrackingAssetStateBatch.fromInitialSnapshot`. |
+| `initialSnapshotComplete` | `Boolean!` | See `TrackingAssetStateBatch.initialSnapshotComplete`. |
+
+---
+
+<a id="trackingdevicestatechange"></a>
+
+### TrackingDeviceStateChange
+
+What happened to one device in a batch: either its current full state, or the news that it is
+gone. Exactly one of `state` and `removal` is non-null, and `deviceId` is present in both cases,
+for the reasons `TrackingAssetStateChange` gives.
+
+Linking the device to an asset, moving it to another asset or unlinking it emits no removal: the
+device stays followed, and the stream emits its state again, with the new `Device.asset`, at a
+later membership refresh of the stream, whether or not the device reported meanwhile.
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `deviceId` | `ID!` |  |
+| `state` | [TrackingDeviceStateSnapshot](#trackingdevicestatesnapshot) | Full state as of this emission. Null when, and only when, `removal` is set. |
+| `removal` | [TrackingStreamRemoval](#trackingstreamremoval) | Why the device is no longer followed: `DELETED` or `ACCESS_REVOKED`, never `UNLINKED`. Null while it is followed. |
+
+---
+
 <a id="trackingstreamremoval"></a>
 
 ### TrackingStreamRemoval
@@ -206,7 +314,21 @@ exactly like one that simply has not reported.
 | `readingCodes` | [[Code](../../../core-api-reference/common.md#code)!] | Narrow the delivered readings to these codes, every channel included; any code can be named. Null — the default — delivers every reading the device has sent; an empty list delivers none. |
 | `eventCodes` | [[Code](../../../core-api-reference/common.md#code)!] | Deliver only these event codes. Empty list — the default — delivers none; null delivers all, which a stuck level alarm turns into a repeated object in every batch. The emitted snapshot type carries no arguments, so this input is the only place the filter can live. |
 | `includeInitialState` | `Boolean` | Emit the current state of everything followed before live updates begin, so a client does not have to query and subscribe separately and race between the two. Delivered in the same batches as live updates, not as one frame — a workspace-wide subscription would otherwise serialise its entire fleet into a single message. `assetIds` says which assets are followed and what the opening snapshot emits for a named asset that is not; with `false`, such an asset emits nothing. |
-| `batchWindowMs` | `Int` | Coalescing window in milliseconds. Updates for the same asset within one window collapse into one message, and messages are delivered as a batch. The server sets a minimum and a maximum, 1 000 and 5 000 ms by default; a value outside them refuses the subscription with `VALIDATION_ERROR` on `batchWindowMs`. |
+| `batchWindowMs` | `Int` | Coalescing window in milliseconds. Updates for the same asset within one window collapse into one message, and messages are delivered as a batch. The server sets a minimum and a maximum, 1 000 and 5 000 ms by default; a value outside them refuses the subscription with `VALIDATION_ERROR`. |
+
+---
+
+<a id="trackingdevicestatesubscriptioninput"></a>
+
+### TrackingDeviceStateSubscriptionInput
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `deviceIds` | `[ID!]` | Devices to follow. Null means every device in the caller's workspace that the caller can see, linked to an asset or not, up to a server-side ceiling on how many one subscription may follow; over it the subscription is refused with `VALIDATION_ERROR` rather than silently truncated. A list counts the devices in it that the caller can see against the same ceiling; a client showing a workspace above the ceiling names its devices. An empty list follows no device. The set is live. A device that becomes visible after the subscription opened — created, or access granted — joins it at a later membership refresh of the stream, and its first appearance is an ordinary change carrying its full `state`. Growing past the ceiling this way closes the stream with `VALIDATION_ERROR`, the same answer the same size gets at open. A named id the caller cannot see, or that does not exist, is not refused: it emits nothing until it becomes visible, symmetric to `ACCESS_REVOKED` on the way out. There is no `UNLINKED` answer, because a device needs no asset to be followed (see `TrackingDeviceStateChange`). |
+| `readingCodes` | [[Code](../../../core-api-reference/common.md#code)!] | Narrow the delivered readings to these codes, every channel included; any code can be named. Null — the default — delivers every reading the device has sent; an empty list delivers none. |
+| `eventCodes` | [[Code](../../../core-api-reference/common.md#code)!] | Deliver only these event codes. Empty list — the default — delivers none; null delivers all, which a stuck level alarm turns into a repeated object in every batch. The emitted snapshot type carries no arguments, so this input is the only place the filter can live. |
+| `includeInitialState` | `Boolean` | Emit the current state of every followed device before live updates begin, so a client does not have to query and subscribe separately and race between the two. Delivered in the same batches as live updates, not as one frame. |
+| `batchWindowMs` | `Int` | Coalescing window in milliseconds. Updates for the same device within one window collapse into one message, and messages are delivered as a batch. The server sets a minimum and a maximum, 1 000 and 5 000 ms by default; a value outside them refuses the subscription with `VALIDATION_ERROR`. |
 
 ---
 
@@ -223,8 +345,8 @@ it without that fallback.
 | Value | Description |
 | ----- | ----------- |
 | `ACCESS_REVOKED` | The subscriber lost the right to see it. |
-| `DELETED` | The asset was deleted. |
-| `UNLINKED` | The asset has no device the caller can see: its last one was unlinked, or an asset named in `assetIds` had none when the stream opened. The mirror of `linked` in `TrackingAssetStateSubscriptionInput.assetIds`: a device link is one of the three things that bring an asset into a subscription, and losing the last link is what takes it back out. Linking a device, again or for the first time, brings the asset in as an ordinary change carrying its full state, with no "added" marker. An asset with no devices is not an error and not invisible — `TrackingQuery.assetStates` still returns it, with an empty `devices` and a null `updatedAt`. It is the *stream* it leaves: a stream carries reports, and an asset with no device has none to carry. A client that wants such assets on screen reads them from the query side, which is where the no-longer-reporting case has an answer. |
+| `DELETED` | The asset or device was deleted. |
+| `UNLINKED` | The asset has no device the caller can see: its last one was unlinked, or an asset named in `assetIds` had none when the stream opened. Only `trackingAssetStates` emits it: `trackingDeviceStates` follows a device whether or not an asset carries it. The mirror of `linked` in `TrackingAssetStateSubscriptionInput.assetIds`: a device link is one of the three things that bring an asset into a subscription, and losing the last link is what takes it back out. Linking a device, again or for the first time, brings the asset in as an ordinary change carrying its full state, with no "added" marker. An asset with no devices is not an error and not invisible — `TrackingQuery.assetStates` still returns it, with an empty `devices` and a null `updatedAt`. It is the *stream* it leaves: a stream carries reports, and an asset with no device has none to carry. A client that wants such assets on screen reads them from the query side, which is where the no-longer-reporting case has an answer. |
 
 ---
 

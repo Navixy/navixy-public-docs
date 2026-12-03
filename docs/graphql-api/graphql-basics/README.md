@@ -306,7 +306,7 @@ mutation {
 
 A **subscription** keeps a connection open and receives data every time it changes. A query returns one response and ends. A subscription returns a new message on the same connection whenever the data changes. Your app doesn't have to send the same query again and again.
 
-Navixy GraphQL API has two subscriptions. `trackingAssetStates` sends the state of assets every time their devices report. `notificationsEvents` sends each notification that a rule sends to the user.
+Navixy GraphQL API has three subscriptions. `trackingAssetStates` sends the state of assets every time their devices report. `trackingDeviceStates` sends the state of devices every time they report, also devices that aren't linked to an asset. `notificationsEvents` sends each notification that a rule sends to the user.
 
 Here's a subscription that follows the connectivity of every asset in your workspace:
 

@@ -1,4 +1,4 @@
-# Version: 0.17.15
+# Version: 0.17.30
 
 # @category: tracking/readings
 """
@@ -713,10 +713,12 @@ type TrackingAssetState
 
 # @category: tracking/state/streams
 """
-What the subscription emits for one of an asset's devices, under
-`TrackingAssetStateSnapshot.devices`. Field for field the same state as `TrackingDeviceState`, with
-two differences: nothing here takes arguments — what a caller would have narrowed per field is
-narrowed once, in the subscription input — and `readings` is never null (see that field).
+What a subscription emits for one device: on `trackingAssetStates` under
+`TrackingAssetStateSnapshot.devices`, on `trackingDeviceStates` as
+`TrackingDeviceStateChange.state`. Both streams emit the same snapshot for the same device. Field
+for field the same state as `TrackingDeviceState`, with two differences: nothing here takes
+arguments — what a caller would have narrowed per field is narrowed once, in the subscription
+input — and `readings` is never null (see that field).
 
 A separate type, not the query one, so that what a stream delivers is fixed when it opens: the
 subscription input narrows readings once, in `readingCodes`, and nothing on this type takes
@@ -844,6 +846,40 @@ type TrackingAssetStateChange {
 
 # @category: tracking/state/streams
 """
+One emission on a device-state stream, on the same terms as `TrackingAssetStateBatch`: a
+subscription that matches nothing still receives one batch with `initialSnapshotComplete: true`.
+"""
+type TrackingDeviceStateBatch {
+  changes: [TrackingDeviceStateChange!]!
+  "See `TrackingAssetStateBatch.fromInitialSnapshot`."
+  fromInitialSnapshot: Boolean!
+  "See `TrackingAssetStateBatch.initialSnapshotComplete`."
+  initialSnapshotComplete: Boolean!
+}
+
+# @category: tracking/state/streams
+"""
+What happened to one device in a batch: either its current full state, or the news that it is
+gone. Exactly one of `state` and `removal` is non-null, and `deviceId` is present in both cases,
+for the reasons `TrackingAssetStateChange` gives.
+
+Linking the device to an asset, moving it to another asset or unlinking it emits no removal: the
+device stays followed, and the stream emits its state again, with the new `Device.asset`, at a
+later membership refresh of the stream, whether or not the device reported meanwhile.
+"""
+type TrackingDeviceStateChange {
+  deviceId: ID!
+  "Full state as of this emission. Null when, and only when, `removal` is set."
+  state: TrackingDeviceStateSnapshot
+  """
+  Why the device is no longer followed: `DELETED` or `ACCESS_REVOKED`, never `UNLINKED`. Null
+  while it is followed.
+  """
+  removal: TrackingStreamRemoval
+}
+
+# @category: tracking/state/streams
+"""
 Why an entity left a subscription, or, for an asset named in `assetIds`, why it is not in it.
 Without this a client cannot tell "gone" from "quiet": an entity that stops being emitted looks
 exactly like one that simply has not reported.
@@ -863,11 +899,12 @@ it without that fallback.
 enum TrackingStreamRemovalReason {
   "The subscriber lost the right to see it."
   ACCESS_REVOKED
-  "The asset was deleted."
+  "The asset or device was deleted."
   DELETED
   """
   The asset has no device the caller can see: its last one was unlinked, or an asset named in
-  `assetIds` had none when the stream opened.
+  `assetIds` had none when the stream opened. Only `trackingAssetStates` emits it:
+  `trackingDeviceStates` follows a device whether or not an asset carries it.
 
   The mirror of `linked` in `TrackingAssetStateSubscriptionInput.assetIds`: a device link is one of
   the three things that bring an asset into a subscription, and losing the last link is what takes
@@ -951,8 +988,9 @@ it for a one-shot "most recently active" list, not for walking a large set page 
 A cursor under `UPDATED_AT` carries the anchor asset's `(updatedAt, assetId)`, and the next page
 starts after that pair in the requested order. It never fails because the anchor asset has moved or
 left the set since the last request; an asset that moved between requests may be skipped or
-returned twice. A cursor issued under another field or direction, an `UPDATED_AT` cursor issued under the other value
-of `TrackingAssetStateFilter.primaryDeviceOnly`, or one that cannot be parsed, still fails with `VALIDATION_ERROR`.
+returned twice. A cursor issued under another field, an `UPDATED_AT` cursor issued under the other direction or the
+other value of `TrackingAssetStateFilter.primaryDeviceOnly`, or one that cannot be parsed, still fails with
+`VALIDATION_ERROR`. An `ASSET_TITLE` cursor is accepted under either direction.
 """
 input TrackingAssetStateOrder {
   field: TrackingAssetStateOrderField!
@@ -964,6 +1002,62 @@ enum TrackingAssetStateOrderField {
   "By `Asset.title`, then by asset id as the tie-breaker."
   ASSET_TITLE
   "By `TrackingAssetState.updatedAt`; an asset whose `updatedAt` is null sorts as null (`OrderDirection`)."
+  UPDATED_AT
+}
+
+# @category: tracking/state
+type TrackingDeviceStateConnection implements Connection
+  @dataClass(class: PERSONAL) {
+  edges: [TrackingDeviceStateEdge!]!
+  nodes: [TrackingDeviceState!]!
+  pageInfo: PageInfo!
+  "The total count of items matching the filter."
+  total: CountInfo
+}
+
+# @category: tracking/state
+type TrackingDeviceStateEdge implements Edge
+  @dataClass(class: PERSONAL) {
+  cursor: String!
+  node: TrackingDeviceState!
+}
+
+# @category: tracking/state
+"""
+Filters over device states; the conditions combine with AND, each on the device's own state, and an empty list sets
+no condition.
+"""
+input TrackingDeviceStateFilter {
+  """
+  Only these devices. An empty list sets no condition and answers every device the other conditions match, so a client
+  that builds the list from a search that found nothing should skip the query. The id of a device the caller cannot
+  see, or of no device, matches nothing.
+  """
+  deviceIds: [ID!]
+  connectivityStatus: [TrackingConnectivityStatus!]
+  motionStatus: [TrackingMotionStatus!]
+}
+
+# @category: tracking/state
+"""
+Order of a device-state page. `UPDATED_AT` moves with every message, as in `TrackingAssetStateOrder`: use it for a
+one-shot "most recently active" list, not for walking a large set page by page.
+
+A cursor under `UPDATED_AT` carries the anchor device's `(updatedAt, deviceId)`, and the next page starts after that
+pair in the requested order, on the terms `TrackingAssetStateOrder` gives. A cursor issued under the other field, an
+`UPDATED_AT` cursor issued under the other direction, an `UPDATED_AT` cursor of `TrackingQuery.assetStates`, or one
+that cannot be parsed fails with `VALIDATION_ERROR`. A `DEVICE_TITLE` cursor is accepted under either direction.
+"""
+input TrackingDeviceStateOrder {
+  field: TrackingDeviceStateOrderField!
+  direction: OrderDirection!
+}
+
+# @category: tracking/state
+enum TrackingDeviceStateOrderField {
+  "By `Device.title`, then by device id as the tie-breaker."
+  DEVICE_TITLE
+  "By `TrackingDeviceState.updatedAt`; a device that never reported sorts as null (`OrderDirection`)."
   UPDATED_AT
 }
 
@@ -1234,7 +1328,39 @@ type TrackingTimeline
   itself exists because segmentation re-reads the window's raw points on every call.
   """
   continueFrom: DateTime
+  """
+  The readings of `TrackingTrackOptions.readingCodes` on the points `tracks` holds, as series: one per code, channel,
+  unit and value kind, in time order. Empty unless the query sets `includePoints` and `readingCodes`. Holds readings of
+  the kinds in `TrackingSeriesKind` only; the others stay in `tracks.points.readings`. A series reads the same points
+  as `tracks.points`, so `maxPoints` thins it as well.
+  """
+  readingSeries: [TrackingReadingSeries!]!
 }
+
+# @category: tracking/trips
+"""
+The values of one code, channel, unit and kind over a timeline, gathered from all its points. Readings of another
+unit or kind may lie between two pairs of a series, so consecutive pairs are not necessarily adjacent readings.
+"""
+type TrackingReadingSeries
+  @dataClass(class: PERSONAL) {
+  code: Code!
+  "As `TrackingReading.channel`."
+  channel: Long
+  "As `TrackingReading.unit`."
+  unit: String
+  kind: TrackingSeriesKind!
+  """
+  The readings as a JSON array of `[at, value]` pairs in time order. `at` is written as `DateTime` writes it, and
+  `value` as the field of the kind's `TrackingValue` member writes it: `boolValue`, `intValue`, `uintValue` (a decimal
+  string), `floatValue` or `stringValue`.
+  """
+  values: JSON!
+}
+
+# @category: tracking/trips
+"The `TrackingValue` members a `TrackingReadingSeries` holds."
+enum TrackingSeriesKind { BOOL INT UINT FLOAT STRING }
 
 # @category: tracking/trips
 input TrackingTrackOptions {
@@ -1295,8 +1421,18 @@ type TrackingQuery @dataClass(class: PERSONAL) {
   deviceState("The device." deviceId: ID!): TrackingDeviceState
 
   # @category: tracking/state
-  "Last known state of several devices, in the order requested. Null for one not visible."
-  deviceStates("The devices." deviceIds: [ID!]!): [TrackingDeviceState]!
+  """
+  Last known state of the caller's devices, linked to an asset or not. Without a filter it answers every device of the
+  workspace the caller can see, a page at a time: 20 by default, at most 100.
+  """
+  deviceStates(
+    filter: TrackingDeviceStateFilter
+    orderBy: TrackingDeviceStateOrder = { field: DEVICE_TITLE, direction: ASC }
+    first: Int
+    after: String
+    last: Int
+    before: String
+  ): TrackingDeviceStateConnection!
 
   # @category: tracking/trips
   """
@@ -1409,7 +1545,50 @@ input TrackingAssetStateSubscriptionInput {
   Coalescing window in milliseconds. Updates for the same asset within one window collapse into
   one message, and messages are delivered as a batch. The server sets a minimum and a maximum,
   1 000 and 5 000 ms by default; a value outside them refuses the subscription with
-  `VALIDATION_ERROR` on `batchWindowMs`.
+  `VALIDATION_ERROR`.
+  """
+  batchWindowMs: Int = 2000
+}
+
+# @category: tracking/state/streams
+input TrackingDeviceStateSubscriptionInput {
+  """
+  Devices to follow. Null means every device in the caller's workspace that the caller can see,
+  linked to an asset or not, up to a server-side ceiling on how many one subscription may follow;
+  over it the subscription is refused with `VALIDATION_ERROR` rather than silently truncated. A list counts the devices in it that the caller can see against the same ceiling; a
+  client showing a workspace above the ceiling names its devices. An empty list follows no device.
+
+  The set is live. A device that becomes visible after the subscription opened — created, or
+  access granted — joins it at a later membership refresh of the stream, and its first appearance
+  is an ordinary change carrying its full `state`. Growing past the ceiling this way closes the
+  stream with `VALIDATION_ERROR`, the same answer the same size gets at open. A named id the
+  caller cannot see, or that does not exist, is not refused: it emits nothing until it becomes
+  visible, symmetric to `ACCESS_REVOKED` on the way out. There is no `UNLINKED` answer, because a
+  device needs no asset to be followed (see `TrackingDeviceStateChange`).
+  """
+  deviceIds: [ID!]
+  """
+  Narrow the delivered readings to these codes, every channel included; any code can be named.
+  Null — the default — delivers every reading the device has sent; an empty list delivers none.
+  """
+  readingCodes: [Code!]
+  """
+  Deliver only these event codes. Empty list — the default — delivers none; null delivers all,
+  which a stuck level alarm turns into a repeated object in every batch. The emitted snapshot type
+  carries no arguments, so this input is the only place the filter can live.
+  """
+  eventCodes: [Code!] = []
+  """
+  Emit the current state of every followed device before live updates begin, so a client does
+  not have to query and subscribe separately and race between the two. Delivered in the same
+  batches as live updates, not as one frame.
+  """
+  includeInitialState: Boolean = true
+  """
+  Coalescing window in milliseconds. Updates for the same device within one window collapse into
+  one message, and messages are delivered as a batch. The server sets a minimum and a maximum,
+  1 000 and 5 000 ms by default; a value outside them refuses the subscription with
+  `VALIDATION_ERROR`.
   """
   batchWindowMs: Int = 2000
 }

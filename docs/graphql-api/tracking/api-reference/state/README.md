@@ -119,8 +119,9 @@ it for a one-shot "most recently active" list, not for walking a large set page 
 A cursor under `UPDATED_AT` carries the anchor asset's `(updatedAt, assetId)`, and the next page
 starts after that pair in the requested order. It never fails because the anchor asset has moved or
 left the set since the last request; an asset that moved between requests may be skipped or
-returned twice. A cursor issued under another field or direction, an `UPDATED_AT` cursor issued under the other value
-of `TrackingAssetStateFilter.primaryDeviceOnly`, or one that cannot be parsed, still fails with `VALIDATION_ERROR`.
+returned twice. A cursor issued under another field, an `UPDATED_AT` cursor issued under the other direction or the
+other value of `TrackingAssetStateFilter.primaryDeviceOnly`, or one that cannot be parsed, still fails with
+`VALIDATION_ERROR`. An `ASSET_TITLE` cursor is accepted under either direction.
 
 | Field | Type | Description |
 | ----- | ---- | ----------- |
@@ -188,37 +189,81 @@ message it last arrived in.
 
 ### deviceStates
 
-Last known state of several devices, in the order requested. Null for one not visible.
+Last known state of the caller's devices, linked to an asset or not. Without a filter it answers every device of the
+  workspace the caller can see, a page at a time: 20 by default, at most 100.
 
 ```graphql
-deviceStates(deviceIds: [ID!]!): [TrackingDeviceState]!
+deviceStates(
+    filter: TrackingDeviceStateFilter
+    orderBy: TrackingDeviceStateOrder = { field: DEVICE_TITLE, direction: ASC }
+    first: Int
+    after: String
+    last: Int
+    before: String
+  ): TrackingDeviceStateConnection!
 ```
 
 **Arguments**
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| `deviceIds` | `[ID!]!` | The devices. |
+| `filter` | `TrackingDeviceStateFilter` |  |
+| `orderBy` | `TrackingDeviceStateOrder` |  |
+| `first` | `Int` |  |
+| `after` | `String` |  |
+| `last` | `Int` |  |
+| `before` | `String` |  |
+
+**Input types:**
+
+<details>
+
+<summary>TrackingDeviceStateFilter</summary>
+
+Filters over device states; the conditions combine with AND, each on the device's own state, and an empty list sets
+no condition.
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `deviceIds` | `[ID!]` | Only these devices. An empty list sets no condition and answers every device the other conditions match, so a client that builds the list from a search that found nothing should skip the query. The id of a device the caller cannot see, or of no device, matches nothing. |
+| `connectivityStatus` | [[TrackingConnectivityStatus](#trackingconnectivitystatus)!] |  |
+| `motionStatus` | [[TrackingMotionStatus](#trackingmotionstatus)!] |  |
+
+</details>
+
+<details>
+
+<summary>TrackingDeviceStateOrder</summary>
+
+Order of a device-state page. `UPDATED_AT` moves with every message, as in `TrackingAssetStateOrder`: use it for a
+one-shot "most recently active" list, not for walking a large set page by page.
+
+A cursor under `UPDATED_AT` carries the anchor device's `(updatedAt, deviceId)`, and the next page starts after that
+pair in the requested order, on the terms `TrackingAssetStateOrder` gives. A cursor issued under the other field, an
+`UPDATED_AT` cursor issued under the other direction, an `UPDATED_AT` cursor of `TrackingQuery.assetStates`, or one
+that cannot be parsed fails with `VALIDATION_ERROR`. A `DEVICE_TITLE` cursor is accepted under either direction.
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `field` | [TrackingDeviceStateOrderField](#trackingdevicestateorderfield)! |  |
+| `direction` | [OrderDirection](../../../core-api-reference/common.md#orderdirection)! |  |
+
+</details>
 
 **Output types:**
 
 <details>
 
-<summary>TrackingDeviceState</summary>
+<summary>TrackingDeviceStateConnection</summary>
 
-Last known state of one device: position, link, motion and every reading, each as of the
-message it last arrived in.
+**Implements:** [Connection](../../../core-api-reference/common.md#connection)
 
 | Field | Type | Description |
 | ----- | ---- | ----------- |
-| `device` | [Device](../../../business-data-repository/api-reference/devices/README.md#device)! |  |
-| `carrier` | [Device](../../../business-data-repository/api-reference/devices/README.md#device) | For a device that does not report on its own — a BLE tag seen by a tracker — the device whose message carried the latest observation. Null for a device that reports on its own. A tag is its own `Device` in BDR, linked to the tracker it rides with through `DeviceRelation` (`Device.relationsFrom` / `relationsTo`), and it has a state of its own: a tag's readings arrive apart from the carrier's own fields, and this schema keeps them apart — a tag's temperature is `readings` on the tag's state, never on the tracker's. Its `position` is a carrier's position with `source: BLE`, chosen by the ordinary rule on `position`: the most recent carrying message that had coordinates. That is not always the latest observation — a stationary gateway reports tags in messages without a position — so `position.at` can lag `updatedAt`, and the position can come from an earlier message through a different tracker than `carrier` names. Its `connectivity` describes the latest carrier's link, and its `identifier` is the tag's own. This field says which carrier the latest observation came through, which the static relation cannot: a tag that rides between two trackers has two relations and one current carrier. Where it comes from: every observation records the device that saw the tag. It also records the tag's own `Device`, found when the observation arrives by the tag's registered identifiers and the carrier's `DeviceRelation`s. Both are values as of the observation, so a tag registered later leaves its earlier observations unattributed. |
-| `updatedAt` | [DateTime](../../../core-api-reference/common.md#datetime) | Event time of the most recent message — the newest `updatedAt` across this state. Null for a device that has never reported (`TrackingConnectivityStatus.NEVER_REPORTED`), which is why it is nullable: a freshly registered tracker inside a page of asset states would otherwise null out the whole response through the non-null chain above it. |
-| `connectivity` | [TrackingConnectivity](#trackingconnectivity)! |  |
-| `position` | [TrackingPosition](#trackingposition) | The most recent position of any fitness except `NO_POSITION` and `NO_FIX`, the two that carry no coordinates — so a `LAST_KNOWN` repeat or a `WEAK_GNSS` fix is shown rather than nothing (equal event times are broken by fitness rank, then by a fixed order of the messages). Null for a device that has never sent one. Its age is `position.at`, not `updatedAt`: a heartbeat after it moves the latter and leaves the former. |
-| `motion` | [TrackingMotion](#trackingmotion) |  |
-| `readings` | [[TrackingReading](../readings.md#trackingreading)!] | Readings of this device: the newest value of every `(code, channel)` it has reported within the archive's retention, each with its own `updatedAt`. A client that does not know which fields a device has calls it without `codes` and gets all of them. Nothing is backfilled: a field the device reported only before the service began recording last values is absent until the device sends it again. `codes` narrows the list to those codes, every channel included. `maxAge` drops readings whose message is older than that; it is never required. A reading appears once the archive has stored the message that carried it, so it can trail `position` and `connectivity`, which come from the service's memory. Null, with a `SERVICE_UNAVAILABLE` error at this path, when the stored last readings cannot be read for this device; a retry may succeed. The rest of the state is still served, which is why the field is nullable while `TrackingDeviceStateSnapshot.readings` is not. |
-| `lastEvents` | [[TrackingEvent](#trackingevent)!]! | The one-shot events of the most recent message that carried one, plus every level alarm still holding — those arrive collapsed, with `TrackingEvent.since` giving the moment the condition started rather than one object per repeat. Two retention rules, one per kind. A one-shot event stays until a message with another one-shot event replaces it; messages without events, and the repeats of a held alarm, leave it in place — otherwise a held overspeed alarm would evict an SOS within one report interval. A held alarm stays until a message arrives without it or nothing has been received for the alarm reset gap (`TrackingEvent.since`); reaching `OFFLINE` alone does not end it. |
+| `edges` | [[TrackingDeviceStateEdge](#trackingdevicestateedge)!]! |  |
+| `nodes` | [[TrackingDeviceState](#trackingdevicestate)!]! |  |
+| `pageInfo` | [PageInfo](../../../core-api-reference/common.md#pageinfo)! | Information about the current page. |
+| `total` | [CountInfo](../../../core-api-reference/common.md#countinfo) | The total count of items matching the filter. |
 
 </details>
 
@@ -441,12 +486,47 @@ it for a one-shot "most recently active" list, not for walking a large set page 
 A cursor under `UPDATED_AT` carries the anchor asset's `(updatedAt, assetId)`, and the next page
 starts after that pair in the requested order. It never fails because the anchor asset has moved or
 left the set since the last request; an asset that moved between requests may be skipped or
-returned twice. A cursor issued under another field or direction, an `UPDATED_AT` cursor issued under the other value
-of `TrackingAssetStateFilter.primaryDeviceOnly`, or one that cannot be parsed, still fails with `VALIDATION_ERROR`.
+returned twice. A cursor issued under another field, an `UPDATED_AT` cursor issued under the other direction or the
+other value of `TrackingAssetStateFilter.primaryDeviceOnly`, or one that cannot be parsed, still fails with
+`VALIDATION_ERROR`. An `ASSET_TITLE` cursor is accepted under either direction.
 
 | Field | Type | Description |
 | ----- | ---- | ----------- |
 | `field` | [TrackingAssetStateOrderField](#trackingassetstateorderfield)! |  |
+| `direction` | [OrderDirection](../../../core-api-reference/common.md#orderdirection)! |  |
+
+---
+
+<a id="trackingdevicestatefilter"></a>
+
+### TrackingDeviceStateFilter
+
+Filters over device states; the conditions combine with AND, each on the device's own state, and an empty list sets
+no condition.
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `deviceIds` | `[ID!]` | Only these devices. An empty list sets no condition and answers every device the other conditions match, so a client that builds the list from a search that found nothing should skip the query. The id of a device the caller cannot see, or of no device, matches nothing. |
+| `connectivityStatus` | [[TrackingConnectivityStatus](#trackingconnectivitystatus)!] |  |
+| `motionStatus` | [[TrackingMotionStatus](#trackingmotionstatus)!] |  |
+
+---
+
+<a id="trackingdevicestateorder"></a>
+
+### TrackingDeviceStateOrder
+
+Order of a device-state page. `UPDATED_AT` moves with every message, as in `TrackingAssetStateOrder`: use it for a
+one-shot "most recently active" list, not for walking a large set page by page.
+
+A cursor under `UPDATED_AT` carries the anchor device's `(updatedAt, deviceId)`, and the next page starts after that
+pair in the requested order, on the terms `TrackingAssetStateOrder` gives. A cursor issued under the other field, an
+`UPDATED_AT` cursor issued under the other direction, an `UPDATED_AT` cursor of `TrackingQuery.assetStates`, or one
+that cannot be parsed fails with `VALIDATION_ERROR`. A `DEVICE_TITLE` cursor is accepted under either direction.
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `field` | [TrackingDeviceStateOrderField](#trackingdevicestateorderfield)! |  |
 | `direction` | [OrderDirection](../../../core-api-reference/common.md#orderdirection)! |  |
 
 ---
@@ -621,6 +701,17 @@ null when the message did not say or gave a value this enum does not list.
 
 ---
 
+<a id="trackingdevicestateorderfield"></a>
+
+### TrackingDeviceStateOrderField
+
+| Value | Description |
+| ----- | ----------- |
+| `DEVICE_TITLE` | By `Device.title`, then by device id as the tie-breaker. |
+| `UPDATED_AT` | By `TrackingDeviceState.updatedAt`; a device that never reported sorts as null (`OrderDirection`). |
+
+---
+
 ## Pagination types
 
 <a id="trackingassetstateconnection"></a>
@@ -648,6 +739,34 @@ null when the message did not say or gave a value this enum does not list.
 | ----- | ---- | ----------- |
 | `cursor` | `String!` | An opaque cursor for this edge, used for pagination. |
 | `node` | [TrackingAssetState](#trackingassetstate)! |  |
+
+---
+
+<a id="trackingdevicestateconnection"></a>
+
+### TrackingDeviceStateConnection
+
+**Implements:** [Connection](../../../core-api-reference/common.md#connection)
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `edges` | [[TrackingDeviceStateEdge](#trackingdevicestateedge)!]! |  |
+| `nodes` | [[TrackingDeviceState](#trackingdevicestate)!]! |  |
+| `pageInfo` | [PageInfo](../../../core-api-reference/common.md#pageinfo)! | Information about the current page. |
+| `total` | [CountInfo](../../../core-api-reference/common.md#countinfo) | The total count of items matching the filter. |
+
+---
+
+<a id="trackingdevicestateedge"></a>
+
+### TrackingDeviceStateEdge
+
+**Implements:** [Edge](../../../core-api-reference/common.md#edge)
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `cursor` | `String!` | An opaque cursor for this edge, used for pagination. |
+| `node` | [TrackingDeviceState](#trackingdevicestate)! |  |
 
 ---
 

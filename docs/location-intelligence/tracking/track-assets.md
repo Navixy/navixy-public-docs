@@ -97,8 +97,8 @@ A chart shows how one of the asset's readings changed during a trip, such as its
 1. Open **Trip history** for the asset, as described in [View trip history](#view-trip-history).
 2. In the list, click the trip that you want to check.
 3. Click **Replay**. A player with the **Speed** chart will open over the map. The asset will start to move along the track.
-4. Click **Add a chart**.
-5. In **Charts**, select the readings that you want to see. Each of them will get its own chart in the player.
+4. Click **Add trip widget**.
+5. In **Trip widgets**, select the readings that you want to see. Each of them will get its own chart in the player.
 6. Click a moment on a chart, or drag across the charts. The asset will move to that moment on the map. Each chart will show its value at that moment under its name.
 
 To change a chart's type, move it up or down, or remove it, click the chart's name. Navixy remembers your charts in this browser, so the next asset of the same asset type opens with the same charts. To learn what the charts show and how they are named, see [Trip widgets](README.md#trip-widgets).

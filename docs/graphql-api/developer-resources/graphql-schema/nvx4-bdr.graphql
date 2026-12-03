@@ -1,4 +1,4 @@
-# Version: 0.17.24
+# Version: 0.17.37
 
 # @category: bdr/schedules
 """
@@ -781,6 +781,8 @@ type DeviceModel implements CatalogItem & Node & Versioned & Titled
   vendor: DeviceVendor!
   "Whether the platform decodes this model's data."
   supported: Boolean!
+  "The identifier type of this model's devices. Null for a workspace-created model."
+  identifierType: DeviceIdType
 }
 
 # @category: bdr/devices
@@ -3657,8 +3659,8 @@ type BdrMutation {
 }
 
 """
-The root subscription type. One field per module that streams, the module named in the field: a
-subscription's root field is the stream itself and cannot sit behind a namespace wrapper.
+The root subscription type. Each field names the module that streams it: a subscription's root
+field is the stream itself and cannot sit behind a namespace wrapper.
 """
 type Subscription {
   # @category: tracking/state/streams
@@ -3688,6 +3690,35 @@ type Subscription {
     "What to follow, and how much of each state to deliver."
     input: TrackingAssetStateSubscriptionInput!
   ): TrackingAssetStateBatch!
+
+  # @category: tracking/state/streams
+  """
+  Full state of each followed device, re-emitted whenever it reports. A device is followed whether
+  or not an asset carries it; `Device.asset` names the asset it is linked to.
+
+  Every message carries the whole state rather than a delta, so a client holds no state machine
+  and a reconnect needs no reconciliation. The emission is a batch — see
+  `TrackingDeviceStateBatch` — which is what carries the opening-snapshot markers and lets a
+  device report that it has left the subscription.
+
+  Acts on the workspace the caller's token names, captured when the stream opens.
+
+  The workspace needs Tracking enabled in Console; otherwise the subscription is refused with
+  `PRODUCT_DISABLED`. Every refusal comes before the stream opens.
+
+  A caller that already has as many streams open as its concurrent stream limit allows is refused
+  with `RATE_LIMITED`; its `trackingAssetStates` streams count against the same limit. A slot frees
+  when the server ends one of the caller's streams; for a connection that dropped without closing,
+  that happens only once the server notices the silence. Retry with a backoff.
+
+  Each subscription spends one request from the caller's rate limit, the same budget its HTTP
+  requests to `/graphql` spend. Over it the subscription is refused with `RATE_LIMITED`; retry
+  with a backoff.
+  """
+  trackingDeviceStates(
+    "What to follow, and how much of each state to deliver."
+    input: TrackingDeviceStateSubscriptionInput!
+  ): TrackingDeviceStateBatch!
 
   # @category: notifications/stream
   """

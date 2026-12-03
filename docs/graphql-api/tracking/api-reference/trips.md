@@ -119,6 +119,7 @@ Trips and stops of one device over a window, plus the policy that produced them.
 | `totalDrivingTime` | [Duration](../../core-api-reference/common.md#duration)! | Sum of trip durations. |
 | `totalStopTime` | [Duration](../../core-api-reference/common.md#duration)! | Sum of stop durations, an unfinished stop counted per `TrackingStop.duration` — which bounds it by what this answer covers, not by `to`, when `continueFrom` is set. Stable for a `to` in the past; grows between calls for a `to` in the future, for the same reason. |
 | `continueFrom` | [DateTime](../../core-api-reference/common.md#datetime) | Where the answer stops when a server-side budget cut the window short — pass it back as the next call's `from`. Null means the whole window was covered. Figures summed across the pages of a cut window equal a one-page answer only in the cases listed on `TrackingTrack`; otherwise the still period crossing a cut, and the trips beside it, can be classified and measured differently, and a trip or stop whose last point is followed by more than 25 hours without a point runs on to a cut at most 25 hours after that point. A cursor rather than a boolean flag: truncation can land inside a stop, or leave `tracks` empty with only `stops` cut, and then "continue from the last segment's end" names nothing. The budget itself exists because segmentation re-reads the window's raw points on every call. |
+| `readingSeries` | [[TrackingReadingSeries](#trackingreadingseries)!]! | The readings of `TrackingTrackOptions.readingCodes` on the points `tracks` holds, as series: one per code, channel, unit and value kind, in time order. Empty unless the query sets `includePoints` and `readingCodes`. Holds readings of the kinds in `TrackingSeriesKind` only; the others stay in `tracks.points.readings`. A series reads the same points as `tracks.points`, so `maxPoints` thins it as well. |
 
 </details>
 
@@ -225,6 +226,7 @@ Trips and stops of one device over a window, plus the policy that produced them.
 | `totalDrivingTime` | [Duration](../../core-api-reference/common.md#duration)! | Sum of trip durations. |
 | `totalStopTime` | [Duration](../../core-api-reference/common.md#duration)! | Sum of stop durations, an unfinished stop counted per `TrackingStop.duration` — which bounds it by what this answer covers, not by `to`, when `continueFrom` is set. Stable for a `to` in the past; grows between calls for a `to` in the future, for the same reason. |
 | `continueFrom` | [DateTime](../../core-api-reference/common.md#datetime) | Where the answer stops when a server-side budget cut the window short — pass it back as the next call's `from`. Null means the whole window was covered. Figures summed across the pages of a cut window equal a one-page answer only in the cases listed on `TrackingTrack`; otherwise the still period crossing a cut, and the trips beside it, can be classified and measured differently, and a trip or stop whose last point is followed by more than 25 hours without a point runs on to a cut at most 25 hours after that point. A cursor rather than a boolean flag: truncation can land inside a stop, or leave `tracks` empty with only `stops` cut, and then "continue from the last segment's end" names nothing. The budget itself exists because segmentation re-reads the window's raw points on every call. |
+| `readingSeries` | [[TrackingReadingSeries](#trackingreadingseries)!]! | The readings of `TrackingTrackOptions.readingCodes` on the points `tracks` holds, as series: one per code, channel, unit and value kind, in time order. Empty unless the query sets `includePoints` and `readingCodes`. Holds readings of the kinds in `TrackingSeriesKind` only; the others stay in `tracks.points.readings`. A series reads the same points as `tracks.points`, so `maxPoints` thins it as well. |
 
 </details>
 
@@ -367,6 +369,24 @@ Trips and stops of one device over a window, plus the policy that produced them.
 | `totalDrivingTime` | [Duration](../../core-api-reference/common.md#duration)! | Sum of trip durations. |
 | `totalStopTime` | [Duration](../../core-api-reference/common.md#duration)! | Sum of stop durations, an unfinished stop counted per `TrackingStop.duration` — which bounds it by what this answer covers, not by `to`, when `continueFrom` is set. Stable for a `to` in the past; grows between calls for a `to` in the future, for the same reason. |
 | `continueFrom` | [DateTime](../../core-api-reference/common.md#datetime) | Where the answer stops when a server-side budget cut the window short — pass it back as the next call's `from`. Null means the whole window was covered. Figures summed across the pages of a cut window equal a one-page answer only in the cases listed on `TrackingTrack`; otherwise the still period crossing a cut, and the trips beside it, can be classified and measured differently, and a trip or stop whose last point is followed by more than 25 hours without a point runs on to a cut at most 25 hours after that point. A cursor rather than a boolean flag: truncation can land inside a stop, or leave `tracks` empty with only `stops` cut, and then "continue from the last segment's end" names nothing. The budget itself exists because segmentation re-reads the window's raw points on every call. |
+| `readingSeries` | [[TrackingReadingSeries](#trackingreadingseries)!]! | The readings of `TrackingTrackOptions.readingCodes` on the points `tracks` holds, as series: one per code, channel, unit and value kind, in time order. Empty unless the query sets `includePoints` and `readingCodes`. Holds readings of the kinds in `TrackingSeriesKind` only; the others stay in `tracks.points.readings`. A series reads the same points as `tracks.points`, so `maxPoints` thins it as well. |
+
+---
+
+<a id="trackingreadingseries"></a>
+
+### TrackingReadingSeries
+
+The values of one code, channel, unit and kind over a timeline, gathered from all its points. Readings of another
+unit or kind may lie between two pairs of a series, so consecutive pairs are not necessarily adjacent readings.
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `code` | [Code](../../core-api-reference/common.md#code)! |  |
+| `channel` | [Long](../../core-api-reference/common.md#long) | As `TrackingReading.channel`. |
+| `unit` | `String` | As `TrackingReading.unit`. |
+| `kind` | [TrackingSeriesKind](#trackingserieskind)! |  |
+| `values` | [JSON](../../core-api-reference/common.md#json)! | The readings as a JSON array of `[at, value]` pairs in time order. `at` is written as `DateTime` writes it, and `value` as the field of the kind's `TrackingValue` member writes it: `boolValue`, `intValue`, `uintValue` (a decimal string), `floatValue` or `stringValue`. |
 
 ---
 
@@ -434,6 +454,16 @@ Zero is accepted for `stopRadius` and `movingSpeedThreshold`.
 | `DEVICE` | The device carries its own segmentation policy, which overrides the request. |
 | `REQUEST` | The policy supplied with the request applied — the device has none of its own. |
 | `PLATFORM_DEFAULT` | Neither device nor request supplied one; the platform default applied. The values are `TrackingWorkspaceSettings.statusThresholds` (`minStopDuration`, `stopRadius`, `movingSpeedThreshold`). |
+
+---
+
+<a id="trackingserieskind"></a>
+
+### TrackingSeriesKind
+
+The `TrackingValue` members a `TrackingReadingSeries` holds.
+
+**Values:** `BOOL`, `INT`, `UINT`, `FLOAT`, `STRING`
 
 ---
 

@@ -90,7 +90,7 @@ Operations that work on several items at once handle a failed item in one of thr
 | --- | --- | --- |
 | The whole call is refused, nothing changes | `assetGroupItemsAdd`, and the `assetIds` of `assetGroupCreate` and `assetGroupUpdate`, when an asset doesn't exist or belongs to another workspace. `flowCreate` and `flowUpdate` when the flow breaks a rule | One error. `NOT_FOUND` lists the bad asset IDs in `detail`. A flow error lists the broken rules it found in `violations` |
 | Items that need no change are skipped without an error | `assetGroupItemsAdd` for assets already in the group. `assetGroupItemsRemove` for assets that aren't in it | No error. Read the group's `currentAssets` to see the result |
-| Each item gets its own result | `nodes(ids:)` and the tracking `deviceStates` query | `null` in the place of each ID that doesn't exist or that your role can't read |
+| Each item gets its own result | `nodes(ids:)` | `null` in the place of each ID that doesn't exist or that your role can't read |
 
 A delete that is refused with `IN_USE` changes nothing: see [Deleting records](deletion.md#when-a-delete-is-refused).
 

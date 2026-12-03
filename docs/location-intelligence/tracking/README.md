@@ -182,7 +182,7 @@ The **Device events** tab lists the events that the asset's device reported in t
 
 The trip replay visualizes the asset's movement on the map during the trip and shows trip widgets for the same time. Use it to see what happened at one moment of a trip: where the asset was, how fast it went, and what its devices reported. **Replay** in the **Trip history** panel opens the player over the map.
 
-<figure><img src="../.gitbook/assets/tracking-trip-replay.png" alt="The trip replay. A player over the map shows a play button, the replayed time and date, the Add a chart button, the playback speed, a follow icon, and a close icon. Under them are three charts on one time scale: the speed as a line, a voltage reading as a line, and an ignition reading as a bar. Each chart shows its name and its value at the replayed moment, and a vertical line through all the charts marks that moment. On the map, a marker on the trip&#x27;s track shows where the asset was at that moment. In the Trip history panel, the replayed trip is highlighted in the list."><figcaption><p>The trip replay with 3 charts</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/tracking-trip-replay.png" alt="The trip replay. A player over the map shows a play button, the replayed time and date, the Add trip widget button, the playback speed, a follow icon, and a close icon. Under them are three charts on one time scale: the speed as a line, a voltage reading as a line, and an ignition reading as a bar. Each chart shows its name and its value at the replayed moment, and a vertical line through all the charts marks that moment. On the map, a marker on the trip&#x27;s track shows where the asset was at that moment. In the Trip history panel, the replayed trip is highlighted in the list."><figcaption><p>The trip replay with 3 charts</p></figcaption></figure>
 
 The replay plays one trip at a time. It starts with the trip that you clicked in the list or with the first trip on the map. Clicking another trip in the list replays that trip. At **1×**, the replay takes as long as the trip did, and you can select a higher speed. Click **Replay** in the panel or press the Space bar to pause or unpause it. The replay closes when you select another period or asset.
 
@@ -190,7 +190,7 @@ The replay plays one trip at a time. It starts with the trip that you clicked in
 
 A trip widget shows one thing that happened during the replayed trip, such as how the asset's speed or its fuel level changed. Trip widgets appear in the replay player. At the moment, every trip widget is a chart. You choose which charts the player shows and how each chart looks.
 
-The player opens with the **Speed** chart. **Add a chart** opens the **Charts** list, where you select what else to see. The list has the speed and every reading of the asset's devices that is a number or is either on or off. Next to each reading, the list shows its value at the replayed moment.
+The player opens with the **Speed** chart. **Add trip widget** opens the **Trip widgets** list, where you select what else to see. The list has the speed and every reading of the asset's devices that is a number or is either on or off. Next to each reading, the list shows its value at the replayed moment.
 
 Every chart covers the time of the replayed trip:
 
@@ -210,7 +210,7 @@ Clicking a chart's name opens its options. You can move the chart up or down, re
 
 A reading that is either on or off has no chart type.
 
-Navixy remembers your charts, their order, and their types in your browser, for each asset type in the workspace. Every asset of that type opens with the same charts. Another person, or you on another computer, will start with the **Speed** chart only. If an asset's devices don't send a reading that you selected for its asset type, the player leaves that chart out. The **Charts** list shows such readings in a separate group at the end, where you can clear them. **Reset to defaults** in the **Charts** list removes every chart except **Speed** and restores the default chart types.
+Navixy remembers your charts, their order, and their types in your browser, for each asset type in the workspace. Every asset of that type opens with the same charts. Another person, or you on another computer, will start with the **Speed** chart only. If an asset's devices don't send a reading that you selected for its asset type, the player leaves that chart out. The **Trip widgets** list shows such readings in a separate group at the end, where you can clear them. **Reset to defaults** in the **Trip widgets** list removes every chart except **Speed** and restores the default chart types.
 
 To learn how to add a chart, see [View an asset's readings during a trip](track-assets.md#view-an-assets-readings-during-a-trip).
 
