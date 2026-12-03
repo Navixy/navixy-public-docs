@@ -25,6 +25,8 @@ Each database of the raw data layer has one source:
 
 Navixy calculates nothing from other rows in the raw data layer. A position in `telemetry` is the position that the device sent. The only change before Navixy writes a message is the calibration of its sensor values into their units. A trip, a stop, or a visit to a geo object doesn't exist in the raw data layer: it is a result of the transformation layer.
 
+`telemetry` keeps each message for 14 days after Navixy receives it, and then deletes it. `core_bdr` has no time limit. To analyze a longer period, query the [transformation layer](../transformation-layer/), which keeps its rows for 1 to 6 months.
+
 ## When to query raw data
 
 Query the raw data layer in these cases:

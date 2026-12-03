@@ -21,7 +21,7 @@ Before you connect, make sure that you have the following:
 
 * Grafana Cloud, or a Grafana server that you run.
 * A Grafana user with the Admin role, to install plugins and add data sources.
-* The host, port, user name, and password of IoT Query Premium. See [Connection setup](../connection-setup.md#connection-details).
+* The host, user name, and password of IoT Query Premium. See [Connection setup](../connection-setup.md#connection-details).
 
 ## Add IoT Query Premium to Grafana
 
@@ -56,14 +56,14 @@ Fill in the settings of the data source:
 | Setting | Value |
 | --- | --- |
 | **Server address** | `<HOST>` |
-| **Server port** | `<PORT>` |
+| **Server port** | `8443` |
 | **Protocol** | **HTTP** |
 | **Secure connection** | On |
 | **Username** | `<USER>` |
 | **Password** | `<PASSWORD>` |
 | **Default database** | `report` |
 
-`<PORT>` is the port of the ClickHouse HTTP interface, so **Protocol** must be **HTTP**. **Secure connection** turns on TLS, which IoT Query Premium connections use. **Default database** sets which database the query builder opens first. Queries can still read `core_bdr` and `telemetry`.
+`8443` is the HTTPS port of the ClickHouse HTTP interface, so **Protocol** must be **HTTP**. **Secure connection** turns on TLS, which IoT Query Premium connections use. **Default database** sets which database the query builder opens first. Queries can still read `core_bdr` and `telemetry`.
 
 Leave the other settings at their default values.
 {% endstep %}
@@ -133,7 +133,7 @@ The following table lists the most common errors when Grafana connects to IoT Qu
 | ClickHouse isn't in the list of data sources | The plugin isn't installed | Install the plugin as described in [Add IoT Query Premium to Grafana](#add-iot-query-premium-to-grafana) |
 | `Authentication failed` | The user name or password is wrong | Enter both again from your connection details. Check that no space was added before or after the password |
 | Connection timed out or refused | The host or port is wrong, or a firewall blocks the port from the Grafana server | Check the host and port. Run the test query in [Connection setup](../connection-setup.md#test-the-connection) from the Grafana server |
-| SSL error, or the connection closes at once | **Secure connection** is off, or **Protocol** is **Native** | Turn on **Secure connection** and set **Protocol** to **HTTP** |
+| SSL error, or the connection waits until it times out | **Secure connection** is off, or **Protocol** is **Native** | Turn on **Secure connection** and set **Protocol** to **HTTP** |
 | The panel shows no data | The time range has no data, or your devices don't send the signal name in the query | Widen the time range. List the signal names of your devices, and check the asset name |
 | The panel shows a table, not a line | The query has no column named `time`, or **Query type** is **Table** | Name the time column `time` and set **Query type** to **Time series** |
 | `UNKNOWN_TABLE` | The table name has no database | Write the table with its database, for example `agg.sensor_readings_5m` |

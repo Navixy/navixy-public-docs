@@ -25,6 +25,7 @@ Navixy copies Business Data Repository into `core_bdr` automatically. The follow
 * **The other tables have no deletion marker.** In tables without `deleted_at`, such as `device_identifier`, `asset_group_item`, the `custom_field_value_*` tables, and the `ci_*` extension tables, a row that Business Data Repository removes disappears. `WHERE deleted_at IS NULL` on these tables returns an error, because the column doesn't exist.
 * **Times are UTC.** `created_at`, `updated_at`, and `deleted_at` are the times in Business Data Repository, in the tables that have them. `record_added_at` is the time when Navixy last copied the row into IoT Query Premium. Each copy writes every row again, so this time changes with every copy.
 * **IDs are `UUID`.** They are the same IDs as in Business Data Repository and in the Navixy GraphQL API.
+* **Rows have no time limit.** `core_bdr` doesn't delete rows after a period, unlike `telemetry`, `report`, and `agg`. A row stays as long as Business Data Repository has it.
 
 ## Tables by category
 

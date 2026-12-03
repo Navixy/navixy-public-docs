@@ -36,6 +36,8 @@ Navixy calculates trips and stops every 4 hours, from the positions that Navixy 
 
 `report.trips_stops` doesn't need `FINAL`: Navixy adds each trip or stop once.
 
+`report.trips_stops` keeps each row for 6 months, counted from `start_time`, and then deletes it.
+
 ### Columns of report.trips_stops
 
 | Column | Type | What it contains |

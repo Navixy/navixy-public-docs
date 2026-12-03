@@ -49,6 +49,8 @@ A message can be stored twice until ClickHouse merges the rows. Read the table w
 
 `telemetry.records` has the device ID but no asset ID. To find the asset of a device, join `core_bdr.custom_field_value_device`, as described in [Data schema](../#how-tables-join).
 
+`telemetry.records` keeps each row for 14 days, counted from `received_time`, and then deletes it. To analyze a longer period, query the [transformation layer](../transformation-layer/).
+
 ## How sensor values are stored
 
 A message can have dozens of sensor values, and each GPS device model sends different sensor values. `telemetry.records` doesn't have a column per sensor. It stores the values in maps, where each key is the name of a signal and each value is its reading. For example, a fuel level sensor can appear as the key `lls_level_0` in `field_float`. The same key in `field_unit` has the unit `L`.

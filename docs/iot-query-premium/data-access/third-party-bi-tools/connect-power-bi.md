@@ -19,7 +19,7 @@ Power BI connects to IoT Query Premium through its ClickHouse connector, which u
 Before you connect, make sure that you have the following:
 
 * Windows with Power BI Desktop `2.137.751.0` or later. Earlier versions don't include the ClickHouse connector.
-* The host, port, user name, and password of IoT Query Premium. See [Connection setup](../connection-setup.md#connection-details).
+* The host, user name, and password of IoT Query Premium. See [Connection setup](../connection-setup.md#connection-details).
 * Permission to install the ODBC driver on the computer.
 
 ## Connect Power BI Desktop to IoT Query Premium
@@ -53,7 +53,7 @@ Fill in the connection dialog:
 | Field | Value |
 | --- | --- |
 | **Host** | `<HOST>`, without `http://` or `https://` |
-| **Port** | `<PORT>` |
+| **Port** | `8443` |
 | **Database** | `report` |
 | **Data Connectivity mode** | **DirectQuery** |
 
@@ -101,7 +101,7 @@ To build the chart, follow these steps:
 4. Drag `kind` to the **Filters** pane, under **Filters on this visual**.
 5. In the `kind` filter, select only `trip`.
 
-The chart shows one column per UTC day, with the distance in meters. The same numbers come from the following query, which you can run in `clickhouse-client` to check the chart:
+The chart shows one column per UTC day, with the distance in meters. The same numbers come from the following query, which you can run in an SQL client, such as DBeaver, to check the chart:
 
 ```sql
 SELECT
@@ -134,8 +134,8 @@ The following table lists the most common errors when Power BI connects to IoT Q
 | Power BI doesn't list the ClickHouse connector | Power BI Desktop is older than `2.137.751.0` | Update Power BI Desktop |
 | The connector reports that the ODBC driver is missing | The ClickHouse ODBC driver isn't installed | Install the driver, then restart Power BI Desktop |
 | `Authentication failed` | The user name or password is wrong | Open **File**, then **Options and settings**, then **Data source settings**. Edit the credentials of the ClickHouse source and enter them again |
-| Connection timed out or refused | The host or port is wrong, or a firewall blocks the port | Check that **Host** has no `https://` and that **Port** is `<PORT>`. Ask your network administrator to allow outgoing connections to that port |
-| Connection reset, or an unexpected packet | The driver connects without TLS | Enable TLS in the ODBC options of the connector, in the **Options** field |
+| Connection timed out or refused | The host or port is wrong, or a firewall blocks the port | Check that **Host** has no `https://` and that **Port** is `8443`. Ask your network administrator to allow outgoing connections to port `8443` |
+| The connection waits until it times out, with no response | The driver connects without TLS | Enable TLS in the ODBC options of the connector, in the **Options** field |
 | Certificate error | Windows doesn't trust the certificate of the server | Update the trusted root certificates of Windows. Don't turn off certificate checks |
 | A column fails to load, or has the wrong type | Power BI doesn't support the ClickHouse type `UInt64` | Click **Transform Data** and change the type of the column before you load it. `count()` in ClickHouse returns `UInt64` |
 | Assets or devices appear twice | A `core_bdr` table was loaded without `FINAL`, so it has older versions of some rows | In **Transform Data**, keep the row with the highest `version` for each `id`, and remove the rows whose `deleted_at` has a value. Or use a `report` table that has the values that you need |

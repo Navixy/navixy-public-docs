@@ -36,14 +36,14 @@ Choose the tool that matches your job:
 * **Monitoring of sensor values over time.** Choose Grafana. Its panels show the time range that the viewer selects and update when the viewer changes it. Grafana can also send an alert when a value crosses a limit.
 * **An app with its own logic.** Choose Streamlit. The app is a Python script, so you can combine a query result with any Python library before you show it.
 
-You can also build dashboards without a BI tool, in [Dashboard Studio](../../dashboard-studio/). Other tools that support ClickHouse connect in the same way as Power BI, Apache Superset, Grafana, and Streamlit. They use the connection details and a ClickHouse driver or connector.
+Other tools that support ClickHouse connect in the same way as Power BI, Apache Superset, Grafana, and Streamlit. They use the connection details and a ClickHouse driver or connector.
 
 ## Prepare before you connect
 
 Before you follow a guide in this section, prepare these items:
 
-* **Connection details.** The host, port, user name, and password of IoT Query Premium. See [Connection setup](../connection-setup.md#connection-details).
-* **A tested connection.** Run the test query in [Connection setup](../connection-setup.md#test-the-connection) from the computer or server where the BI tool runs. A BI tool reports connection errors with less detail than `curl` or `clickhouse-client`, so test the connection first.
+* **Connection details.** The host, user name, and password of IoT Query Premium. See [Connection setup](../connection-setup.md#connection-details).
+* **A tested connection.** Run the test query in [Connection setup](../connection-setup.md#test-the-connection) from the computer or server where the BI tool runs. A BI tool reports connection errors with less detail than `curl`, so test the connection first.
 * **TLS enabled.** Connections to IoT Query Premium are encrypted with TLS, and a connection without TLS fails. Each guide shows where to enable TLS in the tool.
 * **The tables that you need.** Most dashboards read a `report` table and join a `core_bdr` table to get names. See [Data schema](../data-schema/) to learn which tables each database has, and read the [rules for every query](../data-schema/#rules-for-every-query).
 

@@ -29,6 +29,8 @@ Navixy calculates a set of tables for every workspace, in the `report` and `agg`
 
 Each run of the sensor table and of `report.trips_stops` reads the messages that Navixy received since the previous run. A trip or a stop is added after it ends and doesn't change after that, so its `id` is stable and you can store it in your own systems.
 
+Each table deletes its rows after a fixed period: `report.trips_stops` after 6 months, `agg.sensor_readings_5m` and `agg.digital_io_5m` after 3 months, and `agg.device_geofence_status_hist` after 1 month. [How long data is kept](../../#how-long-data-is-kept) explains when each period starts.
+
 Each row already has `workspace_id`, `asset_id`, and `device_id`, so you can filter and group by asset without a join. Join `core_bdr` only when you need names. See [report database](report.md) and [agg database](agg.md) to learn how Navixy calculates each table and which columns it has.
 
 ## When to use the transformation layer

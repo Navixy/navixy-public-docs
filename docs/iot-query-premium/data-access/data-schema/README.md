@@ -28,6 +28,10 @@ The raw data layer stores the data as it arrives. The transformation layer conta
 
 A typical query reads a table of the transformation layer and joins `core_bdr` to get the names of assets, devices, and geo objects.
 
+## How long data is kept
+
+The tables of `telemetry`, `report`, and `agg` delete each row after a fixed period. `telemetry` keeps a message for 14 days. The transformation layer keeps a row for 1 to 6 months, depending on the table. `core_bdr` has no time limit. [Private Telematics Lakehouse](../#how-long-data-is-kept) lists the period of each table.
+
 ## How tables join
 
 The same IDs appear in all four databases. Most queries join tables on four of these IDs:

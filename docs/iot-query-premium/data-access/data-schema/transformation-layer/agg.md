@@ -30,6 +30,8 @@ Each row has the asset and the device that the value comes from. `asset_id` and 
 
 The table has the numeric values and the on/off values that a device sends. An on/off value is `1` or `0`. A row belongs to one device, signal, and unit, so an asset with two devices that send the same signal has two rows for each period. To combine them, add up `val_sum` and `sample_count`.
 
+The table keeps each row for 3 months, counted from `bucket_time`.
+
 | Column | Type | What it contains |
 | --- | --- | --- |
 | `bucket_time` | `DateTime64(3, 'UTC')` | The start of the 5-minute period |
@@ -45,7 +47,7 @@ The table has the numeric values and the on/off values that a device sends. An o
 
 ## Digital inputs and outputs
 
-`agg.digital_io_5m` has one row for each asset, device, digital input or output, and minute. Each row covers 1 minute.
+`agg.digital_io_5m` has one row for each asset, device, digital input or output, and minute. Each row covers 1 minute. The table keeps each row for 3 months, counted from `bucket_time`.
 
 | Column | Type | What it contains |
 | --- | --- | --- |
@@ -63,6 +65,8 @@ The table has the numeric values and the on/off values that a device sends. An o
 `agg.device_geofence_status_hist` shows which geo objects each position of a device is inside. Navixy checks each position against the geo objects of the workspace: polygons, and circles, which are a point with a radius. The table has one row for each position and each geo object that the position is inside. A position outside every geo object has one row with `geo_object_id` `00000000-0000-0000-0000-000000000000`.
 
 The table has positions, not visits. To find how long an asset stayed in a geo object, compare consecutive positions of the same device, as in the example query [Time inside each geo object](#time-inside-each-geo-object).
+
+The table keeps each row for 1 month, counted from `inserted_at`, when Navixy added the row.
 
 | Column | Type | What it contains |
 | --- | --- | --- |

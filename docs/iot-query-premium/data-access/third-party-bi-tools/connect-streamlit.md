@@ -19,7 +19,7 @@ Streamlit turns a Python script into a web app, and the `clickhouse-connect` Pyt
 Before you start, make sure that you have the following:
 
 * Python 3.10 or later, and `pip`.
-* The host, port, user name, and password of IoT Query Premium. See [Connection setup](../connection-setup.md#connection-details).
+* The host, user name, and password of IoT Query Premium. See [Connection setup](../connection-setup.md#connection-details).
 
 ## Build a Streamlit app on IoT Query Premium
 
@@ -51,7 +51,7 @@ Streamlit reads secrets from `.streamlit/secrets.toml` in the app folder. Create
 ```toml
 [clickhouse]
 host = "<HOST>"
-port = "<PORT>"
+port = "8443"
 username = "<USER>"
 password = "<PASSWORD>"
 ```
@@ -168,10 +168,9 @@ The following table lists the most common errors when a Streamlit app connects t
 | Error | Cause | What to do |
 | --- | --- | --- |
 | Streamlit reports that no secrets are found, or `KeyError: 'clickhouse'` | `.streamlit/secrets.toml` is missing, isn't in the app folder, or has no `[clickhouse]` section | Create the file as described in [Build a Streamlit app on IoT Query Premium](#build-a-streamlit-app-on-iot-query-premium), and run `streamlit run` from the app folder |
-| `ValueError: invalid literal for int()` | `port` in `secrets.toml` still has the placeholder | Replace `<PORT>` with the port from your connection details |
 | `DatabaseError` with `Authentication failed` | The user name or password is wrong | Copy both again from your connection details into `secrets.toml` |
 | `OperationalError` with a timeout, or a refused connection | The host or port is wrong, or a firewall blocks the port | Check the host and port. Run the test query in [Connection setup](../connection-setup.md#test-the-connection) from the same computer |
-| Connection reset, or an unexpected packet | The client connects without TLS | Keep `secure=True` in `get_client` |
+| The connection waits until it times out, with no response | The client connects without TLS | Keep `secure=True` in `get_client` |
 | Certificate error | Python doesn't trust the certificate of the server | Update the `certifi` package, or the trusted certificates of your operating system. Don't turn off certificate checks |
 | `DatabaseError` with `UNKNOWN_TABLE` | The table name has no database | Write the table with its database, for example `core_bdr.asset` |
 | The app shows old values | The cache keeps results for 10 minutes | Wait 10 minutes, or stop the app and run `streamlit run app.py` again |

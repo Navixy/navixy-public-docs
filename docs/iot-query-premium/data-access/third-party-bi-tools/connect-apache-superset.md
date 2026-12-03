@@ -22,7 +22,7 @@ Before you connect, make sure that you have the following:
 * A running Superset server. To install one, see the [Superset documentation](https://superset.apache.org/docs/intro).
 * A Superset user with permission to add databases, such as an admin user.
 * Access to the Python environment or the Docker setup of Superset, to install the driver.
-* The host, port, user name, and password of IoT Query Premium. See [Connection setup](../connection-setup.md#connection-details).
+* The host, user name, and password of IoT Query Premium. See [Connection setup](../connection-setup.md#connection-details).
 
 ## Add IoT Query Premium to Superset
 
@@ -63,12 +63,13 @@ After the restart, **ClickHouse Connect** is in the list of database types.
 Superset accepts the connection details as one SQLAlchemy URI. Choose the option to connect with a SQLAlchemy URI and enter the URI in this form:
 
 ```
-clickhousedb://<USER>:<PASSWORD>@<HOST>:<PORT>/report?secure=true
+clickhousedb://<USER>:<PASSWORD>@<HOST>:8443/report?secure=true
 ```
 
 The parts of the URI are:
 
-* `<USER>`, `<PASSWORD>`, `<HOST>`, and `<PORT>`: The values from your connection details. If the password has characters such as `@`, `:`, or `/`, replace each character with its URL encoding, for example `%40` for `@`.
+* `<USER>`, `<PASSWORD>`, and `<HOST>`: The values from your connection details. If the password has characters such as `@`, `:`, or `/`, replace each character with its URL encoding, for example `%40` for `@`.
+* `8443`: The HTTPS port of IoT Query Premium.
 * `report`: The default database of the connection. Queries can still read `core_bdr` and `telemetry` when each table name includes its database.
 * `secure=true`: Connects with TLS. Connections to IoT Query Premium are encrypted, so the driver must use TLS.
 
@@ -136,8 +137,8 @@ The following table lists the most common errors when Superset connects to IoT Q
 | --- | --- | --- |
 | **ClickHouse Connect** isn't in the list of database types | `clickhouse-connect` isn't installed in the environment where Superset runs | Install the driver as described in [Add IoT Query Premium to Superset](#add-iot-query-premium-to-superset), then restart Superset |
 | `Authentication failed` | The user name or password in the URI is wrong | Copy both again from your connection details. URL-encode special characters in the password |
-| Connection timed out or refused | The host or port is wrong, or a firewall blocks the port from the Superset server | Check the host and port. Run the test query in [Connection setup](../connection-setup.md#test-the-connection) from the Superset server |
-| SSL error, or the connection closes at once | The URI has no `?secure=true`, so the driver connects without TLS | Add `?secure=true` to the end of the URI |
+| Connection timed out or refused | The host or port is wrong, or a firewall blocks the port from the Superset server | Check the host, and check that the port is `8443`. Run the test query in [Connection setup](../connection-setup.md#test-the-connection) from the Superset server |
+| SSL error, or the connection waits until it times out | The URI has no `?secure=true`, so the driver connects without TLS | Add `?secure=true` to the end of the URI |
 | `UNKNOWN_TABLE` | The table name has no database | Write the table with its database, for example `core_bdr.asset` |
 | Assets appear twice in a chart | A `core_bdr` table was read without `FINAL` | Add `FINAL` after the table name, as in the example query |
 
