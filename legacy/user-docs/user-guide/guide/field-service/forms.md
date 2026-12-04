@@ -16,7 +16,7 @@ tags:
 
 ## How to create a form
 
-<figure><img src="../../.gitbook/assets/image-20240816-160834.png" alt="Form creation dialogue"><figcaption><p>Creating a new form</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/image-20240816-160834 (1).png" alt="Form creation dialogue"><figcaption><p>Creating a new form</p></figcaption></figure>
 
 To create a form in Navixy, follow the steps below. This process allows you to create as many forms as needed, ensuring they are tailored to the tasks your employees perform.
 
@@ -51,11 +51,11 @@ Two toggles are available when creating a form:
 
 After saving, the created forms can be accessed through the form list.
 
-![List of created forms](../../.gitbook/assets/image-20240816-155915.png)
+![List of created forms](<../../.gitbook/assets/image-20240816-155915 (1).png>)
 
 ## How to attach a form to a task
 
-<figure><img src="../../.gitbook/assets/image (3) (3).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/image (3) (3) (1).png" alt=""><figcaption></figcaption></figure>
 
 To attach a form to a task, follow these steps:
 
@@ -110,21 +110,21 @@ Open the X-GPS Tracker app on your mobile device. If you don't have it set up, s
 #### Switch to Tasks
 
 Switch to the **Tasks** screen to view the list of assigned tasks:\
-![](../../.gitbook/assets/Screenshot_20260403_140150.png)
+![](<../../.gitbook/assets/Screenshot_20260403_140150 (1).png>)
 {% endstep %}
 
 {% step %}
 #### Select the task to open it
 
 Tap the task to open its details:\
-![](../../.gitbook/assets/Screenshot_20260403_140202.png)
+![](<../../.gitbook/assets/Screenshot_20260403_140202 (1).png>)
 {% endstep %}
 
 {% step %}
 #### Open the form
 
 Tap the form attached to the task and fill in all mandatory fields:\
-![](../../.gitbook/assets/Screenshot_20260403_140803.png)
+![](<../../.gitbook/assets/Screenshot_20260403_140803 (1).png>)
 {% endstep %}
 
 {% step %}
@@ -200,7 +200,7 @@ Open the **Field service** module from the main menu and select the **Forms** ta
 
 Select the form you wish to review and click **Submissions** on the right side or the **Submissions** button on the toolbar.
 
-<figure><img src="../../.gitbook/assets/image (5) (3).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/image (5) (3) (1).png" alt=""><figcaption></figcaption></figure>
 {% endstep %}
 
 {% step %}

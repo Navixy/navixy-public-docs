@@ -51,7 +51,7 @@ The **Engine hours report** includes several configurable parameters that allow 
 
 ### Overall activity diagram
 
-![Overall engine activity diagram](../../../.gitbook/assets/image-20240815-010415.png)
+![Overall engine activity diagram](<../../../.gitbook/assets/image-20240815-010415 (1).png>)
 
 This diagram provides a comprehensive view of the total time the engine was on during the selected period. It distinguishes between the time the engine was off, time spent in motion, and time spent idling.
 

@@ -72,7 +72,7 @@ The **IF/THEN Logic** node allows you to define conditional expressions that eva
 {% endcolumn %}
 
 {% column %}
-<figure><img src="../../../../../.gitbook/assets/Logic_node_edit.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../../../.gitbook/assets/Logic_node_edit (1).png" alt=""><figcaption></figcaption></figure>
 {% endcolumn %}
 {% endcolumns %}
 

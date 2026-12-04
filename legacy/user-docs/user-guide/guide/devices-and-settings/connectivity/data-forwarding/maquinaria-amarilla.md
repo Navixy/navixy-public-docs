@@ -18,19 +18,19 @@ Setup has three stages, and they must be done in order: generate a token, regist
 
 Navixy sends one SOAP request per message to the `InsertarUbicacion` method. The request contains these fields:
 
-| Field | Contents |
-| ----- | -------- |
-| `PUSUARIO` | The login registered with the Colombian Police |
-| `PTOKEN` | The token, taken from the **Password** field of the retranslator |
-| `PIDUNIDAD` | The machine identifier, from External ID |
-| `PFECHAGPS` | When the device recorded the position, as `dd/MM/yyyy HH:mm:ss` in Colombian time |
-| `PLATITUD`, `PLONGITUD` | Position in degrees |
-| `PVELOCIDAD` | Speed |
-| `PDIRECCION` | Heading as a compass direction |
-| `PEVENTO` | The police event code for this message |
-| `PIGNICION` | `1` when the ignition is on, `0` when it's off |
-| `PODOMETRO` | Distance traveled |
-| `PSTATUS` | `1` for a live position, `9` for one the device stored and sent later |
+| Field                   | Contents                                                                          |
+| ----------------------- | --------------------------------------------------------------------------------- |
+| `PUSUARIO`              | The login registered with the Colombian Police                                    |
+| `PTOKEN`                | The token, taken from the **Password** field of the retranslator                  |
+| `PIDUNIDAD`             | The machine identifier, from External ID                                          |
+| `PFECHAGPS`             | When the device recorded the position, as `dd/MM/yyyy HH:mm:ss` in Colombian time |
+| `PLATITUD`, `PLONGITUD` | Position in degrees                                                               |
+| `PVELOCIDAD`            | Speed                                                                             |
+| `PDIRECCION`            | Heading as a compass direction                                                    |
+| `PEVENTO`               | The police event code for this message                                            |
+| `PIGNICION`             | `1` when the ignition is on, `0` when it's off                                    |
+| `PODOMETRO`             | Distance traveled                                                                 |
+| `PSTATUS`               | `1` for a live position, `9` for one the device stored and sent later             |
 
 Navixy sends every message, including messages without a position.
 
@@ -53,7 +53,6 @@ Download the [Postman collection](https://drive.google.com/file/d/1XFe_vi22rHqqI
 
 {% stepper %}
 {% step %}
-
 ### Import the collection
 
 Open Postman, click **Import**, and upload the file you downloaded.
@@ -62,7 +61,6 @@ Open Postman, click **Import**, and upload the file you downloaded.
 {% endstep %}
 
 {% step %}
-
 ### Open the token request
 
 Select the token generation call, then go to the **ValIngreso** section.
@@ -71,14 +69,12 @@ Select the token generation call, then go to the **ValIngreso** section.
 {% endstep %}
 
 {% step %}
-
 ### Switch the body to raw
 
 Go to the **Body** tab and select **Raw**.
 {% endstep %}
 
 {% step %}
-
 ### Enter your credentials
 
 Replace these three values in the request body:
@@ -91,7 +87,6 @@ Replace these three values in the request body:
 {% endstep %}
 
 {% step %}
-
 ### Send the request
 
 Send the request. Keep the token from the response, because you enter it in Navixy later.
@@ -106,21 +101,18 @@ Each step uses a separate Postman collection. In each one, enter the login and t
 
 {% stepper %}
 {% step %}
-
 ### Add the GPS devices
 
 Import [the device collection](https://drive.google.com/file/d/1C45u-A2n3E1wbteuLl_D-dqrxMbHJYGw/view?usp=share_link) into Postman and send the request.
 {% endstep %}
 
 {% step %}
-
 ### Add the machines
 
 Import [the machine collection](https://drive.google.com/file/d/1Y77If2KFPvnSIl-JZ6safx8Rm5nnI101/view) into Postman and send the request.
 {% endstep %}
 
 {% step %}
-
 ### Link the machines to the devices
 
 Import [the linking collection](https://drive.google.com/file/d/1cfj26NXqdTvLIbSHWoeA-QSGDwz29EWk/view?usp=sharing) into Postman and send the request.
@@ -129,13 +121,13 @@ Import [the linking collection](https://drive.google.com/file/d/1cfj26NXqdTvLIbS
 
 Each request returns one of these codes:
 
-| Code | Meaning |
-| ---- | ------- |
-| `001` | The process started |
-| `002` | The record was inserted successfully |
-| `ER1` | Duplicate record. The five digits that follow are the database error code. |
+| Code  | Meaning                                                                        |
+| ----- | ------------------------------------------------------------------------------ |
+| `001` | The process started                                                            |
+| `002` | The record was inserted successfully                                           |
+| `ER1` | Duplicate record. The five digits that follow are the database error code.     |
 | `ER2` | Another record error. The five digits that follow are the database error code. |
-| `ER3` | The user is wrong, or the token is no longer active |
+| `ER3` | The user is wrong, or the token is no longer active                            |
 
 A machine is registered correctly when the response is `002`.
 
@@ -143,21 +135,18 @@ A machine is registered correctly when the response is `002`.
 
 {% stepper %}
 {% step %}
-
 ### Open the Data forwarding block
 
 Go to **Devices and settings**, select a device, then find the **Data forwarding** block.
 {% endstep %}
 
 {% step %}
-
 ### Open the protocol list
 
 Click **Protocols**, then click **+** to add a configuration.
 {% endstep %}
 
 {% step %}
-
 ### Enter the Yellow Machinery settings
 
 Fill in the fields as follows:
@@ -169,25 +158,22 @@ Fill in the fields as follows:
 * **Login**: the login provided by the Colombian Police
 * **Password**: the token you generated, not your police password
 
-<figure><img src="../../../../.gitbook/assets/image (3) (3).png" alt="The Protocol editing dialog with Yellow Machinery selected and the police endpoint address entered" width="270"><figcaption><p>The completed Yellow Machinery configuration</p></figcaption></figure>
+<figure><img src="../../../../.gitbook/assets/image (3) (3) (1).png" alt="The Protocol editing dialog with Yellow Machinery selected and the police endpoint address entered" width="270"><figcaption><p>The completed Yellow Machinery configuration</p></figcaption></figure>
 {% endstep %}
 
 {% step %}
-
 ### Enable and save
 
 Switch on **Enabled**, then click **Save**. A retranslator that isn't enabled sends nothing.
 {% endstep %}
 
 {% step %}
-
 ### Link the retranslator to a device
 
 In the device's **Data forwarding** block, switch on the toggle for the retranslator you created, then click **Save**.
 {% endstep %}
 
 {% step %}
-
 ### Set the External ID
 
 Click the link icon at the right of the retranslator row, then enter the machine identifier that includes your provider code. It may be up to 20 characters, using uppercase letters and digits only.

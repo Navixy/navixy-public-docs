@@ -55,7 +55,7 @@ Setting up an **Output endpoint node** determines how and where data will be del
 {% endcolumn %}
 
 {% column %}
-<figure><img src="../../../../.gitbook/assets/Output_Endpoint_node_edit.png" alt="" width="236"><figcaption></figcaption></figure>
+<figure><img src="../../../../.gitbook/assets/Output_Endpoint_node_edit (1).png" alt="" width="236"><figcaption></figcaption></figure>
 {% endcolumn %}
 {% endcolumns %}
 

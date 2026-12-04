@@ -12,10 +12,10 @@ Geofence functions let a flow react to where a device is, using the geofences yo
 
 ## Which function you need
 
-| If you want to                                                                      | Use                                                                                                         |
-| ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| If you want to                                                                      | Use                                                                                                                                  |
+| ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | Act on one particular geofence, when a device is inside it, enters it, or leaves it | `inGeofence()`, `enterGeofence()`, `leaveGeofence()`. See [Reacting to one geofence](geofence-functions.md#reacting-to-one-geofence) |
-| Find out which geofence a device is in, without naming one in advance               | `geofenceName()`. See [Recording the current geofence](geofence-functions.md#recording-the-current-geofence) |
+| Find out which geofence a device is in, without naming one in advance               | `geofenceName()`. See [Recording the current geofence](geofence-functions.md#recording-the-current-geofence)                         |
 
 {% hint style="warning" %}
 You must create geofences in Navixy before you can reference them in IoT Logic expressions. To create or manage geofences, see [Geofences](../../../tracking/map-tools/geofences.md).
@@ -31,11 +31,11 @@ Contact your service provider to have it switched on. See [Before you start](geo
 
 Use these three functions when you already know which geofence matters. Each one answers yes or no for most data packets that the device sends, so a flow can send that data down one branch or another. On some packets a function can't answer, and it returns an empty value instead. See [When a geofence function gives no answer](geofence-functions.md#when-a-geofence-function-gives-no-answer).
 
-| Function            | Answers yes when                                     |
-| ------------------- | ---------------------------------------------------- |
-| `inGeofence(id)`    | The device is inside the geofence right now          |
-| `enterGeofence(id)` | The device has just crossed into the geofence        |
-| `leaveGeofence(id)` | The device has just crossed out of the geofence      |
+| Function            | Answers yes when                                |
+| ------------------- | ----------------------------------------------- |
+| `inGeofence(id)`    | The device is inside the geofence right now     |
+| `enterGeofence(id)` | The device has just crossed into the geofence   |
+| `leaveGeofence(id)` | The device has just crossed out of the geofence |
 
 You add them to the condition of an **IF/THEN Logic** node. The `id` is the numeric ID of the geofence in your Navixy account, and a picker fills it in for you, so you rarely type it by hand. See [How to add a geofence condition](geofence-functions.md#how-to-add-a-geofence-condition).
 
@@ -90,7 +90,7 @@ For `value()` function details, see [IF/THEN Logic expressions and syntax](logic
 
 ### How to add a geofence condition
 
-The expression field in the **IF/THEN Logic** node configuration panel includes a dedicated geofence selector <img src="../../../../.gitbook/assets/geofence-picker.png" alt="" data-size="line">, separate from the standard [attribute autocomplete](initiate-attribute-node/managing-attributes.md#autofill-attribute-names). It lists all geofences defined in your Navixy account, grouped by name and ID.
+The expression field in the **IF/THEN Logic** node configuration panel includes a dedicated geofence selector <img src="../../../../.gitbook/assets/geofence-picker (1).png" alt="" data-size="line">, separate from the standard [attribute autocomplete](initiate-attribute-node/managing-attributes.md#autofill-attribute-names). It lists all geofences defined in your Navixy account, grouped by name and ID.
 
 To add a geofence function to your expression:
 
@@ -106,7 +106,7 @@ Open the **IF/THEN Logic** node by clicking it on the canvas.
 
 In the **Condition expression (JEXL)** field, click the geofence picker icon to open the geofence list.
 
-<figure><img src="../../../../.gitbook/assets/geofence-picker-list.png" alt="Geofence picker list example, with all three options (in, enter, leave geofence)"><figcaption></figcaption></figure>
+<figure><img src="../../../../.gitbook/assets/geofence-picker-list (1).png" alt="Geofence picker list example, with all three options (in, enter, leave geofence)"><figcaption></figcaption></figure>
 {% endstep %}
 
 {% step %}

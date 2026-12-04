@@ -20,7 +20,7 @@ You create flows from the IoT Logic start page using the **Create Flow** button.
 3. Enter a name and description for the flow and set its initial enabled state.
 4. Click **Confirm**. The canvas opens and the new flow is ready to edit.
 
-<figure><img src="../../../../.gitbook/assets/new-flow.png" alt="Create Flow dialog with name, description, and enabled state fields"><figcaption></figcaption></figure>
+<figure><img src="../../../../.gitbook/assets/new-flow (1).png" alt="Create Flow dialog with name, description, and enabled state fields"><figcaption></figcaption></figure>
 
 {% hint style="danger" %}
 Disabled flows don't send any data! The readings from the devices involved in a disabled flow don't reach any destination, including the Navixy platform. This means that disabling a flow can interrupt your monitoring capabilities and data collection for the affected devices. Only disable flows when you deliberately want to stop data transmission completely.
@@ -139,7 +139,7 @@ IoT Logic allows you to export flow configurations for backup purposes or to sha
 
 Here's an example of an exported/ready-to-import flow JSON file:
 
-{% file src="../../../../.gitbook/assets/iot-logic-full-example-exported-flow.json" %}
+{% file src="../../../../.gitbook/assets/iot-logic-full-example-exported-flow (1).json" %}
 
 ### Exporting a flow
 
