@@ -95,7 +95,7 @@ The response gives every time in UTC. Each field name ends with its unit of meas
 
 In a `sensor_readings` result, each point has the lowest, highest, first, and last reading of its step. It also has the sum of the readings and their number. Divide `sum` by `samples` to get the average. `timeZone` is an IANA time zone, such as `Europe/Berlin`. With it, the steps follow the clock of that time zone: a step of 1 day starts at midnight there. Without it, the steps follow UTC.
 
-In a `driver_performance` result, count the violations from `episodes`. A trip or a stop without an entry in `evaluations` isn't checked yet, which doesn't mean that it has no violations. An entry with an empty `kinds` list means that the workspace has no violation rule for it. To learn how violations are counted, see [Driver behavior](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/reports/driver-performance) in the Location Intelligence documentation.
+In a `driver_performance` result, count the violations from `episodes`. A trip or a stop without an entry in `evaluations` isn't checked yet, which doesn't mean that it has no violations. An entry with an empty `kinds` list means that the workspace has no violation rule for it. To learn how violations are counted, see [Driver behavior](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/reports/driver-behavior) in the Location Intelligence documentation.
 
 ## Which data a run includes
 
