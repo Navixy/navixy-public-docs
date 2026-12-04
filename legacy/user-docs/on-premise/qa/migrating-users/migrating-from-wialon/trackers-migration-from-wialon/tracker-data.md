@@ -35,7 +35,7 @@ We suggest that your first transfer test includes only one object.
 
 1. Disable sending configuration commands to devices in the admin panel.
 
-![](../../../../../.gitbook/assets/image-20230810-124747.png)
+![](../../../../.gitbook/assets/image-20230810-124747.png)
 
 2. Activate a unit (tracker) on the Navixy platform, specifying a real device model.
 
@@ -43,23 +43,23 @@ For perfect mileage and track definition, it is important to transfer the histor
 
 3. Select past period data and set the required dates.
 
-![](../../../../../.gitbook/assets/image-20230810-124838.png)
+![](../../../../.gitbook/assets/image-20230810-124838.png)
 
 4. In the retranslator settings in Wialon select "Add calculated sensor values" to get the maximum possible data.
 
-![](../../../../../.gitbook/assets/image-20230810-124858.png)
+![](../../../../.gitbook/assets/image-20230810-124858.png)
 
 5. In the Navixy [Air Console](https://app.gitbook.com/s/KdgeXg71LpaDrwexQYwp/devices/air-console) connect to the object and find the name of the sensors to be transferred. The platform supports most of the protocol fields.
 
-![](../../../../../.gitbook/assets/image-20230810-124924.png)
+![](../../../../.gitbook/assets/image-20230810-124924.png)
 
 6. Check that the same [sensors are supported](https://www.navixy.com/devices/) by Navixy for your actual device model. If supported, the sensor data can be migrated.
 
-![](../../../../../.gitbook/assets/image-20230810-124940.png)
+![](../../../../.gitbook/assets/image-20230810-124940.png)
 
 7. Add these sensors to the tracking device. Fill in the calibration table if necessary and set the coefficients. Without the addition, the history from the sensors will not be recorded in the database.
 
-![](../../../../../.gitbook/assets/image-20230810-125012.png)
+![](../../../../.gitbook/assets/image-20230810-125012.png)
 
 The repeater data will be calibrated according to the sensor settings.
 
