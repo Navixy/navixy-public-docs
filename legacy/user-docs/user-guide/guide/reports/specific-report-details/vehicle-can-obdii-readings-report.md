@@ -35,9 +35,9 @@ The report uses several parameters to customize the output:
 
     <div data-gb-custom-block data-tag="hint" data-style="warning" class="hint hint-warning"><p>Smoothing may reduce accuracy when analyzing sudden changes such as fuel refills or drains.</p></div>
 
-![Graph with readings from OBD sensor without smoothing](<../../../.gitbook/assets/image-20240815-010045 (1).png>)
+![Graph with readings from OBD sensor without smoothing](../../../.gitbook/assets/image-20240815-010045.png)
 
-![Graph with readings from OBD sensor with smoothing](<../../../.gitbook/assets/image-20240815-010100 (1).png>)
+![Graph with readings from OBD sensor with smoothing](../../../.gitbook/assets/image-20240815-010100.png)
 
 For each device, you need to select the sensor for which to generate a report. Only devices with configured CAN/OBD or virtual sensors appear in the list. If the selected sensor isn't a metering sensor or a virtual sensor (for example, a state sensor), the report displays the message: "The sensor is not a measuring sensor"
 
@@ -51,11 +51,11 @@ When you hover over a point on the graph with the X-axis set to time, you will s
 
 {% columns %}
 {% column %}
-![Example of displaying readings at a point on a graph with time](<../../../.gitbook/assets/image-20240815-005949 (1).png>)
+![Example of displaying readings at a point on a graph with time](../../../.gitbook/assets/image-20240815-005949.png)
 {% endcolumn %}
 
 {% column %}
-![Example of displaying readings at a point on a graph with mileage](<../../../.gitbook/assets/image-20240815-010008 (1).png>)
+![Example of displaying readings at a point on a graph with mileage](../../../.gitbook/assets/image-20240815-010008.png)
 {% endcolumn %}
 {% endcolumns %}
 

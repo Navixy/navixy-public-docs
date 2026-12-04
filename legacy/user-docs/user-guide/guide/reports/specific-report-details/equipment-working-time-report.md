@@ -67,13 +67,13 @@ By default, the "off" state is shown in gray and the "on" state in red. When **S
 
 ### Daily activity histogram
 
-![Daily activity histogram example with showing idle percentage](<../../../.gitbook/assets/image-20240815-010538 (1).png>)
+![Daily activity histogram example with showing idle percentage](../../../.gitbook/assets/image-20240815-010538.png)
 
 The histogram breaks down the equipment's working time into daily segments. If idle percentage is tracked, it also shows the division between motion and idle time. Hovering over each day provides a more detailed view of that day’s activity.
 
 ### Daily sensor operation time table
 
-![Daily operation time on sensor with showing idle percentage](<../../../.gitbook/assets/image-20240815-010619 (1).png>)
+![Daily operation time on sensor with showing idle percentage](../../../.gitbook/assets/image-20240815-010619.png)
 
 This table presents daily statistics on equipment operation, including:
 

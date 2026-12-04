@@ -3,16 +3,16 @@ title: IoT Query
 description: >-
   Query telematics and business data from IoT Query via PostgreSQL. Connect BI
   tools, run custom analytics, and build integrations with your complete dataset
-noIndex: true
 tags:
   - legacy
+noIndex: true
 ---
 
 # IoT Query
 
 ## Introduction
 
-<figure><img src=".gitbook/assets/BA_Introducing_IoTQuery (1).jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src=".gitbook/assets/BA_Introducing_IoTQuery.jpg" alt=""><figcaption></figcaption></figure>
 
 Navixy's [**IoT Query**](https://navixy.com/en/iot-query/) gives you direct access to your valuable business and telematics data in a unified, SQL-queryable environment. Built on our **Private Telematics Lakehouse (PTL)** database infrastructure, this documentation will help you connect to your data, understand what's available, and start extracting insights right away.
 
@@ -70,13 +70,13 @@ The combination of data types enables both operational reporting and deeper anal
 {% column %}
 We've structured your data using a multi-layered architecture that balances immediate access with analytical performance. Each layer itself is sufficient for different scenarios:
 
-1. [**Raw data layer**](iot-query/schema-overview/bronze-layer/) (Available now) – A complete dataset, comprising telematics and business data, with minimal transformation, ready for exploration and detailed analysis
+1. [**Raw data layer**](iot-query/schema-overview/bronze-layer/README.md) (Available now) – A complete dataset, comprising telematics and business data, with minimal transformation, ready for exploration and detailed analysis
 2. [**Transformation layer**](iot-query/schema-overview/transformation-layer/) (Coming soon) – Cleansed and transformed data optimized for reporting and analytics
 3. **Insight layer** (Coming soon) – Business-ready data marts and aggregated metrics for specific use cases
 {% endcolumn %}
 
 {% column %}
-<figure><img src=".gitbook/assets/image (1) (1) (1) (1) (1) (1) (1).png" alt="Data pipeline overview Your data flows through a comprehensive pipeline before reaching the warehouse: Business data is collected from client’s cabinet Telematics data streams directly from devices Reference metadata is loaded to enable proper data mapping and relationships Data is stored in the appropriate layer based on its processing stage"><figcaption></figcaption></figure>
+<figure><img src=".gitbook/assets/image (1) (1) (1) (1) (1) (1).png" alt="Data pipeline overview Your data flows through a comprehensive pipeline before reaching the warehouse: Business data is collected from client’s cabinet Telematics data streams directly from devices Reference metadata is loaded to enable proper data mapping and relationships Data is stored in the appropriate layer based on its processing stage"><figcaption></figcaption></figure>
 {% endcolumn %}
 {% endcolumns %}
 

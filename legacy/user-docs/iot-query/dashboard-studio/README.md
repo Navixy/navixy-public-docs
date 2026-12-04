@@ -1,11 +1,9 @@
 ---
 title: Dashboard Studio
-description: >-
-  Build interactive fleet dashboards and reports from SQL queries without
-  external BI tools. Self-service analytics with drag-and-drop visualization
-noIndex: true
+description: Build interactive fleet dashboards and reports from SQL queries without external BI tools. Self-service analytics with drag-and-drop visualization
 tags:
   - legacy
+noIndex: true
 ---
 
 # Dashboard Studio
@@ -41,7 +39,7 @@ Dashboard Studio provides six visualization types designed for fleet analytics w
 | **Pie charts**  | Proportional distributions and category breakdowns                  | Donut style, legend position, colors, labels                        |
 | **Tables**      | Detailed data views with full result sets                           | Column configuration, pagination, sorting                           |
 | **Stat tiles**  | Single metric displays for KPIs                                     | Number formatting, units, thresholds, color indicators              |
-| **Text panels** | Explanatory content, instructions, or section headers               | Markdown, HTML, or plain text formatting, no SQL query              |
+| **Text panels** | Explanatory content, instructions, or section headers               | Markdown, HTML, or plain text formatting, no SQL query               |
 | **Maps**        | Geographic location of data points, plotted from coordinate columns | Auto-detected or manually selected coordinate columns, zoom and pan |
 
 Imported dashboards can also contain additional panel types, such as time series charts, that render correctly but can't be added from the panel gallery.
@@ -58,7 +56,7 @@ Dashboard Studio addresses the gap between basic reporting and full business int
 * **Operations analysts** can use Dashboard Studio to build dashboards that track indicators across routes, vehicles, and drivers. Create reusable dashboards that update automatically, replacing manual Excel exports and one-off data requests.
 * **Fleet managers** get immediate answers about fleet operations through self-service access to visualizations built on your telemetry data, without waiting for scheduled reports or data analyst availability.
 
-<figure><img src="../.gitbook/assets/combined_dashboard (1).webp" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/combined_dashboard.webp" alt=""><figcaption></figcaption></figure>
 
 ## What you need to get started
 

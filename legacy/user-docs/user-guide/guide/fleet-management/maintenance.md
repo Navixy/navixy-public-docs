@@ -27,7 +27,7 @@ Go to the **Fleet management** application and click **Maintenance**.
 {% step %}
 ### Create the service work
 
-Click <img src="../../.gitbook/assets/Untitled-20250331-082736 (1).png" alt="+" data-size="line"> in the top left corner, select the vehicle you want to service, and enter a **Name** for the work.
+Click <img src="../../.gitbook/assets/Untitled-20250331-082736.png" alt="+" data-size="line"> in the top left corner, select the vehicle you want to service, and enter a **Name** for the work.
 {% endstep %}
 
 {% step %}
@@ -89,7 +89,7 @@ Click <img src="../../.gitbook/assets/image (51).png" alt="Download icon" data-s
 
 **Autorepeat** creates new service works automatically at the intervals you set, so you don't add them manually. Turn it on for maintenance that recurs on a fixed schedule, such as a periodic oil change.
 
-<figure><img src="../../.gitbook/assets/image-20240814-190748 (1).png" alt="The New service work dialog with Autorepeat turned on, showing Basic information and Notifications fields on the left and the Service interval section with By date, By mileage, and By engine hours target values on the right"><figcaption><p>Creating a repeatable service work</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/image-20240814-190748.png" alt="The New service work dialog with Autorepeat turned on, showing Basic information and Notifications fields on the left and the Service interval section with By date, By mileage, and By engine hours target values on the right"><figcaption><p>Creating a repeatable service work</p></figcaption></figure>
 
 The **New service work** dialog with **Autorepeat** enabled. Each target value you select adds its own **Execute**, **interval**, and **Remind**.
 
@@ -114,6 +114,6 @@ Every service work has one of four statuses:
 * **Completed:** Tasks that have been finished.
 * **Expired:** Tasks that weren't completed on time.
 
-<figure><img src="../../.gitbook/assets/image-20240814-191110 (1).png" alt="Status summary panel with a donut chart showing five service works: 0 scheduled, 0 due, 2 completed, and 3 expired, next to a breakdown of total expenses by status"><figcaption><p>Status summary panel</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/image-20240814-191110.png" alt="Status summary panel with a donut chart showing five service works: 0 scheduled, 0 due, 2 completed, and 3 expired, next to a breakdown of total expenses by status"><figcaption><p>Status summary panel</p></figcaption></figure>
 
 The summary panel under the list shows how many service works fall into each status, along with the total cost of each group.

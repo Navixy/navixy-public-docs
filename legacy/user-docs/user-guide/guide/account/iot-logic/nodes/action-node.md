@@ -61,7 +61,7 @@ The configuration dialog is organized into two tabs:
 {% endcolumn %}
 
 {% column %}
-<figure><img src="../../../../.gitbook/assets/action-node-edit (1).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../../.gitbook/assets/action-node-edit.png" alt=""><figcaption></figcaption></figure>
 {% endcolumn %}
 {% endcolumns %}
 
@@ -106,7 +106,7 @@ Set up the specific details based on your selected action type:
 
 <summary>Switch Output configuration</summary>
 
-<figure><img src="../../../../.gitbook/assets/action-node-switch-output (1).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../../.gitbook/assets/action-node-switch-output.png" alt=""><figcaption></figcaption></figure>
 
 When configuring Switch Output actions:
 
@@ -122,7 +122,7 @@ When configuring Switch Output actions:
 
 <summary>Send GPRS Command configuration</summary>
 
-<figure><img src="../../../../.gitbook/assets/action-node-gprs (1).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../../.gitbook/assets/action-node-gprs.png" alt=""><figcaption></figcaption></figure>
 
 When configuring GPRS Command actions:
 
@@ -152,7 +152,7 @@ Click **Add action** to create multiple actions within the same node.
 
 Open the **Advanced** tab to define which additional devices receive the same commands when the node is triggered.
 
-<figure><img src="../../../../.gitbook/assets/action-node-advanced-tab (1).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../../.gitbook/assets/action-node-advanced-tab.png" alt=""><figcaption></figcaption></figure>
 
 1. Use the **Source device** dropdown to select the device whose incoming data triggers the node. This must be a device present in the flow's **Data Source node**.
 2. Use the **Target devices** dropdown to select one or more devices that will receive the same commands.

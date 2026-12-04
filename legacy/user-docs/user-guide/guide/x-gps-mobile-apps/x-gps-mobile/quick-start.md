@@ -30,11 +30,11 @@ Follow these steps to learn how to work with X-GPS Mobile:
 1. Open the app.
 2. Enter your username and password and tap **Sign in**.
 3. If required, enter your server URL (by default, the Navixy server is used). Alternatively, use a QR code to bypass entering the URL and automatically configure your settings.\
-   To view the QR code, click the <img src="../../../.gitbook/assets/image (34) (1).png" alt="" data-size="line">button under the Navixy platform's [login form](https://tracking.navixy.com/).
+   To view the QR code, click the <img src="../../../.gitbook/assets/image (34).png" alt="" data-size="line">button under the Navixy platform's [login form](https://tracking.navixy.com/).
 {% endcolumn %}
 
 {% column %}
-<figure><img src="../../../.gitbook/assets/Untitled (2) (1).jpg" alt="Login screen" width="301"><figcaption><p>Login screen</p></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/Untitled (2).jpg" alt="Login screen" width="301"><figcaption><p>Login screen</p></figcaption></figure>
 {% endcolumn %}
 {% endcolumns %}
 
@@ -50,7 +50,7 @@ Allow the app to send you notifications and access the device’s location while
 {% endcolumn %}
 
 {% column %}
-<figure><img src="../../../.gitbook/assets/allow (1).jpg" alt="Permission prompt" width="245"><figcaption><p>Permission prompt</p></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/allow.jpg" alt="Permission prompt" width="245"><figcaption><p>Permission prompt</p></figcaption></figure>
 {% endcolumn %}
 {% endcolumns %}
 
@@ -64,13 +64,13 @@ You can filter them by category or status (moving, parked, etc.) and sort them b
 
 To sort or filter the list of assets and access the monitoring tools, tap the icons in the top-right corner:
 
-![Alarm bell icon](<../../../.gitbook/assets/Untitled (2) (1).png>) Allows you to enter a search query
+![Alarm bell icon](<../../../.gitbook/assets/Untitled (2).png>) Allows you to enter a search query
 
-![Magnifying glass icon](<../../../.gitbook/assets/Untitled (3) (1).png>) Opens the [event log](https://squaregps.atlassian.net/wiki/spaces/~7120201a6252f8d34242e3bdb7409b5d34d953/pages/3182821465/new+Assets+list#events-list) for all units
+![Magnifying glass icon](<../../../.gitbook/assets/Untitled (3).png>) Opens the [event log](https://squaregps.atlassian.net/wiki/spaces/~7120201a6252f8d34242e3bdb7409b5d34d953/pages/3182821465/new+Assets+list#events-list) for all units
 
-![Filter icon](<../../../.gitbook/assets/Untitled (4) (1).png>) Opens the [filtering and sorting](https://squaregps.atlassian.net/wiki/spaces/USERDOCSOLD/pages/3235676161/Assets+list#sorting-and-filtering) menu
+![Filter icon](<../../../.gitbook/assets/Untitled (4).png>) Opens the [filtering and sorting](https://squaregps.atlassian.net/wiki/spaces/USERDOCSOLD/pages/3235676161/Assets+list#sorting-and-filtering) menu
 
-![Map icon](<../../../.gitbook/assets/Untitled (5) (1).png>) Opens the [map screen](https://squaregps.atlassian.net/wiki/spaces/USERDOCSOLD/pages/3235676161/Assets+list#map-fullscreen)
+![Map icon](<../../../.gitbook/assets/Untitled (5).png>) Opens the [map screen](https://squaregps.atlassian.net/wiki/spaces/USERDOCSOLD/pages/3235676161/Assets+list#map-fullscreen)
 
 Use the bottom panel to switch between the main screen and your profile.
 {% endcolumn %}

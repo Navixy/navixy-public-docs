@@ -70,7 +70,7 @@ The Webhook node allows you to define how your flow will communicate with extern
 {% endcolumn %}
 
 {% column %}
-<figure><img src="../../../../.gitbook/assets/Webhook_node_edit (1).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../../.gitbook/assets/Webhook_node_edit.png" alt=""><figcaption></figcaption></figure>
 {% endcolumn %}
 {% endcolumns %}
 

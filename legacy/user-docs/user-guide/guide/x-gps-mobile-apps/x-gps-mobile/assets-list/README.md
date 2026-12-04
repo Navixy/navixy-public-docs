@@ -10,7 +10,7 @@ tags:
 
 {% columns %}
 {% column width="50%" %}
-The **Tracking** section contains all your assets: vehicles, staff, and objects (unassigned GPS devices). To view [more information about any of your assets](asset-information.md), tap its entry. To find a specific asset, tap <img src="../../../../.gitbook/assets/icon2 (1).png" alt="Magnifying glass icon" data-size="line"> and enter its name.
+The **Tracking** section contains all your assets: vehicles, staff, and objects (unassigned GPS devices). To view [more information about any of your assets](asset-information.md), tap its entry. To find a specific asset, tap <img src="../../../../.gitbook/assets/icon2.png" alt="Magnifying glass icon" data-size="line"> and enter its name.
 
 The icon to the right of each asset indicates its movement status, such as moving or parked.
 {% endcolumn %}
@@ -24,9 +24,9 @@ The icon to the right of each asset indicates its movement status, such as movin
 
 {% columns %}
 {% column %}
-Tap <img src="../../../../.gitbook/assets/icon1 (1).png" alt="Alarm bell icon" data-size="line"> to view the events.
+Tap <img src="../../../../.gitbook/assets/icon1.png" alt="Alarm bell icon" data-size="line"> to view the events.
 
-This screen shows various events occurring to your assets, such as leaving or entering a geofence, going idle, speeding, completing tasks, and more. To filter by category type, tap **All**, **Vehicles**, **Staff**, or **Objects** (GPS devices not assigned to vehicles or staff).
+This screen shows various events occurring to your assets, such as leaving or entering a geofence, going idle, speeding, completing tasks, and more. To filter by category type, tap **All**, **Vehicles**, **Staff**, or **Objects**  (GPS devices not assigned to vehicles or staff).
 
 The second menu shows your current filters, all of which can be configured: time period, specific vehicles or staff, and event types. The **Unread** filter displays only the unread notifications, while **Emergency** narrows down your search to urgent events.
 {% endcolumn %}
@@ -40,9 +40,9 @@ The second menu shows your current filters, all of which can be configured: time
 
 {% columns %}
 {% column %}
-Tap <img src="../../../../.gitbook/assets/icon4 (1).png" alt="Map icon" data-size="line"> to open an interactive map displaying your assets.
+Tap <img src="../../../../.gitbook/assets/icon4.png" alt="Map icon" data-size="line"> to open an interactive map displaying your assets.
 
-You can zoom in and out and center the map on your own GPS coordinates. Tap the vehicle’s icon to follow its route and view its current status and location. Tap <img src="../../../../.gitbook/assets/icon4 (1).png" alt="Map" data-size="line"> again to open the vehicle’s details.
+You can zoom in and out and center the map on your own GPS coordinates. Tap the vehicle’s icon to follow its route and view its current status and location. Tap <img src="../../../../.gitbook/assets/icon4.png" alt="Map" data-size="line"> again to open the vehicle’s details.
 {% endcolumn %}
 
 {% column %}
@@ -50,9 +50,9 @@ You can zoom in and out and center the map on your own GPS coordinates. Tap the 
 {% endcolumn %}
 {% endcolumns %}
 
-Tap <img src="../../../../.gitbook/assets/icon5 (1).png" alt="Book icon" data-size="line"> to open the map options menu:
+Tap <img src="../../../../.gitbook/assets/icon5.png" alt="Book icon" data-size="line"> to open the map options menu:
 
-<table data-header-hidden><thead><tr><th valign="top"></th><th valign="top"></th><th valign="top"></th></tr></thead><tbody><tr><td valign="top"><img src="../../../../.gitbook/assets/image (4) (2).png" alt="Places" data-size="original"></td><td valign="top"><img src="../../../../.gitbook/assets/image (5) (2) (2).png" alt="Geofences" data-size="original"></td><td valign="top"><img src="../../../../.gitbook/assets/image (6) (2).png" alt="Map types" data-size="original"></td></tr></tbody></table>
+<table data-header-hidden><thead><tr><th valign="top"></th><th valign="top"></th><th valign="top"></th></tr></thead><tbody><tr><td valign="top"><img src="../../../../.gitbook/assets/image (4) (2).png" alt="Places" data-size="original"></td><td valign="top"><img src="../../../../.gitbook/assets/image (5) (2).png" alt="Geofences" data-size="original"></td><td valign="top"><img src="../../../../.gitbook/assets/image (6) (2).png" alt="Map types" data-size="original"></td></tr></tbody></table>
 
 The map options menu allows you to select Places (such as client locations for delivery), geofences, and map type.
 
@@ -64,10 +64,10 @@ The list has two filtering methods: by category and by status.
 
 To filter by category, tap **All**, **Vehicles**, **Staff**, or **Objects**.
 
-To filter by status (moving, stopped, parked, idling, and offline), tap <img src="../../../../.gitbook/assets/Untitled (4) (1).png" alt="" data-size="line"> to open the **Filter & sorting** menu. In addition to filtering, this menu also allows sorting assets by name.
+To filter by status (moving, stopped, parked, idling, and offline), tap <img src="../../../../.gitbook/assets/Untitled (4).png" alt="" data-size="line"> to open the **Filter & sorting** menu. In addition to filtering, this menu also allows sorting assets by name.
 {% endcolumn %}
 
 {% column %}
-<figure><img src="../../../../.gitbook/assets/image-20250404-102956 (1).png" alt="Filter &#x26; sorting"><figcaption><p>Filter &#x26; sorting</p></figcaption></figure>
+<figure><img src="../../../../.gitbook/assets/image-20250404-102956.png" alt="Filter &#x26; sorting"><figcaption><p>Filter &#x26; sorting</p></figcaption></figure>
 {% endcolumn %}
 {% endcolumns %}

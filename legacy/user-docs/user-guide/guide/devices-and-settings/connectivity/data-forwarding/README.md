@@ -53,38 +53,37 @@ Navixy supports the following 29 protocols, listed under the name the receiving 
 
 The **Transport** column tells you what the receiving server must accept. The **Credentials** column tells you which fields Navixy requires before it saves the retranslator.
 
-| Protocol                                                                    | Purpose                | Transport          | Credentials        | External ID                                          |
-| --------------------------------------------------------------------------- | ---------------------- | ------------------ | ------------------ | ---------------------------------------------------- |
-| Altotrack Chep Mexico (select **AltotrackChepMexico**)                      | Enterprise integration | SOAP over HTTP     | None               | Up to 40 uppercase letters and digits                |
-| ArmCargo                                                                    | Enterprise integration | TCP                | None               | License plate, `AB123CD` or `ABC123`                 |
-| AVL Control                                                                 | Data consolidation     | HTTP               | Login and password | Not used                                             |
-| BCDOS                                                                       | Enterprise integration | SOAP over HTTP     | None               | Up to 8 digits                                       |
-| Blac Solutions                                                              | Enterprise integration | HTTP               | Login and password | Not used                                             |
-| CargoOnline                                                                 | Enterprise integration | HTTP               | None               | Not used                                             |
-| EGTS                                                                        | Government compliance  | TCP                | None               | Up to 15 digits                                      |
-| Granit3                                                                     | Data consolidation     | TCP                | None               | Up to 5 digits                                       |
-| Granit3 Scout                                                               | Data consolidation     | TCP                | None               | Up to 5 digits                                       |
-| [ILSP](ilsp.md)                                                             | Enterprise integration | HTTP               | Login and password | `customerId\|licensePlate\|transportLineId`          |
-| Lacak.io                                                                    | Data consolidation     | HTTP               | None               | Up to 15 digits                                      |
-| Localizar-t                                                                 | Enterprise integration | HTTP               | Login and password | Not used                                             |
-| [Maquinaria Amarilla](maquinaria-amarilla.md) (select **Yellow Machinery**) | Government compliance  | SOAP over HTTP     | Login and password | Up to 20 uppercase letters and digits                |
-| [Navixy Web Service](navixy-ws.md)                                          | Data consolidation     | Inbound SOAP query | Login and password | Not used                                             |
-| Olympstroy (select **Olimpstroy**)                                          | Government compliance  | HTTP               | None               | Not used                                             |
-| OSINERGMIN (select **Osinergmin**)                                          | Government compliance  | HTTP               | Password           | Not used                                             |
-| ReC Solutions (select **REC SOLUTIONS**)                                    | Enterprise integration | SOAP over HTTP     | Login and password | Up to 40 uppercase letters and digits                |
-| [Recurso Confiable](recurso-confiable.md)                                   | Enterprise integration | HTTP               | Login and password | `licensePlate\|shipmentId\|customerId\|customerName` |
-| Recurso Confiable (Walmart)                                                 | Enterprise integration | HTTP               | Login and password | `licensePlate\|shipmentId\|customerId\|customerName` |
-| SA-RM                                                                       | Data consolidation     | HTTP               | Login              | Not used                                             |
-| SafetyNet                                                                   | Enterprise integration | TCP                | None               | Not used                                             |
-| [SimpliRoute](simpliroute.md) (select **Simple Route**)                     | Enterprise integration | HTTP               | None               | Not used                                             |
-| [Startrack](startrack.md)                                                   | Data consolidation     | SOAP over HTTP     | None               | Not used                                             |
-| TraceReports                                                                | Enterprise integration | TCP                | None               | Digits                                               |
-| Transnavigation                                                             | Data consolidation     | TCP                | Password           | Digits                                               |
-| [Unigis](unigis.md) (select **UNIGIS**)                                     | Enterprise integration | HTTP               | Login and password | License plate                                        |
-| [Wialon IPS](wialon-ips.md)                                                 | Data consolidation     | TCP                | None               | Not used                                             |
-| Wirtrack                                                                    | Enterprise integration | TCP                | None               | Not used                                             |
-| Wisetrack                                                                   | Data consolidation     | HTTP               | None               | License plate, 5 to 8 characters                     |
-
+| Protocol | Purpose | Transport | Credentials | External ID |
+| -------- | ------- | --------- | ----------- | ----------- |
+| Altotrack Chep Mexico (select **AltotrackChepMexico**) | Enterprise integration | SOAP over HTTP | None | Up to 40 uppercase letters and digits |
+| ArmCargo | Enterprise integration | TCP | None | License plate, `AB123CD` or `ABC123` |
+| AVL Control | Data consolidation | HTTP | Login and password | Not used |
+| BCDOS | Enterprise integration | SOAP over HTTP | None | Up to 8 digits |
+| Blac Solutions | Enterprise integration | HTTP | Login and password | Not used |
+| CargoOnline | Enterprise integration | HTTP | None | Not used |
+| EGTS | Government compliance | TCP | None | Up to 15 digits |
+| Granit3 | Data consolidation | TCP | None | Up to 5 digits |
+| Granit3 Scout | Data consolidation | TCP | None | Up to 5 digits |
+| [ILSP](ilsp.md) | Enterprise integration | HTTP | Login and password | `customerId\|licensePlate\|transportLineId` |
+| Lacak.io | Data consolidation | HTTP | None | Up to 15 digits |
+| Localizar-t | Enterprise integration | HTTP | Login and password | Not used |
+| [Maquinaria Amarilla](maquinaria-amarilla.md) (select **Yellow Machinery**) | Government compliance | SOAP over HTTP | Login and password | Up to 20 uppercase letters and digits |
+| [Navixy Web Service](navixy-ws.md) | Data consolidation | Inbound SOAP query | Login and password | Not used |
+| Olympstroy (select **Olimpstroy**) | Government compliance | HTTP | None | Not used |
+| OSINERGMIN (select **Osinergmin**) | Government compliance | HTTP | Password | Not used |
+| ReC Solutions (select **REC SOLUTIONS**) | Enterprise integration | SOAP over HTTP | Login and password | Up to 40 uppercase letters and digits |
+| [Recurso Confiable](recurso-confiable.md) | Enterprise integration | HTTP | Login and password | `licensePlate\|shipmentId\|customerId\|customerName` |
+| Recurso Confiable (Walmart) | Enterprise integration | HTTP | Login and password | `licensePlate\|shipmentId\|customerId\|customerName` |
+| SA-RM | Data consolidation | HTTP | Login | Not used |
+| SafetyNet | Enterprise integration | TCP | None | Not used |
+| [SimpliRoute](simpliroute.md) (select **Simple Route**) | Enterprise integration | HTTP | None | Not used |
+| [Startrack](startrack.md) | Data consolidation | SOAP over HTTP | None | Not used |
+| TraceReports | Enterprise integration | TCP | None | Digits |
+| Transnavigation | Data consolidation | TCP | Password | Digits |
+| [Unigis](unigis.md) (select **UNIGIS**) | Enterprise integration | HTTP | Login and password | License plate |
+| [Wialon IPS](wialon-ips.md) | Data consolidation | TCP | None | Not used |
+| Wirtrack | Enterprise integration | TCP | None | Not used |
+| Wisetrack | Data consolidation | HTTP | None | License plate, 5 to 8 characters |
 {% hint style="info" %}
 A protocol with no dedicated page above is configured the same way as the others: create the retranslator, enter the address, port, and credentials that the receiving party gives you, then link it to your devices. Contact the receiving party for the address and credentials, and Navixy support if the protocol needs values you don't have.
 {% endhint %}
@@ -100,20 +99,20 @@ From here you can:
 * Switch on a retranslator to forward this device's data through it, then click **Save**.
 * Set the External ID that Navixy sends for this device, using the link icon at the right of the retranslator row.
 * Switch a retranslator off to stop forwarding this device's data.
-* Click <img src="../../../../.gitbook/assets/image (36) (1).png" alt="Protocols" data-size="line"> to create, edit, or delete retranslator configurations.
+* Click <img src="../../../../.gitbook/assets/image (36).png" alt="Protocols" data-size="line"> to create, edit, or delete retranslator configurations.
 
 Clicking **Protocols** opens the **Retranslation protocols** dialog, which lists every configuration in the account. Click **+** to add one, or select a row to edit it.
 
-<figure><img src="../../../../.gitbook/assets/image (37) (1).png" alt="The Retranslation protocols dialog listing one configuration with its name, protocol, address, port, login, and Active status"><figcaption><p>The Retranslation protocols dialog, where configurations are created and edited</p></figcaption></figure>
+<figure><img src="../../../../.gitbook/assets/image (37).png" alt="The Retranslation protocols dialog listing one configuration with its name, protocol, address, port, login, and Active status"><figcaption><p>The Retranslation protocols dialog, where configurations are created and edited</p></figcaption></figure>
 
 A retranslator configuration holds these settings:
 
-| Setting                    | Purpose                                                                                                     |
-| -------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| **Name**                   | A label that identifies this retranslator in the device settings.                                           |
-| **Protocol**               | The protocol the data is converted to. Pick the name shown in the [protocol table](./#supported-protocols). |
-| **Address** and **Port**   | Where the data is sent. The receiving party provides both.                                                  |
-| **Login** and **Password** | Credentials for the receiving server, when the protocol requires them.                                      |
-| **Enabled**                | Whether the retranslator sends data. A disabled retranslator sends nothing.                                 |
+| Setting | Purpose |
+| ------- | ------- |
+| **Name** | A label that identifies this retranslator in the device settings. |
+| **Protocol** | The protocol the data is converted to. Pick the name shown in the [protocol table](#supported-protocols). |
+| **Address** and **Port** | Where the data is sent. The receiving party provides both. |
+| **Login** and **Password** | Credentials for the receiving server, when the protocol requires them. |
+| **Enabled** | Whether the retranslator sends data. A disabled retranslator sends nothing. |
 
 A retranslator configuration belongs to the account, not to one device. Once you create it, you can link it to any device in the account by switching the toggle in that device's **Data forwarding** block. Editing a configuration changes it for every device linked to it.

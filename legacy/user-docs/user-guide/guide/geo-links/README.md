@@ -1,7 +1,7 @@
 ---
 description: >-
-  Share the live location of your vehicles with a link that anyone can open, for
-  example to show a customer where their delivery is.
+  Share the live location of your vehicles with a link that anyone can open,
+  for example to show a customer where their delivery is.
 tags:
   - legacy
 ---
@@ -18,7 +18,7 @@ You also choose when the link works. By default, a link works as soon as you cre
 Here is an example of a generated geo link URL: `https://tracking.example/ls/#ecdd8c083d52a396ecdd8c083d52a396`
 {% endhint %}
 
-![List of geo links](<../../.gitbook/assets/{EB395344-78FF-4FD6-857B-72B0F0F621D3}-20250728-083324 (1).png>)
+![List of geo links](../../.gitbook/assets/{EB395344-78FF-4FD6-857B-72B0F0F621D3}-20250728-083324.png)
 
 ## Geo links in X-GPS Mobile
 

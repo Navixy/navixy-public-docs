@@ -1,8 +1,6 @@
 ---
 title: Historical reports
-description: >-
-  Analyze sensor, activity, driving behavior, shifts, mileage, trips, and
-  downtime patterns across defined time periods for fleet optimization insights
+description: Analyze sensor, activity, driving behavior, shifts, mileage, trips, and downtime patterns across defined time periods for fleet optimization insights
 tags:
   - legacy
 ---
@@ -13,7 +11,7 @@ Historical reports transform your operational data into strategic insights by an
 
 ## Measurement sensor report
 
-![](<../.gitbook/assets/image-20250813-124709 (1).png>)
+![](../.gitbook/assets/image-20250813-124709.png)
 
 **When to use**: Fuel management planning, predictive maintenance scheduling, and identifying equipment performance patterns across multiple vehicles and time periods.
 
@@ -36,7 +34,7 @@ All timestamps convert to UTC for consistent analysis regardless of vehicle geog
 
 ## Object activity report
 
-![](<../.gitbook/assets/image-20250813-124725 (1).png>)
+![](../.gitbook/assets/image-20250813-124725.png)
 
 **When to use**: Route optimization analysis, vehicle utilization assessment, and operational efficiency measurement across defined time periods and fleet segments.
 
@@ -59,7 +57,7 @@ The underlying query structure adapts based on your selected parameters, optimiz
 
 ## Eco-driving report
 
-![](<../.gitbook/assets/image-20250813-124745 (1).png>)
+![](../.gitbook/assets/image-20250813-124745.png)
 
 **When to use**: Driver safety analysis, insurance compliance reporting, and fleet risk management assessment for developing targeted training programs and reducing operational costs.
 
@@ -82,7 +80,7 @@ The underlying algorithm processes 15-second aggregated GPS data from `raw_telem
 
 ## Shifts report
 
-![](<../.gitbook/assets/image-20250813-124757 (1).png>)
+![](../.gitbook/assets/image-20250813-124757.png)
 
 **When to use**: Workforce productivity analysis, operational pattern identification, and shift efficiency measurement for fleet scheduling optimization.
 
@@ -154,7 +152,7 @@ All trip timestamps convert to UTC for consistent analysis across different oper
 
 ## Downtime report
 
-<figure><img src="../.gitbook/assets/image (5) (1) (2).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (5) (1).png" alt=""><figcaption></figcaption></figure>
 
 **When to use**: Vehicle utilization optimization, idle time cost analysis, operational efficiency assessment, and identifying excessive downtime at specific locations for improving fleet productivity and reducing fuel waste.
 

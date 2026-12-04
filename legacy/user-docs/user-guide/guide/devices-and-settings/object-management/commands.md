@@ -13,16 +13,16 @@ A command is an action that you save on a device and then send with one click. F
 
 ## What you can do with commands
 
-Here are typical tasks that a saved command does with one click. The second column names the kind of command that does the task. A device command goes to the GPS device. A software command sends a request to another service, such as a team chat. [Device commands and software commands](commands.md#device-commands-and-software-commands) describes both.
+Here are typical tasks that a saved command does with one click. The second column names the kind of command that does the task. A device command goes to the GPS device. A software command sends a request to another service, such as a team chat. [Device commands and software commands](#device-commands-and-software-commands) describes both.
 
-| Task                                                       | Kind of command  | What happens                                                                                                                                                                            |
-| ---------------------------------------------------------- | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Restart a device that stopped sending data                 | Device command   | The device receives its restart command and restarts.                                                                                                                                   |
-| Immobilize a vehicle                                       | Device command   | The device switches on the output that is wired to the vehicle's immobilizer. See [Vehicle immobilization](commands.md#vehicle-immobilization).                                         |
-| Unlock a door or switch on an alarm                        | Device command   | The device switches the output that controls the lock or the alarm.                                                                                                                     |
-| Change a device setting to a new value each time           | Device command   | You enter the value when you send the command, and the device applies it. See [Ask for a value each time you send a command](commands.md#ask-for-a-value-each-time-you-send-a-command). |
-| Post the vehicle's location and speed to a team chat       | Software command | Navixy sends the message to the chat. See [Send location and speed to Slack](commands.md#send-location-and-speed-to-slack).                                                             |
-| Send the vehicle's location to your CRM or dispatch system | Software command | Navixy sends the device's current location to the system's address.                                                                                                                     |
+| Task | Kind of command | What happens |
+| --- | --- | --- |
+| Restart a device that stopped sending data | Device command | The device receives its restart command and restarts. |
+| Immobilize a vehicle | Device command | The device switches on the output that is wired to the vehicle's immobilizer. See [Vehicle immobilization](#vehicle-immobilization). |
+| Unlock a door or switch on an alarm | Device command | The device switches the output that controls the lock or the alarm. |
+| Change a device setting to a new value each time | Device command | You enter the value when you send the command, and the device applies it. See [Ask for a value each time you send a command](#ask-for-a-value-each-time-you-send-a-command). |
+| Post the vehicle's location and speed to a team chat | Software command | Navixy sends the message to the chat. See [Send location and speed to Slack](#send-location-and-speed-to-slack). |
+| Send the vehicle's location to your CRM or dispatch system | Software command | Navixy sends the device's current location to the system's address. |
 
 ## Device commands and software commands
 
@@ -31,7 +31,7 @@ Navixy has two kinds of commands. They differ in where the action goes:
 * **Device command**: Navixy sends an instruction to the GPS device, and the device performs it. The device can restart, switch an output on or off, or change one of its settings. The instruction is a text called a command string. Each device model has its own command strings, which its manufacturer lists in the model's documentation.
 * **Software command**: Navixy sends a request to another service, such as a team chat, a CRM, or your own server. Nothing goes to the GPS device. The request can include the device's current data, such as its location and speed.
 
-Each device has its own list of commands. A command appears only on the devices where you add it or [copy it to](commands.md#copy-commands-to-other-devices). This also applies to a software command: it sends nothing to the device, but it sends that device's own data, such as its current location. If someone added a software command to one device only, only that device shows it.
+Each device has its own list of commands. A command appears only on the devices where you add it or [copy it to](#copy-commands-to-other-devices). This also applies to a software command: it sends nothing to the device, but it sends that device's own data, such as its current location. If someone added a software command to one device only, only that device shows it.
 
 ## Vehicle immobilization
 
@@ -53,7 +53,7 @@ Automate commands that switch outputs, such as immobilization, with extra cautio
 
 You send a command from the device's [Object widget](../../tracking/objects-list/object-widget.md) in the Tracking module. Its **Commands** block lists the device's commands. A remote control icon marks a device command, and an angle-brackets icon marks a software command.
 
-Navixy sends a command as soon as you click its send button, with no confirmation. The one exception is a command that [asks for a value](commands.md#ask-for-a-value-each-time-you-send-a-command): it opens a field for the value first. Before you send a command that switches an output, such as immobilization, check that it's safe for the vehicle in its current situation. See [Vehicle immobilization](commands.md#vehicle-immobilization).
+Navixy sends a command as soon as you click its send button, with no confirmation. The one exception is a command that [asks for a value](#ask-for-a-value-each-time-you-send-a-command): it opens a field for the value first. Before you send a command that switches an output, such as immobilization, check that it's safe for the vehicle in its current situation. See [Vehicle immobilization](#vehicle-immobilization).
 
 To send a command, follow these steps:
 
@@ -62,7 +62,9 @@ To send a command, follow these steps:
 3. Click the send button next to the command.
 4. If the command asks for a value, enter up to 500 characters and click **Send**.
 
-<figure><img src="../../../.gitbook/assets/object-widget-commands (1).png" alt="Object widget in the Tracking module with the Commands block expanded. It lists a device command named Device reboot and a software command named Notify Slack, each with a send button."><figcaption><p>Commands in the Object widget</p></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/object-widget-commands.png" alt="Object widget in the Tracking module with the Commands block expanded. It lists a device command named Device reboot and a software command named Notify Slack, each with a send button."><figcaption><p>Commands in the Object widget</p></figcaption></figure>
+
+<!-- SCREENSHOT: Value input dialog shown when sending a command that contains the <> placeholder, with the value field and the Send button. -->
 
 The X-GPS Mobile app shows the same commands. See [Asset information](../../x-gps-mobile-apps/x-gps-mobile/assets-list/asset-information.md#gps-device) to learn where the app lists them. You can't add or change commands in the app.
 
@@ -72,6 +74,10 @@ After you send a command from the Object widget, Navixy shows a notification wit
 
 * For a device command, the notification says whether Navixy sent the command. A successful result means that the command left Navixy. It doesn't confirm that the device performed it.
 * For a software command, the notification shows the command name and the receiving service's response. The response has a status code, a number that shows whether the service accepted the request, for example `200` when it did. It also has the text that the service returned.
+
+<!-- SCREENSHOT: Notification toast for a device command showing the success/fail result. -->
+
+<!-- SCREENSHOT: Notification toast for a software command showing the command name and the raw HTTP response (status and body). -->
 
 Each sent command also appears in the [Recent events](../../tracking/objects-list/object-widget.md#data-blocks) block of the Object widget. Expand the entry to see the result. If the command asked for a value, the entry title shows the value that you entered next to the command name, for example `Update status <online>`.
 
@@ -85,7 +91,7 @@ To open a device's commands, follow these steps:
 2. Select the device.
 3. Expand the **Commands** block.
 
-<figure><img src="../../../.gitbook/assets/output-control-block (1).png" alt="Devices and settings module with a device selected. The Commands block is expanded and has no commands yet. It shows the Add device command and Add software command buttons."><figcaption><p>The Commands block of a device without commands</p></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/output-control-block.png" alt="Devices and settings module with a device selected. The Commands block is expanded and has no commands yet. It shows the Add device command and Add software command buttons."><figcaption><p>The Commands block of a device without commands</p></figcaption></figure>
 
 A device can have up to 10 commands, device commands and software commands together. When a device has 10 commands, **Add device command** and **Add software command** are unavailable. To remove a command, click **Delete** in its form.
 
@@ -104,13 +110,15 @@ To add a device command, follow these steps:
 3. Enter the **Command string**, for example `cpureset`.
 4. Click **Save**.
 
-<figure><img src="../../../.gitbook/assets/output-control-device-vommand (1).png" alt="Device command form with the Command name and Command string fields, and the Delete and Save buttons"><figcaption><p>A device command</p></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/output-control-device-vommand.png" alt="Device command form with the Command name and Command string fields, and the Delete and Save buttons"><figcaption><p>A device command</p></figcaption></figure>
 
 ### Ask for a value each time you send a command
 
-A command can ask you for a value when you send it, instead of always sending the same text. To make a device command ask for a value, add the `<>` placeholder to the **Command string** where the value goes, for example `relay,<>`. A software command can ask for a value too: see [Add a software command](commands.md#add-a-software-command).
+A command can ask you for a value when you send it, instead of always sending the same text. To make a device command ask for a value, add the `<>` placeholder to the **Command string** where the value goes, for example `relay,<>`. A software command can ask for a value too: see [Add a software command](#add-a-software-command).
 
 A command can have only one `<>` placeholder. If you add a second one, the field shows an error and Navixy doesn't save the command. To read a short summary of the `<>` syntax in the product, click the help icon in the **Commands** block.
+
+<!-- SCREENSHOT: Commands block help icon and the "How command values work" dialog explaining the <> placeholder syntax. -->
 
 ### Copy commands to other devices
 
@@ -140,7 +148,7 @@ For a service that uses token authentication, add the `Authorization` header wit
 {% endcolumn %}
 
 {% column width="41.666666666666664%" %}
-<figure><img src="../../../.gitbook/assets/output-control-software-command-general (1).png" alt="General tab of a software command with the Title, URL, and Headers fields"><figcaption><p>The General tab of a software command</p></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/output-control-software-command-general.png" alt="General tab of a software command with the Title, URL, and Headers fields"><figcaption><p>The General tab of a software command</p></figcaption></figure>
 {% endcolumn %}
 {% endcolumns %}
 
@@ -150,13 +158,13 @@ To add the device's current data to the body, use attribute placeholders in the 
 {% endcolumn %}
 
 {% column width="41.666666666666664%" %}
-<figure><img src="../../../.gitbook/assets/output-control-software-command-body (1).png" alt="Body tab of a software command with a JSON body and the attribute picker button"><figcaption><p>The Body tab of a software command</p></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/output-control-software-command-body.png" alt="Body tab of a software command with a JSON body and the attribute picker button"><figcaption><p>The Body tab of a software command</p></figcaption></figure>
 {% endcolumn %}
 {% endcolumns %}
 
 The attribute list shows only the attributes that the device sends to Navixy, so it differs from one device to another. Select attributes from the list to avoid typing errors in their names.
 
-To make a software command [ask for a value](commands.md#ask-for-a-value-each-time-you-send-a-command) when you send it, add the `<>` placeholder to the **Body**, for example `{"value": "<>"}`.
+To make a software command [ask for a value](#ask-for-a-value-each-time-you-send-a-command) when you send it, add the `<>` placeholder to the **Body**, for example `{"value": "<>"}`.
 
 ### Send location and speed to Slack
 
