@@ -1,5 +1,8 @@
 ---
-description: SQL query templates for banking and leasing analytics, covering asset lifecycle, contract compliance, maintenance scheduling, and usage limit tracking
+description: >-
+  SQL query templates for banking and leasing analytics, covering asset
+  lifecycle, contract compliance, maintenance scheduling, and usage limit
+  tracking
 tags:
   - legacy
 ---
@@ -55,7 +58,7 @@ After importing the template, adapt it to your specific leasing contracts and op
 
 **Template JSON:**
 
-{% file src="../.gitbook/assets/Leasing Dashboard-schema.json" %}
+{% file src="../.gitbook/assets/Leasing Dashboard-schema (1).json" %}
 
 {% code lineNumbers="true" expandable="true" %}
 ```json

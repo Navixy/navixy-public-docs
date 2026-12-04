@@ -1,6 +1,8 @@
 ---
 title: Creating dashboards
-description: Add visualization panels to a canvas, configure SQL queries, and arrange layouts for real-time fleet monitoring and operational decision-making
+description: >-
+  Add visualization panels to a canvas, configure SQL queries, and arrange
+  layouts for real-time fleet monitoring and operational decision-making
 tags:
   - legacy
 ---
@@ -66,7 +68,7 @@ Each visualization type serves specific analytical purposes. Stat tiles work wel
 
 Imported dashboards can also contain additional panel types, such as time series charts, that render correctly but can't be added from the panel gallery.
 
-<figure><img src="../.gitbook/assets/dashboard_example.webp" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/dashboard_example (1).webp" alt=""><figcaption></figcaption></figure>
 
 Query requirements vary by visualization type. Stat tiles need one numeric value. Bar and pie charts require exactly two columns: categories and values. Tables accept any number of columns. Text panels don't query data at all. Maps need latitude and longitude columns. For complete query requirements and examples, see [Writing SQL queries.](writing-sql-queries.md#how-to-write-sql-for-visualizations)
 
@@ -122,7 +124,7 @@ Now it's time to add the diagram settings:
 
 Now that you understand the basic workflow, let's explore SQL queries in detail. Write PostgreSQL queries that reference IoT Query tables in the SQL Query tab. All Raw data, Transformation, and Insight layer tables are available. Test queries before applying them to verify results match your visualization requirements.
 
-<figure><img src="../.gitbook/assets/image (8).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (8) (2).png" alt=""><figcaption></figcaption></figure>
 
 Query results must match visualization requirements. The SQL Query tab includes a "Dataset Requirements" section explaining what your chosen visualization expects. Use Common Table Expressions (CTEs) to define parameters at the query start for flexibility. This approach keeps your queries maintainable and allows you to adjust parameters without rewriting complex logic.
 
@@ -192,8 +194,7 @@ To add a date filter, follow these steps:
 1. In the editing toolbar, click **Dashboard filters**.
 2. Click **Add date filter**.
 3. Enter a **Label** and a **Variable name**.
-4. In **Default range**, select the period that the dashboard opens with.
-   The options are **Today**, **Yesterday**, **Last 7 days**, **Last 30 days**, **Last 90 days**, and **This month**.
+4. In **Default range**, select the period that the dashboard opens with. The options are **Today**, **Yesterday**, **Last 7 days**, **Last 30 days**, **Last 90 days**, and **This month**.
 5. Click **Add filter**.
 6. Click **Save changes**.
 
@@ -210,8 +211,7 @@ To add a value filter, follow these steps:
 
 1. In the editing toolbar, click **Dashboard filters**.
 2. Click **Add value filter**.
-3. In **Column**, select the column that viewers filter on.
-   Dashboard Studio fills in **Label** and **Variable name** from the column name. You can change them.
+3. In **Column**, select the column that viewers filter on. Dashboard Studio fills in **Label** and **Variable name** from the column name. You can change them.
 4. Click **Add filter**.
 5. Click **Save changes**.
 
@@ -278,12 +278,12 @@ Dashboard Studio offers two ways to export a dashboard.
 **Export the JSON schema** to share it with other users or create a backup:
 
 1. Click <img src="../.gitbook/assets/image (11).png" alt="" data-size="line"> to enter edit mode.
-2. Click <img src="../.gitbook/assets/image (12).png" alt="" data-size="line"> to open the Full Schema window.
+2. Click <img src="../.gitbook/assets/image (12) (1).png" alt="" data-size="line"> to open the Full Schema window.
 3. Select **Export**.
 
 Dashboard Studio downloads a JSON file containing the dashboard's structure, including panels, queries, and visualization settings. You can import an existing schema as well.
 
-<figure><img src="../.gitbook/assets/image (13).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/image (13) (1).png" alt=""><figcaption></figcaption></figure>
 
 **Export a PDF** to share a static snapshot outside Dashboard Studio:
 

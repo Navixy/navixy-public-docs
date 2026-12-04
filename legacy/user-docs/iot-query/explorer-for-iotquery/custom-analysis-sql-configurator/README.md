@@ -1,6 +1,8 @@
 ---
 title: Custom analysis & SQL Configurator
-description: Write PostgreSQL queries against fleet data, browse the full database schema, and create custom visualizations in the SQL Configurator
+description: >-
+  Write PostgreSQL queries against fleet data, browse the full database schema,
+  and create custom visualizations in the SQL Configurator
 tags:
   - legacy
 ---
@@ -11,7 +13,7 @@ The **Custom Analysis & SQL Configurator** enables direct database access for cu
 
 ## Interface overview
 
-<figure><img src="../../.gitbook/assets/SQL-configurator-and-visualization.webp" alt="Database Schema browser showing raw_business_data and raw_telematics_data schemas with expandable table lists, SQL Query Execution panel with query input area and results display, and Visualization tab for chart creation"><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/SQL-configurator-and-visualization (1).webp" alt="Database Schema browser showing raw_business_data and raw_telematics_data schemas with expandable table lists, SQL Query Execution panel with query input area and results display, and Visualization tab for chart creation"><figcaption></figcaption></figure>
 
 The workspace of **SQL Configurator** consists of 3 main sections:
 
@@ -166,7 +168,7 @@ ORDER BY last_seen DESC NULLS LAST;
 
 * [Create custom visualizations](creating-custom-visualizations.md) - Complete process for creating charts and visual analysis
 * [SQL Recipe Book](../../example-queries/) - Advanced query patterns organized by analytical scenario
-* [Raw data layer](../../iot-query/schema-overview/bronze-layer/README.md) - Complete database schema reference and field definitions
+* [Raw data layer](../../iot-query/schema-overview/bronze-layer/) - Complete database schema reference and field definitions
 
 {% hint style="info" %}
 **Production analytics**: For enterprise-scale reporting and dashboards, consider dedicated BI tools that connect directly to your PTL instance for enhanced scalability and collaboration features. Learn more in [Selecting BI tools](../../iot-query/connection-setup/selecting-bi-tools/).

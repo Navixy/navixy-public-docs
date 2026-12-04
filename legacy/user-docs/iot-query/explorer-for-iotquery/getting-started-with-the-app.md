@@ -1,6 +1,8 @@
 ---
 title: Getting started with the app
-description: Configure Explorer for IoT Query via User Applications and verify connection. Navigate the interface to access dashboards, reports, and analytics tools
+description: >-
+  Configure Explorer for IoT Query via User Applications and verify connection.
+  Navigate the interface to access dashboards, reports, and analytics tools
 tags:
   - legacy
 ---
@@ -51,7 +53,7 @@ The **Information about IoT Query** panel displays your connection details, whil
 {% endcolumn %}
 
 {% column %}
-![](../.gitbook/assets/Explorer_menu.webp)
+![](<../.gitbook/assets/Explorer_menu (1).webp>)
 {% endcolumn %}
 {% endcolumns %}
 
