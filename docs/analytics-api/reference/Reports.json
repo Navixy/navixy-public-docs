@@ -82,7 +82,7 @@
                 "example": [
                   {
                     "id": "driver_performance",
-                    "name": "Driver performance",
+                    "name": "Driver behavior",
                     "actions": [
                       "view",
                       "execute",
@@ -340,7 +340,7 @@
                     }
                   },
                   "driver_performance": {
-                    "summary": "Driver performance in a workspace with no violation rules, shortened to the first trip and the first stop",
+                    "summary": "Driver behavior in a workspace with no violation rules, shortened to the first trip and the first stop",
                     "value": {
                       "trips": [
                         {
@@ -859,7 +859,7 @@
                       "templates": [
                         {
                           "code": "driver_performance",
-                          "name": "Driver performance",
+                          "name": "Driver behavior",
                           "description": "Each asset's driving violations over a period."
                         },
                         {

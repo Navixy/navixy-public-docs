@@ -55,7 +55,7 @@ You can name periods in everyday words. "Last week" and the other periods of the
 
 Ask can answer with figures from **Trips and stops** and **Sensor readings**, such as the distance that each asset drove. The figures are totals for the period: for all the assets, for each asset, or for each sensor. Ask doesn't list single trips, stops, or sensor readings. To see them, open the report.
 
-For **Driver performance**, Ask can describe the report and propose it, but answers no figures from it. Its proposal opens the report for all violation types.
+For **Driver behavior**, Ask can describe the report and propose it, but answers no figures from it. Its proposal opens the report for all violation types.
 
 ## Dictation
 

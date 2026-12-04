@@ -54,7 +54,7 @@ Response:
 
 ```json
 [
-  { "id": "driver_performance", "name": "Driver performance", "actions": ["view", "execute", "edit"] },
+  { "id": "driver_performance", "name": "Driver behavior", "actions": ["view", "execute", "edit"] },
   { "id": "sensor_readings", "name": "Sensor readings", "actions": ["view", "execute", "edit"] },
   { "id": "trips_and_stops", "name": "Trips and stops", "actions": ["view", "execute", "edit"] }
 ]

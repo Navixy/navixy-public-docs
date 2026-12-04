@@ -27,3 +27,6 @@ redirects:
   devices/manage-devices: device-management/manage-devices.md
   # 2026-11-23: Your account administrator became Who manages your workspace (TD-521).
   your-account-administrator: who-manages-your-workspace.md
+  # 2026-12-04: the Driver performance report became Driver behavior, as the release notes name it (TD-566).
+  products/reports/driver-performance: reports/driver-behavior.md
+  reports/driver-performance: reports/driver-behavior.md

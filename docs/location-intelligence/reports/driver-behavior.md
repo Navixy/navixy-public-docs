@@ -7,21 +7,21 @@ tags:
   - beta
 ---
 
-# Driver performance
+# Driver behavior
 
-**Driver performance** counts driving violations for each asset over a period: speeding, idling, high engine RPM, trips that last too long, and exits from zones. For each asset, the report shows how many violations of each type its trips and stops had, and how the total changed since the previous period. Use it to find the assets with the most violations, and then the trips where the violations happened.
+**Driver behavior** counts driving violations for each asset over a period: speeding, idling, high engine RPM, trips that last too long, and exits from zones. For each asset, the report shows how many violations of each type its trips and stops had, and how the total changed since the previous period. Use it to find the assets with the most violations, and then the trips where the violations happened.
 
 This page describes what the report shows and how it counts violations. To run the report, see [Manage reports](manage-reports.md#run-a-report).
 
 {% hint style="info" %}
 **Access**
 
-**Driver performance** is in your Reports menu when your role gives access to it. See [Access to Reports](README.md#access-to-reports).
+**Driver behavior** is in your Reports menu when your role gives access to it. See [Access to Reports](README.md#access-to-reports).
 {% endhint %}
 
 ## What the report shows
 
-<figure><img src="../.gitbook/assets/reports-driver-performance.png" alt="The Driver performance report on the Summary tab, next to the Reports menu. At the top of the report are the assets button, the period button for last week, and the Run button. Under them are the time zone of the report and the line Data up to. The Violation types buttons are Speeding, Idling, High RPM, Trip duration, and Zone exit. Three tiles show the totals: Violations, Distance, and Driving time. The Ask AI button is at the top of the page. The Violations tile shows No rule with an asterisk, and the line under the tiles says that the previous period starts before the data. The Summary by asset table has a row for each asset, with its trips, distance, and driving time, and a column for each violation type, Total, and Δ total. Every violation cell shows No rule with an asterisk, and every Δ total cell shows a dash."><figcaption><p>Driver performance on the Summary tab: the totals in the tiles and a row for each asset. This workspace has no rule for any violation type, so every violation cell shows No rule.</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/reports-driver-performance.png" alt="The Driver behavior report on the Summary tab, next to the Reports menu. At the top of the report are the assets button, the period button for last week, and the Run button. Under them are the time zone of the report and the line Data up to. The Violation types buttons are Speeding, Idling, High RPM, Trip duration, and Zone exit. Three tiles show the totals: Violations, Distance, and Driving time. The Ask AI button is at the top of the page. The Violations tile shows No rule with an asterisk, and the line under the tiles says that the previous period starts before the data. The Summary by asset table has a row for each asset, with its trips, distance, and driving time, and a column for each violation type, Total, and Δ total. Every violation cell shows No rule with an asterisk, and every Δ total cell shows a dash."><figcaption><p>Driver behavior on the Summary tab: the totals in the tiles and a row for each asset. This workspace has no rule for any violation type, so every violation cell shows No rule.</p></figcaption></figure>
 
 Here's what you can do in the report:
 

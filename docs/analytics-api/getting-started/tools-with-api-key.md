@@ -85,7 +85,7 @@ Response, shortened to 2 periods and without the descriptions of the report type
     "last_week": { "from": "2026-11-16", "to": "2026-11-22" }
   },
   "templates": [
-    { "code": "driver_performance", "name": "Driver performance" },
+    { "code": "driver_performance", "name": "Driver behavior" },
     { "code": "sensor_readings", "name": "Sensor readings" },
     { "code": "trips_and_stops", "name": "Trips and stops" }
   ],

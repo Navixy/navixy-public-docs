@@ -65,7 +65,7 @@ Response, with the descriptions of the report types shortened:
   "templates": [
     {
       "code": "driver_performance",
-      "name": "Driver performance",
+      "name": "Driver behavior",
       "description": "Each asset's driving violations over a period."
     },
     {
