@@ -100,3 +100,4 @@ Start with [Live status](live-status.md). It shows the current state of the flee
 * [Conditions](conditions.md): Learn how the Conditions dashboard rates GPS accuracy and power supply and which device data each panel needs.
 * [Ask AI in Dashboards](https://app.gitbook.com/s/QZR0A6r78SoqVYXZIB0p/navixy-ai-assistant/dashboards): Learn which questions Ask AI answers, how it compares two periods, and what its limits are.
 * [Dashboard tools](dashboard-tools.md): Learn how to search a dashboard, hide and arrange panels, sort tables, and export data.
+* [Dashboards in Analytics MCP](https://app.gitbook.com/s/QZR0A6r78SoqVYXZIB0p/mcp-servers/analytics-mcp/dashboards): Ask your own AI client, such as Claude Code or Cursor, about the figures on your dashboards.
