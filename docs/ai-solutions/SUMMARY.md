@@ -17,5 +17,6 @@
   * [Troubleshooting](core-mcp/troubleshooting.md)
 * [Analytics MCP](analytics-mcp/README.md)
   * [Connect Analytics MCP](analytics-mcp/connect-analytics-mcp.md "Connect")
+  * [Reports in Analytics MCP](analytics-mcp/reports.md "Reports")
   * [Analytics MCP tools](analytics-mcp/tools.md "Tools")
   * [Troubleshooting Analytics MCP](analytics-mcp/troubleshooting.md "Troubleshooting")

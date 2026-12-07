@@ -72,6 +72,12 @@ The AI client reports a day that starts or ends at the wrong hour, or "yesterday
 
 Reports counts days in the time zone that the AI client sends, and Dashboards writes times in it. Tell the client your time zone, such as `Europe/Madrid`, in your question or in the client's instructions.
 
+## A report link opens another period or other figures
+
+The report that a link from the AI client opens shows another period, or figures that differ from the client's answer.
+
+The report link has no time zone. The report page counts the days of the period in your browser's time zone. Check that the AI client used the same time zone as your browser. When the period ends after today in the browser's time zone, the report opens with its default period instead. See [Report links](reports.md#report-links).
+
 ## The AI client says that there were too many requests
 
 The AI client reports a 429 error. The error has one of two causes:

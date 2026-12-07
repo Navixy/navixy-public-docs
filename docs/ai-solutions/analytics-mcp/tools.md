@@ -51,7 +51,100 @@ The tool requests data from both products at once. When one product returns an e
 
 ## Product tools
 
-The other tools read one product's data. Each tool calls the product with the key's role, and the product decides what the client can read. The AI client gets the list of tools and their parameters from the server when it connects.
+The other tools read one product's data. Each tool calls the product with the key's role, and the product decides what the client can read. The AI client gets the list of tools and their parameters from the server when it connects. The sections that follow describe the tools of each product and its part of the `context` response.
+
+## Reports tools
+
+Reports has 2 tools, `run_report_totals` and `propose_report`, and its part of the `context` response. To learn which questions the tools answer, see [Reports in Analytics MCP](reports.md).
+
+### What context returns for Reports
+
+With a workspace ID, the `reports` part of the `context` response has these fields:
+
+| Field | Description |
+| ----- | ----------- |
+| `today` | Today's date in the time zone of the call, such as `2026-12-07`. A report period can't end after it. |
+| `timeZone` | The time zone of the call. |
+| `periods` | The preset periods of the report page: `today`, `yesterday`, `this_week`, `last_week`, `this_month`, and `last_month`. Each has `from` and `to`, its first and last day. A week starts on Monday. This week and this month end today. |
+| `templates` | The report types that the key's role lets the client run. Each has its `code`, its `name`, and a `description`. The description names the figures that `run_report_totals` returns for the report type, and its view options. |
+| `assets` | The assets that the client can read, each with its `id` and `title`. It's in the response only when there are at most 200 assets. |
+| `assetCount` | The number of assets that the client can read. It's 0 when `templates` is empty. |
+
+The report types:
+
+| Code | Report type | Totals in run\_report\_totals | View options in propose\_report |
+| ---- | ----------- | ----------------------------- | -------------------------------- |
+| `trips_and_stops` | Trips and stops | Yes | `tab`, `kind` |
+| `sensor_readings` | Sensor readings | Yes | `step` |
+| `driver_performance` | Driver behavior. `context` returns the name `Driver performance`. | No | None |
+
+When the role includes the **Standard reporting** feature but no report type, `templates` is an empty list. The `context` call runs no report, so it doesn't count toward the limit of calls that read data.
+
+### Parameters of the Reports tools
+
+`run_report_totals` and `propose_report` have these parameters:
+
+| Parameter | Required | Description |
+| --------- | -------- | ----------- |
+| `workspace_id` | Yes | The workspace, as `context` lists it. |
+| `timeZone` | Yes | The user's time zone in the IANA format, such as `Europe/Madrid`. Reports starts each day of the period at midnight in this time zone. Reports refuses a fixed offset, such as `+01:00`, except UTC. |
+| `report` | Yes | The report type's code, as `context` lists it in `templates`, such as `trips_and_stops`. |
+| `from` | Yes | The period's first day, such as `2026-11-30`. |
+| `to` | Yes | The period's last day, included. The period has at most 31 days and ends today at the latest. |
+| `assets` | Yes | `"all"`, or a list of asset IDs, as `context` lists them: up to 500 IDs in `run_report_totals`, and up to 200 in `propose_report`. |
+
+Analytics MCP drops a parameter that the tool doesn't have, and Reports doesn't receive it. Reports refuses a view option that the report type doesn't have, such as `step` for Trips and stops.
+
+### The run\_report\_totals tool
+
+`run_report_totals` runs a report and returns its totals, as the report page shows them. It doesn't return the lines of the report log. The tool works for Trips and stops and Sensor readings. For Driver behavior, it returns the error `invalid_tool_call`, whose details give `report`: `no totals for this report yet`.
+
+Every response has `dataFrom`, the time when the data of the assets starts, and `dataUntil`, the time up to which the data is loaded. Both are in the call's time zone, with the offset. A `null` value gives no information about that end. For a period with no loaded data and nothing found in it, the response has these 2 fields and no figures.
+
+For Trips and stops, the response has these fields:
+
+* `totals`: The figures for all the assets together.
+* `assets`: A line for each asset with a trip or a stop, with `assetId`, `title`, and `figures`. The asset that drove the farthest comes first. The response has up to 50 lines, and `assetsOmitted` counts the remaining lines.
+* `assetsInScope`: The number of assets that the report covers, including the assets with no trip or stop.
+
+The figures are `trips` and `stops`, the number of trips and stops, and `distanceM`, the distance in meters. They also include `drivingS`, the driving time in seconds, and `maxSpeedKmh`, the maximum speed in km/h. `stopS` is the total length of the recorded stops in seconds. A `null` figure means no data, not 0.
+
+For Sensor readings, the response has these fields:
+
+* `assets`, `devices`, `sensors`, and `samples`: The number of assets, GPS devices, sensors, and readings in the report, including the lines that `seriesOmitted` counts.
+* `series`: A line for each sensor that sent a reading in the period. A sensor with no reading in the period has no line. The response has up to 50 lines, and `seriesOmitted` counts the remaining lines.
+* `stepSeconds`: The length of the intervals for the coverage and the pauses, in seconds. It's the report page's default interval for the period, and `null` when the response has `coverageNote`.
+* `terms`: The report page's definitions of the coverage and of a pause.
+* `coverageNote`: Why the coverage and the pauses are `null`. Reports adds it when the period has more data at these intervals than one run can read. It also adds it when the data at these intervals couldn't be read.
+
+Each line in `series` has `assetId`, `title`, `deviceId`, and the sensor's `key`, `unit`, and `type`. Its figures are `average`, `min`, `max`, `first`, `last`, `change`, and `samples`, the number of readings. It also has `coverage`, the percentage of intervals with a reading, where `0.9` means 0.9 %. `pauses` and `pausedS` are the number of pauses and their total length in seconds. `longestPauses` lists the 3 longest pauses, each with `from`, `to`, and `seconds`.
+
+Each `run_report_totals` call counts toward the limit of calls that read data. A call that Reports refuses before it runs the report, such as a call with a wrong period, doesn't count.
+
+### The propose\_report tool
+
+`propose_report` checks a report as the report page would open it, and returns a link that opens it. The tool works for every report type in `templates`. It has the [parameters of the Reports tools](#parameters-of-the-reports-tools) and an optional `view` object with the view options of the report type:
+
+| Field of view | Report type | Description |
+| --------------- | ----------- | ----------- |
+| `tab` | Trips and stops | `"days"` opens the **Days** tab, and an asset ID opens the asset's tab. By default, the report opens on the **Summary** tab. |
+| `kind` | Trips and stops | `"trip"` or `"stop"` keeps only trips or only stops in the log. By default, the log has both. |
+| `step` | Sensor readings | The interval in seconds: `300`, `600`, `1800`, `3600`, `14400`, or `86400`. By default, the report uses its default interval for the period. |
+
+The response has the checked report in `report`, `from`, `to`, `assets`, and `view`, and the link in `link`. When the `step` is too short for the period, Reports uses the shortest interval that the period allows. Then `adjusted` names the changed field and the reason. Reports refuses every other mistake with the error `invalid_tool_call`.
+
+The link opens the report in Reports, in the call's workspace. The link has no time zone: the report page uses the browser's time zone. When the period ends after today in the browser's time zone, the report opens with its default period.
+
+`propose_report` runs no report, so it doesn't count toward the limit of calls that read data.
+
+### Reports errors
+
+Besides the [errors from the products](#errors-from-the-products), the Reports tools return these errors:
+
+| Status | Code | Cause | What to do |
+| ------ | ---- | ----- | ---------- |
+| 400 | `invalid_tool_call` | The details name `size`: the report has more data than one run can read. | Ask for a shorter period or fewer assets. |
+| 503 | `report_source_unavailable` | Reports can't read the report data at the moment. | Try again later. |
 
 ## Limits
 

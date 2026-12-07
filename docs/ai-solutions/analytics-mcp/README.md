@@ -69,6 +69,7 @@ An AI client that runs in a web page can't connect. Analytics MCP refuses reques
 ## Where to start
 
 * [Connect Analytics MCP](connect-analytics-mcp.md): Create an API key, add the server to your AI client, and ask your first question.
+* [Reports in Analytics MCP](reports.md): Find the report questions that work, and the data that the client reads from each report type.
 * [Analytics MCP tools](tools.md): Look up the `context` tool, the parameters that every tool has, the limits, and the errors.
 * [Troubleshooting Analytics MCP](troubleshooting.md): Fix an AI client that can't connect or gets no data.
 
