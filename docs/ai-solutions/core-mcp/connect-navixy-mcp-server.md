@@ -20,7 +20,7 @@ TODO before merge: confirm the production address of Navixy MCP Server. This pag
 
 Before you start, make sure that you have the following:
 
-* An AI client that can send a request header to a remote MCP server. See [Supported AI clients](README.md#supported-ai-clients).
+* An AI client that can send a request header to a remote MCP server. See [Supported AI clients](../README.md#supported-ai-clients).
 * Access to [Console](https://app.gitbook.com/s/9BfYVQ80Aby5RbZ9vQVj/), Navixy's administration tool, where you create an API key. Anyone with access to Console can create it.
 
 ## Steps
@@ -200,4 +200,4 @@ Your AI client is connected to your Navixy workspace. It answers from live data 
 
 * [Navixy MCP Server capabilities](capabilities.md): Learn what the AI client can do in Navixy, with example prompts.
 * [Troubleshooting](troubleshooting.md): Fix an AI client that can't connect or can't make a change.
-* [Use Navixy documentation with AI](use-navixy-documentation-with-ai.md): Connect your AI client to the Navixy documentation too, so it can look up the API while it works.
+* [Use Navixy documentation with AI](../use-navixy-documentation-with-ai.md): Connect your AI client to the Navixy documentation too, so it can look up the API while it works.

@@ -43,7 +43,7 @@ To open it in the platform, click the assistant in the lower-right corner of the
 
 ## Ask a question from your own AI client
 
-To ask about your fleet from Claude, Cursor, or another AI client that you already use, you connect the client to Navixy MCP Server. Navixy MCP Server is coming soon.
+To ask about your reports and dashboards from Claude Code, Cursor, or another AI client that you already use, connect the client to [Analytics MCP](../analytics-mcp/README.md). To ask about the rest of your fleet data from your AI client, connect it to Navixy MCP Server. Navixy MCP Server is coming soon.
 
 ## See also
 

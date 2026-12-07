@@ -41,7 +41,7 @@ Check these in order:
 
 Navixy MCP Server has no sign-in page. Some AI clients open one when the server refuses the API key or when the client sends no key. Close the page, then check the address and the key as described in [The AI client shows no Navixy tools or can't connect](#the-ai-client-shows-no-navixy-tools-or-cant-connect).
 
-If your AI client has no setting for request headers, it can't connect at the moment. See [Supported AI clients](README.md#supported-ai-clients).
+If your AI client has no setting for request headers, it can't connect at the moment. See [Supported AI clients](../README.md#supported-ai-clients).
 
 ## Claude Desktop says that the server disconnected
 
@@ -116,4 +116,4 @@ If the AI client shows an HTTP status from Navixy MCP Server, this table gives t
 
 * [Connect Navixy MCP Server](connect-navixy-mcp-server.md): Check your AI client's settings against the steps.
 * [Navixy MCP Server capabilities](capabilities.md): Learn what the AI client can do and how changes are approved.
-* [Use Navixy documentation with AI](use-navixy-documentation-with-ai.md): Connect your AI client to the Navixy documentation.
+* [Use Navixy documentation with AI](../use-navixy-documentation-with-ai.md): Connect your AI client to the Navixy documentation.
