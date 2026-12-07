@@ -110,3 +110,4 @@ Start with [Manage reports](manage-reports.md). It takes you from opening Report
 * [Sensor readings](sensor-readings.md): Learn which values the report includes and how the average, the change, and the coverage are calculated.
 * [Driver behavior](driver-behavior.md): Learn which driving violations the report counts, when a violation type shows a number, and what the tabs and the trip panel show.
 * [Troubleshooting reports](troubleshooting.md): Find out why a report is empty, a trip is missing, or you can't open a report.
+* [Reports in Analytics MCP](https://app.gitbook.com/s/QZR0A6r78SoqVYXZIB0p/mcp-servers/analytics-mcp/reports): Ask your own AI client, such as Claude Code or Cursor, about the totals of your reports, and get links that open them.
