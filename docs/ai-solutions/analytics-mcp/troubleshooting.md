@@ -60,11 +60,11 @@ Check the following in order:
 
 You can't change a key's role. To give the AI client other access, create a new key with another role. See [Choose a role for the key](connect-analytics-mcp.md#choose-a-role-for-the-key).
 
-## Answers have no assets or no places
+## Answers have no assets
 
 Reports and Dashboards return data with no assets, or every value is empty.
 
-The AI client reads only the assets, devices, and geo objects that the key's role allows in Business Data Repository. Check that the role has the **View** action for assets and devices. For places and other geo objects, the role also needs the **View** action for geo objects. If the role has no access to Business Data Repository, every answer is empty.
+The AI client reads only the assets and devices that the key's role allows in Business Data Repository. Check that the role has the **View** action for assets and devices. If the role has no access to Business Data Repository, every answer is empty.
 
 ## Days or times are shifted
 

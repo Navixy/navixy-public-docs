@@ -43,7 +43,7 @@ The AI client signs in with an API key that a member of your organization create
 
 * The workspaces: The client reads every workspace that the role covers.
 * The products: The client reads Reports data only when the role includes Reports, and Dashboards data only when the role includes Dashboards.
-* The data inside each product: The client reads only the report types and dashboards that the role allows. It also reads only the assets, devices, and geo objects that the role allows in Business Data Repository, the product where Navixy stores them.
+* The data inside each product: The client reads only the report types and dashboards that the role allows. It also reads only the assets and devices that the role allows in Business Data Repository, the product where Navixy stores them.
 
 ### Which data the key gives access to
 
@@ -70,6 +70,7 @@ An AI client that runs in a web page can't connect. Analytics MCP refuses reques
 
 * [Connect Analytics MCP](connect-analytics-mcp.md): Create an API key, add the server to your AI client, and ask your first question.
 * [Reports in Analytics MCP](reports.md): Find the report questions that work, and the data that the client reads from each report type.
+* [Dashboards in Analytics MCP](dashboards.md): Find the dashboard questions that work, and the data that the client reads from each dashboard.
 * [Analytics MCP tools](tools.md): Look up the `context` tool, the parameters that every tool has, the limits, and the errors.
 * [Troubleshooting Analytics MCP](troubleshooting.md): Fix an AI client that can't connect or gets no data.
 

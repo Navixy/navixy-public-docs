@@ -11,7 +11,7 @@ tags:
 
 Analytics MCP gives your AI client tools: operations that read data from Reports and Dashboards. The client chooses the tools itself, so you don't need this page to ask questions. The page is for developers who build an AI agent that uses Analytics MCP. It's also for anyone who wants to know why a tool call failed.
 
-This page describes the `context` tool and the rules that apply to every tool: the parameters, the limits, and the errors. To connect your AI client, see [Connect Analytics MCP](connect-analytics-mcp.md).
+This page describes the `context` tool, the Reports tools `run_report_totals` and `propose_report`, and the Dashboards tool `read_dashboard`. It also describes the rules that apply to every tool: the parameters, the limits, and the errors. To connect your AI client, see [Connect Analytics MCP](connect-analytics-mcp.md).
 
 ## Parameters that every tool has
 
@@ -145,6 +145,55 @@ Besides the [errors from the products](#errors-from-the-products), the Reports t
 | ------ | ---- | ----- | ---------- |
 | 400 | `invalid_tool_call` | The details name `size`: the report has more data than one run can read. | Ask for a shorter period or fewer assets. |
 | 503 | `report_source_unavailable` | Reports can't read the report data at the moment. | Try again later. |
+
+## Dashboards tools
+
+Dashboards has one tool, `read_dashboard`, and its part of the `context` response. To learn which questions the tool answers, see [Dashboards in Analytics MCP](dashboards.md).
+
+### What context returns for Dashboards
+
+With a workspace ID, the `dashboards` part of the `context` response has these fields:
+
+| Field | Description |
+| ----- | ----------- |
+| `now` | The current time in the time zone of the call, with its offset, such as `2026-12-07T16:07:52+01:00`. |
+| `timeZone` | The time zone of the call. |
+| `dashboards` | The dashboards that the key's role allows, in the order of the tabs in Dashboards. Each has its `code`, such as `trips`, its `name`, such as `Trips`, and `ranges`, the IDs of its periods. |
+
+The dashboards and their periods:
+
+| Code | Name | Periods |
+| ---- | ---- | ------------------ |
+| `live_status` | Live status | None (`ranges` is `[]`) |
+| `trips` | Trips | `1h`, `6h`, `12h`, `24h`, `7d`, `14d`, `31d` |
+| `conditions` | Conditions | `1h`, `6h`, `12h`, `24h`, `7d`, `14d`, `31d` |
+
+When the role includes the **Standard dashboards** feature but no dashboard, `dashboards` is an empty list. The `context` call reads no panel, so it doesn't count toward the limit of dashboard reads.
+
+### The read\_dashboard tool
+
+`read_dashboard` reads all the panels of one dashboard for one period, as the dashboard page shows them.
+
+| Parameter | Required | Description |
+| --------- | -------- | ----------- |
+| `workspace_id` | Yes | The workspace, as `context` lists it. |
+| `timeZone` | Yes | The time zone of the times in the response, in the IANA format, such as `Europe/Madrid`. Dashboards refuses a fixed offset, such as `+01:00`, except UTC. |
+| `dashboard` | Yes | The dashboard's code, as `context` lists it, such as `trips`. |
+| `range` | For Trips and Conditions | The period's ID, as `context` lists it, such as `7d`. The period ends at the current time. Live status has no periods and accepts no `range`. |
+| `previous` | No | `true` reads the period of the same length just before the period in `range`, to compare the 2 periods. `false`, the default, reads the period that ends now. Live status accepts neither `range` nor `previous`. |
+
+The response has the dashboard's code in `dashboard`, its `name`, `range`, and `previous`. The period's start and end are in `from` and `to`, in the call's time zone. For Live status, `range`, `from`, and `to` are `null`. Then `panels` lists every panel of the dashboard, each with its `id`, `type`, and `title`. A panel with data also has these fields:
+
+* `description`: The help text of the panel on the dashboard page.
+* `fields`: Each value's `key`, its `label`, and its `unit`, such as `km`. A count and a plain number have no unit.
+* `rows`: The rows of a tile, a pie or bar chart, or a table. A panel returns up to 50 rows, and `rowsLeftOut` counts the remaining rows.
+* `series`: The lines of a chart over time, in place of `rows`. Each line has `points`, its number of points, and `times`, the times of up to 48 points. For each value, it has `first`, `last`, `min`, `max`, and `mean`, and the values of the points in `values`. For every period except 1 hour, each point is the average of a part of the period, at the start of the part.
+
+A panel without data has `unavailable` in place of these fields, with the reason. For example, the tool doesn't read the panel, or Dashboards has no data source for it yet. A panel whose data is too large for one read also has no data. The other panels of the response still have their data.
+
+The **Asset locations**, **Geofences**, and **Asset trip details** panels always have `unavailable`. The **Address** and **Current geofence** columns of **Fleet details** aren't in the response. A distance is in km, a duration in decimal hours, a speed in km/h, and a voltage in V. Coordinates are in degrees, to 5 decimal places.
+
+Each `read_dashboard` call counts toward the limit of dashboard reads, also when a panel in it fails or the read takes too long. A call that Dashboards refuses before it reads, such as a call with a wrong `range`, doesn't count.
 
 ## Limits
 

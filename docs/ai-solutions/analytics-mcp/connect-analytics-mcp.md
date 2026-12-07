@@ -32,7 +32,7 @@ The key's role decides which workspaces, products, and data the AI client can re
 
 * **Reports**, with the **Standard reporting** feature and the report types that the client may read. Each report type needs both **View** and **execute**.
 * **Dashboards**, with the **Standard dashboards** feature and the dashboards that the client may read.
-* **Business Data Repository**, with the **View** action for assets and devices. To read geo objects, such as the places on a dashboard, add the **View** action for geo objects.
+* **Business Data Repository**, with the **View** action for assets and devices.
 
 Without Business Data Repository, Reports and Dashboards return data with no assets. A role without Reports or without Dashboards works too: the client reads only the product that the role includes.
 
