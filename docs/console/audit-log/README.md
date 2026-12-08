@@ -19,13 +19,13 @@ Any member can open the page. Each product shows its events only if your role al
 
 Here's what you can do in **Audit log**:
 
-* Find events: The list shows the newest events first. Click <picture><source srcset="../.gitbook/assets/icons/search-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/search.svg" alt="Search events" data-size="line"></picture> to search by person or app name, record, or trace ID, or <picture><source srcset="../.gitbook/assets/icons/filter_list-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/filter_list.svg" alt="Filter events" data-size="line"></picture> to filter the list. See [Search and filters](./#search-and-filters).
+* Find events: The list shows the newest events first. Click <picture><source srcset="../.gitbook/assets/icons/search-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/search.svg" alt="Search events" data-size="line"></picture> to search by person or API key name, record, or trace ID, or <picture><source srcset="../.gitbook/assets/icons/filter_list-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/filter_list.svg" alt="Filter events" data-size="line"></picture> to filter the list. See [Search and filters](./#search-and-filters).
 * Open an event: Click <picture><source srcset="../.gitbook/assets/icons/open_in_full-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/open_in_full.svg" alt="Open event details" data-size="line"></picture> in the event's **Time** cell to open its details. They show who made the change, which record changed, where the request came from, and the data that changed. See [Event details](./#event-details).
 * See everything that one action changed: One action can change records in several products. For example, creating an API key also gives the key a role, so both Console and IAM record events. From an event's details, **View related events** lists every change that the same action made. Use it when one event doesn't explain the whole change. See [Event details](./#event-details).
 * Export events: Select the events and click **Export to CSV** or **Export to JSON** in the bar that appears. See [Export](./#export).
 * Hide columns: <picture><source srcset="../.gitbook/assets/icons/visibility_off-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/visibility_off.svg" alt="Hide columns" data-size="line"></picture> hides any column except **Time**. The choice is saved in your browser.
 
-The list shows the events of the period selected in the period menu, by default the last 30 days. To see other events, select another period, such as **All time**, or select **Custom range…** and choose the dates. In the period, the list shows at most the 1,000 most recent events for each product. To find older events in the period, narrow down the list with a filter or a search.
+The list shows the events of the period selected in the period menu, by default the last 30 days. To see other events, select another period, such as **All time**, or select **Custom range…** and choose the dates. In the period, the list shows at most the 1,000 most recent events for each product. To find older events in the period, narrow down the list with a filter or a search. If a search by name has more events, click **Load older events** under the list.
 
 ## What the audit log records
 
@@ -53,7 +53,7 @@ The details panel shows everything that was recorded about one change. Its title
 
 ## Search and filters
 
-The search finds events based on the member or API key name, record ID or type, or trace ID. It looks through every event of the organization in the selected period, not only the events shown on screen. The search also finds the names of the removed members. Navixy staff and services are found only when one of their events is already in the list.
+The search finds events based on the member, API key, or **System** name, record ID or type, or trace ID. It looks through every event of the organization in the selected period, not only the events shown on screen. The search also finds the removed members and the revoked API keys. It finds API keys by name only if your roles include **Console**. Navixy staff, other services, and apps are found only when one of their events is already in the list. Events with **Unknown** in **Performed by** may not be found by name.
 
 The filters narrow the list by one or several of these fields:
 

@@ -107,7 +107,7 @@ Without a custom mapping, the actions go to the device that sent the message. A 
 | **Add custom mapping** | Adds another source device and its targets |
 | **Delete** | Removes the custom mapping above it |
 
-Both lists offer the devices of this flow's **Data Source** nodes. Search them by device name or IMEI.
+Both lists offer the devices of this flow's **Data Source** nodes. Search them by device name or identifier.
 
 A custom mapping covers the cases where the sensor and the device that acts aren't the same device. For example, a reading from a vehicle opens a gate controller, or any truck of a group turns on a depot siren.
 

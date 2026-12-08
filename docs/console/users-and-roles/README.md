@@ -21,7 +21,7 @@ This page describes the **Users and roles** page, the user details, the role pag
 
 **Users and roles** is where you invite people, see who has which role, and create and edit roles. To open it, click **Users and roles** on the sidebar. The page shows the organization that you selected in the top navigation bar.
 
-<figure><img src="../.gitbook/assets/users-and-roles-page.png" alt="The Users and roles page of Console. The top navigation bar has the organization and workspace dropdown menus and a search field. Below the title and its description are the buttons Create role and Invite user. Four cards follow: My roles and Products show your roles and the products they give you, Data resources shows that its data is unavailable, and MFA enabled shows how many users have MFA turned on. Next to the tabs Users, Roles, and Invitations are the search, filter, and hide columns icons. The Users table has the columns User, Roles, Scope, Status, Security profile, Expiration date, Last sign-in, and MFA. One user is listed, with the Owner role and the status Active."><figcaption><p>The Users and roles page</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/users-and-roles-page.png" alt="The Users and roles page of Console. The top navigation bar has the organization and workspace dropdown menus and a search field. Below the title and its description are the buttons Create role and Invite user. Four cards follow: My roles and Products show your roles and the products they give you, Data resources shows that its data is unavailable, and MFA enabled shows how many users have MFA turned on. Next to the tabs Users, Roles, and Invitations are the search, filter, and hide columns icons. The Users table has the columns User, Roles, Scope, Status, Security profile, Expiration date, Last sign-in, and MFA. Each row lists a member with their roles and status."><figcaption><p>The Users and roles page</p></figcaption></figure>
 
 Here's what you can do:
 
@@ -96,7 +96,7 @@ An invitation reserves a place in the organization for an email address and stor
 
 ## Security profiles
 
-A security profile sets how strict the sign-in rules are for a member, such as how long a session lasts. It doesn't change what the member can reach, because their roles decide that. You select it when you invite the person. If a member has no security profile set, the **Users** tab shows **No security profile** for them, and Navixy applies the **Standard** sign-in rules. When a session ends, the member signs in again.
+A security profile sets how strict the sign-in rules are for a member, such as how long a session lasts. It doesn't change what the member can reach, because their roles decide that. You select it when you invite the person. If a member has no security profile set, Navixy applies the **Standard** sign-in rules, and the **Users** tab shows **Standard** for them. When a session ends, the member signs in again.
 
 | Profile       | For                                                                | Sign-in rules                                                                                                                                                               |
 | ------------- | ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

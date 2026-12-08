@@ -136,7 +136,7 @@ To rename a member, follow these steps:
 
 ## Change a member's security profile
 
-A security profile sets how strict the sign-in rules are for a member, such as how long a session lasts. A member who has none follows the **Standard** rules, and the **Users** tab shows **No security profile** for them. You select the profile when you invite the person, and you can change it later. Keep **Standard** for your own employees, and choose **Limited** or **Protected** for contractors and for people from other companies.
+A security profile sets how strict the sign-in rules are for a member, such as how long a session lasts. A member who has none follows the **Standard** rules, and the **Users** tab shows **Standard** for them. You select the profile when you invite the person, and you can change it later. Keep **Standard** for your own employees, and choose **Limited** or **Protected** for contractors and for people from other companies.
 
 To change the security profile, follow these steps:
 

@@ -9,7 +9,7 @@ tags:
 
 # Billing
 
-**Billing** is where you see a workspace's tariff plans, its balance, and how the balance changes. The page shows the workspace that you selected in the top navigation bar. To open it, click **Billing** on the sidebar. To see the plans, you need the Owner role or a role that includes the **Console** product.
+**Billing** is where you see a workspace's tariff plans, its balance, and how the balance changes. The page shows the workspace that you selected in the top navigation bar. To open it, click **Billing** on the sidebar. To open the page, you need the Owner role or a role that includes the **Billing** product. Without it, **Billing** doesn't appear on the sidebar.
 
 <figure><img src="../.gitbook/assets/billing-page.png" alt="The Billing page of Console. Next to the title, a label names the workspace&#x27;s plan, with an arrow that opens the list of plans. Below are four dimmed buttons: Top up balance, Set up auto-payment, Compare plans, and Manage payment methods. Four cards follow: Balance shows the balance, and This month, Auto-payment, and Balance lasts each show a dash and the text Not available yet. Under the tabs Balance history and Usage, a message says that the balance has no changes yet."><figcaption><p>The Billing page</p></figcaption></figure>
 

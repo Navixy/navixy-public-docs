@@ -63,7 +63,7 @@ To use a product that the workspace's plan doesn't cover, contact <sales@navixy.
 
 ## Rename a workspace
 
-You can change a workspace's name and description. The name appears in the right dropdown menu of the top navigation bar and in every list of workspaces.
+You can change a workspace's name and description. The name appears in the right dropdown menu of the top navigation bar and in every list of workspaces. The description appears under the name in the dropdown menu and in the list on the **Organization** page.
 
 To rename a workspace, follow these steps:
 
