@@ -19,7 +19,7 @@ This page describes the **Users and roles** page, the user details, the role pag
 
 ## Users and roles page
 
-**Users and roles** is where you invite people, see who has which role, and create and edit roles. To open it, click **Users and roles** on the sidebar. The page shows the organization that you selected in the top navigation bar.
+**Users and roles** is where you invite people, see who has which role, and create and edit roles. To open it, click **Users and roles** on the sidebar. If your roles don't include the **Console** product, the sidebar doesn't show it. The page shows the organization that you selected in the top navigation bar.
 
 <figure><img src="../.gitbook/assets/users-and-roles-page.png" alt="The Users and roles page of Console. The top navigation bar has the organization and workspace dropdown menus and a search field. Below the title and its description are the buttons Create role and Invite user. Four cards follow: My roles and Products show your roles and the products they give you, Data resources shows that its data is unavailable, and MFA enabled shows how many users have MFA turned on. Next to the tabs Users, Roles, and Invitations are the search, filter, and hide columns icons. The Users table has the columns User, Roles, Scope, Status, Security profile, Expiration date, Last sign-in, and MFA. Each row lists a member with their roles and status."><figcaption><p>The Users and roles page</p></figcaption></figure>
 
@@ -48,7 +48,7 @@ Clicking a person's name opens a side panel titled with their name or email. Its
 | **Sign out everywhere** | **Sign out** ends the person's sessions on every device. See [Sign out a member everywhere](manage-users.md#sign-out-a-member-everywhere). |
 | **Remove member from organization** | **Remove** takes the person out of the organization. See [Remove a member](manage-users.md#remove-a-member). |
 
-A person invited for the first time appears on the **Users** tab only after they accept the invitation, with the status **Active**. A removed member stays on the **Users** tab with the status **Removed**. If you invite them again, their status changes to **Invited** until they accept. A member whose last role is revoked stays in the organization without a role. You can assign them a role later without inviting them again.
+A person invited for the first time appears on the **Users** tab only after they accept the invitation, with the status **Active**. A removed member stays on the **Users** tab with the status **Removed**. In their details, **Remove** and the role controls are unavailable, and you can't change their security profile. If you invite them again, their status changes to **Invited** until they accept. A member whose last role is revoked stays in the organization without a role. You can assign them a role later without inviting them again.
 
 Devices, assets, asset groups, geo objects, and schedules belong to the workspace, not to the person who created them. When a member loses access, these records stay in the workspace, and nobody needs to move them.
 

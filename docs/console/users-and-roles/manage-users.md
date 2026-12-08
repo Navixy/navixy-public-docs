@@ -114,7 +114,7 @@ The sign-out can take up to 1 hour to reach every device. If Console can't get t
 
 ## Remove a member
 
-Removing a member revokes all their roles in the organization, and they lose access to it. You can't undo it, but you can invite the person again. If this was the person's only organization, they keep their Navixy account but can't open a workspace until another organization invites them. To remove a member, you need the Owner role or a role that includes the **Console** product. You can't remove a member whose roles give more access rights than yours. You also can't remove yourself, the organization's only Owner, or a person who belongs to no other organization.
+Removing a member revokes all their roles in the organization, and they lose access to it. You can't undo it, but you can invite the person again. If this was the person's only organization, they keep their Navixy account but can't open a workspace until another organization invites them. To remove a member, you need the Owner role or a role that includes the **Console** product. You can't remove a member whose roles give more access rights than yours. You also can't remove yourself or the organization's only Owner.
 
 To remove a member, follow these steps:
 
@@ -136,7 +136,7 @@ To rename a member, follow these steps:
 
 ## Change a member's security profile
 
-A security profile sets how strict the sign-in rules are for a member, such as how long a session lasts. A member who has none follows the **Standard** rules, and the **Users** tab shows **Standard** for them. You select the profile when you invite the person, and you can change it later. Keep **Standard** for your own employees, and choose **Limited** or **Protected** for contractors and for people from other companies.
+A security profile sets how strict the sign-in rules are for a member, such as how long a session lasts. A member who has none follows the **Standard** rules, and the **Users** tab shows **Standard** for them. You select the profile when you invite the person, and you can change it later. Keep **Standard** for your own employees, and choose **Limited** or **Protected** for contractors and for people from other companies. You can't change the security profile of a person who was removed from the organization.
 
 To change the security profile, follow these steps:
 

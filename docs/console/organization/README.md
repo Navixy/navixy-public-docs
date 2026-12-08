@@ -19,7 +19,7 @@ This page describes the **Organization** page, organization details, and workspa
 
 ## Organization page
 
-**Organization** is where you see a summary of your organization, create workspaces and organizations, and open the details of the organization and its workspaces. To open it, click **Organization** on the sidebar. The page shows the organization that you selected in the top navigation bar.
+**Organization** is where you see a summary of your organization, create workspaces and organizations, and open the details of the organization and its workspaces. To open it, click **Organization** on the sidebar. If your roles don't include the **Console** product, the sidebar doesn't show it. The page shows the organization that you selected in the top navigation bar.
 
 <figure><img src="../.gitbook/assets/organization-page.png" alt="The Organization page of Console. The top navigation bar has the organization and workspace dropdown menus and a search field. Next to the title is the status Active, and a See details link is on the right. Below are the buttons Create workspace and Create organization. Four summary cards follow: Members with the number of members, the number of pending invitations, and an Invite a user link, Assets and Billing with no data, and Workspaces with the number of workspaces. Next to the tabs Child organizations and Workspaces are the search, filter, and hide columns icons. The Workspaces table lists the workspaces with their number of products, the region, the status, and the creation date."><figcaption><p>The Organization page</p></figcaption></figure>
 
