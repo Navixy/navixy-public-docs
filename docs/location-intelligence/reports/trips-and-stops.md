@@ -108,6 +108,8 @@ Distances are in kilometers, speeds are in km/h, and durations are in hours and 
 
 As the note under the **By asset** table says, "A trip or a stop counts in full in the period it starts in." The note under the **By day** table says, "A trip or a stop counts in full on the day it starts on." A trip that started before the period isn't in the report, even when it ended inside the period. In the same way, a trip that crosses midnight counts in full on the day that it started.
 
+Because of this, **Driving time** or **Stop time** in a row can be longer than the day or the period of the row. For example, a row can show 24 h 07 m of driving in one day. An asterisk (\*) then follows the value. Point to it to see why. The hint gives the time when the last trip or stop ends, or says that some of the trips or stops overlap in time. Trips overlap, for example, when 2 GPS devices of one asset record the same trip.
+
 ## Trip and stop log
 
 The **Trip and stop log** lists each trip and each stop as a line, in the order that they started. The tab decides how the lines are grouped:

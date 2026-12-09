@@ -27,7 +27,7 @@ Click **Ask AI** on any page in Reports and describe the report that you need, f
 
 **Check what the sensors reported.** When a load arrives too warm or a tank runs low, open the [Sensor readings](sensor-readings.md) report. It shows the readings of every sensor on your assets' GPS devices over a period. Sensors measure values such as fuel level, temperature, or battery voltage. For each sensor, the report shows the average, the lowest and the highest reading, how much the value changed, and how much of the period has readings. A chart for each unit of measure shows how the readings changed. Click a sensor to open its reading panel, which also lists the pauses: the gaps when the sensor sent no readings for longer than usual.
 
-**Find the assets with the most driving violations.** The [Driver behavior](driver-behavior.md) report counts speeding, idling, high engine RPM, trips that last too long, and exits from zones for each asset. It compares the totals with the previous period, so you see whether the violations rise or fall. From an asset, open its trips. From a trip, open a panel with the track, the speed, and where each violation happened.
+**Find the assets with the most driving violations.** The [Driver behavior](driver-behavior.md) report counts speeding, idling, high engine RPM, trips that last too long, exits from zones, harsh driving, an unbuckled seatbelt, and SOS alarms for each asset. It compares the totals with the previous period, so you see whether the violations rise or fall. From an asset, open its trips. From a trip, open a panel with the track, the speed, and where each violation happened.
 
 **Share a report and download its tables.** The page address keeps the assets and the period that you chose, so a link to the page opens the same report. Hide the columns that you don't need and download each table as a CSV or Excel file. See [Manage reports](manage-reports.md) to learn how to run a report, share it, and download its tables.
 
@@ -89,6 +89,8 @@ A role gives access to each report type separately. It can give you one or both 
 To run a report, you need both permissions. A report type that you can't see isn't in the Reports menu, so you can't run it either. If you can see a report type but not run it, its page shows this message instead of the report: "You can see this report but not run it. Running it takes a role with the run permission, which is granted in Console."
 
 In Console, a role gives access to Reports when it includes the **Reports** product with the **Standard reporting** feature. Each report type is a **Report template**: **View** lets you see it, and **execute** lets you run it.
+
+The **Fuel** and **Locations and visits** templates aren't report types. They add nothing to the Reports menu, and the locked **Locations and visits** report type stays locked. They only let an AI client that uses Analytics MCP read fuel data and visits to geo objects. See [What the client reads](https://app.gitbook.com/s/QZR0A6r78SoqVYXZIB0p/mcp-servers/analytics-mcp/reports#what-the-client-reads).
 
 The [report types with a lock](manage-reports.md#report-types-with-a-lock) appear in the Reports menu for everyone, whatever their role.
 
