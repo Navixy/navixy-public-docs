@@ -20,38 +20,39 @@ Before you start, make sure that you have the following:
 * Access to a workspace where you can open **Assets** and **Device management**
 * A role that lets you view and create devices and assets in that workspace, as described in [Access and roles](access-and-roles.md)
 * A GPS device of a supported model, with a SIM card installed and the device powered on
-* The phone number of the SIM card, the access point name (APN) of its mobile carrier, and the IMEI of the device
+* The access point name (APN) of the mobile carrier of the SIM card, and the IMEI of the device
+* Access to the configuration of the device, for example through the configuration tool of the manufacturer
 
-The SIM card needs mobile data. For the automatic setup that this guide uses, it must also be able to receive SMS. If you don't know the APN, the mobile carrier publishes it, usually on its website. The IMEI is printed on the device and on its box.
+The SIM card needs mobile data. If you don't know the APN, the mobile carrier publishes it, usually on its website. The IMEI is printed on the device and on its box.
 
 ## How to get started with Location Intelligence
 
 ### 1. Activate the GPS device
 
-Activation connects the device to Navixy. You select the device model and enter the SIM card details and the IMEI. This guide uses automatic setup: Navixy sends the device an SMS with its settings, so you don't configure the device by hand. Activate each device once, when you install it.
+Activation connects the device to Navixy. You select the device model and enter the IMEI. Then you set the server address, the port, and the APN on the device yourself. Activate each device once, when you install it.
+
+{% hint style="info" %}
+Automatic setup is coming soon. With it, Navixy sends the settings to the device by SMS, and you don't configure the device by hand.
+{% endhint %}
 
 To activate the device, follow these steps:
 
-1. Go to **Device management**, point to **Activate device**, and click **Automatic setup**. The **Activate device** page opens on the **Model** step.
+1. Go to **Device management**, point to **Activate device**, and click **Manual setup**. The **Activate device** page opens on the **Model** step.
 2. In the search field, enter the model name or the vendor name, for example, FMB920.
-3. Open the vendor group, select the model, and click **Next**. The **Details** step opens.
+3. Open the vendor group, select the model, and click **Next**. The **Details** step opens. It shows the **Server address** and the **Port** that the device must send its data to.
 4. (Optional) In **Name (optional)**, enter a name for the device. If you leave the field empty, Navixy names the device after its model and IMEI, for example, `FMB920 356938035643809`.
-5. In **Country code**, select the country of the SIM card.
-6. In **Phone number**, enter the phone number of the SIM card without the country code, for example, `(201) 555-0123`.
-7. Expand **GPRS settings** and enter the mobile carrier's **APN**. If the carrier uses them, also enter the **APN username (optional)** and the **APN password (optional)**.
-8. In **IMEI**, enter the 15-digit IMEI of the device.
-9. Click **Activate**. The device page opens and shows the device as **Awaiting connection**.
+5. In **IMEI**, enter the 15-digit IMEI of the device.
+6. Click **Activate**. The device page opens and shows the device as **Awaiting connection**.
+7. Set the server address, the port, and the APN of the mobile carrier on the device, for example in Teltonika Configurator. The device page shows the server address and the port under **Manual setup**.
 
-If the workspace has no devices yet, the **Devices** list shows an **Activate device** button with the same two setups, **Automatic setup** and **Manual setup**. If no model matches your search, check the model name on the device label or on its box. If a field is missing or has the wrong format, the form shows the error under the field and doesn't activate the device.
+If the workspace has no devices yet, the **Devices** list shows an **Activate device** button with the same menu. If no model matches your search, check the model name on the device label or on its box. If a field is missing or has the wrong format, the form shows the error under the field and doesn't activate the device. For details, see [Activate a device](device-management/activate-device.md).
 
-If the SIM card can't receive SMS, or if you want to configure the device yourself, click **Manual setup** in step 1 instead. The **Details** step then asks only for the name and the IMEI, and shows the server address and the port. You set them on the device, together with the APN. For details, see [Activate a device](device-management/activate-device.md).
-
-Now you have a device in the **Devices** list of Device management. With automatic setup, Navixy sends the configuration SMS to the phone number that you entered, and the device page shows the activation progress. When the first data arrives, **Awaiting connection** disappears, and **Last activity** shows when the device sent its data. The SMS usually arrives in 1–2 minutes, so you can continue with the vehicle while the device connects.
+Now you have a device in the **Devices** list of Device management. The device page shows the activation progress. When the first data arrives, **Awaiting connection** disappears, and **Last activity** shows when the device sent its data. You can continue with the vehicle while the device connects.
 
 {% hint style="warning" %}
-If Navixy refuses the activation because the phone number or the IMEI is already in use, the SIM card or the device is already on the Navixy platform. Check the phone number and the IMEI.
+If Navixy refuses the activation because the IMEI is already in use, the device is already on the Navixy platform. Check the IMEI.
 
-If the device sends no data within 2 minutes, its page shows "Device not connected" and lists the possible causes. Fix the causes that apply. With automatic setup, then click **Retry activation**. For details, see [If the device doesn't connect](device-management/activate-device.md#if-the-device-doesnt-connect).
+If the device sends no data within 2 minutes, its page shows "Device not connected" and lists the possible causes. Fix the causes that apply. For details, see [If the device doesn't connect](device-management/activate-device.md#if-the-device-doesnt-connect).
 {% endhint %}
 
 ### 2. Create the vehicle and assign the device to it
