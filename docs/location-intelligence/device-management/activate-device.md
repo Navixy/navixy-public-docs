@@ -16,6 +16,10 @@ A device needs two settings before it can send data: the address of the Navixy s
 - **Automatic setup:** Navixy sends the settings to the device in a configuration SMS. You enter the phone number of the SIM card and the APN, and you don't configure the device by hand.
 - **Manual setup:** You set the server address, the port, and the APN on the device yourself, for example in the configuration tool of the manufacturer. Navixy sends nothing to the device.
 
+{% hint style="info" %}
+Automatic setup is coming soon. Until then, activate devices with manual setup.
+{% endhint %}
+
 Choose automatic setup when the SIM card can receive SMS. Choose manual setup when you configure devices before you install them, or when the SIM card can't receive SMS. For an NGP device, always choose manual setup.
 
 If Navixy doesn't decode the protocol of your device, you can still connect it with the Navixy Generic Protocol (NGP). NGP also connects your own system that sends on data from devices, such as your own server. See [Enter the details of an NGP device](#enter-the-details-of-an-ngp-device).
@@ -38,7 +42,7 @@ Device management is part of Business Data Repository, so it's in the menu of ev
 
 1. Go to **Device management**.
 2. Point to **Activate device**, and then click the setup you want:
-   * **Automatic setup**: "The platform configures the device by SMS"
+   * **Automatic setup** (coming soon): "The platform configures the device by SMS"
    * **Manual setup**: "You set the server address and port on the device"
 
    The **Activate device** page opens on the **Model** step. The setup you chose shows next to the page title.
@@ -55,7 +59,7 @@ You can also start the activation from the asset that the device will belong to,
 2. Next to the **Device** field, click <picture><source srcset="../.gitbook/assets/icons/add-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/add.svg" alt="Create" data-size="line"></picture>.
    The **Activate device** panel opens on the **Setup** step.
 3. Select **Automatic setup** or **Manual setup**, and click **Next**.
-   The **Model** step opens. To change the setup, click **Back**.
+   Until automatic setup is available, **Manual setup** is selected. The **Model** step opens. To change the setup, click **Back**.
 
 The **Device** field has the same icon when you create an asset.
 
@@ -87,6 +91,10 @@ At the top, the **Details** step shows the vendor and the model that you selecte
 The fields of the **Details** step depend on the setup.
 
 ### Enter the details for automatic setup
+
+{% hint style="info" %}
+Automatic setup is coming soon. This section describes its fields.
+{% endhint %}
 
 1. Optional: in **Name (optional)**, enter a name for the device, up to 255 characters.
    If you leave the field empty, Navixy names the device after its model and IMEI, for example `FMB920 356938035643809`.
@@ -233,6 +241,10 @@ Fix the causes that apply. You don't need to activate the device again: when the
 For an NGP device, check what your device or system sends: see [Error handling](https://app.gitbook.com/s/8Ti8OItwJGZAFzK8jsG6/navixy-generic-protocol/getting-started#error-handling) in the NGP 4.0 guide.
 
 ### If a device with automatic setup doesn't connect
+
+{% hint style="info" %}
+Automatic setup is coming soon. This section applies to devices activated with it.
+{% endhint %}
 
 The page shows three groups of causes: **Device**, **SIM card**, and **Platform**. The causes in the **Device** and **SIM card** groups are on the device or with the mobile carrier. Navixy can't check them or change the settings of the device. These causes are the following:
 

@@ -37,7 +37,7 @@ Some devices are added without activation, for example through the Navixy GraphQ
 
 ## Change the phone number or the APN
 
-With automatic setup, you enter the phone number of the SIM card and the APN when you activate a device. If the device sends no data within 2 minutes, you can correct them with **Retry activation**, and Navixy sends the configuration SMS again. To correct them sooner, activate the device again with the same IMEI. See [If the device doesn't connect](activate-device.md#if-the-device-doesnt-connect).
+Automatic setup is coming soon. With automatic setup, you enter the phone number of the SIM card and the APN when you activate a device. If the device sends no data within 2 minutes, you can correct them with **Retry activation**, and Navixy sends the configuration SMS again. To correct them sooner, activate the device again with the same IMEI. See [If the device doesn't connect](activate-device.md#if-the-device-doesnt-connect).
 
 With manual setup, Navixy stores no phone number and no APN for the device. You set the APN on the device itself, together with the server address and the port.
 

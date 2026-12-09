@@ -13,7 +13,7 @@ A GPS device that you install in a vehicle sends nothing to your workspace until
 
 ## What you can do here
 
-**Connect a device in one form, by SMS or by hand.** You choose the model and enter the identifier of the device. It's the IMEI, the device factory ID of a Suntech device, or the identifier that an NGP device sends. With automatic setup, you also enter the phone number of the SIM card and the APN of the mobile carrier. Navixy then sends the device an SMS with its settings. With manual setup, Navixy shows the server address and the port, and you set them on the device yourself, together with the APN.
+**Connect a device in one form, by SMS or by hand.** You choose the model and enter the identifier of the device. It's the IMEI, the device factory ID of a Suntech device, or the identifier that an NGP device sends. With automatic setup, you also enter the phone number of the SIM card and the APN of the mobile carrier. Navixy then sends the device an SMS with its settings. Automatic setup is coming soon. With manual setup, Navixy shows the server address and the port, and you set them on the device yourself, together with the APN.
 
 **Follow each activation until the device connects.** The device page shows the activation progress, and the device list marks each device that is still awaiting connection. If the device doesn't connect, the page lists the possible causes. For a device with automatic setup, you can also send the configuration SMS again from the page.
 
