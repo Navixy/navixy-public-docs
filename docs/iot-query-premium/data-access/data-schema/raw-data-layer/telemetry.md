@@ -36,7 +36,7 @@ The `telemetry` database has the messages that your GPS devices send to Navixy: 
 | `field_int` | `Map(String, Int64)` | Whole-number sensor values, by signal name |
 | `field_bool` | `Map(String, UInt8)` | On and off values, such as ignition, by signal name: `1` or `0` |
 | `field_str` | `Map(String, String)` | Text values, by signal name |
-| `field_unit` | `Map(String, String)` | The unit of each value, such as `L`, `°C`, or `rpm` |
+| `field_unit` | `Map(String, String)` | The unit of each value, such as `L`, `V`, or `Cel` for degrees Celsius |
 | `field_type` | `Map(String, String)` | The type of each signal, as the device declares it, such as `FLOAT64`, `UINT64`, `BOOL`, or `STRING`. `CLEARED` when the device withdrew the value: the signal then has no value in the other maps |
 
 The table has more columns, such as the events of the message in `events` and the cell towers and Wi-Fi access points in `cell_towers` and `wifi_access_points`.

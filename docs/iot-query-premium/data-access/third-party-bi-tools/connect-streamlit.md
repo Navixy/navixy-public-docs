@@ -74,7 +74,7 @@ import streamlit as st
 
 QUERY = """
 SELECT
-    t.date AS day,
+    toString(t.date) AS day,
     a.title AS asset,
     round(sum(t.distance_m) / 1000, 1) AS distance_km
 FROM report.trips_stops AS t
@@ -124,6 +124,7 @@ The parts of the app that matter for IoT Query Premium are:
 * `secure=True` connects with TLS. Connections to IoT Query Premium are encrypted, so the driver must use TLS.
 * `{days:UInt32}` is a query parameter. ClickHouse inserts the value of `days` from `parameters` as a number, so the value can't change the SQL.
 * With `FINAL`, the query reads the current version of each asset. The query doesn't filter out deleted assets, so the trips of an asset that was deleted since still count. `toUUID` converts `t.asset_id`, which is text in `report.trips_stops`, to the `UUID` type of `core_bdr.asset`. See [Data schema](../data-schema/#rules-for-every-query) to learn why both are needed.
+* `toString` returns the date as text, such as `2026-12-03`. The chart then draws one bar per day, and the table shows the date without a time.
 * `@st.cache_data(ttl=600)` keeps each result for 10 minutes. Streamlit runs the script again each time that you move the slider. The cache stops each run from sending the same query again.
 
 For the last 2 days, `load_distance` returns a DataFrame with one row per day and asset:
@@ -154,6 +155,8 @@ Streamlit prints the address of the app:
 ```
 
 Open the address in a browser. The app shows a bar chart with one bar per day, split by asset, and a table with the same rows. Move the slider to change the number of days.
+
+<figure><img src="../../.gitbook/assets/iqp-streamlit-distance-app.png" alt="The Distance per asset app in a browser. A slider is set to 7 days. A stacked bar chart shows the distance of each asset per day, and a table below lists the day, the asset, and the distance in kilometers."><figcaption><p>The app with the distance of each asset over the last 7 days</p></figcaption></figure>
 {% endstep %}
 {% endstepper %}
 

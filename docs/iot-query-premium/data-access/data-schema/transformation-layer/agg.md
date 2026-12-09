@@ -22,9 +22,9 @@ Each row has the asset and the device that the value comes from. `asset_id` and 
 
 ## Sensor values
 
-`agg.sensor_readings_5m` groups the values of each signal into 5-minute periods. Each row covers one asset, device, signal, and 5-minute period. The row has the lowest, highest, first, and last value, the sum of the values, and the number of values. For a period with values, the average is `val_sum / sample_count`.
+`agg.sensor_readings_5m` groups the values of each signal into 5-minute periods. Each row covers one asset, device, signal, and 5-minute period. The row has the lowest, highest, first, and last value, the sum of the values, and the number of values. The average of the period is `val_sum / sample_count`.
 
-The table has the numeric values and the on/off values that a device sends. An on/off value is `1` or `0`. For an on/off signal, `on_duration_ms` has how long the signal was on in the period. A value of `1` counts as on until the next value of the signal, for at most 6 minutes. So a period with no values can still have a row for an on/off signal. In that row, `sample_count` and `val_sum` are `0`, and the lowest, highest, first, and last values are `1`. A row belongs to one device, signal, and unit, so an asset with two devices that send the same signal has two rows for each period. To combine them, add up `val_sum` and `sample_count`.
+The table has the numeric values and the on/off values that a device sends. An on/off value is `1` or `0`. A row belongs to one device, signal, and unit, so an asset with two devices that send the same signal has two rows for each period. To combine them, add up `val_sum` and `sample_count`.
 
 The table keeps each row for 3 months, counted from `bucket_time`.
 
@@ -39,7 +39,6 @@ The table keeps each row for 3 months, counted from `bucket_time`.
 | `val_first`, `val_last` | `Float64` | The first and the last value in the period |
 | `val_sum` | `Float64` | The sum of the values in the period |
 | `sample_count` | `UInt32` | The number of values in the period |
-| `on_duration_ms` | `UInt32` | For an on/off signal, how many milliseconds of the period the signal was on. `0` for the other signals |
 | `computed_at` | `DateTime64(3, 'UTC')` | When Navixy calculated the row |
 
 ## Digital inputs and outputs
@@ -78,17 +77,17 @@ The table keeps each row for 1 month, counted from `inserted_at`, when Navixy ad
 
 ### Hourly average of a sensor
 
-The following query returns the hourly average, lowest, and highest fuel level of each asset over the last 24 hours:
+The following query returns the hourly average, lowest, and highest board voltage of each asset over the last 24 hours. `board_voltage_mv` stores millivolts, so the query divides the values by 1,000 to return volts:
 
 ```sql
 SELECT
     asset_id,
     toStartOfHour(bucket_time) AS hour,
-    round(sum(val_sum) / sum(sample_count), 1) AS average_level,
-    min(val_min) AS lowest_level,
-    max(val_max) AS highest_level
+    round(sum(val_sum) / sum(sample_count) / 1000, 2) AS average_v,
+    round(min(val_min) / 1000, 2) AS lowest_v,
+    round(max(val_max) / 1000, 2) AS highest_v
 FROM agg.sensor_readings_5m FINAL
-WHERE raw_key = 'lls_level_0'
+WHERE raw_key = 'board_voltage_mv'
   AND bucket_time >= now() - INTERVAL 1 DAY
 GROUP BY asset_id, hour
 ORDER BY asset_id, hour
@@ -96,10 +95,12 @@ ORDER BY asset_id, hour
 
 The query combines the 5-minute periods of every device of an asset that sends the signal. The result has one row per asset and hour:
 
-| asset_id | hour | average_level | lowest_level | highest_level |
+| asset_id | hour | average_v | lowest_v | highest_v |
 | --- | --- | --- | --- | --- |
-| 1c7a0e52-3b9d-4f18-a6e2-7d40c95b1f83 | 2026-09-27 14:00:00.000 | 181.6 | 179.8 | 182.4 |
-| 1c7a0e52-3b9d-4f18-a6e2-7d40c95b1f83 | 2026-09-27 15:00:00.000 | 176.2 | 173.9 | 179.7 |
+| 1c7a0e52-3b9d-4f18-a6e2-7d40c95b1f83 | 2026-12-08 14:00:00 | 13.97 | 12.45 | 14.2 |
+| 1c7a0e52-3b9d-4f18-a6e2-7d40c95b1f83 | 2026-12-08 15:00:00 | 13.93 | 12.45 | 14.2 |
+
+To read another signal, replace `board_voltage_mv` with its name, and remove the division if the signal isn't in millivolts. See [telemetry database](../raw-data-layer/telemetry.md#how-sensor-values-are-stored) to list the signal names that your devices send.
 
 ### Time inside each geo object
 
