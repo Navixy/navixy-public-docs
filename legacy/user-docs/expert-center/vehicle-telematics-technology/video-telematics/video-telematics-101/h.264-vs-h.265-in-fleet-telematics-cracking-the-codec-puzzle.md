@@ -30,10 +30,6 @@ But here's the thing: real-world fleet deployments often fall short of that neat
 
 Real numbers tell the story: one 4K dashcam stored 5 hours with H.264 vs. \~6 hours with H.265 on a 128 GB card – roughly 20-25% improvement, not the full 50%. Another fleet running dual 1080p cameras has shown getting 2-3 days with H.264 versus 5-6 days using H.265 – that's the theoretical 50% savings. Your mileage will vary: expect 25-50% gains depending on your specific content mix.
 
-Here's a storage impact baseline for 1080p continuous recording on 512 GB:
-
-<figure><img src="https://media.licdn.com/dms/image/v2/D5612AQG6na-Vvp1ksQ/article-inline_image-shrink_1500_2232/B56ZlAc9XrG4AU-/0/1757722957637?e=1761177600&#x26;v=beta&#x26;t=bFnIQo0ktOpYL18NSLuv_djaVpzQEarj_MXwpAwfnlw" alt="Article content"><figcaption><p>H.265 cuts bitrate and storage needs in half</p></figcaption></figure>
-
 Beyond storage, **bandwidth costs matter hugely**. If each vehicle uploads \~100 MB daily, switching to H.265 cuts that to \~50 MB. Across 100 vehicles, that's 150 GB less monthly data usage – meaningful savings when fleet data plans run pricey. H.265 also lets you stream higher quality without choking networks, critical as fleets push toward 4K and multi-camera setups.
 
 Of course, these benefits only materialize if the rest of your system is ready for H.265. A dirty little secret in some deployments is that the back-end or software might not support H.265, forcing an on-the-fly conversion that negates the savings. We'll talk more about compatibility in a moment, but as a pure compression technology, H.265 is clearly the efficiency champ. The main question is how much of that theoretical advantage _you_ can harness given the realities of your environment.
@@ -43,8 +39,6 @@ Of course, these benefits only materialize if the rest of your system is ready f
 H.265's compression wizardry comes at a cost: increased computational load. Those advanced algorithms demand 2-4× more processing power than H.264 for real-time encoding. In compact dashcam and MDVR units with limited headroom, pushing chips harder generates more heat.
 
 Think flooring the gas pedal. The engine runs hotter. H.265 will "make the dash cam work harder \[and] generate more heat," especially **concerning in hot climates**. Users report devices running noticeably hotter with H.265 enabled. In extreme conditions, with dashcams mounted under direct sun in 60°C (140°F) cabins, heavily stressed devices may overheat, throttle, or shut down. For fleet managers, that's a nightmare: the fancy compression mode kills the video feed when needed most.
-
-<figure><img src="https://media.licdn.com/dms/image/v2/D5612AQGgrNNRy9OWVA/article-inline_image-shrink_1000_1488/B56ZlAdPdkJoAQ-/0/1757723032317?e=1761177600&#x26;v=beta&#x26;t=4vsTIjvLU5dLqBHw0e5r2o_sY5aUm6QoVtRkpZEuR_s" alt="Article content"><figcaption><p>Codec choice impacts device heat</p></figcaption></figure>
 
 Thermals vary by device, though. Higher-end units handle heat better with quality heat sinks and power management, while budget cameras might struggle even on H.264. In our tests, one ruggedized DVR stayed around 53°C regardless of codec, but another model ran 3-4°C hotter with H.265, peaking at \~56.8°C. That difference can mean "warm but stable" versus "overheating risk."
 
