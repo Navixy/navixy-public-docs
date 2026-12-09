@@ -11,6 +11,10 @@ tags:
 
 Grafana connects to IoT Query Premium through the ClickHouse data source plugin for Grafana. In this guide, you install the plugin and add IoT Query Premium as a data source. Then you build a panel that shows the hourly board voltage of one asset. This guide is for developers and operations teams who monitor GPS device data in Grafana. Before you start, test your connection details as described in [Connection setup](../connection-setup.md#test-the-connection).
 
+{% hint style="info" %}
+Grafana Labs develops Grafana and its ClickHouse plugin. A new version can rename a setting or change a step of this guide. If your version looks different, follow the [ClickHouse data source documentation](https://grafana.com/docs/plugins/grafana-clickhouse-datasource/latest/) of Grafana Labs. The connection details of IoT Query Premium stay the same.
+{% endhint %}
+
 ## Prerequisites
 
 Before you connect, make sure that you have the following:

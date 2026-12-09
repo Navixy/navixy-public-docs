@@ -10,6 +10,10 @@ tags:
 
 Power BI connects to IoT Query Premium through its ClickHouse connector, which uses the ClickHouse ODBC driver. In this guide, you connect Power BI Desktop and load the trips table. Then you build a chart of the distance that your assets drive per day. This guide is for analysts and developers who build Power BI reports. Before you start, test your connection details as described in [Connection setup](../connection-setup.md#test-the-connection).
 
+{% hint style="info" %}
+Microsoft develops Power BI Desktop. A new version can rename a setting or change a step of this guide. If your version looks different, follow the [Power BI page of the ClickHouse documentation](https://clickhouse.com/docs/integrations/connectors/data-visualization/powerbi-and-clickhouse), which describes the ClickHouse connector. The connection details of IoT Query Premium stay the same.
+{% endhint %}
+
 ## Prerequisites
 
 Before you connect, make sure that you have the following:

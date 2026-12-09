@@ -10,6 +10,10 @@ tags:
 
 Streamlit turns a Python script into a web app, and the `clickhouse-connect` Python driver connects the script to IoT Query Premium. In this guide, you write a small app that shows the distance that each asset drove per day. A slider in the app sets the number of days. This guide is for Python developers who build their own apps on IoT Query Premium data. Before you start, test your connection details as described in [Connection setup](../connection-setup.md#test-the-connection).
 
+{% hint style="info" %}
+Snowflake develops Streamlit, and ClickHouse develops `clickhouse-connect`. A new version of either can change the code that this guide uses. If the app doesn't run with your versions, check the [Streamlit documentation](https://docs.streamlit.io/) and the [clickhouse-connect documentation](https://clickhouse.com/docs/integrations/language-clients/python/index). The connection details of IoT Query Premium stay the same.
+{% endhint %}
+
 ## Prerequisites
 
 Before you start, make sure that you have the following:
