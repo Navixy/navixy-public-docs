@@ -1,7 +1,7 @@
 ---
 description: >-
-  Ask Claude Code, Cursor, or another AI client about your trips, driving, and
-  dashboards, and get answers from your Reports and Dashboards data.
+  Ask Claude Code, Cursor, or another AI client about your trips, driving,
+  fuel, and dashboards, and get answers from your Reports and Dashboards data.
 tags:
   - overview
   - beta
@@ -17,6 +17,7 @@ You can ask questions like these:
 
 * "How many kilometers did my vehicles drive last week?"
 * "Which vehicle drove the farthest last week, and what was its top speed?"
+* "Which vehicles had the most harsh braking per 100 km last month?"
 * "What stands out on the Trips dashboard in the last 7 days, compared with the 7 days before?"
 * "Prepare a Trips and stops report for Volvo FH 4521 for yesterday and give me the link."
 
@@ -24,7 +25,8 @@ You can ask questions like these:
 
 After you connect your AI client, it can do these things:
 
-* Read report figures, such as trips, stops, mileage, and sensor readings, for the period and the assets that you name.
+* Read Reports figures, such as distance, driving violations, fuel use, visits to geo objects, and sensor readings, for the period and the assets that you name.
+* Read single trips, violations, fuel events, and visits, the track of a trip, and sensor readings over time.
 * Read most of a dashboard's panels as the dashboard page shows them, and compare a period with the period before it. The map, the **Geofences** panel, and the trip details table aren't included.
 * Prepare a report and give you a link that opens it in Reports, with the report type, the period, and the assets already set.
 * Read every workspace that the API key's role covers, through one connection. When the key covers several workspaces, the client asks you which workspace to read.
@@ -43,11 +45,11 @@ The AI client signs in with an API key that a member of your organization create
 
 * The workspaces: The client reads every workspace that the role covers.
 * The products: The client reads Reports data only when the role includes Reports, and Dashboards data only when the role includes Dashboards.
-* The data inside each product: The client reads only the report types and dashboards that the role allows. It also reads only the assets and devices that the role allows in Business Data Repository, the product where Navixy stores them.
+* The data inside each product: The client reads only the report templates and dashboards that the role allows. It also reads only the assets, devices, and geo objects that the role allows in Business Data Repository, the product where Navixy stores them.
 
 ### Which data the key gives access to
 
-The key gives the AI client access to the same data that a person with the key's role sees in Reports and Dashboards. This includes location data, such as the last known positions of assets on a dashboard.
+The key gives the AI client access to the same data that a person with the key's role sees in Reports and Dashboards. This includes location data: the last known positions of assets on a dashboard, where each trip started and ended, where each stop and each violation took place, and the track of each trip.
 
 No other setting in Navixy allows or blocks AI clients. The API key is the only permission that the client needs. To stop the client's access, delete the key in Console. The client loses access within 5 minutes.
 

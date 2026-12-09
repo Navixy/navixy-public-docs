@@ -1,7 +1,8 @@
 ---
 description: >-
   Fix an AI client that can't connect to Analytics MCP, opens a sign-in page,
-  can't read a workspace or a product, or gets reports with no assets.
+  can't read a workspace or a product, or gets reports with no assets or no
+  visits.
 tags:
   - troubleshooting
   - beta
@@ -56,7 +57,7 @@ Check the following in order:
 
 1. Check that the workspace includes Reports or Dashboards.
 2. Check that the key's role includes the product, with the **Standard reporting** or **Standard dashboards** feature.
-3. Check that the role allows the report type with **View** and **execute**, or allows the dashboard.
+3. Check that the role allows the report template with **View** and **execute**, or allows the dashboard. Fuel data needs the **Fuel** template, and visits to geo objects need the **Locations and visits** template. See [What the client reads](reports.md#what-the-client-reads) to learn which template each topic needs.
 
 You can't change a key's role. To give the AI client other access, create a new key with another role. See [Choose a role for the key](connect-analytics-mcp.md#choose-a-role-for-the-key).
 
@@ -64,7 +65,12 @@ You can't change a key's role. To give the AI client other access, create a new 
 
 Reports and Dashboards return data with no assets, or every value is empty.
 
-The AI client reads only the assets and devices that the key's role allows in Business Data Repository. Check that the role has the **View** action for assets and devices. If the role has no access to Business Data Repository, every answer is empty.
+The AI client reads only the assets, devices, and geo objects that the key's role allows in Business Data Repository. Check that the role has the **View** action for assets and devices. If the role has no access to Business Data Repository, every answer is empty.
+
+Other data needs more access:
+
+* Visits to geo objects need the **View** action for geo objects. Without it, Reports returns no visits.
+* Fuel figures need the **View** action for all devices. When the role allows only some devices, every fuel figure is empty, and the response says why.
 
 ## Days or times are shifted
 

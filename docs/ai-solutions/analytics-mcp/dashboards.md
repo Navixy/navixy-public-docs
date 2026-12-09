@@ -78,7 +78,7 @@ The AI client reads the **Latitude** and **Longitude** columns of **Fleet detail
 * The **Address** and **Current geofence** columns of **Fleet details**
 * **Asset trip details** on the Trips dashboard, the list of single trips with their start and end positions
 
-To see an asset on the map, use [Tracking](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/tracking). To look up single trips, use [Asset trip details](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/dashboards/trips#asset-trip-details) or Reports.
+To see an asset on the map, use [Tracking](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/tracking). To look up single trips, use [Asset trip details](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/dashboards/trips#asset-trip-details), or ask the client about trips. See [Reports in Analytics MCP](reports.md) to learn which trip questions the client answers.
 
 ## Limits
 

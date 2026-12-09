@@ -43,7 +43,7 @@ The tools work independently. You can use any of them or all of them.
 
 ## Analytics MCP
 
-[Analytics MCP](analytics-mcp/README.md) connects your own AI client to Reports and Dashboards data. The client reads report figures, such as trips, stops, and sensor readings. It also reads the panels of your dashboards. It can also prepare a report and give you a link that opens it in Reports. One connection serves every workspace that the API key's role covers. Analytics MCP only reads data.
+[Analytics MCP](analytics-mcp/README.md) connects your own AI client to Reports and Dashboards data. The client reads report figures, such as trips, driving violations, fuel use, and sensor readings. It also reads single trips, violations, and visits, and the track of each trip. It also reads the panels of your dashboards. It can also prepare a report and give you a link that opens it in Reports. One connection serves every workspace that the API key's role covers. Analytics MCP only reads data.
 
 ## Navixy MCP Server
 
@@ -117,7 +117,7 @@ Both servers connect your AI client to your data with an API key from Console. T
 
 | What differs | Analytics MCP | Navixy MCP Server |
 | ------------ | ------------- | ----------------- |
-| Data | Reports and Dashboards: figures over a period, report data, and dashboard panels | The live data of a workspace: assets, positions, trips, sensor readings, geo objects, and devices |
+| Data | Reports and Dashboards: figures over a period, single trips and violations, trip tracks, and dashboard panels | The live data of a workspace: assets, positions, trips, sensor readings, geo objects, and devices |
 | Changes | None. It only reads data. | Creates, changes, and deletes what you ask for |
 | Workspaces | Every workspace that the key's role covers | One workspace |
 | Server address | One for each region | One for each workspace |

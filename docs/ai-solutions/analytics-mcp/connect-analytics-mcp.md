@@ -30,11 +30,11 @@ To connect your AI client to Analytics MCP, follow these steps:
 
 The key's role decides which workspaces, products, and data the AI client can read. Use a role of your organization or create a role for AI clients. A system role, such as Owner, can't be given to an API key. Check that the role includes these products:
 
-* **Reports**, with the **Standard reporting** feature and the report types that the client may read. Each report type needs both **View** and **execute**.
+* **Reports**, with the **Standard reporting** feature and the report templates of the data that the client may read. Each report template needs both **View** and **execute**. Besides the report types, the **Fuel** template gives access to fuel data, and the **Locations and visits** template gives access to visits to geo objects. These 2 templates have no report page.
 * **Dashboards**, with the **Standard dashboards** feature and the dashboards that the client may read.
-* **Business Data Repository**, with the **View** action for assets and devices.
+* **Business Data Repository**, with the **View** action for assets and devices. To read visits to geo objects in Reports, the role also needs the **View** action for geo objects. To read fuel data, the **View** action must cover all devices.
 
-Without Business Data Repository, Reports and Dashboards return data with no assets. A role without Reports or without Dashboards works too: the client reads only the product that the role includes.
+Without Business Data Repository, Reports and Dashboards return data with no assets. Without the **View** action for geo objects, Reports returns no visits, and no driving violations that name a geo object, such as zone exits. Dashboards doesn't need access to geo objects. A role without Reports or without Dashboards works too: the client reads only the product that the role includes.
 
 Analytics MCP only reads data, so the role needs only the **View** action in Business Data Repository. A role with more actions also works, but the same key could then change data through other Navixy APIs.
 
