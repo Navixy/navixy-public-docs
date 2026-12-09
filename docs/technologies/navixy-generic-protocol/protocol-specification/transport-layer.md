@@ -102,7 +102,7 @@ Navixy stores each device's packets in a batch together, in one record. If the c
 
 * If Navixy stored nothing, it handles the resent batch as usual.
 * If Navixy stored the batch, it handles the resent packets in the following way:
-  * Packets older than the newest saved packet: Navixy doesn't save them again.
+  * Packets older than the newest saved packet: Navixy saves a second copy and marks it as late, with `iot_out_of_order` set to `true`.
   * Packets with the same time as the newest saved packet: Navixy saves a second copy.
   * Packets that got the receive time, because they had no usable `time_ms`: Navixy saves them again with a new receive time.
 

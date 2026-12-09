@@ -168,7 +168,7 @@ The history shows what happened, not what didn't. When an expected notification 
 4. The rule wasn't already active. If the last event for this rule and asset is an `ACTIVATION`, the rule stayed active, and a repeat sends nothing.
 5. The equations were true. A parameter equation is false when neither the message nor the asset's recent values have the parameter. It's also false when the name differs from the device data (`lls_level` with `index: 2`, not `lls_level_2`), or when the value's unit differs from `threshold.unit`.
 6. The message wasn't late. If the list has an `ACTIVATION` with `mayNotify: false`, the message arrived too late to notify.
-7. The message wasn't out of order. Navixy doesn't check a message older than the last message that it processed from the same device. Such a message leaves no event.
+7. The message wasn't out of order. A rule doesn't check a message older than the last message from the same device that the rule checked. Such a message leaves no event.
 
 If every condition is true and the history has the activation, the problem is in who receives the notification. See [Who receives a notification](receiving-notifications.md#who-receives-a-notification).
 

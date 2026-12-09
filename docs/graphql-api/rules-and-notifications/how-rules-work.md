@@ -22,7 +22,7 @@ Navixy checks a device's messages only while the device is assigned to an asset:
 * When you move a device to another asset, the rule starts to check the device's messages for the new asset within about a minute. Until then, the rule can still check them for the former asset.
 * When `assetIds` is empty, the rule covers every asset of the workspace, including the assets added later.
 
-Rules check the messages that [IoT Logic](../iot-logic/README.md) passes on. An equation can compare a value calculated by an IoT Logic flow in the same way as a value sent by the device. See [Values calculated by IoT Logic](#values-calculated-by-iot-logic). IoT Logic skips a message older than the last message that it processed from the same device, so a rule never checks such a message. A rule also skips a message older than the last message that the rule checked from the same device.
+Rules check the messages that [IoT Logic](../iot-logic/README.md) passes on. An equation can compare a value calculated by an IoT Logic flow in the same way as a value sent by the device. See [Values calculated by IoT Logic](#values-calculated-by-iot-logic). A rule skips a message older than the last message that the rule checked from the same device.
 
 ## How equations combine
 

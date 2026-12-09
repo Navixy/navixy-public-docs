@@ -39,12 +39,13 @@ A name that isn't in the message returns nothing. It doesn't fall back to the la
 
 ## Names that are always available
 
-Two names describe the message itself:
+Three names describe the message itself:
 
 | Name | What it gives you |
 | --- | --- |
 | `device_id` | The identifier of the device the message came from |
 | `event_time` | When the device recorded the message, in milliseconds |
+| `iot_out_of_order` | `true` when the message is late: older than a message that IoT Logic already processed from the same device. `false` for every other message. See [Late messages](history.md#late-messages) |
 
 Twelve more names contain the position of the device, when the message has a position. These names behave like any other attribute, so you can read an earlier value by index:
 

@@ -15,6 +15,8 @@ Whatever a device sends is one message. IoT Logic receives the message, runs it 
 
 That result is the message that the device sent, with the values that your flows calculated added to it. The original readings are all still there, unchanged. The only exception is described in [Attribute names](expressions/attributes.md#names-you-choose): a device that starts sending a reading with the same name as a calculated attribute.
 
+IoT Logic also adds `iot_out_of_order` to every message, with or without a flow. It is `true` for a late message and `false` for any other message. See [Late messages](expressions/history.md#late-messages).
+
 A device can belong to several flows at once and still produce one message at the end, rather than one message for each flow.
 
 ## The order of events
@@ -81,4 +83,4 @@ A device that belongs to no flow, or whose only flow is switched off, still reac
 * **A formula reads the timestamps of the message.** It reads them through `event_time`, rather than the current time.
 * **Each calculated attribute belongs to one flow per device.** Two flows that share a device can't both produce `temp_celsius`. Two flows that cover separate fleets can. See [Attribute names](expressions/attributes.md).
 * **A Webhook node sends and finishes.** The response of the other system doesn't come back into the flow.
-* **A late message is calculated out of sequence.** A device that stores readings while offline can send them after IoT Logic has handled a newer reading. IoT Logic still processes each late message and sends it on to the platform. A formula that reads earlier values then reads the newest values of the device, not the values recorded before the late message. See [Earlier values](expressions/history.md).
+* **A late message is calculated out of sequence.** A device that stores readings while offline can send them after IoT Logic has handled a newer reading. IoT Logic still processes each late message, sets its `iot_out_of_order` to `true`, and sends it on to the platform. A formula that reads earlier values then reads the newest values of the device, not the values recorded before the late message. See [Late messages](expressions/history.md#late-messages).

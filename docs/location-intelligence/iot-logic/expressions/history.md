@@ -1,7 +1,8 @@
 ---
 description: >-
   How to read what a device reported before this message, how far back IoT
-  Logic keeps values, and the difference between the two ways of counting.
+  Logic keeps values, the difference between the two ways of counting, and
+  what changes for a late message.
 tags:
   - fundamentals
   - beta
@@ -103,4 +104,13 @@ event_time - genTime('fuel_level', 1, 'valid')
 
 **A new attribute has no history.** The first message after you add an attribute has no earlier value of that attribute. A formula that reads index 1 produces nothing until the device has reported twice.
 
-**Late messages are stored, and `valid` skips them.** A device can store readings while it is offline and send them together later, after a newer reading was already processed. IoT Logic still processes each late message. Its formulas read the newest values of the device as earlier values, not the values recorded before the late message. Later messages count a late message with `all`, in the order that the messages arrived, and skip it with `valid`.
+## Late messages
+
+A device can store readings while it is offline and send them together later, after IoT Logic has already processed a newer reading. Such a message is late: it is older than a message that IoT Logic already processed from the same device. IoT Logic processes each late message like any other message and stores its values. It sets `iot_out_of_order` to `true` on a late message and to `false` on every other message.
+
+A late message changes how earlier values work:
+
+* **A formula on a late message reads newer values as earlier values.** Index 1 is the newest value of the device, not the value recorded before the late message. A change calculated on a late message compares it with a newer reading.
+* **Later messages skip a late value with `valid`.** With `all`, they count a late message in the order that the messages arrived.
+
+To leave late messages out of a calculation, put an **IF/THEN Logic** node before the **Initiate Attribute** node, with the condition `iot_out_of_order == false`. Connect the **Initiate Attribute** node to the then branch, and connect an **Output Endpoint** node after it, so that the flow keeps the values. A late message takes the else branch and gets no calculated value, but it still reaches the platform. See [IF/THEN Logic](../nodes/logic.md).

@@ -1,7 +1,7 @@
 ---
 description: >-
   Learn which NGP 4.0 packets Navixy saves, which time it uses for a packet,
-  and in which order it saves a device's packets.
+  and how it handles a packet that is older than the device's newest packet.
 tags:
   - fundamentals
 ---
@@ -33,9 +33,10 @@ Navixy doesn't save a packet in the following cases:
 | Channel numbers | An attribute's channel is more than 2,147,483,647. |
 | Duplicate attributes | 2 attributes have the same attribute name and channel, after Navixy renames some names. See [Names that Navixy renames](message-structure-and-attributes.md#names-that-navixy-renames). |
 | Underscores | An attribute's `name` passes the basic name rules, but ends with an underscore or has 2 underscores in a row. See [Name rules](message-structure-and-attributes.md#name-rules). |
-| Time order | The packet's time is earlier than the newest saved packet's time. Navixy compares only with packets from batches that it received before this batch. See [In which order Navixy saves packets](#in-which-order-navixy-saves-packets). |
 
 Navixy checks position fields only in a packet with a position: see [Position fields](message-structure-and-attributes.md#position-fields).
+
+A packet that is older than the device's newest packet isn't on this list. Navixy saves it and marks it as late: see [In which order Navixy saves packets](#in-which-order-navixy-saves-packets).
 
 Some problems make Navixy skip only one attribute and save the rest of the packet. Navixy skips an attribute without a value. It also skips an attribute whose `name` breaks a basic name rule, such as `EngineHours`. See [Name rules](message-structure-and-attributes.md#name-rules).
 
@@ -65,24 +66,31 @@ Navixy decides the saved fix time with the following checks, in this order. The 
 
 ## In which order Navixy saves packets
 
-Navixy saves each device's packets in time order. It doesn't save a packet whose time is earlier than the newest saved packet's time. Navixy compares only with packets from batches that it received before this batch. The following rules apply:
+Packets don't have to arrive in time order. A packet whose time is earlier than the time of the device's newest saved packet is late. Navixy saves a late packet like any other packet, but marks it and handles it differently:
+
+* **Navixy marks it.** IoT Logic adds the attribute `iot_out_of_order` to every packet, with the value `true` for a late packet and `false` for any other packet. You can read it like any other attribute of the device.
+* **It doesn't become the newest packet.** **Last activity** and the current state of the device keep the values of the newest packet. The late packet appears in the device's track at its own time.
+* **Calculations read newer values.** An IoT Logic formula that reads earlier values on a late packet gets the newest values of the device, not the values before the late packet. See [Earlier values](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/iot-logic/expressions/history).
+* **Notification rules may skip it.** A rule doesn't check a packet that is older than the last packet from the same device that the rule checked. See [How rules work](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/rules-and-notifications/how-rules-work).
+
+The following rules decide whether a packet is late:
 
 * Navixy compares a packet only with saved packets. A packet that Navixy didn't save for another reason doesn't count as the newest packet.
-* Navixy saves a packet with the same time as the newest packet.
+* A packet with the same time as the newest packet isn't late.
 * Inside one batch, the order of the packets doesn't matter. Navixy compares each packet with the newest packet from batches that it received before, not with the other packets of its own batch.
 * Navixy first replaces a time outside the period in [Which time Navixy uses](#which-time-navixy-uses) with the receive time, then compares the times.
-* A packet with a future time, up to 70 minutes ahead, becomes the newest packet. Until the current time reaches this future time, every packet with a correct time is earlier than the newest packet, so Navixy doesn't save it. This rule applies to the device's packets on all connections.
+* A packet with a future time, up to 70 minutes ahead, becomes the newest packet. Until the current time reaches this future time, every packet with a correct time is earlier than the newest packet, so it's late. This rule applies to the device's packets on all connections.
 
-For example, a sender's clock is 2 minutes fast. At 10:00:00 UTC, the sender sends a packet with the time 10:02:00. Then you correct the sender's clock. At 10:00:30 and 10:01:30, the sender sends packets with the correct times. Navixy doesn't save these 2 packets, because their times are earlier than 10:02:00, and it never saves them later. Navixy saves new packets again when their times are 10:02:00 or later.
+For example, a sender's clock is 2 minutes fast. At 10:00:00 UTC, the sender sends a packet with the time 10:02:00. Then you correct the sender's clock. At 10:00:30 and 10:01:30, the sender sends packets with the correct times. These 2 packets are late, because their times are earlier than 10:02:00. Navixy saves them with `iot_out_of_order` set to `true`. New packets aren't late again when their times are 10:02:00 or later.
 
-To avoid packets that Navixy doesn't save, follow these rules:
+To avoid late packets, follow these rules:
 
 * Keep the sender's clock correct, for example, with [NTP](https://datatracker.ietf.org/doc/html/rfc5905), the Network Time Protocol. Don't send future times.
-* When a device keeps packets while it's offline, send these kept packets before any new packet. If Navixy saves a new packet first, the kept packets are older than the newest packet, and Navixy doesn't save them. Setting `buffered` to `true` doesn't change this rule.
+* When a device keeps packets while it's offline, send these kept packets before any new packet. If Navixy saves a new packet first, the kept packets are older than the newest packet, so they're late. Setting `buffered` to `true` doesn't change this rule.
 * Send each device's batches in time order. A batch must have no packet that is older than the newest packet in the batches that you sent before it.
-* After each start, send packets without `time_ms` until the device's clock is set, for example, from GNSS or NTP. Then check that the clock is correct, and switch to `time_ms`. Don't send packets without `time_ms` again until the next start. Right after the switch, Navixy may not save one packet if the device's clock is behind Navixy's clock.
+* After each start, send packets without `time_ms` until the device's clock is set, for example, from GNSS or NTP. Then check that the clock is correct, and switch to `time_ms`. Don't send packets without `time_ms` again until the next start. Right after the switch, one packet may be late if the device's clock is behind Navixy's clock.
 
-For example, you send a packet without `time_ms` at 10:00:00.300 UTC, so Navixy saves it with this receive time. Right after, you send a packet in the next batch with `time_ms` 10:00:00.100 from your clock, which is 300 ms slow. The second packet is older than the first packet, so Navixy doesn't save it.
+For example, you send a packet without `time_ms` at 10:00:00.300 UTC, so Navixy saves it with this receive time. Right after, you send a packet in the next batch with `time_ms` 10:00:00.100 from your clock, which is 300 ms slow. The second packet is older than the first packet, so it's late.
 
 ## How to check that Navixy saved data
 
@@ -91,7 +99,7 @@ To check that Navixy saved data for a device, use one of the following ways:
 * **Last activity**: In Location Intelligence, go to **Device management** and click the device in the **Devices** list. **Last activity** shows the newest saved packet's time. If the **Devices** list was open while you sent data, reload the page: the list doesn't update **Last activity** by itself.
 * **Data Stream Analyzer**: In an IoT Logic flow with the device, Data Stream Analyzer shows the saved packets' values. [See NGP data](../see-ngp-data.md) shows how to set up this flow.
 
-**Last activity** shows the time that Navixy used for the newest saved packet. After a packet with a future time, **Last activity** shows this future time. Until the current time reaches it, Navixy doesn't save packets with a correct time: see [In which order Navixy saves packets](#in-which-order-navixy-saves-packets). Correct the sender's clock. For a test device, you can activate a new device instead of waiting.
+**Last activity** shows the time that Navixy used for the newest saved packet. After a packet with a future time, **Last activity** shows this future time. Until the current time reaches it, packets with a correct time are late: see [In which order Navixy saves packets](#in-which-order-navixy-saves-packets). Correct the sender's clock. For a test device, you can activate a new device instead of waiting.
 
 To test a sender, send a packet with the current time and an attribute whose value changes on every test. For example, send `test_marker` with the current Unix time in seconds as its `int_value`. If Data Stream Analyzer shows this exact value, Navixy saved the packet.
 

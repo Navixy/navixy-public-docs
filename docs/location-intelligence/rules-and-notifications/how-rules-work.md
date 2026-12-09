@@ -21,7 +21,7 @@ When a rule has no assets selected, the rule covers every asset in the workspace
 
 When an asset has two GPS devices, Navixy checks each device's messages separately.
 
-Rules check device data after [IoT Logic](../iot-logic/README.md) processes the data. A rule can compare a value that an IoT Logic flow calculates in the same way as a value that a GPS device sends. IoT Logic skips a message that is older than the last message that it processed from the same GPS device. A rule never checks such a message.
+Rules check device data after [IoT Logic](../iot-logic/README.md) processes the data. A rule can compare a value that an IoT Logic flow calculates in the same way as a value that a GPS device sends. A rule doesn't check a message that is older than the last message that the rule checked from the same GPS device.
 
 ## How equations combine
 
