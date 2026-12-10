@@ -1,0 +1,2443 @@
+openapi: 3.1.0
+info:
+  title: Marketplace application gateway API
+  version: "1"
+  summary: What a Marketplace application calls, how it gets its token, and the lifecycle calls it receives.
+  description: |
+    This document is everything a Marketplace application integrates with: the gateway's REST paths under `/v1`, the
+    token exchange that gives the application token (tag `auth`), a person's sign-in under `/signin` (tag `signin`),
+    and the lifecycle calls the platform sends to the application (`webhooks`).
+
+    **Preview.** This document is a preview for integrators who start now; Navixy has not published it yet. It
+    describes the contract; the details marked open here may change. The items below are still to come: treat each
+    as coming, not as absent, and keep a place for it in the application's configuration.
+
+    - The list of zones, a sandbox zone to test in, and each zone's addresses that do not come in `installed`: the
+      key-set URL of the lifecycle signatures, and the issuer, the signing algorithm and the key-set URL of the viewer
+      token.
+    - The catalogue of codes an application names: the `metric_code`s of its pricing, the product, feature, resource
+      and action codes its grant and the access checks name, and the event names and versions `/v1/bi/events` takes.
+      Registering as a vendor, submitting the application, its `application_code` and its grant are in the integrator
+      guide, [docs/integrators/README.md](../../docs/integrators/README.md).
+    - The documentation of the zone's GraphQL API at `graphql_endpoint`.
+    - The support contact.
+    - The deprecation policy: how long `/v1` stays once `/v2` opens.
+    - How long the token exchange may answer `application_not_provisioned` after `installed`, and how often to try
+      again meanwhile.
+    - How the application learns the workspace (`workspace_id`) a person opens it from, to start the sign-in in. The
+      `installed` call names the workspace of each installation; which of them a person is opening is still to come.
+    - Whether installation secrets will also rotate on a schedule. Today none does.
+    - The `actor_token` of the token exchange may not yet take effect in every zone; where it does not, the token
+      names no person and lives its full 600 seconds.
+    - The reasons `/v1/bi/events` gives for a refused event (`EventRejection.reason`) and the 24 hours of
+      `clock_skew` are not final.
+
+    **Credentials.** The application holds three values, each with its own use:
+
+    1. The **installation secret** `nvxi_…` comes in the `installed` lifecycle call. The application's server sends
+       it to the zone's `token_endpoint` alone, in the token exchange (`exchangeInstallationSecret`), and never to the
+       gateway.
+    2. The **application token** is what that exchange gives. It goes in `Authorization: Bearer` on every path under
+       `/v1`, on `POST /signin/token`, and on the zone's GraphQL API at `graphql_endpoint`.
+    3. The **viewer token** is what `POST /signin/token` gives after a person signs in. It goes in the body of
+       `POST /v1/iam/check` and `POST /v1/iam/allowed-items` as `viewer_token`, and optionally as `actor_token` in
+       `exchangeInstallationSecret`; nowhere else, and never as a bearer.
+
+    The browser's pages `/signin` and `/signin/callback` take no credential: never put the secret or a token in their
+    URL.
+
+    **Address.** Call the `app_gateway_url` that the `installed` lifecycle call names for your installation; it is the
+    server variable `appGatewayUrl`. Each zone has its own gateway, and a token works only in its own zone.
+
+    **Authentication.** Every path under `/v1`, and `/signin/token`, takes the application token in
+    `Authorization: Bearer`; the browser's sign-in pages `/signin` and `/signin/callback` take none. The token names
+    the installation: its `actor_id`, `organization_id`, `workspace_id` and `application_code`. The workspace, the
+    organization and the application of every call come from the token alone, never from the body. Without such a
+    token the answer is `401 token_invalid`.
+
+    **Getting the application token.** The `installed` lifecycle call gives the installation secret `nvxi_…` and the
+    zone's `token_endpoint`. Exchange the secret there in an RFC 8693 token exchange, `exchangeInstallationSecret`
+    below. The token lives 600 seconds (`expires_in`) and comes without a refresh token: keep it, use it for every
+    call, and exchange the secret again shortly before the token's `exp`, not once per call. A token exchanged with
+    an `actor_token` is the exception: it serves that person's requests alone. Once the installation is
+    disabled or removed, an exchange gives no new token, while a token already issued works until its `exp`, at most
+    10 minutes. A newer `installed` call carries a new secret, and the old one stops working at once.
+
+    **What the application token may do.** It acts as the installation, never as a person. The same token reads and
+    writes the workspace's data through the zone's GraphQL API at `graphql_endpoint`, where it reaches the products of
+    the grant the administrator agreed to at installation and no other; the platform checks the installation's rights
+    on every call. A person's rights are never read from it: ask them with the person's viewer token at
+    `/v1/iam/check` and `/v1/iam/allowed-items`. Treat the token as opaque: send it as it came, and do not parse it.
+
+    **Lifecycle calls.** The platform tells the application about its installation with signed `POST` calls to the
+    `lifecycle.url` of the listing version the administrator agreed to: `installed`, `enabled`, `suspended` and
+    `removed`, under `webhooks`. The application verifies `Navixy-Signature` against the zone's key set and answers
+    with a status.
+
+    **Limits.** Keep to 20 requests a second per installation; above that the gateway may answer `429 rate_limited`
+    with `Retry-After`. Keep at most 4 requests of one installation in flight on a path; another may get
+    `503 upstream_unavailable` with `Retry-After: 1` at once. The gateway waits up to 10 seconds for an answer (8 on
+    `/v1/bi/events`) and then answers `503 upstream_unavailable`. A body is at most 1 MiB (`413 payload_too_large`);
+    `/v1/bi/events` takes at most 256 KiB, and `/signin/token` 4 KiB.
+
+    **Errors.** Every error of the gateway, on every path but the sign-in's HTML pages, has one body, `Error`: a stable
+    snake_case `code` an application may branch on and an English `message` for the developer, which may change. Each
+    response below lists the codes it gives. On every path: `token_invalid` (`401`), `rate_limited` (`429`),
+    `upstream_unavailable` (`503`), `upstream_error` (`502`), `method_not_allowed` (`405`) and `internal_server_error`
+    (`500`); on every path with a body: `payload_too_large` (`413`) and `unsupported_media_type` (`415`). A path the
+    gateway does not serve answers `404 not_found`. Send a request again only after a `429` or a `503`, and after its
+    `Retry-After`.
+
+    **Versions.** Within `/v1` a change only adds fields, paths, error codes and enum values; a breaking change opens
+    `/v2`. An application ignores a field it does not know. Every list of values, whether an `enum` or a list of codes
+    or reasons in a description, may gain values: handle a value you do not know as each field says, and never fail
+    on it.
+  license:
+    name: Proprietary
+    url: https://www.navixy.com/terms/
+servers:
+  - url: "{appGatewayUrl}"
+    description: The installation's gateway. Use the `app_gateway_url` of your `installed` call.
+    variables:
+      appGatewayUrl:
+        default: https://app-gateway.example.com
+        description: The `app_gateway_url` of your `installed` call; the default is an example.
+security:
+  - applicationToken: []
+tags:
+  - name: installation
+    description: The installation of the calling application.
+  - name: usage
+    description: Usage the application reports for billing.
+  - name: events
+    description: The application's events, sent to Navixy's product analytics.
+  - name: access
+    description: What the person on the application's screen may do.
+  - name: auth
+    description: The token exchange that gives the application token, at the `token_endpoint` of the `installed` call.
+  - name: signin
+    description: |
+      Signing a person in to the application, outside `/v1`. The application learns who is on its screen as a viewer
+      token, which it passes to `checkAccess` and `listAllowedItems`.
+
+      1. List the addresses the sign-in may return to in the `redirect_uris` of the listing version: at most 5
+         absolute `https` URIs of a public host, without a fragment. The gateway compares them as strings, exactly.
+         A change is a new version; once the workspace runs it, the gateway takes the new list within 5 minutes.
+      2. Send the person's browser to `GET /signin` at the installation's `app_gateway_url`, with `application_code`,
+         `workspace_id`, one of the registered `redirect_uri`s and a `state` of the application's own (`startSignin`).
+      3. The person signs in to the platform. The browser then comes back to `redirect_uri` with `code` and `state`,
+         or with `error`, sometimes `error_description`, and `state`. Accept it only when `state` is the one this
+         browser was sent with.
+      4. From the application's server, redeem `code` at `POST /signin/token` within 60 seconds
+         (`redeemSigninCode`), with `Authorization: Bearer` and the application token of the installation, the one
+         `exchangeInstallationSecret` gives. The installation secret itself never goes to the gateway. A code works
+         once: any presentation spends it.
+      5. Pass the viewer token to `checkAccess` and `listAllowedItems` until `expires_in` runs out, then sign the
+         person in again.
+
+      `/signin` and `/signin/callback` are the browser's and take no credential: never put the installation secret,
+      the application token or a viewer token in their URL. Only `/signin/token`, called from the application's
+      server, takes the application token.
+
+      A sign-in lasts 10 minutes from `/signin` and finishes in the browser that started it. A link the gateway cannot
+      trust, such as an unregistered `redirect_uri` or an application not installed in the workspace, ends on a page of
+      the gateway's for the person, never on a redirect to the application. Every answer of these paths forbids
+      caching, framing and a `Referer`.
+  - name: lifecycle
+    description: |
+      The lifecycle calls the platform sends to the application, under `webhooks`.
+
+      **Address.** Each call is an HTTPS `POST` to the `lifecycle.url` of the listing version the administrator
+      agreed to. The URL is `https` on port 443, names a public host and holds no user name or password; Marketplace
+      checks it when the version is submitted, and the platform again at every call. The platform resolves the host
+      and refuses every non-public address, IPv4 or IPv6, and then sends nothing. It connects without a proxy, over
+      HTTP/1.1 on a new connection, sends the host as SNI and checks the certificate against it. It follows no
+      redirect.
+
+      **Request.** The body is the call's JSON, encoded once as UTF-8. The headers are `Host`, `Content-Length`,
+      `Content-Type: application/json` and `Navixy-Signature`, and no other: no `User-Agent`.
+
+      **Signature.** `Navixy-Signature` is a compact JWS with detached content (RFC 7515 appendix F),
+      `<protected header>..<signature>`, each part base64url without padding, over the exact body, algorithm `EdDSA`
+      with an Ed25519 key. The protected header is `{"alg":"EdDSA","kid":…,"iat":…,"exp":…,"crit":["iat","exp"]}`.
+      `iat` and `exp` are NumericDate values, whole seconds since the Unix epoch, with `exp` 300 seconds after `iat`.
+      Verify a call before parsing its body, in this order:
+
+      1. Split the value at its two dots into the protected header and the signature; the part between them is empty.
+      2. Refuse a protected header whose `alg` is not `EdDSA`, that carries `jku`, `jwk`, `x5u`, `x5c` or `b64`, or
+         whose `crit` names anything but `iat` and `exp`. Pin `EdDSA` in the JOSE library; never let the header choose
+         the algorithm. A JOSE library refuses a `crit` parameter it does not understand (RFC 7515 section 4.1.11), so
+         tell it that the application understands `iat` and `exp`, and check them in step 5.
+      3. Take the key `kid` names from a key set whose URL the application configured in advance, never from an address
+         in the call or in its header. Accept only a key with `kty` `OKP`, `crv` `Ed25519` and `use` `sig`.
+      4. Put the received bytes, unchanged and base64url-encoded without padding, between the two dots, and check the
+         signature.
+      5. Refuse a signature whose `exp` has passed or whose `iat` is in the future, allowing 30 seconds of clock skew.
+         A captured call so stops verifying 5 minutes after it was signed.
+      6. Refuse a body whose `application_code` is not the application's own.
+
+      Each zone has its own keys, and two zones may name a key alike. Keep a fixed list of the key-set URLs of the zones
+      the application serves, cache the keys by zone and `kid`, and never take a key-set address from a call. The key
+      set is at `/.well-known/jwks.json` and answers with `Cache-Control: public, max-age=300`. On every fetch, replace
+      the zone's cached keys with the set's keys, and fetch the set again once its `max-age` has passed, so a key the
+      platform drops stops verifying. A new key is published 24 hours before it signs, and the old one stays published
+      for 7 days after the switch. For a `kid` the cache lacks, fetch the zone's set again at most once a minute.
+      Navixy has not yet published the key-set URLs of its zones (see **Preview**).
+
+      **Key rotation**, in short: a new key appears in the set 24 hours before it signs, and the old one stays 7 days
+      after; on an unknown `kid`, fetch the set again, and answer `503`, never a `4xx`, while it stays unknown.
+
+      **When a call does not verify.** Answer `401` to a call that fails a step above: a malformed or refused header,
+      a wrong signature, an expired one, or another application's `application_code`. A `2xx` ends the delivery with
+      success; a `429` or a `5xx` is tried again; every other status is a final refusal, and the platform does not
+      send that call again. Answer `503` when the application cannot check the signature now: its key set cannot be
+      fetched, or the `kid` is still unknown after the fetch a minute allows. A `5xx` is tried again for 10 minutes from
+      the call's first attempt, and `removed` for 7 days (**Time and retries**), so the call arrives again if the keys
+      are back within that time. After that, an `installed` comes again only as a new `installed`
+      with a new secret, after an hour and then after waits doubling up to 24 hours, for 7 days; a failed `enabled` or
+      `suspended` is not sent again, and the hub shows the administrator a failure until they enable or disable the
+      installation again. After a `401` to `installed`, no new secret comes on its own: the vendor asks for one in
+      Marketplace, or the application answers a later call with `secret_missing`. Whenever a call may have been
+      missed, read `GET /v1/console/installation` for the installation's current state.
+
+      **Answer.** A `2xx` takes the call. Its body may add `{ "state": "…", "failure_code": "…" }`, the
+      application's own state and a code. The platform reads the body of a `2xx` only, acts on `secret_missing` to
+      any call but `removed`, and ignores the others. Any other status refuses the call, whatever its body says.
+
+      **Time and retries.** One delivery makes at most 3 attempts within 20 seconds, 1 and then 2 seconds apart.
+      Each attempt has 5 seconds for the whole exchange, headers and body included. Answer headers over 16 KiB fail
+      the attempt, which is tried again; an answer body over 4 KiB is ignored. The platform tries again after a
+      connection failure, a timeout, a `429` or a `5xx`; any other status, a `3xx` included, is final. A call whose
+      delivery gets no final status is delivered again 30 seconds later, the wait doubling each time, while the new
+      delivery starts within 10 minutes of the call's first attempt; `removed` within 7 days, its wait at most an hour.
+
+      **Same signature, new signature.** The attempts within one delivery carry the same bytes and the same signature.
+      A later delivery of the call carries the same body with a new signature. The same signature can so arrive more
+      than once within its validity; do not refuse it as a replay. `generation` makes a call idempotent.
+
+      **Order and idempotency.** The calls of one installation come one at a time in `generation` order: the next
+      call waits until the one before has a final outcome. `generation` rises with each call and continues across a
+      reinstall. Handle a call whose `generation` is above the last one handled; answer a lower or equal one as it
+      was answered before.
+paths:
+  /v1/console/installation:
+    get:
+      operationId: getInstallation
+      tags: [installation]
+      summary: Read the caller's installation
+      description: |
+        The installation of the token's `actor_id`, the one installation the token was issued for. Any application
+        token of the zone may call it. `state` is `enabled`, `not_enabled` or `removed`; `reason` comes with
+        `not_enabled` only, and only with a reason this version knows. An application reads it to decide whether to
+        serve the workspace, for example after a lifecycle call or at a user's sign-in.
+
+        `state: removed` and `404 installation_not_found` both mean the installation has ended; treat them alike and
+        stop serving the workspace. `removed` is an installation the platform still holds a record of; `404` means it
+        holds none for the token's `actor_id`.
+
+        The answer is never cached (`Cache-Control: no-store`). The gateway asks once, within 10 seconds, with no
+        retry.
+      responses:
+        "200":
+          description: The installation.
+          headers:
+            Cache-Control:
+              description: Always `no-store`; the installation may change at any time.
+              schema: { type: string, const: no-store, examples: [no-store] }
+              example: no-store
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Installation" }
+              example:
+                installation_id: 0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a01
+                actor_id: 0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a02
+                organization_id: 0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a03
+                workspace_id: 0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a04
+                application_code: worlds
+                state: not_enabled
+                reason: disabled
+        "401": { $ref: "#/components/responses/TokenInvalid" }
+        "404":
+          description: |
+            `installation_not_found`: no installation exists for the token's `actor_id`.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+              example:
+                error:
+                  code: installation_not_found
+                  message: No installation exists for this application token
+        "405": { $ref: "#/components/responses/MethodNotAllowed" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+        "500": { $ref: "#/components/responses/InternalError" }
+        "502":
+          description: |
+            `upstream_error`: the request failed in a way that sending it again does not change, or the installation
+            read is one the gateway cannot answer: an unknown state, or ids other than the token's.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+              example:
+                error:
+                  code: upstream_error
+                  message: The installation could not be read
+        "503": { $ref: "#/components/responses/UpstreamUnavailable" }
+  /v1/billing/usage:
+    post:
+      operationId: reportUsage
+      tags: [usage]
+      summary: Report usage for billing
+      description: |
+        Reports the application's usage in the token's workspace for billing, under the application's code. Any
+        application token of the zone may call it; the body never names the workspace, the organization or the
+        application.
+
+        The gateway checks the request as a whole first, and the first fault in the body decides the answer: the body
+        must be `application/json` in UTF-8 (`415 unsupported_media_type`) of at most 1 MiB
+        (`413 payload_too_large`), exactly `{"items": [objects]}` with 1 to 1000 items and no duplicate key
+        (`400 invalid_body`, `400 too_many_items`), and with no `workspace_id`, `product_domain_code`,
+        `application_code`, `organization_id` or `actor_id` at the top or in an item (`400 forbidden_field`). The
+        gateway sets these from the token; `product_domain_code` is the billing code of the application's product.
+
+        Then each item on its own: an item with a field `UsageItem` does not list, or with a wrong type, is its own
+        `validation_error` and is not stored. Among such fields are `usage_modifiers`, attributes of a usage record a
+        price may depend on, and `extra_data`, free data attached to a usage record: the gateway takes neither. The
+        other items are stored in one batch, within 10 seconds and with no retry. The answer holds one result per item,
+        in the request's order: a `submission_id`, or an `error` with the code `no_coverage` (no subscription of the
+        workspace covers the metric) or `validation_error` (the item was refused).
+
+        **Idempotency.** An item sent again with the same `external_id` is checked like a new one and then answered
+        with the record first stored under it, so nothing is stored twice. The items of a request that ended in `503`
+        may have been stored, so only items with an `external_id` are safe to send again.
+      requestBody:
+        required: true
+        description: The items to report, 1 to 1000.
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/UsageRequest" }
+            example:
+              items:
+                - metric_code: messages
+                  value: "42"
+                  period_start: "2026-11-30T00:00:00Z"
+                  period_end: "2026-11-30T01:00:00Z"
+                  external_id: run-8812
+                - metric_code: devices
+                  value: "120"
+                  period_start: "2026-11-30T00:00:00Z"
+                  period_end: "2026-12-01T00:00:00Z"
+                  pricing_dimensions: { devices: 120 }
+      responses:
+        "200":
+          description: |
+            One result per item, in the request's order: `submission_id` for a stored item, or `error` with
+            `no_coverage` or `validation_error` for a refused one.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/UsageResults" }
+              example:
+                results:
+                  - index: 0
+                    submission_id: 0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a10
+                  - index: 1
+                    error:
+                      code: no_coverage
+                      message: No subscription of the workspace covers metric devices
+        "400":
+          description: |
+            The whole request is refused, by the first fault in the body: `invalid_body` (not `{"items": [objects]}`,
+            a duplicate key, or no item), `too_many_items` (more than 1000 items) or `forbidden_field`
+            (`workspace_id`, `product_domain_code`, `application_code`, `organization_id` or `actor_id` at the top or
+            in an item). Nothing is stored.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+              example:
+                error:
+                  code: too_many_items
+                  message: A request holds at most 1000 items
+        "401": { $ref: "#/components/responses/TokenInvalid" }
+        "405": { $ref: "#/components/responses/MethodNotAllowed" }
+        "413": { $ref: "#/components/responses/PayloadTooLarge" }
+        "415": { $ref: "#/components/responses/UnsupportedMediaType" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+        "500": { $ref: "#/components/responses/InternalError" }
+        "502":
+          description: |
+            `upstream_error`: the request failed in a way that sending it again does not change, or its results could
+            not be matched to the items.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+              example:
+                error:
+                  code: upstream_error
+                  message: The usage could not be stored
+        "503":
+          description: |
+            `upstream_unavailable`: no answer within 10 seconds, no room now, or the installation already has as many
+            requests in flight as the gateway allows. Some items may have been stored: send again only the items with
+            an `external_id`, after `Retry-After`.
+          headers:
+            Retry-After: { $ref: "#/components/headers/RetryAfter" }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+              example:
+                error:
+                  code: upstream_unavailable
+                  message: >-
+                    Usage cannot be stored now; retry after Retry-After seconds. Items of a request that timed out may
+                    have been stored, so only items with an external_id are safe to send again
+  /v1/bi/events:
+    post:
+      operationId: sendEvents
+      tags: [events]
+      summary: Send events to product analytics
+      description: |
+        Sends the application's events to Navixy's product analytics, under the installation of the token. Any
+        application token of the zone may call it. The path answers `404 not_found` until Navixy turns events on in
+        the zone.
+
+        The gateway checks the request as a whole first, and the first fault in the body decides the answer: the body
+        must be `application/json` in UTF-8 (`415 unsupported_media_type`) of at most 256 KiB
+        (`413 payload_too_large`), exactly `{"events": [objects]}` with at most 100 events and no duplicate key
+        (`400 invalid_body`, `400 too_many_events`), and with no `application_code`, `organization_id` or
+        `workspace_id` at the top or in an event (`400 forbidden_field`).
+
+        Then each event on its own: an event that does not fit `Event` exactly is rejected at its index as
+        `invalid_value` and is not sent. The other events go to the platform's analytics in one call, within 8 seconds
+        and with no retry; with no event left the answer is `202` at once. The platform then checks each event on its
+        own rules and may refuse it, which `rejected` lists at its index with a reason (`EventRejection`), or it may
+        refuse the whole request, which is the error answer.
+
+        **Retries.** Keep each event's `event_id` and `occurred_at` when sending it again, so it is stored once. Send
+        again only after a `429` or a `503`, and after its `Retry-After`.
+      requestBody:
+        required: true
+        description: The events to send, at most 100.
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/EventsRequest" }
+            example:
+              events:
+                - event_id: 0193f0c2-4a1b-7c3d-8e9f-0a1b2c3d4e5f
+                  name: world_created
+                  version: 1
+                  occurred_at: "2026-12-03T10:15:02.418Z"
+                  properties: { world_type: fleet, devices: 12, public: false }
+                - event_id: 0193f0c2-4a1b-7c3d-8e9f-0a1b2c3d4e60
+                  name: world_created
+                  version: 1
+                  occurred_at: "2026-11-30T09:00:00Z"
+                  properties: { world_type: assets, devices: 3, public: true }
+      responses:
+        "202":
+          description: |
+            Accepted; each refused event is listed at its index, and every other event is accepted. In this example,
+            the answer to the request's example sent on 2026-12-03, the second event is refused as `clock_skew`: its
+            `occurred_at` is more than 24 hours before the platform's clock.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/EventsAccepted" }
+              example:
+                rejected:
+                  - index: 1
+                    reason: clock_skew
+        "400":
+          description: |
+            The whole request is refused. By the gateway, at the first fault in the body: `invalid_body` (not
+            `{"events": [objects]}`, or a duplicate key), `too_many_events` (more than 100 events) or
+            `forbidden_field` (`application_code`, `organization_id` or `workspace_id` at the top or in an event). By
+            the platform: its snake_case reason, such as `too_many_events`, else `bad_request`.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+              example:
+                error:
+                  code: too_many_events
+                  message: A request holds at most 100 events
+        "401": { $ref: "#/components/responses/TokenInvalid" }
+        "403":
+          description: |
+            The platform does not take events from this application: its snake_case reason, such as
+            `unknown_application` (the platform does not know the application) or `sender_blocked` (Navixy stopped
+            the application's events), else `forbidden`. More reasons may come.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+              example:
+                error:
+                  code: sender_blocked
+                  message: The platform does not take events from this application
+        "404": { $ref: "#/components/responses/NotFound" }
+        "405": { $ref: "#/components/responses/MethodNotAllowed" }
+        "413":
+          description: |
+            `payload_too_large`: the body is larger than 256 KiB, or the events are more than the platform takes in
+            one request. Send fewer or smaller events.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+              example:
+                error:
+                  code: payload_too_large
+                  message: The request body is larger than 262144 bytes
+        "415": { $ref: "#/components/responses/UnsupportedMediaType" }
+        "429":
+          description: |
+            `rate_limited`: too many requests from this installation, or the platform's own rate limit for events,
+            with its reason as the code. Send the same events again after `Retry-After`.
+          headers:
+            Retry-After: { $ref: "#/components/headers/RetryAfter" }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+              example:
+                error:
+                  code: rate_limited
+                  message: Too many requests from this installation; retry after Retry-After seconds
+        "500": { $ref: "#/components/responses/InternalError" }
+        "502":
+          description: |
+            `upstream_error`: the platform failed the request in a way that sending it again does not change.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+              example:
+                error:
+                  code: upstream_error
+                  message: The platform failed the request; sending the same events again fails as well
+        "503":
+          description: |
+            `upstream_unavailable`: the platform did not answer within 8 seconds or is unavailable, or the
+            installation already has as many requests in flight as the gateway allows. Send the same events again
+            after `Retry-After`.
+          headers:
+            Retry-After: { $ref: "#/components/headers/RetryAfter" }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+              example:
+                error:
+                  code: upstream_unavailable
+                  message: Events cannot be taken now; retry the same events after Retry-After seconds
+  /v1/iam/check:
+    post:
+      operationId: checkAccess
+      tags: [access]
+      summary: Check what a person may do
+      description: |
+        Tells the application whether the person on its screen may do what each check asks. Any application token of
+        the zone may call it, in `Authorization: Bearer`; the body adds the person's viewer token, which the
+        application gets from the sign-in (tag `signin`, `redeemSigninCode`), passed on as it is.
+
+        Everything a check names must hold for `allowed` to be true. The answer has one result per check, in the
+        request's order, duplicates included: the check as sent, without absent fields, then `allowed`. `allowed` is
+        false when no role of the person grants the check or the person left the workspace.
+
+        The gateway checks the body's shape and the count, and any fault is `400 invalid_request`: the body must be
+        `application/json` in UTF-8 (`415 unsupported_media_type`) of at most 1 MiB (`413 payload_too_large`), one
+        object with `viewer_token` and 1 to 50 `checks`, no duplicate key, no unknown field, no empty string and at
+        most 50 `resources` in a check. A null counts as an absent field. The codes and the item rules are checked
+        next (`400 invalid_request`, `400 check_not_in_grant`), then the viewer token (`401 viewer_token_invalid`) and
+        the installation (`403 installation_disabled`).
+
+        The gateway asks once, within 10 seconds, with no retry. The answer is never cached (`Cache-Control:
+        no-store`). Treat a `503` as no.
+      requestBody:
+        required: true
+        description: The viewer token and 1 to 50 checks.
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/AccessCheckRequest" }
+            example:
+              viewer_token: "<the person's viewer token>"
+              checks:
+                - product: bdr
+                  feature: geofences.edit
+                - product: bdr
+                  resources:
+                    - resource: devices
+                      action: update
+                  item: 0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a20
+      responses:
+        "200":
+          description: One result per check, in the request's order.
+          headers:
+            Cache-Control:
+              description: Always `no-store`; the person's access may change at any time.
+              schema: { type: string, const: no-store, examples: [no-store] }
+              example: no-store
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AccessCheckResults" }
+              example:
+                results:
+                  - product: bdr
+                    feature: geofences.edit
+                    allowed: true
+                  - product: bdr
+                    resources:
+                      - resource: devices
+                        action: update
+                    item: 0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a20
+                    allowed: false
+        "400": { $ref: "#/components/responses/AccessBadRequest" }
+        "401": { $ref: "#/components/responses/AccessUnauthorized" }
+        "403": { $ref: "#/components/responses/InstallationDisabled" }
+        "405": { $ref: "#/components/responses/MethodNotAllowed" }
+        "413": { $ref: "#/components/responses/PayloadTooLarge" }
+        "415": { $ref: "#/components/responses/UnsupportedMediaType" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+        "500": { $ref: "#/components/responses/InternalError" }
+        "502": { $ref: "#/components/responses/UpstreamError" }
+        "503": { $ref: "#/components/responses/UpstreamUnavailable" }
+  /v1/iam/allowed-items:
+    post:
+      operationId: listAllowedItems
+      tags: [access]
+      summary: List the items a person may act on
+      description: |
+        Tells the application which items of one resource type the person on its screen may act on. Any application
+        token of the zone may call it, in `Authorization: Bearer`; the body adds the person's viewer token, which the
+        application gets from the sign-in (tag `signin`, `redeemSigninCode`), passed on as it is. The application
+        filters what it read through GraphQL by the answer.
+
+        The answer repeats the question and gives `all: true`, or `all: false` with the allowed item ids, empty
+        meaning none. A person outside the workspace gets `all: false` and no items.
+
+        The gateway checks the body's shape, and any fault is `400 invalid_request`: the body must be
+        `application/json` in UTF-8 (`415 unsupported_media_type`) of at most 1 MiB (`413 payload_too_large`), one
+        object with exactly `viewer_token`, `product`, `resource` and `action`, each a non-empty string, and no
+        duplicate key. The codes are checked next (`400 invalid_request`, `400 check_not_in_grant`), then the viewer
+        token (`401 viewer_token_invalid`) and the installation (`403 installation_disabled`).
+
+        The gateway asks once, within 10 seconds, with no retry. The answer is never cached (`Cache-Control:
+        no-store`).
+
+        **Large answers.** There is no paging in `/v1`: an answer over 4 MiB, about 100,000 item ids, is
+        `502 upstream_error`, and asking the same question again gets the same. Each question already names one
+        product, one resource type and one action, and cannot be narrowed further here. For a resource type with that
+        many items, check the items the person is about to see with `checkAccess` instead: one check per item, with
+        `resources` and `item`, up to 50 checks a request.
+      requestBody:
+        required: true
+        description: The viewer token and the question.
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/AllowedItemsRequest" }
+            example:
+              viewer_token: "<the person's viewer token>"
+              product: bdr
+              resource: devices
+              action: read
+      responses:
+        "200":
+          description: The question, repeated, and the items the person may act on.
+          headers:
+            Cache-Control:
+              description: Always `no-store`; the person's access may change at any time.
+              schema: { type: string, const: no-store, examples: [no-store] }
+              example: no-store
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AllowedItems" }
+              example:
+                product: bdr
+                resource: devices
+                action: read
+                all: false
+                items: [0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a20, 0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a21]
+        "400": { $ref: "#/components/responses/AccessBadRequest" }
+        "401": { $ref: "#/components/responses/AccessUnauthorized" }
+        "403": { $ref: "#/components/responses/InstallationDisabled" }
+        "405": { $ref: "#/components/responses/MethodNotAllowed" }
+        "413": { $ref: "#/components/responses/PayloadTooLarge" }
+        "415": { $ref: "#/components/responses/UnsupportedMediaType" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+        "500": { $ref: "#/components/responses/InternalError" }
+        "502": { $ref: "#/components/responses/UpstreamError" }
+        "503": { $ref: "#/components/responses/UpstreamUnavailable" }
+  /realms/{realm}/protocol/openid-connect/token:
+    post:
+      operationId: exchangeInstallationSecret
+      tags: [auth]
+      summary: Exchange the installation secret for the application token
+      description: |
+        The RFC 8693 token exchange that gives the application token. Send it from the application's server to the
+        `token_endpoint` of the `installed` call exactly as given. The request is a form,
+        `application/x-www-form-urlencoded`, and carries no `Authorization`: the secret is the credential, and it names
+        the installation, so the request names no workspace.
+
+        The exchange gives a token while the installation is enabled. It checks the secret first, then whether the
+        installation is enabled, then whether its access is set up. The token lives 600 seconds and comes without a
+        refresh token: keep it, and exchange the secret again shortly before its `exp`. It acts as the installation,
+        with the rights of the grant the administrator agreed to at installation, at the gateway and at
+        `graphql_endpoint`. Refusals are OAuth errors, `error` with `error_description`; branch on the pair.
+
+        **After `installed`.** A new installation is not enabled yet: an administrator enables it in the hub. The
+        platform also makes the application available to the organization when it is installed. Until both hold, the
+        exchange answers `installation_disabled`, and the `enabled` lifecycle call tells the application when to
+        exchange again. Just after `enabled`, an exchange may
+        still answer `installation_disabled` for a short while: exchange again with the backoff below.
+
+        **Backoff.** No answer of the exchange carries `Retry-After`, and Navixy has not published a rate limit for
+        it. After a `429`, a `500` or a `503`, and while `application_not_provisioned` lasts, wait before the next
+        exchange: 1 second, then twice as long each time up to 60 seconds, each wait with random jitter. Meanwhile keep
+        using a token still within its `exp`.
+
+        **A person working through the application.** The application may add the person's viewer token as
+        `actor_token`, with `actor_token_type` `urn:ietf:params:oauth:token-type:jwt`. The token then still acts with
+        the installation's rights alone, and the platform also records the person as the one who works through the
+        application. Where `actor_token` takes effect, the token's `exp` is no later than the viewer token's. Use such a
+        token for that person's requests alone;
+        use a token exchanged without `actor_token` for the application's own work and for anyone else. This may not
+        yet take effect in every zone (see **Preview**).
+      servers:
+        - url: "{tokenEndpointBase}"
+          description: The zone's token service. Use the `token_endpoint` of your `installed` call as it is.
+          variables:
+            tokenEndpointBase:
+              default: https://auth.example.com
+              description: The `token_endpoint` of your `installed` call up to `/realms/`; the default is an example.
+      security: []
+      parameters:
+        - name: realm
+          in: path
+          required: true
+          description: The realm the `token_endpoint` of your `installed` call names.
+          schema: { type: string, examples: [example] }
+          example: example
+      requestBody:
+        required: true
+        description: The installation secret and the fixed fields of the exchange, as a form.
+        content:
+          application/x-www-form-urlencoded:
+            schema: { $ref: "#/components/schemas/TokenExchangeRequest" }
+            example:
+              grant_type: urn:ietf:params:oauth:grant-type:token-exchange
+              client_id: application-exchange
+              subject_token: nvxi_…
+              subject_token_type: urn:navixy:token-type:installation-secret
+              navixy_correlation_id: 0193f0c2-4a1b-7c3d-8e9f-0a1b2c3d4e60
+      responses:
+        "200":
+          description: The application token (RFC 8693 section 2.2.1).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/TokenExchangeAnswer" }
+              example:
+                access_token: "<the application token>"
+                issued_token_type: urn:ietf:params:oauth:token-type:access_token
+                token_type: Bearer
+                expires_in: 600
+        "400":
+          description: |
+            `invalid_request` or another error of RFC 6749 section 5.2: a malformed exchange, such as a missing field
+            or a `requested_token_type` other than an access token. `invalid_request` with `actor_token_invalid`: the
+            `actor_token` is not a valid viewer token of this installation, or `actor_token` and `actor_token_type`
+            do not come together with the type above. Fix the request; sending it again unchanged fails again.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/OAuthError" }
+              examples:
+                malformed:
+                  summary: A malformed exchange
+                  value:
+                    error: invalid_request
+                    error_description: invalid request
+                actorToken:
+                  summary: The actor token is refused
+                  value:
+                    error: invalid_request
+                    error_description: actor_token_invalid
+        "401":
+          description: |
+            `invalid_grant` with `installation_secret_invalid`: the secret is unknown, wrong or replaced, or the
+            installation is removed. A newer `installed` call carries the secret that works.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/OAuthError" }
+              example:
+                error: invalid_grant
+                error_description: installation_secret_invalid
+        "403":
+          description: |
+            `access_denied` with `installation_disabled`: the installation is not enabled, for any reason, such as
+            right after `installed` until an administrator enables it; exchange again after `enabled`.
+            `access_denied` with `application_not_provisioned`: the installation's access is not set up yet. The
+            platform sets it up before it sends the secret, so this answer should be brief; how long it may last is
+            not yet specified (see **Preview**). Exchange again with the backoff of the description.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/OAuthError" }
+              examples:
+                disabled:
+                  summary: The installation is not enabled
+                  value:
+                    error: access_denied
+                    error_description: installation_disabled
+                notProvisioned:
+                  summary: The installation's access is not set up yet
+                  value:
+                    error: access_denied
+                    error_description: application_not_provisioned
+        "429":
+          description: |
+            `slow_down` with `rate_limited`: too many exchanges now. No `Retry-After` comes: wait with the backoff of
+            the description, and exchange once per token, shortly before its `exp`, not once per call.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/OAuthError" }
+              example:
+                error: slow_down
+                error_description: rate_limited
+        "500":
+          description: |
+            `server_error`: the platform failed the exchange; its `error_description` is text for Navixy's support, not
+            a code. No `Retry-After` comes: exchange again with the backoff of the description.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/OAuthError" }
+              example:
+                error: server_error
+                error_description: token context resolution failed
+        "503":
+          description: |
+            `temporarily_unavailable` with the literal text `try again` as `error_description` (two words, with a
+            space): the platform is unavailable now. No `Retry-After` comes: exchange again with the backoff of the
+            description.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/OAuthError" }
+              example:
+                error: temporarily_unavailable
+                error_description: try again
+  /signin:
+    get:
+      operationId: startSignin
+      tags: [signin]
+      summary: Start a person's sign-in
+      description: |
+        The browser's entry to the sign-in; send the person here, as a link or a redirect, never in a frame. It is a
+        browser URL and takes no credential: never put the installation secret, the application token or a viewer
+        token in it. The gateway checks the four parameters, finds the application installed in the workspace and
+        `redirect_uri` among the `redirect_uris` of the installed version, and sends the browser to the platform's
+        login. A cookie binds the sign-in to this browser for 10 minutes. The answer comes back to `redirect_uri` from
+        `/signin/callback` (`finishSignin`).
+
+        A request the gateway cannot trust ends on an HTML page for the person, never on a redirect to the
+        application: a parameter missing, repeated or malformed, an unregistered `redirect_uri`, or an application not
+        installed in the workspace.
+      security: []
+      parameters:
+        - name: application_code
+          in: query
+          required: true
+          description: The application's code, as the listing names it.
+          schema: { type: string, pattern: "^[a-z][a-z0-9_]{0,99}$", examples: [worlds] }
+          example: worlds
+        - name: workspace_id
+          in: query
+          required: true
+          description: The workspace the person signs in to, where the application is installed.
+          schema: { type: string, format: uuid, examples: [0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a04] }
+          example: 0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a04
+        - name: redirect_uri
+          in: query
+          required: true
+          description: |
+            Where the browser comes back with the code or the error: one of the `redirect_uris` of the installed
+            version, character for character. An absolute `https` URI without a fragment, at most 2048 characters. Its
+            own query stays, and the gateway adds its parameters after it.
+          schema: { type: string, format: uri, maxLength: 2048, examples: ["https://app.example.com/signin/done"] }
+          example: https://app.example.com/signin/done
+        - name: state
+          in: query
+          required: true
+          description: |
+            The application's own value, 1 to 512 printable ASCII characters, given back unchanged with the code or the
+            error. Make it unguessable and tie it to the browser, so a code another browser started is refused.
+          schema: { type: string, minLength: 1, maxLength: 512, pattern: "^[ -~]+$", examples: [af0ifjsldkj] }
+          example: af0ifjsldkj
+      responses:
+        "302":
+          description: To the platform's login, with the cookie that binds the sign-in to this browser.
+          headers:
+            Location:
+              description: The platform's login page. Its address and query are the gateway's and may change.
+              schema: { type: string, format: uri, examples: ["https://login.example.com/"] }
+              example: https://login.example.com/
+            Set-Cookie:
+              description: |
+                The sign-in's cookie, `__Host-signin-` and 16 hex digits: `Secure`, `HttpOnly`, `SameSite=Lax`, for 10
+                minutes. A browser holding 4 such cookies has them all cleared, so its older sign-ins end on a page.
+              schema:
+                type: string
+                examples:
+                  - >-
+                    __Host-signin-3f2a9c41d07e5b68=Q2hvb3NlIGFueSB2YWx1ZQ; Path=/; Max-Age=600; Secure; HttpOnly;
+                    SameSite=Lax
+              example: >-
+                __Host-signin-3f2a9c41d07e5b68=Q2hvb3NlIGFueSB2YWx1ZQ; Path=/; Max-Age=600; Secure; HttpOnly;
+                SameSite=Lax
+        "400":
+          description: |
+            An HTML page for the person: the request is malformed, `redirect_uri` is not registered, or the application
+            is not installed in the workspace. The page names no parameter's value.
+          content:
+            text/html:
+              schema: { $ref: "#/components/schemas/SigninPage" }
+              example: |
+                <!DOCTYPE html>
+                <html lang="en">
+                <head><meta charset="utf-8"><title>This sign-in link does not work</title></head>
+                <body><h1>This sign-in link does not work</h1>
+                <p>The application did not register this redirect URI.</p>
+                </body></html>
+        "500":
+          description: An HTML page for the person; the gateway failed unexpectedly.
+          content:
+            text/html:
+              schema: { $ref: "#/components/schemas/SigninPage" }
+              example: |
+                <!DOCTYPE html>
+                <html lang="en">
+                <head><meta charset="utf-8"><title>Something went wrong</title></head>
+                <body><h1>Something went wrong</h1>
+                <p>Try again, or return to the application.</p>
+                </body></html>
+        "503":
+          description: An HTML page for the person; the sign-in is unavailable now, or in this zone. Try again later.
+          content:
+            text/html:
+              schema: { $ref: "#/components/schemas/SigninPage" }
+              example: |
+                <!DOCTYPE html>
+                <html lang="en">
+                <head><meta charset="utf-8"><title>Sign-in is unavailable</title></head>
+                <body><h1>Sign-in is unavailable</h1>
+                <p>Try again in a minute.</p>
+                </body></html>
+  /signin/callback:
+    get:
+      operationId: finishSignin
+      tags: [signin]
+      summary: Finish a person's sign-in
+      description: |
+        Where the platform's login sends the browser back; the application never calls it. The gateway reads the
+        sign-in this browser started, learns who signed in and sends the browser to the sign-in's `redirect_uri` with
+        `code` and `state`, or with `error` and `state`.
+
+        A sign-in the browser does not hold, one that expired or was finished already, ends on an HTML page, and so
+        does a person whose roles do not include the application. Any other outcome goes to `redirect_uri`.
+      security: []
+      parameters:
+        - name: state
+          in: query
+          required: true
+          description: The gateway's own value for the sign-in, as the platform's login gives it back.
+          schema: { type: string, examples: [VGhlIGdhdGV3YXkncyBvd24gc3RhdGU] }
+          example: VGhlIGdhdGV3YXkncyBvd24gc3RhdGU
+        - name: code
+          in: query
+          required: false
+          description: The platform login's code, when the person signed in.
+          schema: { type: string, examples: [VGhlIGxvZ2luJ3Mgb3duIGNvZGU] }
+          example: VGhlIGxvZ2luJ3Mgb3duIGNvZGU
+        - name: error
+          in: query
+          required: false
+          description: The platform login's error, when the person did not sign in.
+          schema: { type: string, examples: [access_denied] }
+          example: access_denied
+      responses:
+        "302":
+          description: |
+            To the sign-in's `redirect_uri`, its own query kept, with `code` and `state`: redeem the code at
+            `/signin/token` within 60 seconds, once. Or with `error` and `state`, and sometimes a snake_case
+            `error_description`: `error` is one of RFC 6749 section 4.1.2.1, such as `access_denied` when the person
+            did not sign in, `server_error`, or `temporarily_unavailable` when the platform did not answer; start the
+            sign-in again later. The answer also clears the sign-in's cookie.
+          headers:
+            Location:
+              description: The sign-in's `redirect_uri` with `code` and `state`, or with `error` and `state`.
+              schema:
+                type: string
+                format: uri
+                examples: ["https://app.example.com/signin/done?code=SplxlOBeZQQYbYS6WxSbIA&state=af0ifjsldkj"]
+              example: https://app.example.com/signin/done?code=SplxlOBeZQQYbYS6WxSbIA&state=af0ifjsldkj
+            Set-Cookie:
+              description: Clears the sign-in's cookie, `__Host-signin-` and 16 hex digits.
+              schema:
+                type: string
+                examples:
+                  - "__Host-signin-3f2a9c41d07e5b68=; Path=/; Max-Age=0; Secure; HttpOnly; SameSite=Lax"
+              example: "__Host-signin-3f2a9c41d07e5b68=; Path=/; Max-Age=0; Secure; HttpOnly; SameSite=Lax"
+        "400":
+          description: |
+            An HTML page for the person: the sign-in has no valid `state`, started in another browser, expired, or was
+            finished already. The person opens the application again.
+          content:
+            text/html:
+              schema: { $ref: "#/components/schemas/SigninPage" }
+              example: |
+                <!DOCTYPE html>
+                <html lang="en">
+                <head><meta charset="utf-8"><title>This sign-in link does not work</title></head>
+                <body><h1>This sign-in link does not work</h1>
+                <p>The sign-in expired, was used, or started in another browser. Open the application again.</p>
+                </body></html>
+        "403":
+          description: An HTML page for the person; no role of theirs in the workspace includes the application.
+          content:
+            text/html:
+              schema: { $ref: "#/components/schemas/SigninPage" }
+              example: |
+                <!DOCTYPE html>
+                <html lang="en">
+                <head><meta charset="utf-8"><title>You do not have access to this application</title></head>
+                <body><h1>You do not have access to this application</h1>
+                <p>Ask an administrator of your workspace for a role that includes it.</p>
+                </body></html>
+        "500":
+          description: An HTML page for the person; the gateway failed unexpectedly.
+          content:
+            text/html:
+              schema: { $ref: "#/components/schemas/SigninPage" }
+              example: |
+                <!DOCTYPE html>
+                <html lang="en">
+                <head><meta charset="utf-8"><title>Something went wrong</title></head>
+                <body><h1>Something went wrong</h1>
+                <p>Try again, or return to the application.</p>
+                </body></html>
+        "503":
+          description: |
+            An HTML page for the person; the sign-in is unavailable now, or in this zone, before its `redirect_uri` is
+            known. Try again later.
+          content:
+            text/html:
+              schema: { $ref: "#/components/schemas/SigninPage" }
+              example: |
+                <!DOCTYPE html>
+                <html lang="en">
+                <head><meta charset="utf-8"><title>Sign-in is unavailable</title></head>
+                <body><h1>Sign-in is unavailable</h1>
+                <p>Try again in a minute.</p>
+                </body></html>
+  /signin/token:
+    post:
+      operationId: redeemSigninCode
+      tags: [signin]
+      summary: Redeem a sign-in's code for the viewer token
+      description: |
+        The application's server redeems the `code` the browser brought back to `redirect_uri`. It authenticates with
+        `Authorization: Bearer` and the application token of the installation the person signed in to, the token the
+        exchange of the installation secret gives (`exchangeInstallationSecret`); the secret itself never goes to the
+        gateway. A code lives 60 seconds and works once: any presentation spends it, whether it succeeds or not. The
+        answer is never cached (`Cache-Control: no-store`).
+
+        The answer's viewer token is what `checkAccess` and `listAllowedItems` take in `viewer_token`; `ViewerToken`
+        says what it is and what the application may check in it.
+
+        The body is `application/json` in UTF-8 (`415 unsupported_media_type`) of at most 4 KiB
+        (`413 payload_too_large`), one object with a string `code`; other fields are ignored. The application token
+        and the request rate are checked as on `/v1` (`401 token_invalid`, `429 rate_limited`).
+      security:
+        - applicationToken: []
+      requestBody:
+        required: true
+        description: The code the browser brought back.
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/SigninTokenRequest" }
+            example:
+              code: SplxlOBeZQQYbYS6WxSbIA
+      responses:
+        "200":
+          description: The person's viewer token and its seconds left.
+          headers:
+            Cache-Control:
+              description: Always `no-store`; the token is the person's.
+              schema: { type: string, const: no-store, examples: [no-store] }
+              example: no-store
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ViewerToken" }
+              example:
+                viewer_token: "<the person's viewer token>"
+                expires_in: 297
+        "400":
+          description: |
+            `invalid_request`: the body is not a JSON object with a string `code` of 1 to 512 printable ASCII
+            characters. `invalid_grant`: the code is unknown, expired, presented before, or issued to another
+            installation than the token's; sign the person in again.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+              example:
+                error:
+                  code: invalid_grant
+                  message: The code is unknown, expired, used, or issued to another installation
+        "401": { $ref: "#/components/responses/TokenInvalid" }
+        "405": { $ref: "#/components/responses/MethodNotAllowed" }
+        "413":
+          description: "`payload_too_large`: the body is larger than 4 KiB."
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+              example:
+                error:
+                  code: payload_too_large
+                  message: The request body is larger than 4096 bytes
+        "415": { $ref: "#/components/responses/UnsupportedMediaType" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+        "500": { $ref: "#/components/responses/InternalError" }
+        "503": { $ref: "#/components/responses/UpstreamUnavailable" }
+webhooks:
+  installed:
+    post:
+      operationId: lifecycleInstalled
+      tags: [lifecycle]
+      summary: A new installation, or a new secret for it
+      description: |
+        Gives the application a new installation or a new installation secret. It is the one call that carries the
+        secret, and it names the zone's three addresses: `token_endpoint`, where the application exchanges the secret
+        for its token; `graphql_endpoint`, the zone's GraphQL API for data; and `app_gateway_url`, the zone's gateway.
+        Delivery, signature, retries and order are the tag's.
+
+        Keep the secret of the highest `generation`. Each later `installed` of the installation carries a new secret,
+        and the old one stops working at once; the platform keeps no copy. To ask for a new secret, answer any call
+        but `removed` `2xx` with `failure_code` `secret_missing`; a new `installed` follows, at most once an hour.
+
+        Handle the secret as a credential. Verify the call before parsing the body, and keep request-logging
+        middleware from capturing the raw body of `installed`. Store the secret encrypted at rest. Send it only as
+        the form field `subject_token` to the `token_endpoint` of a verified `installed`, never in a URL.
+
+        **Secret rotation.** No secret rotates on a schedule today; whether one will is open (see **Preview**). A new
+        secret comes in a new `installed` when the application answered a call with `secret_missing`, when an
+        `installed` stayed undelivered, when the vendor asked for one in Marketplace, when an administrator installs
+        the application again before any `installed` was answered, and when the application is installed again after
+        its removal. Take any `installed` of a higher `generation`, whatever brought it. A re-issue comes at most once
+        an hour per installation, and never for a removed one.
+
+        - If the secret may have leaked, ask for a new one at once: have the vendor request it in Marketplace, or
+          answer the next lifecycle call `2xx` with `failure_code` `secret_missing`.
+        - The old secret stops working when the new one is issued, not when it is delivered: there is no overlap, and
+          the next exchange with the old secret answers `401 installation_secret_invalid`. A token already issued
+          works until its `exp`.
+        - Take a new secret only from an `installed` of a higher `generation` than the stored one. Replace it in one
+          atomic step, in storage that every instance of the application shares, and answer `2xx` once it is stored.
+        - After `401 installation_secret_invalid` with no newer `installed` at hand, do not repeat the exchange in a
+          loop. The `401` means one of three things. The installation was removed: a `removed` call follows, and
+          while a token is still within its `exp`, `GET /v1/console/installation` answers `removed`. The platform
+          replaced the secret: a new one may be on its way, since an `installed` is tried again for 10 minutes, and
+          one that stays undelivered brings another new secret after an hour, then after waits doubling up to 24
+          hours, for 7 days. Or the application refused that `installed`, or the platform refused its address: then
+          nothing comes on its own. If no new secret arrives, ask for one with `secret_missing` on the next lifecycle
+          call, or have the vendor request it in Marketplace.
+      security: []
+      parameters:
+        - $ref: "#/components/parameters/NavixySignature"
+      requestBody:
+        required: true
+        description: The call, encoded once as UTF-8; verify the signature over these exact bytes.
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/InstalledCall" }
+            example:
+              event: installed
+              installation_id: 0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a01
+              generation: 1
+              application_code: worlds
+              listing_version: 1.2.0
+              organization_id: 0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a03
+              workspace_id: 0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a04
+              installation_actor_id: 0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a02
+              installation_secret: nvxi_…
+              token_endpoint: https://auth.example.com/realms/example/protocol/openid-connect/token
+              graphql_endpoint: https://api.example.com/graphql
+              app_gateway_url: https://app-gateway.example.com
+              occurred_at: "2026-11-30T10:00:00Z"
+      responses:
+        "2XX": { $ref: "#/components/responses/LifecycleTaken" }
+        "3XX": { $ref: "#/components/responses/LifecycleRedirectRefused" }
+        "429": { $ref: "#/components/responses/LifecycleRetried" }
+        "4XX": { $ref: "#/components/responses/LifecycleRefused" }
+        "5XX": { $ref: "#/components/responses/LifecycleRetried" }
+  enabled:
+    post:
+      operationId: lifecycleEnabled
+      tags: [lifecycle]
+      summary: The installation was enabled
+      description: |
+        An administrator enabled the installation in the hub. Enabling takes effect at once, whatever the application
+        answers: the token exchange gives tokens again. Delivery, signature, retries and order are the tag's.
+
+        The answer tells the administrator whether the application took the call: the hub shows a status that is not
+        `2xx`, a call still undelivered after 10 minutes, and an address the platform refuses as a failure. An
+        application that never got its secret answers `2xx` with `failure_code` `secret_missing`, and a new
+        `installed` follows.
+      security: []
+      parameters:
+        - $ref: "#/components/parameters/NavixySignature"
+      requestBody:
+        required: true
+        description: The call, encoded once as UTF-8; verify the signature over these exact bytes.
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/LifecycleCall" }
+            example:
+              event: enabled
+              installation_id: 0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a01
+              generation: 3
+              application_code: worlds
+              listing_version: 1.2.0
+              organization_id: 0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a03
+              workspace_id: 0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a04
+              installation_actor_id: 0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a02
+              occurred_at: "2026-12-01T08:30:00Z"
+      responses:
+        "2XX": { $ref: "#/components/responses/LifecycleTaken" }
+        "3XX": { $ref: "#/components/responses/LifecycleRedirectRefused" }
+        "429": { $ref: "#/components/responses/LifecycleRetried" }
+        "4XX": { $ref: "#/components/responses/LifecycleRefused" }
+        "5XX": { $ref: "#/components/responses/LifecycleRetried" }
+  suspended:
+    post:
+      operationId: lifecycleSuspended
+      tags: [lifecycle]
+      summary: The installation was disabled
+      description: |
+        An administrator disabled the installation in the hub. It takes effect at once, whatever the application
+        answers: the token exchange answers `installation_disabled`, a token already issued works until its `exp`, at
+        most 10 minutes, and `GET /v1/console/installation` answers `not_enabled`. Delivery, signature, retries and
+        order are the tag's.
+
+        The answer tells the administrator whether the application took the call, as with `enabled`: the hub shows a
+        status that is not `2xx`, a call still undelivered after 10 minutes, and an address the platform refuses as a
+        failure.
+      security: []
+      parameters:
+        - $ref: "#/components/parameters/NavixySignature"
+      requestBody:
+        required: true
+        description: The call, encoded once as UTF-8; verify the signature over these exact bytes.
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/LifecycleCall" }
+            example:
+              event: suspended
+              installation_id: 0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a01
+              generation: 2
+              application_code: worlds
+              listing_version: 1.2.0
+              organization_id: 0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a03
+              workspace_id: 0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a04
+              installation_actor_id: 0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a02
+              occurred_at: "2026-11-30T16:45:00Z"
+      responses:
+        "2XX": { $ref: "#/components/responses/LifecycleTaken" }
+        "3XX": { $ref: "#/components/responses/LifecycleRedirectRefused" }
+        "429": { $ref: "#/components/responses/LifecycleRetried" }
+        "4XX": { $ref: "#/components/responses/LifecycleRefused" }
+        "5XX": { $ref: "#/components/responses/LifecycleRetried" }
+  removed:
+    post:
+      operationId: lifecycleRemoved
+      tags: [lifecycle]
+      summary: The installation ended
+      description: |
+        The installation ended: an administrator removed the application, or the workspace was terminated. The secret
+        stopped working before this call, so the next exchange answers `installation_secret_invalid`. The application
+        may delete its own data about the installation; what it made in the workspace through the API stays there.
+        Delivery, signature and order are the tag's.
+
+        The platform sends `removed` once per installation and delivers it again for up to 7 days while it gets no
+        final status, its wait at most an hour; the answer changes nothing for the administrator. A reinstall into the
+        same workspace brings back the same `installation_id` with a new `installed`, a new secret and a higher
+        `generation`.
+      security: []
+      parameters:
+        - $ref: "#/components/parameters/NavixySignature"
+      requestBody:
+        required: true
+        description: The call, encoded once as UTF-8; verify the signature over these exact bytes.
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/LifecycleCall" }
+            example:
+              event: removed
+              installation_id: 0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a01
+              generation: 4
+              application_code: worlds
+              listing_version: 1.2.0
+              organization_id: 0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a03
+              workspace_id: 0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a04
+              installation_actor_id: 0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a02
+              occurred_at: "2026-12-02T12:00:00Z"
+      responses:
+        "2XX": { $ref: "#/components/responses/LifecycleTaken" }
+        "3XX": { $ref: "#/components/responses/LifecycleRedirectRefused" }
+        "429": { $ref: "#/components/responses/LifecycleRetried" }
+        "4XX": { $ref: "#/components/responses/LifecycleRefused" }
+        "5XX": { $ref: "#/components/responses/LifecycleRetried" }
+components:
+  securitySchemes:
+    applicationToken:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: |
+        The application token, in `Authorization: Bearer`. It names the installation: its actor, organization,
+        workspace and application. It acts as the installation, never as a person, with the rights of the grant the
+        administrator agreed to at installation. The gateway accepts it until its `exp` and accepts no other
+        credential: a person's token or an API key's is `401 token_invalid`. Treat it as opaque; do not parse it.
+
+        The application gets it by exchanging its installation secret at the `token_endpoint` of its `installed` call
+        (`exchangeInstallationSecret`). It lives 600 seconds, and comes without a refresh token: keep it, and exchange
+        the secret again shortly before `exp`. The same token is the bearer of the zone's GraphQL API at
+        `graphql_endpoint`, where the application reads and writes data of the granted products. A token issued before
+        the installation is disabled, removed or blocked keeps working until its `exp`, at most 10 minutes. A person's
+        rights are not in it: ask them with the viewer token at `/v1/iam/check` and `/v1/iam/allowed-items`.
+  parameters:
+    NavixySignature:
+      name: Navixy-Signature
+      in: header
+      required: true
+      description: |
+        The platform's signature of the body: a compact JWS with detached content (RFC 7515 appendix F),
+        `<protected header>..<signature>`, each part base64url without padding, algorithm `EdDSA` with an Ed25519 key.
+        The protected header is `{"alg":"EdDSA","kid":…,"iat":…,"exp":…,"crit":["iat","exp"]}`, `iat` and `exp` in
+        whole seconds since the Unix epoch, `exp` 300 seconds after `iat`. The attempts within one delivery carry the
+        same signature, and a later delivery a new one, so the same signature can arrive more than once within its
+        validity.
+
+        Verify it before parsing the body, as the tag `lifecycle` says under **Signature**: its steps, the key sets of
+        the zones, and the answer to a call that does not verify (`401`, or `503` while the keys cannot be had).
+      schema: { type: string, examples: ["<protected header>..<signature>"] }
+      example: "<protected header>..<signature>"
+  headers:
+    RetryAfter:
+      description: Seconds to wait before sending the same request again, from 1 to 300.
+      schema: { type: integer, minimum: 1, maximum: 300, examples: [1] }
+      example: 1
+  responses:
+    TokenInvalid:
+      description: |
+        `token_invalid`: no application token of this zone in `Authorization: Bearer`, or one the gateway refuses:
+        expired, of another zone, or of a person or an API key.
+      headers:
+        WWW-Authenticate:
+          description: "`Bearer`, the one scheme the gateway takes."
+          schema: { type: string, examples: [Bearer] }
+          example: Bearer
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+          example:
+            error:
+              code: token_invalid
+              message: "An application token of this zone is required in Authorization: Bearer"
+    RateLimited:
+      description: |
+        `rate_limited`: too many requests from this installation. Send the request again after `Retry-After`.
+      headers:
+        Retry-After: { $ref: "#/components/headers/RetryAfter" }
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+          example:
+            error:
+              code: rate_limited
+              message: Too many requests from this installation; retry after Retry-After seconds
+    PayloadTooLarge:
+      description: "`payload_too_large`: the body is larger than 1 MiB."
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+          example:
+            error:
+              code: payload_too_large
+              message: The request body is larger than 1048576 bytes
+    UnsupportedMediaType:
+      description: "`unsupported_media_type`: the body is not `application/json` in UTF-8."
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+          example:
+            error:
+              code: unsupported_media_type
+              message: The request body must be application/json in UTF-8
+    AccessBadRequest:
+      description: |
+        `invalid_request`: a malformed body, a duplicate key, an unknown field, a wrong type, an empty string, an empty
+        `resources` or one of more than 50 entries, a missing field, a count outside 1..50, or values the platform
+        refuses, such as a code that is no code, `item` without `resources` or `item` beside a resource with no
+        `action`. `check_not_in_grant`: `message` names each part outside the installation's grant by its path, such as
+        `checks[0].resources[1].action`. The request is refused as a whole.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+          example:
+            error:
+              code: check_not_in_grant
+              message: checks[0].resources[1].action
+    AccessUnauthorized:
+      description: |
+        `token_invalid`: no application token of this zone, or one the platform refuses; it comes with
+        `WWW-Authenticate: Bearer`. `viewer_token_invalid`: the viewer token is invalid, expired, or names another
+        workspace or installation; sign the person in again, and do not show "no access".
+      headers:
+        WWW-Authenticate:
+          description: "`Bearer`, with `token_invalid` only."
+          schema: { type: string, examples: [Bearer] }
+          example: Bearer
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+          example:
+            error:
+              code: viewer_token_invalid
+              message: The viewer token is invalid; sign the person in again
+    InstallationDisabled:
+      description: "`installation_disabled`: the installation is not enabled."
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+          example:
+            error:
+              code: installation_disabled
+              message: The installation is not enabled
+    UpstreamError:
+      description: |
+        `upstream_error`: the request failed in a way that sending it again does not change, or its answer could not
+        be read: one that does not repeat the question, or one larger than the gateway reads.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+          example:
+            error:
+              code: upstream_error
+              message: The access check failed
+    UpstreamUnavailable:
+      description: |
+        `upstream_unavailable`: no answer within 10 seconds, the function is unavailable now, or the installation
+        already has as many requests in flight as the gateway allows. Send the request again after `Retry-After`.
+      headers:
+        Retry-After: { $ref: "#/components/headers/RetryAfter" }
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+          example:
+            error:
+              code: upstream_unavailable
+              message: The service is unavailable; retry after Retry-After seconds
+    NotFound:
+      description: |
+        `not_found`: the gateway serves no such path in this zone, for example `/v1/bi/events` before Navixy turns
+        events on.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+          example:
+            error:
+              code: not_found
+              message: Not Found
+    MethodNotAllowed:
+      description: "`method_not_allowed`: the path takes another HTTP method."
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+          example:
+            error:
+              code: method_not_allowed
+              message: Method Not Allowed
+    InternalError:
+      description: |
+        `internal_server_error`: the gateway failed unexpectedly. The message names nothing of the request; report the
+        time and the path.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+          example:
+            error:
+              code: internal_server_error
+              message: Internal Server Error
+    LifecycleTaken:
+      description: |
+        The application took the call. The body is optional: none, or `LifecycleAnswer` with the application's own
+        `state` and a `failure_code`. The platform reads it from a `2xx` alone and acts on `secret_missing` to any call
+        but `removed`: a new `installed` with a new secret follows. It ignores the other codes and a body over 4 KiB.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/LifecycleAnswer" }
+          examples:
+            taken:
+              summary: Taken, with the application's own state
+              value:
+                state: active
+            secretMissing:
+              summary: Taken, and the application asks for a new secret
+              value:
+                state: waiting_for_secret
+                failure_code: secret_missing
+    LifecycleRedirectRefused:
+      description: A refusal, final; the platform follows no redirect and reads no body.
+    LifecycleRetried:
+      description: |
+        Not final: the platform tries again within the 3 attempts and 20 seconds of one delivery, as after a connection
+        failure or a timeout. A call whose delivery gets no final status is delivered again later.
+    LifecycleRefused:
+      description: |
+        A refusal, final, whatever its body says. The platform reads no body and does not deliver the call again.
+  schemas:
+    Error:
+      description: |
+        The one error body of every path of the gateway. Each response lists the codes it gives; a status without a
+        code of the gateway's own gives the status's name in snake_case, such as `not_found`.
+      type: object
+      required: [error]
+      properties:
+        error:
+          $ref: "#/components/schemas/ErrorDetail"
+          description: The error.
+      examples:
+        - error:
+            code: rate_limited
+            message: Too many requests from this installation; retry after Retry-After seconds
+    ErrorDetail:
+      description: An error's code and message.
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: string
+          pattern: "^[a-z][a-z0-9_]{0,63}$"
+          description: |
+            A stable snake_case code an application may branch on. The gateway's own: `token_invalid`,
+            `rate_limited`, `upstream_unavailable`, `upstream_error`, `payload_too_large`, `unsupported_media_type`,
+            `invalid_body`, `forbidden_field`, `too_many_items`, `too_many_events`, `installation_not_found`,
+            `invalid_request`, `invalid_grant`, `check_not_in_grant`, `viewer_token_invalid` and
+            `installation_disabled`; a status's name, such as `not_found`, `method_not_allowed` or
+            `internal_server_error`; and on `/v1/bi/events`, the platform's reasons, else `bad_request` and
+            `forbidden`. A later version may add codes: treat an unknown code by its HTTP status.
+          examples: [rate_limited]
+        message:
+          type: string
+          description: English text for the developer; it may change, so do not branch on it.
+          examples: [Too many requests from this installation; retry after Retry-After seconds]
+      examples:
+        - code: installation_not_found
+          message: No installation exists for this application token
+    Installation:
+      description: |
+        The installation of the token's `actor_id`, with its values in lower case. Its ids are those of the token.
+      type: object
+      required: [installation_id, actor_id, organization_id, workspace_id, application_code, state]
+      properties:
+        installation_id:
+          type: string
+          format: uuid
+          description: The installation's id.
+          examples: [0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a01]
+        actor_id:
+          type: string
+          format: uuid
+          description: The installation's actor, as in the token.
+          examples: [0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a02]
+        organization_id:
+          type: string
+          format: uuid
+          description: The workspace's organization, as in the token.
+          examples: [0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a03]
+        workspace_id:
+          type: string
+          format: uuid
+          description: The one workspace the installation serves, as in the token.
+          examples: [0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a04]
+        application_code:
+          type: string
+          description: The application's listing code, as in the token.
+          examples: [worlds]
+        state:
+          type: string
+          enum: [enabled, not_enabled, removed]
+          description: |
+            `enabled`: the application is available to the organization, the installation is enabled and the workspace
+            is active.
+            `not_enabled`: the installation exists but is not enabled now; `reason` may say why. `removed`: the
+            installation was removed and its secrets are revoked. A later version may add states: serve the
+            workspace on `enabled` alone.
+          examples: [enabled]
+        reason:
+          type: string
+          enum: [not_covered, disabled, workspace_inactive]
+          description: |
+            With `not_enabled` only, and only with a reason this version knows; absent otherwise. `not_covered`: the
+            application is not available to the organization, for example while Navixy blocks it, or just after the
+            installation before the platform makes it available. `disabled`: an administrator disabled the
+            installation, or has not enabled it yet. `workspace_inactive`: the workspace
+            is not active. A later version may add reasons; read an unknown one as no reason.
+          examples: [disabled]
+      examples:
+        - installation_id: 0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a01
+          actor_id: 0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a02
+          organization_id: 0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a03
+          workspace_id: 0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a04
+          application_code: worlds
+          state: enabled
+        - installation_id: 0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a01
+          actor_id: 0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a02
+          organization_id: 0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a03
+          workspace_id: 0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a04
+          application_code: worlds
+          state: not_enabled
+          reason: not_covered
+    UsageRequest:
+      description: The body of `POST /v1/billing/usage`; it holds no other field.
+      type: object
+      required: [items]
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          description: The items to report, 1 to 1000.
+          items: { $ref: "#/components/schemas/UsageItem" }
+          examples:
+            - - metric_code: messages
+                value: "42"
+                period_start: "2026-11-30T00:00:00Z"
+                period_end: "2026-11-30T01:00:00Z"
+      examples:
+        - items:
+            - metric_code: messages
+              value: "42"
+              period_start: "2026-11-30T00:00:00Z"
+              period_end: "2026-11-30T01:00:00Z"
+              external_id: run-8812
+    UsageItem:
+      description: |
+        One usage measure of a metric over a period. The workspace and the application come from the token. Another
+        field or a wrong type makes the item a `validation_error`.
+
+        The application's pricing prices each metric in a plan item, an entry of a price plan. A plan item may also
+        price by usage modifiers, attributes a usage record would carry beside its value; the gateway takes none, and
+        no `extra_data` either. Report here only metrics whose plan items price by no usage modifier.
+      type: object
+      required: [metric_code, value, period_start, period_end]
+      additionalProperties: false
+      properties:
+        metric_code:
+          type: string
+          description: A metric of the application's pricing.
+          examples: [messages]
+        value:
+          type: string
+          description: A decimal as text; a negative value records a correction.
+          examples: ["42", "-3.5"]
+        period_start:
+          type: string
+          format: date-time
+          description: The period's start, inclusive; RFC 3339, years 1 to 9999.
+          examples: ["2026-11-30T00:00:00Z"]
+        period_end:
+          type: string
+          format: date-time
+          description: The period's end, exclusive; RFC 3339, years 1 to 9999.
+          examples: ["2026-11-30T01:00:00Z"]
+        external_id:
+          type: [string, "null"]
+          description: |
+            An idempotency key per workspace, product and metric: an item sent again with the same `external_id`
+            gets the record first stored and stores nothing twice. Absent or null without one.
+          examples: [run-8812]
+        pricing_dimensions:
+          type: [object, "null"]
+          description: |
+            Numbers by dimension, only when the plan item prices by volume in this dimension. Absent or null without
+            any.
+          additionalProperties:
+            type: number
+            description: The measure of the dimension, a finite number.
+            examples: [120]
+          examples: [{ devices: 120 }]
+      examples:
+        - metric_code: devices
+          value: "120"
+          period_start: "2026-11-30T00:00:00Z"
+          period_end: "2026-12-01T00:00:00Z"
+          external_id: devices-2026-11-30
+          pricing_dimensions: { devices: 120 }
+    UsageResults:
+      description: The answer of `POST /v1/billing/usage`.
+      type: object
+      required: [results]
+      properties:
+        results:
+          type: array
+          description: One result per item of the request, in its order.
+          items: { $ref: "#/components/schemas/UsageResult" }
+          examples:
+            - - index: 0
+                submission_id: 0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a10
+      examples:
+        - results:
+            - index: 0
+              submission_id: 0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a10
+            - index: 1
+              error:
+                code: validation_error
+                message: value must be a decimal as a string
+    UsageResult:
+      description: One item's result, with exactly one of `submission_id` and `error`.
+      type: object
+      required: [index]
+      additionalProperties: false
+      minProperties: 2
+      maxProperties: 2
+      properties:
+        index:
+          type: integer
+          minimum: 0
+          description: The item's place in the request, from 0.
+          examples: [0]
+        submission_id:
+          type: string
+          description: |
+            The stored record, or the record first stored under the item's `external_id`. With a stored item only.
+          examples: [0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a10]
+        error:
+          $ref: "#/components/schemas/UsageError"
+          description: Why the item was refused. With a refused item only.
+      examples:
+        - index: 0
+          submission_id: 0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a10
+        - index: 1
+          error:
+            code: no_coverage
+            message: No subscription of the workspace covers metric devices
+    UsageError:
+      description: Why one item was refused; the other items of the request are not affected.
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: string
+          enum: [no_coverage, validation_error]
+          description: |
+            `no_coverage`: no subscription of the workspace covers the metric. `validation_error`: the item failed a
+            check, such as another field or a wrong type, and was not stored. A later version may add codes: treat an
+            unknown one as an item not stored.
+          examples: [validation_error]
+        message:
+          type: string
+          description: English text for the developer; it may change, so do not branch on it.
+          examples: [value must be a decimal as a string]
+      examples:
+        - code: validation_error
+          message: value must be a decimal as a string
+    EventsRequest:
+      description: The body of `POST /v1/bi/events`; it holds no other field.
+      type: object
+      required: [events]
+      additionalProperties: false
+      properties:
+        events:
+          type: array
+          maxItems: 100
+          description: The events to send, at most 100.
+          items: { $ref: "#/components/schemas/Event" }
+          examples:
+            - - event_id: 0193f0c2-4a1b-7c3d-8e9f-0a1b2c3d4e5f
+                name: world_created
+                occurred_at: "2026-12-03T10:15:02.418Z"
+      examples:
+        - events:
+            - event_id: 0193f0c2-4a1b-7c3d-8e9f-0a1b2c3d4e5f
+              name: world_created
+              occurred_at: "2026-12-03T10:15:02.418Z"
+              properties: { world_type: fleet }
+    Event:
+      description: |
+        One fact of the application about the workspace, such as `world_created`. It holds these five fields alone,
+        and names no person, email, name, free text, URL or IP address. An event with another field or value is
+        rejected as `invalid_value` at its index and is not sent.
+      type: object
+      required: [event_id, name, occurred_at]
+      additionalProperties: false
+      properties:
+        event_id:
+          type: string
+          format: uuid
+          description: A lower-case UUID the application gives the event and keeps on every retry.
+          examples: [0193f0c2-4a1b-7c3d-8e9f-0a1b2c3d4e5f]
+        name:
+          type: string
+          description: The event's name.
+          examples: [world_created]
+        version:
+          type: integer
+          minimum: 1
+          maximum: 65535
+          description: The version of the event's properties, a whole number from 1 to 65535; none means 1.
+          examples: [1]
+        occurred_at:
+          type: string
+          format: date-time
+          description: When it happened; RFC 3339, years 1 to 9999, kept on every retry.
+          examples: ["2026-12-03T10:15:02.418Z"]
+        properties:
+          type: object
+          description: |
+            Strings, numbers, booleans and nulls by name; never a list or an object. A whole number is below 2^53 in
+            magnitude, and a number with a fraction keeps a fraction as a double.
+          additionalProperties:
+            type: [string, number, boolean, "null"]
+            description: One property's value.
+            examples: [fleet]
+          examples: [{ world_type: fleet, devices: 12 }]
+      examples:
+        - event_id: 0193f0c2-4a1b-7c3d-8e9f-0a1b2c3d4e5f
+          name: world_created
+          version: 1
+          occurred_at: "2026-12-03T10:15:02.418Z"
+          properties: { world_type: fleet }
+    EventsAccepted:
+      description: The answer of `POST /v1/bi/events`; every event not in `rejected` is accepted.
+      type: object
+      required: [rejected]
+      properties:
+        rejected:
+          type: array
+          description: The refused events, by their place in the request; empty when every event is accepted.
+          items: { $ref: "#/components/schemas/EventRejection" }
+          examples:
+            - []
+      examples:
+        - rejected: []
+        - rejected:
+            - index: 0
+              reason: invalid_value
+            - index: 3
+              reason: clock_skew
+    EventRejection:
+      description: One refused event, which was not stored.
+      type: object
+      required: [index, reason]
+      properties:
+        index:
+          type: integer
+          minimum: 0
+          description: The refused event's place in the request, from 0.
+          examples: [3]
+        reason:
+          type: string
+          pattern: "^[a-z][a-z0-9_]{0,63}$"
+          description: |
+            Why it was refused, in snake_case. The reasons known today: `unknown_event` (the platform does not know
+            the event's `name`), `unknown_version` (nor its `version`), `unknown_property` (a property the event's
+            version does not list), `invalid_value` (the event does not fit `Event`, or a property's value does not
+            fit its definition), `forbidden_value` (a value that looks like an email, a URL or a token),
+            `clock_skew` (`occurred_at` more than 24 hours from the platform's clock) and `too_large` (the event is
+            larger than the platform takes for one event). More reasons may come: treat an unknown one as a refused
+            event, and do not send it again unchanged.
+          examples: [clock_skew]
+      examples:
+        - index: 3
+          reason: clock_skew
+    AccessCheckRequest:
+      description: The body of `POST /v1/iam/check`; it holds no other field.
+      type: object
+      required: [viewer_token, checks]
+      additionalProperties: false
+      properties:
+        viewer_token:
+          type: string
+          minLength: 1
+          description: |
+            The person's viewer token, the `viewer_token` of `POST /signin/token` (`redeemSigninCode`), passed on as it
+            is. One that has expired is `401 viewer_token_invalid`: sign the person in again. Never log it, and never
+            send it to the browser.
+          examples: ["<the person's viewer token>"]
+        checks:
+          type: array
+          minItems: 1
+          maxItems: 50
+          description: The checks, 1 to 50; a check may repeat.
+          items: { $ref: "#/components/schemas/AccessCheck" }
+          examples:
+            - - product: bdr
+                feature: geofences.edit
+      examples:
+        - viewer_token: "<the person's viewer token>"
+          checks:
+            - product: bdr
+              resources:
+                - resource: devices
+    AccessCheck:
+      description: |
+        One check; everything it names must hold. Null is absent. `item` without `resources`, and `item` beside a
+        resource with no `action`, are refused as `invalid_request`.
+      type: object
+      required: [product]
+      additionalProperties: false
+      properties:
+        product:
+          type: string
+          minLength: 1
+          description: A product of the installation's grant; the person has some access to it.
+          examples: [bdr]
+        feature:
+          type: [string, "null"]
+          minLength: 1
+          description: A feature of the product the person has.
+          examples: [geofences.edit]
+        resources:
+          type: [array, "null"]
+          minItems: 1
+          maxItems: 50
+          description: |
+            Resource types of the product, 1 to 50, each of which must hold. Leave it out rather than send it empty.
+          items: { $ref: "#/components/schemas/ResourceAction" }
+          examples:
+            - - resource: devices
+                action: update
+        item:
+          type: [string, "null"]
+          minLength: 1
+          description: Narrows every resource's action to this item; each resource then needs an `action`.
+          examples: [0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a20]
+      examples:
+        - product: bdr
+          resources:
+            - resource: devices
+              action: update
+          item: 0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a20
+    ResourceAction:
+      description: One resource type of a check, and the action on it; a result repeats it as it was sent.
+      type: object
+      required: [resource]
+      additionalProperties: false
+      properties:
+        resource:
+          type: string
+          minLength: 1
+          description: A data resource type of the product.
+          examples: [devices]
+        action:
+          type: [string, "null"]
+          minLength: 1
+          description: The action on the type; without it, some access to the type. Absent from a result without it.
+          examples: [update]
+      examples:
+        - resource: devices
+          action: update
+        - resource: zones
+    AccessCheckResults:
+      description: The answer of `POST /v1/iam/check`.
+      type: object
+      required: [results]
+      properties:
+        results:
+          type: array
+          description: One result per check, in the request's order, duplicates included.
+          items: { $ref: "#/components/schemas/AccessCheckResult" }
+          examples:
+            - - product: bdr
+                feature: geofences.edit
+                allowed: true
+      examples:
+        - results:
+            - product: bdr
+              feature: geofences.edit
+              allowed: true
+            - product: bdr
+              resources:
+                - resource: devices
+                - resource: zones
+                  action: read
+              allowed: false
+    AccessCheckResult:
+      description: The check as the application sent it, without absent fields, and `allowed`.
+      type: object
+      required: [product, allowed]
+      properties:
+        product:
+          type: string
+          description: The check's product, repeated.
+          examples: [bdr]
+        feature:
+          type: string
+          description: The check's feature, repeated; absent when the check has none.
+          examples: [geofences.edit]
+        resources:
+          type: array
+          description: The check's resource types, repeated; absent when the check has none.
+          items: { $ref: "#/components/schemas/ResourceAction" }
+          examples:
+            - - resource: devices
+                action: update
+        item:
+          type: string
+          description: The check's item, repeated; absent when the check has none.
+          examples: [0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a20]
+        allowed:
+          type: boolean
+          description: |
+            True when the person may do everything the check names. False when no role of the person grants the
+            check, or the person left the workspace.
+          examples: [true]
+      examples:
+        - product: bdr
+          feature: geofences.edit
+          allowed: true
+    AllowedItemsRequest:
+      description: The body of `POST /v1/iam/allowed-items`; it holds no other field.
+      type: object
+      required: [viewer_token, product, resource, action]
+      additionalProperties: false
+      properties:
+        viewer_token:
+          type: string
+          minLength: 1
+          description: |
+            The person's viewer token, the `viewer_token` of `POST /signin/token` (`redeemSigninCode`), passed on as it
+            is. One that has expired is `401 viewer_token_invalid`: sign the person in again. Never log it, and never
+            send it to the browser.
+          examples: ["<the person's viewer token>"]
+        product:
+          type: string
+          minLength: 1
+          description: A product of the installation's grant.
+          examples: [bdr]
+        resource:
+          type: string
+          minLength: 1
+          description: A data resource type of the product.
+          examples: [devices]
+        action:
+          type: string
+          minLength: 1
+          description: The action on the items of that type.
+          examples: [read]
+      examples:
+        - viewer_token: "<the person's viewer token>"
+          product: bdr
+          resource: zones
+          action: update
+    AllowedItems:
+      description: The answer of `POST /v1/iam/allowed-items`.
+      type: object
+      required: [product, resource, action, all]
+      properties:
+        product:
+          type: string
+          description: The question's product, repeated.
+          examples: [bdr]
+        resource:
+          type: string
+          description: The question's resource type, repeated.
+          examples: [devices]
+        action:
+          type: string
+          description: The question's action, repeated.
+          examples: [read]
+        all:
+          type: boolean
+          description: True when the person may act on every item, current and future; filter nothing.
+          examples: [false]
+        items:
+          type: array
+          description: With `all` false only, the ids of the items the person may act on; empty means none.
+          items:
+            type: string
+            description: An item's id.
+            examples: [0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a20]
+          examples:
+            - [0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a20]
+      examples:
+        - product: bdr
+          resource: devices
+          action: read
+          all: true
+        - product: bdr
+          resource: devices
+          action: read
+          all: false
+          items: []
+    TokenExchangeRequest:
+      description: |
+        The form of the token exchange, `application/x-www-form-urlencoded`. The secret is the one credential; the
+        request names no workspace.
+      type: object
+      required: [grant_type, client_id, subject_token, subject_token_type]
+      properties:
+        grant_type:
+          type: string
+          const: urn:ietf:params:oauth:grant-type:token-exchange
+          description: The RFC 8693 grant.
+          examples: [urn:ietf:params:oauth:grant-type:token-exchange]
+        client_id:
+          type: string
+          const: application-exchange
+          description: The client that takes an installation secret.
+          examples: [application-exchange]
+        subject_token:
+          type: string
+          description: The installation secret `nvxi_…` of the latest `installed` call.
+          examples: [nvxi_…]
+        subject_token_type:
+          type: string
+          const: urn:navixy:token-type:installation-secret
+          description: Says the subject is an installation secret.
+          examples: [urn:navixy:token-type:installation-secret]
+        navixy_correlation_id:
+          type: string
+          format: uuid
+          description: Optional; a UUID by which Navixy's support can find this exchange.
+          examples: [0193f0c2-4a1b-7c3d-8e9f-0a1b2c3d4e60]
+        actor_token:
+          type: string
+          description: |
+            Optional; the viewer token of the person who works through the application, from `POST /signin/token`,
+            as it is. It must belong to this installation, and comes with `actor_token_type`. The application token
+            keeps the installation's rights alone; where `actor_token` takes effect, the platform also records the
+            person, and the token's `exp` is no later than the viewer token's. Use that token for this person's
+            requests alone. Never log the viewer token, and never send it to the browser.
+          examples: ["<the person's viewer token>"]
+        actor_token_type:
+          type: string
+          const: urn:ietf:params:oauth:token-type:jwt
+          description: With `actor_token` only; says it is a JWT.
+          examples: [urn:ietf:params:oauth:token-type:jwt]
+      examples:
+        - grant_type: urn:ietf:params:oauth:grant-type:token-exchange
+          client_id: application-exchange
+          subject_token: nvxi_…
+          subject_token_type: urn:navixy:token-type:installation-secret
+    TokenExchangeAnswer:
+      description: |
+        The answer of a token exchange, as RFC 8693 section 2.2.1 names its fields. Other fields may appear; ignore a
+        field you do not know. There is no refresh token: renewal is a new exchange.
+      type: object
+      required: [access_token, issued_token_type, token_type, expires_in]
+      properties:
+        access_token:
+          type: string
+          description: |
+            The application token: send it as it is in `Authorization: Bearer` to the gateway and to the zone's
+            GraphQL API at `graphql_endpoint`, where the application reads and writes data. It acts as the
+            installation, never as a person, with the rights of the grant the administrator agreed to at
+            installation, and it reaches the gateway and the APIs of the granted products alone. A person's rights
+            are not in it: ask them with the viewer token at `/v1/iam/*`. Treat it as opaque, keep it on the
+            application's server, and never log it.
+          examples: ["<the application token>"]
+        issued_token_type:
+          type: string
+          description: The type of the token issued, an access token.
+          examples: [urn:ietf:params:oauth:token-type:access_token]
+        token_type:
+          type: string
+          description: How to send the token, `Bearer`.
+          examples: [Bearer]
+        expires_in:
+          type: integer
+          minimum: 0
+          description: |
+            Seconds until the token's `exp`, 600 or less; exchange again shortly before then. With `actor_token` it is
+            no more than the viewer token has left.
+          examples: [600]
+      examples:
+        - access_token: "<the application token>"
+          issued_token_type: urn:ietf:params:oauth:token-type:access_token
+          token_type: Bearer
+          expires_in: 600
+    OAuthError:
+      description: An OAuth error of the token exchange (RFC 6749 section 5.2).
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+          description: The OAuth error code, such as `invalid_grant` or `access_denied`.
+          examples: [invalid_grant]
+        error_description:
+          type: string
+          description: The case, such as `installation_secret_invalid` or `installation_disabled`.
+          examples: [installation_secret_invalid]
+      examples:
+        - error: access_denied
+          error_description: installation_disabled
+    InstalledCall:
+      description: |
+        The body of `installed`: the fields of every lifecycle call, and the secret and the zone's three addresses,
+        which `installed` alone carries. A later version may add fields; ignore a field you do not know.
+      type: object
+      required:
+        - event
+        - installation_id
+        - generation
+        - application_code
+        - listing_version
+        - organization_id
+        - workspace_id
+        - installation_actor_id
+        - installation_secret
+        - token_endpoint
+        - graphql_endpoint
+        - app_gateway_url
+        - occurred_at
+      properties:
+        event:
+          type: string
+          const: installed
+          description: The event, `installed`.
+          examples: [installed]
+        installation_id:
+          type: string
+          format: uuid
+          description: The installation's id, stable for the workspace and the application, across a reinstall too.
+          examples: [0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a01]
+        generation:
+          type: integer
+          minimum: 1
+          description: |
+            The counter of the installation's calls: higher on each call, and kept across a reinstall. Handle a call
+            above the last one handled; answer a lower or equal one as before.
+          examples: [1]
+        application_code:
+          type: string
+          description: The application's listing code; refuse a call whose code is not your own.
+          examples: [worlds]
+        listing_version:
+          type: string
+          description: The listing version the administrator agreed to, `major.minor.patch`.
+          examples: [1.2.0]
+        organization_id:
+          type: string
+          format: uuid
+          description: The workspace's organization.
+          examples: [0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a03]
+        workspace_id:
+          type: string
+          format: uuid
+          description: The workspace the installation serves.
+          examples: [0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a04]
+        installation_actor_id:
+          type: string
+          format: uuid
+          description: The installation's actor, which the application token and viewer tokens name too.
+          examples: [0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a02]
+        installation_secret:
+          type: string
+          description: |
+            The installation secret `nvxi_…`, the credential of `exchangeInstallationSecret`. It replaces any earlier
+            one at once. Never log it, and keep request-logging middleware from capturing this body; store it
+            encrypted at rest; send it only as the form field `subject_token` to the `token_endpoint` of a verified
+            `installed`, never in a URL; replace it only with the secret of a higher `generation`.
+          examples: [nvxi_…]
+        token_endpoint:
+          type: string
+          format: uri
+          description: The zone's token endpoint, where the application exchanges its secret.
+          examples: [https://auth.example.com/realms/example/protocol/openid-connect/token]
+        graphql_endpoint:
+          type: string
+          format: uri
+          description: The zone's GraphQL API, which the application calls with its token for data.
+          examples: [https://api.example.com/graphql]
+        app_gateway_url:
+          type: string
+          format: uri
+          description: The zone's gateway, the server of this document's paths.
+          examples: [https://app-gateway.example.com]
+        occurred_at:
+          type: string
+          format: date-time
+          description: When the platform created the call, RFC 3339 in UTC to the second; a later delivery keeps it.
+          examples: ["2026-11-30T10:00:00Z"]
+      examples:
+        - event: installed
+          installation_id: 0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a01
+          generation: 1
+          application_code: worlds
+          listing_version: 1.2.0
+          organization_id: 0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a03
+          workspace_id: 0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a04
+          installation_actor_id: 0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a02
+          installation_secret: nvxi_…
+          token_endpoint: https://auth.example.com/realms/example/protocol/openid-connect/token
+          graphql_endpoint: https://api.example.com/graphql
+          app_gateway_url: https://app-gateway.example.com
+          occurred_at: "2026-11-30T10:00:00Z"
+    LifecycleCall:
+      description: |
+        The body of `enabled`, `suspended` and `removed`: the fields of every lifecycle call. A later version may add
+        fields; ignore a field you do not know.
+      type: object
+      required:
+        - event
+        - installation_id
+        - generation
+        - application_code
+        - listing_version
+        - organization_id
+        - workspace_id
+        - installation_actor_id
+        - occurred_at
+      properties:
+        event:
+          type: string
+          enum: [enabled, suspended, removed]
+          description: |
+            The event; each has its own entry under `webhooks`. A later version may add events: answer an unknown one
+            `2xx` and act on nothing.
+          examples: [suspended]
+        installation_id:
+          type: string
+          format: uuid
+          description: The installation's id, stable for the workspace and the application, across a reinstall too.
+          examples: [0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a01]
+        generation:
+          type: integer
+          minimum: 1
+          description: |
+            The counter of the installation's calls: higher on each call, and kept across a reinstall. Handle a call
+            above the last one handled; answer a lower or equal one as before.
+          examples: [2]
+        application_code:
+          type: string
+          description: The application's listing code; refuse a call whose code is not your own.
+          examples: [worlds]
+        listing_version:
+          type: string
+          description: The listing version of the installation, `major.minor.patch`.
+          examples: [1.2.0]
+        organization_id:
+          type: string
+          format: uuid
+          description: The workspace's organization.
+          examples: [0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a03]
+        workspace_id:
+          type: string
+          format: uuid
+          description: The workspace the installation serves.
+          examples: [0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a04]
+        installation_actor_id:
+          type: string
+          format: uuid
+          description: The installation's actor, which the application token and viewer tokens name too.
+          examples: [0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a02]
+        occurred_at:
+          type: string
+          format: date-time
+          description: When the platform created the call, RFC 3339 in UTC to the second; a later delivery keeps it.
+          examples: ["2026-11-30T16:45:00Z"]
+      examples:
+        - event: suspended
+          installation_id: 0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a01
+          generation: 2
+          application_code: worlds
+          listing_version: 1.2.0
+          organization_id: 0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a03
+          workspace_id: 0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a04
+          installation_actor_id: 0193f0c4-2b7e-8c1d-9a3f-5e6d7c8b9a02
+          occurred_at: "2026-11-30T16:45:00Z"
+    LifecycleAnswer:
+      description: |
+        The optional body of the application's `2xx` answer to a lifecycle call. The platform reads it from a `2xx`
+        alone and only acts on `failure_code` `secret_missing`.
+      type: object
+      properties:
+        state:
+          type: string
+          description: The application's own state of the installation; the platform does not act on it.
+          examples: [active]
+        failure_code:
+          type: string
+          pattern: "^[a-z0-9_.-]{1,80}$"
+          description: |
+            A code of the application's. `secret_missing` asks for a new secret, at most once an hour, on any call but
+            `removed`. The platform ignores any other code.
+          examples: [secret_missing]
+      examples:
+        - state: waiting_for_secret
+          failure_code: secret_missing
+    SigninPage:
+      description: |
+        A page of the gateway's for the person, in English, with no script. It names nothing of the request: no
+        parameter's value, code or token.
+      type: string
+      examples:
+        - |
+          <!DOCTYPE html>
+          <html lang="en">
+          <head><meta charset="utf-8"><title>Sign-in is unavailable</title></head>
+          <body><h1>Sign-in is unavailable</h1>
+          <p>Try again in a minute.</p>
+          </body></html>
+    SigninTokenRequest:
+      description: The one-time code to redeem.
+      type: object
+      required: [code]
+      properties:
+        code:
+          type: string
+          minLength: 1
+          maxLength: 512
+          pattern: "^[ -~]+$"
+          description: The `code` the browser brought back to `redirect_uri`, as it came.
+          examples: [SplxlOBeZQQYbYS6WxSbIA]
+      examples:
+        - code: SplxlOBeZQQYbYS6WxSbIA
+    ViewerToken:
+      description: The person's viewer token, for `checkAccess` and `listAllowedItems`.
+      type: object
+      required: [viewer_token, expires_in]
+      properties:
+        viewer_token:
+          type: string
+          description: |
+            The person's viewer token: a signed JWT that tells this application who is on its screen. Keep it on the
+            application's server; never log it, and never send it to the browser. Pass it as it is in the
+            `viewer_token` of `checkAccess` and `listAllowedItems`, or as the `actor_token` of the token exchange. No
+            API takes it as a bearer.
+
+            Take a person's identity only from the viewer token the application's server got here, for a `code` that
+            came back with the `state` this browser was sent with. Check that token once, on receipt, before relying on
+            any of its claims; then reuse the same token in `/v1/iam/*` and as `actor_token` until its `exp`. Never
+            accept a viewer token that arrives any other way, from a browser, a URL or a request of another party.
+
+            It is made out to this application alone (`aud` `application:<application_code>`) for one installation
+            (`installation_actor_id`) and one person (`actor_id`, with `actor_type` `user`), in the installation's
+            `organization_id` and `workspace_id`. It carries `name` and `email` only when the listing asks for them
+            and the administrator agreed at installation, and no roles: ask `checkAccess` and `listAllowedItems` what
+            the person may do. Other claims may appear; ignore them.
+
+            The check on receipt:
+
+            1. Take the key `kid` names only from the zone's viewer-token key set, whose URL the application
+               configured in advance, never from an address in the token. Accept only a key whose `use` is `sig`, or
+               that has no `use`.
+            2. Pin the algorithm that key states in the JOSE library; never let the token's header choose it. Refuse
+               `none`, every `HS…` algorithm, and a header that carries `jku`, `jwk`, `x5u` or `x5c`.
+            3. Check the signature, the issuer, that `aud` is its own `application:<application_code>`, `exp` with 30
+               seconds of clock skew, and that `installation_actor_id` is its own installation's.
+
+            The issuer, the signing algorithm and the key-set URL are still to come (see **Preview**).
+          examples: ["<the person's viewer token>"]
+        expires_in:
+          type: integer
+          minimum: 0
+          description: |
+            Seconds the viewer token has left, of its 5 minutes; sign the person in again after them. A live sign-in
+            of the person on the platform skips the prompt.
+          examples: [297]
+      examples:
+        - viewer_token: "<the person's viewer token>"
+          expires_in: 297
