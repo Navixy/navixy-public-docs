@@ -53,7 +53,7 @@ The details panel shows everything that was recorded about one change. Its title
 
 ## Search and filters
 
-The search finds events based on the member, API key, or **System** name, record ID or type, or trace ID. It looks through every event of the organization in the selected period, not only the events shown on screen. The search also finds the removed members and the revoked API keys. It finds API keys by name only if your roles include **Console**. Navixy staff, other services, and apps are found only when one of their events is already in the list. Events with **Unknown** in **Performed by** may not be found by name.
+The search finds events based on the member, API key, or **System** name, record ID or type, or trace ID. It looks through every event of the organization in the selected period, not only the events shown on screen. The search also finds the removed members and the revoked API keys. It finds members and API keys by name only if your roles include **Console**. Without **Console**, the search finds them only when one of their events is already in the list. It finds Navixy staff, other services, and apps the same way. Events with **Unknown** in **Performed by** may not be found by name.
 
 The filters narrow the list by one or several of these fields:
 

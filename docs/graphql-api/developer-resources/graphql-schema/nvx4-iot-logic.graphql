@@ -1,4 +1,4 @@
-# Version: 0.19.1
+# Version: 0.20.0
 
 # @category: iot-logic/flows
 "A user-authored graph that enriches the messages of the devices attached to its data sources."

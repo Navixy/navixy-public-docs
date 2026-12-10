@@ -161,7 +161,8 @@ What `mySubscribe` answers with.
 
 <summary>BillingWorkspaceSubscription (entity)</summary>
 
-A workspace's own view of one of its subscriptions: the plan and branch as ids, and the dates.
+A workspace's own view of one of its subscriptions: the plan and branch as ids and as `plan`, and
+the dates.
 
 Not a `Node`. Read a subscription through `mySubscriptions`. `myAvailablePlans` shows an active
 subscription on the row of its exact plan and branch, for as long as the catalogue still offers
@@ -173,6 +174,7 @@ that row.
 | `workspaceId` | `ID!` | The workspace holding it. |
 | `planId` | `ID!` | The plan subscribed to. |
 | `branchId` | `ID` | The branch, when the subscription is to one rather than to the base plan. |
+| `plan` | [BillingAvailablePlan](plan.md#billingavailableplan)! | The plan, or the branch, subscribed to: its title, fee for the period, items and products as they are now. Answered also when the catalogue no longer offers the plan, after it was archived or stopped targeting the workspace, so it may be absent from `myAvailablePlans`. Its `subscription` is this subscription while it is `ACTIVE`, and null after. Non-null: a plan or branch billing does not return fails the field with `NOT_FOUND`, and GraphQL's null propagation then nulls the enclosing `billing` object for the request. |
 | `status` | [BillingSubscriptionStatus](#billingsubscriptionstatus)! | Current lifecycle status. |
 | `subscribedAt` | [DateTime](../../core-api-reference/common.md#datetime)! | When the workspace subscribed. |
 | `expiresAt` | [DateTime](../../core-api-reference/common.md#datetime) | When it expires; null while it does not. |
@@ -189,7 +191,8 @@ that row.
 
 ### BillingWorkspaceSubscription
 
-A workspace's own view of one of its subscriptions: the plan and branch as ids, and the dates.
+A workspace's own view of one of its subscriptions: the plan and branch as ids and as `plan`, and
+the dates.
 
 Not a `Node`. Read a subscription through `mySubscriptions`. `myAvailablePlans` shows an active
 subscription on the row of its exact plan and branch, for as long as the catalogue still offers
@@ -201,6 +204,7 @@ that row.
 | `workspaceId` | `ID!` | The workspace holding it. |
 | `planId` | `ID!` | The plan subscribed to. |
 | `branchId` | `ID` | The branch, when the subscription is to one rather than to the base plan. |
+| `plan` | [BillingAvailablePlan](plan.md#billingavailableplan)! | The plan, or the branch, subscribed to: its title, fee for the period, items and products as they are now. Answered also when the catalogue no longer offers the plan, after it was archived or stopped targeting the workspace, so it may be absent from `myAvailablePlans`. Its `subscription` is this subscription while it is `ACTIVE`, and null after. Non-null: a plan or branch billing does not return fails the field with `NOT_FOUND`, and GraphQL's null propagation then nulls the enclosing `billing` object for the request. |
 | `status` | [BillingSubscriptionStatus](#billingsubscriptionstatus)! | Current lifecycle status. |
 | `subscribedAt` | [DateTime](../../core-api-reference/common.md#datetime)! | When the workspace subscribed. |
 | `expiresAt` | [DateTime](../../core-api-reference/common.md#datetime) | When it expires; null while it does not. |

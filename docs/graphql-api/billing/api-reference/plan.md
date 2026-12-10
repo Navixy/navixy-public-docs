@@ -34,7 +34,7 @@ myAvailablePlans: [BillingAvailablePlan!]!
 
 <summary>BillingAvailablePlan</summary>
 
-A plan or branch available to a workspace. When branchId is null this is a base plan; when set it represents a branch override.
+A plan or branch available to a workspace. When branchId is null this is a base plan; when set it is a branch of that plan.
 
 | Field | Type | Description |
 | ----- | ---- | ----------- |
@@ -45,8 +45,9 @@ A plan or branch available to a workspace. When branchId is null this is a base 
 | `currency` | [Currency](../../core-api-reference/common.md#currency)! | [ISO 4217](https://www.iso.org/standard/4217.html) currency. |
 | `periodFee` | [Money](../../core-api-reference/common.md#money)! | What the plan charges per billing period regardless of usage, in `currency`. The sum of its per-schema fees — a branch's overrides where it sets them, the base plan's fee elsewhere. |
 | `trialDays` | `Int` | Must be a positive integer if provided; null means no trial. |
-| `items` | [[BillingAvailablePlanItem](#billingavailableplanitem)!]! | Pricing items. For base plans — plan items; for branches — branch override items. |
-| `subscription` | [BillingWorkspaceSubscription](subscription.md#billingworkspacesubscription) | The workspace's own subscription to this exact plan and branch, or null when it holds none. Only an `ACTIVE` subscription counts: a cancelled one must not render as subscribed. Matched on the pair — a subscription to a branch does not mark the base plan as taken, and the reverse. |
+| `items` | [[BillingAvailablePlanItem](#billingavailableplanitem)!]! | Pricing items. For base plans — plan items; for branches — every item of the base plan, the branch's override where it names one and the base plan item otherwise, as invoicing charges them. |
+| `productDomains` | [[BillingProductDomain](#billingproductdomain)!]! | The products the plan covers, each once, ordered by `code`: the product domains of the plan's pricing schemas, also of a schema with no items. A branch covers its base plan's products. |
+| `subscription` | [BillingWorkspaceSubscription](subscription.md#billingworkspacesubscription) | The workspace's own subscription to this exact plan and branch, or null when it holds none. Only an `ACTIVE` subscription counts: a cancelled one must not render as subscribed. Matched on the pair — a subscription to a branch does not mark the base plan as taken, and the reverse. Reached through `BillingWorkspaceSubscription.plan`, it is that subscription while it is `ACTIVE`, and null otherwise, also when the workspace holds another active subscription to the same plan. |
 
 </details>
 
@@ -129,7 +130,7 @@ A tier in a plan's tiered or volume pricing.
 
 ### BillingAvailablePlan
 
-A plan or branch available to a workspace. When branchId is null this is a base plan; when set it represents a branch override.
+A plan or branch available to a workspace. When branchId is null this is a base plan; when set it is a branch of that plan.
 
 | Field | Type | Description |
 | ----- | ---- | ----------- |
@@ -140,8 +141,9 @@ A plan or branch available to a workspace. When branchId is null this is a base 
 | `currency` | [Currency](../../core-api-reference/common.md#currency)! | [ISO 4217](https://www.iso.org/standard/4217.html) currency. |
 | `periodFee` | [Money](../../core-api-reference/common.md#money)! | What the plan charges per billing period regardless of usage, in `currency`. The sum of its per-schema fees — a branch's overrides where it sets them, the base plan's fee elsewhere. |
 | `trialDays` | `Int` | Must be a positive integer if provided; null means no trial. |
-| `items` | [[BillingAvailablePlanItem](#billingavailableplanitem)!]! | Pricing items. For base plans — plan items; for branches — branch override items. |
-| `subscription` | [BillingWorkspaceSubscription](subscription.md#billingworkspacesubscription) | The workspace's own subscription to this exact plan and branch, or null when it holds none. Only an `ACTIVE` subscription counts: a cancelled one must not render as subscribed. Matched on the pair — a subscription to a branch does not mark the base plan as taken, and the reverse. |
+| `items` | [[BillingAvailablePlanItem](#billingavailableplanitem)!]! | Pricing items. For base plans — plan items; for branches — every item of the base plan, the branch's override where it names one and the base plan item otherwise, as invoicing charges them. |
+| `productDomains` | [[BillingProductDomain](#billingproductdomain)!]! | The products the plan covers, each once, ordered by `code`: the product domains of the plan's pricing schemas, also of a schema with no items. A branch covers its base plan's products. |
+| `subscription` | [BillingWorkspaceSubscription](subscription.md#billingworkspacesubscription) | The workspace's own subscription to this exact plan and branch, or null when it holds none. Only an `ACTIVE` subscription counts: a cancelled one must not render as subscribed. Matched on the pair — a subscription to a branch does not mark the base plan as taken, and the reverse. Reached through `BillingWorkspaceSubscription.plan`, it is that subscription while it is `ACTIVE`, and null otherwise, also when the workspace holds another active subscription to the same plan. |
 
 ---
 
@@ -149,7 +151,7 @@ A plan or branch available to a workspace. When branchId is null this is a base 
 
 ### BillingAvailablePlanItem
 
-A pricing item in the available-plans list. For base plan items branchItemId is null; for branch overrides it is set and planItemId references the base plan item.
+A pricing item in the available-plans list. branchItemId is null on a base plan item, also one a branch row lists because the branch does not override it; on a branch override it is set and planItemId references the base plan item.
 
 | Field | Type | Description |
 | ----- | ---- | ----------- |

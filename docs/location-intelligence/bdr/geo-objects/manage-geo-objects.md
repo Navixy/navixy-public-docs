@@ -51,7 +51,7 @@ A field added to a geo object type appears on every geo object of that type, inc
 5. Select **Required** if a geo object of this type can't be saved without it.
 6. Click **Save**.
 
-To change the order the fields appear in, click a field and drag it by <picture><source srcset="../../.gitbook/assets/icons/drag_handle-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../.gitbook/assets/icons/drag_handle.svg" alt="Drag to reorder" data-size="line"></picture>. To remove one, click it and click <picture><source srcset="../../.gitbook/assets/icons/delete-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../.gitbook/assets/icons/delete.svg" alt="Remove field" data-size="line"></picture>. A removed field and its values no longer appear on any geo object of that type. Until you click **Save**, **Undo** in the message brings the field back.
+To change the order the fields appear in, click a field and drag it by <picture><source srcset="../../.gitbook/assets/icons/drag_indicator-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../.gitbook/assets/icons/drag_indicator.svg" alt="Drag to reorder" data-size="line"></picture>. To remove one, click it and click <picture><source srcset="../../.gitbook/assets/icons/delete-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../.gitbook/assets/icons/delete.svg" alt="Remove field" data-size="line"></picture>. A removed field and its values no longer appear on any geo object of that type. Until you click **Save**, **Undo** in the message brings the field back.
 
 ## Tag a geo object
 

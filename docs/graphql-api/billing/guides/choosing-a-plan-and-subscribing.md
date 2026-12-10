@@ -208,6 +208,17 @@ Response:
               "warningThresholds": [80, 100],
               "pricingModel": "FLAT",
               "usagePricing": { "price": 200, "tiers": null, "pricingDimension": null }
+            },
+            {
+              "planItemId": "019a6b2f-793e-807b-8001-425049540003",
+              "branchItemId": null,
+              "metric": { "code": "registered_assets", "title": "Registered assets", "unit": "count" },
+              "aggregationFunction": "MAX",
+              "includedLimit": null,
+              "quota": null,
+              "warningThresholds": null,
+              "pricingModel": "SUBSCRIPTION",
+              "usagePricing": { "price": null, "tiers": null, "pricingDimension": null }
             }
           ],
           "subscription": null
@@ -234,7 +245,7 @@ Read what each row costs and what it includes. Every amount of a row is in the r
 
 In the example, Basic includes 5 devices at no charge, with a quota of 5. Fleet Pro costs $49.00 per month, includes 10 devices, and charges $3.00 for each device above that, with a quota of 500. Its fee also covers registered assets, with no per-unit charge.
 
-The large fleet branch costs $149.00 per month, includes 50 devices, and charges $2.00 for each device above that, with a quota of 1,000. The branch row lists only the items that the branch changes, so it shows the device item alone. A subscription to the branch uses the branch's fee and device item, and the base plan's asset item. For a fleet of more than 43 devices, the branch costs less than the base plan.
+The large fleet branch costs $149.00 per month, includes 50 devices, and charges $2.00 for each device above that, with a quota of 1,000. The branch row lists all the items that its subscription pays for. Here, that's the branch's device item and the base plan's asset item. An item that the branch doesn't change has `branchItemId` set to `null`. For a fleet of more than 43 devices, the branch costs less than the base plan.
 
 Billing applies the fee and the prices on the invoice of each billing period: the fee, and the usage above the included limit at the plan's price. The invoice total is charged to the balance. See [Reading invoices](reading-invoices.md) to learn what an invoice charges. The quota doesn't limit usage: Billing accepts usage above the quota, and the Billing API returns no warning when usage reaches a threshold. See [Coming soon](../README.md#coming-soon) on the overview.
 {% endstep %}

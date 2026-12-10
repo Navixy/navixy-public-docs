@@ -1,4 +1,4 @@
-# Version: 0.23.0
+# Version: 0.25.0
 
 # @category: billing/plan
 "A billable product in the billing catalog."
@@ -94,7 +94,7 @@ type BillingUsagePricingTier {
 }
 
 # @category: billing/plan
-"A plan or branch available to a workspace. When branchId is null this is a base plan; when set it represents a branch override."
+"A plan or branch available to a workspace. When branchId is null this is a base plan; when set it is a branch of that plan."
 type BillingAvailablePlan {
   "The base plan ID."
   planId: ID!
@@ -113,19 +113,27 @@ type BillingAvailablePlan {
   periodFee: Money!
   "Must be a positive integer if provided; null means no trial."
   trialDays: Int
-  "Pricing items. For base plans — plan items; for branches — branch override items."
+  "Pricing items. For base plans — plan items; for branches — every item of the base plan, the branch's override where it names one and the base plan item otherwise, as invoicing charges them."
   items: [BillingAvailablePlanItem!]!
+  """
+  The products the plan covers, each once, ordered by `code`: the product domains of the plan's
+  pricing schemas, also of a schema with no items. A branch covers its base plan's products.
+  """
+  productDomains: [BillingProductDomain!]!
   """
   The workspace's own subscription to this exact plan and branch, or null when it holds none.
 
   Only an `ACTIVE` subscription counts: a cancelled one must not render as subscribed. Matched on the
   pair — a subscription to a branch does not mark the base plan as taken, and the reverse.
+
+  Reached through `BillingWorkspaceSubscription.plan`, it is that subscription while it is `ACTIVE`,
+  and null otherwise, also when the workspace holds another active subscription to the same plan.
   """
   subscription: BillingWorkspaceSubscription
 }
 
 # @category: billing/plan
-"A pricing item in the available-plans list. For base plan items branchItemId is null; for branch overrides it is set and planItemId references the base plan item."
+"A pricing item in the available-plans list. branchItemId is null on a base plan item, also one a branch row lists because the branch does not override it; on a branch override it is set and planItemId references the base plan item."
 type BillingAvailablePlanItem {
   "The base plan item ID."
   planItemId: ID!
@@ -158,7 +166,8 @@ enum BillingSubscriptionStatus {
 
 # @category: billing/subscription
 """
-A workspace's own view of one of its subscriptions: the plan and branch as ids, and the dates.
+A workspace's own view of one of its subscriptions: the plan and branch as ids and as `plan`, and
+the dates.
 
 Not a `Node`. Read a subscription through `mySubscriptions`. `myAvailablePlans` shows an active
 subscription on the row of its exact plan and branch, for as long as the catalogue still offers
@@ -173,6 +182,18 @@ type BillingWorkspaceSubscription {
   planId: ID!
   "The branch, when the subscription is to one rather than to the base plan."
   branchId: ID
+  """
+  The plan, or the branch, subscribed to: its title, fee for the period, items and products as
+  they are now.
+
+  Answered also when the catalogue no longer offers the plan, after it was archived or stopped
+  targeting the workspace, so it may be absent from `myAvailablePlans`. Its `subscription` is this
+  subscription while it is `ACTIVE`, and null after.
+
+  Non-null: a plan or branch billing does not return fails the field with `NOT_FOUND`, and GraphQL's
+  null propagation then nulls the enclosing `billing` object for the request.
+  """
+  plan: BillingAvailablePlan!
   "Current lifecycle status."
   status: BillingSubscriptionStatus!
   "When the workspace subscribed."

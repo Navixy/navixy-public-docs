@@ -59,7 +59,7 @@ Use this for assets that already exist, whichever type they are.
 2. Select the assets with the checkbox at the start of each row.
 3. Click **Add to group** in the entry of the group you want.
 
-**Add to group** doesn't appear when every asset you selected is already in that group. **Remove from group** in the same entry takes them back out, and the assets themselves are not deleted.
+**Add to group** doesn't appear when every asset you selected is already in that group. **Remove N from group** in the same entry takes them back out. The assets themselves aren't deleted.
 
 ## Add a custom field to an asset type
 
@@ -73,7 +73,7 @@ A field added to an asset type appears on every asset of that type, including th
 6. Select **Multiple selection** if the field should accept more than one value.
 7. Click **Save**.
 
-To change the order the fields appear in, click a field and drag it by <picture><source srcset="../../.gitbook/assets/icons/drag_handle-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../.gitbook/assets/icons/drag_handle.svg" alt="Drag to reorder" data-size="line"></picture>. To remove one, click it and click <picture><source srcset="../../.gitbook/assets/icons/delete-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../.gitbook/assets/icons/delete.svg" alt="Remove field" data-size="line"></picture>. A removed field and its values no longer appear on any asset of that type. Until you click **Save**, **Undo** in the message brings the field back.
+To change the order the fields appear in, click a field and drag it by <picture><source srcset="../../.gitbook/assets/icons/drag_indicator-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../.gitbook/assets/icons/drag_indicator.svg" alt="Drag to reorder" data-size="line"></picture>. To remove one, click it and click <picture><source srcset="../../.gitbook/assets/icons/delete-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../.gitbook/assets/icons/delete.svg" alt="Remove field" data-size="line"></picture>. A removed field and its values no longer appear on any asset of that type. Until you click **Save**, **Undo** in the message brings the field back.
 
 ## Tag an asset
 

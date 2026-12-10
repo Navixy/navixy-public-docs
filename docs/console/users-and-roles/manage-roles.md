@@ -31,7 +31,7 @@ The role becomes active immediately. There is no separate publishing step.
 **Products** lists the products of the plan of the workspace that you selected in the top navigation bar, together with the products that administer Navixy itself, such as **Console** and **IAM**. Selecting a product grants full access to it: every feature and every data resource, current and future. To give access to every product, set **Products** to **All**. If you select no product, the page warns that the role allows nothing. You can still save the role, but it gives no access until you edit it.
 
 {% hint style="warning" %}
-A role that manages the organization, its workspaces, and its users needs the **Console** product. To create, edit, delete, assign, or revoke roles, to change when an assignment expires, or to invite users, the role needs the **IAM** product as well. Without **Console**, Console refuses every request from the people who have the role, including read-only requests. Without **IAM**, they can't do any of these things.
+A role that manages the organization, its workspaces, and its users needs the **Console** product. To create, edit, delete, assign, or revoke roles, to change when an assignment expires, or to invite users, the role needs the **IAM** product as well. The same goes for removing, renaming, or signing out members and for changing their security profile. Without **Console**, Console refuses every request from the people who have the role, including read-only requests. Without **IAM**, they can't do any of these things.
 {% endhint %}
 
 You can't grant more access rights than you have yourself. If a role gives more access rights than your own roles, Console refuses to save it.

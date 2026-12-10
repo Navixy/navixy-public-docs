@@ -148,6 +148,22 @@ An API key acting on its own, titled by the name it was given in Console.
 
 ---
 
+<a id="application"></a>
+
+### Application
+
+An application installed in a workspace, acting on its own with the roles of its installation. Each installation is an
+actor of its own.
+
+**Implements:** [Actor](#actor), [Titled](#titled)
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `id` | `ID!` | The actor's id, the same value as the actor id of the record that names the actor, such as `AuditEvent.actorId`. |
+| `title` | `String!` | The display name of the actor. |
+
+---
+
 <a id="staff"></a>
 
 ### Staff
@@ -349,9 +365,9 @@ An object with a human-readable display name.
 
 ### Actor
 
-Someone or something that acted: a person or an API key Console names, a member of staff, or the system. Its name is
-read when asked and stored nowhere. Not a `Node`: an actor is read only through a record that names it, such as an
-audit event, never by an id a client supplies.
+Someone or something that acted: a person or an API key Console names, an application installed in a workspace, a
+member of staff, or the system. Its name is read when asked and stored nowhere. Not a `Node`: an actor is read only
+through a record that names it, such as an audit event, never by an id a client supplies.
 
 **Implements:** [Titled](#titled)
 

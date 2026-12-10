@@ -99,7 +99,7 @@ The person can keep the access rights for up to 1 hour. A member whose last role
 
 ## Sign out a member everywhere
 
-Signing out a member ends their sessions on every device and in every organization that they belong to. Use it, for example, when the person loses a device that is signed in. The person keeps all their roles and can sign in again immediately. To sign out a member, you need the Owner role or a role that includes the **Console** product. You can sign out only a member with the **Active** status. You can also sign out yourself.
+Signing out a member ends their sessions on every device and in every organization that they belong to. Use it, for example, when the person loses a device that is signed in. The person keeps all their roles and can sign in again immediately. To sign out another member, you need the Owner role or a role that includes the **Console** and **IAM** products. You can sign out only a member with the **Active** status. You can also sign out yourself.
 
 To sign out a member, follow these steps:
 
@@ -114,7 +114,7 @@ The sign-out can take up to 1 hour to reach every device. If Console can't get t
 
 ## Remove a member
 
-Removing a member revokes all their roles in the organization, and they lose access to it. You can't undo it, but you can invite the person again. If this was the person's only organization, they keep their Navixy account but can't open a workspace until another organization invites them. To remove a member, you need the Owner role or a role that includes the **Console** product. You can't remove a member whose roles give more access rights than yours. You also can't remove yourself or the organization's only Owner.
+Removing a member revokes all their roles in the organization, and they lose access to it. You can't undo it, but you can invite the person again. If this was the person's only organization, they keep their Navixy account but can't open a workspace until another organization invites them. To remove a member, you need the Owner role or a role that includes the **Console** and **IAM** products. You can't remove a member whose roles give more access rights than yours. You also can't remove yourself or the organization's only Owner.
 
 To remove a member, follow these steps:
 
@@ -125,7 +125,7 @@ To remove a member, follow these steps:
 
 ## Rename a member
 
-You can change a member's first and last name, for example to fix a typo. The name is the person's own, so the new name shows in every organization that they belong to and on the sign-in pages. To rename a member, you need the Owner role or a role that includes the **Console** product. You can't rename a person who was removed from the organization, and you can't change the email address.
+You can change a member's first and last name, for example to fix a typo. The name is the person's own, so the new name shows in every organization that they belong to and on the sign-in pages. To rename a member, you need the Owner role or a role that includes the **Console** and **IAM** products. You can't rename a person who was removed from the organization, and you can't change the email address.
 
 To rename a member, follow these steps:
 
@@ -136,7 +136,7 @@ To rename a member, follow these steps:
 
 ## Change a member's security profile
 
-A security profile sets how strict the sign-in rules are for a member, such as how long a session lasts. A member who has none follows the **Standard** rules, and the **Users** tab shows **Standard** for them. You select the profile when you invite the person, and you can change it later. Keep **Standard** for your own employees, and choose **Limited** or **Protected** for contractors and for people from other companies. You can't change the security profile of a person who was removed from the organization.
+A security profile sets how strict the sign-in rules are for a member, such as how long a session lasts. A member who has none follows the **Standard** rules, and the **Users** tab shows **Standard** for them. You select the profile when you invite the person, and you can change it later. To change it, you need the Owner role or a role that includes the **Console** and **IAM** products. Keep **Standard** for your own employees, and choose **Limited** or **Protected** for contractors and for people from other companies. You can't change the security profile of a person who was removed from the organization.
 
 To change the security profile, follow these steps:
 

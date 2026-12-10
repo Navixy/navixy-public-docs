@@ -30,6 +30,9 @@ An audit log entry recording an event that occurred in the system.
 | `ipAddress` | `String` | The client IP address. |
 | `userAgent` | `String` | The client User-Agent string. |
 | `agentName` | `String` | The AI client's own name for itself: the name a client gave the MCP server, or the agent name in an API key's token. A label the client chose, not who triggered the event (`actor`); null when the call named no agent. |
+| `initiatorActorId` | `ID` | Who worked through the application that triggered the event (`actor`), as the application's token named them: a user's or an API key's id. The application stays the actor; null for an event of any other actor and when the token named nobody. |
+| `initiatorActorType` | [AuditInitiatorType](#auditinitiatortype) | The kind of `initiatorActorId`; null with it. |
+| `initiatorAgentName` | `String` | The agent name of an API key that worked through the application, as the key's holder gave it. A label the holder chose, not who triggered the event; null for a user and for a key that named none. |
 | `sourceType` | [SourceType](#sourcetype)! | The source type of the request. |
 | `traceId` | `String` | The distributed tracing ID (32 hex characters) for log correlation. |
 | `aggregateType` | [Code](common.md#code) | The type of entity affected, as a code such as `asset`, `role`, or `workspace`. The codes of each product are listed in [Audit event codes](../audit-log/event-codes.md). |
@@ -100,7 +103,7 @@ The source type identifying the origin of an API request.
 | ----- | ----------- |
 | `WEB` | Not recorded: every event has API, INTERNAL, AGENT or ASSISTANT. |
 | `MOBILE` | Not recorded: every event has API, INTERNAL, AGENT or ASSISTANT. |
-| `API` | A request from a person or an API key through the API. |
+| `API` | A request from a person, an API key or an installed application through the API. |
 | `INTERNAL` | A change the server made on its own, such as mirroring a workspace from Console. |
 | `INTEGRATION` | Not recorded: every event has API, INTERNAL, AGENT or ASSISTANT. |
 | `AGENT` | Reserved for a call that an AI client makes through the MCP server. Not recorded yet: every event has `API` or `INTERNAL`. |
@@ -120,6 +123,19 @@ The type of event recorded in the audit log.
 | `UPDATED` | An existing entity was modified. |
 | `DELETED` | An entity was deleted. |
 | `RESTORED` | A deleted entity was restored. Recorded only for a workspace that Navixy Console reactivates. |
+
+---
+
+<a id="auditinitiatortype"></a>
+
+### AuditInitiatorType
+
+The kind of actor working through an application, named in `AuditEvent.initiatorActorType`.
+
+| Value | Description |
+| ----- | ----------- |
+| `USER` | A person. |
+| `API_KEY` | An API key. |
 
 ---
 

@@ -69,7 +69,7 @@ The organization's [audit log](../audit-log/README.md) shows who invited, rename
 | **Assign to users**       | The organization's members. Selecting a person assigns the role, and clearing them revokes it when you save. The date next to a person sets when their assignment ends. **Assigned** lists only the people who have the role. You can select new people only while one of the role's workspaces is selected in the top navigation bar. |
 
 {% hint style="warning" %}
-A role that manages the organization, its workspaces, and its users needs the **Console** product. To create, edit, delete, assign, or revoke roles, to change when an assignment expires, or to invite users, the role needs the **IAM** product as well. Without **Console**, Console refuses every request from the people who have the role, including read-only requests. Without **IAM**, they can't do any of these things.
+A role that manages the organization, its workspaces, and its users needs the **Console** product. To create, edit, delete, assign, or revoke roles, to change when an assignment expires, or to invite users, the role needs the **IAM** product as well. The same goes for removing, renaming, or signing out members and for changing their security profile. Without **Console**, Console refuses every request from the people who have the role, including read-only requests. Without **IAM**, they can't do any of these things.
 {% endhint %}
 
 You can't grant more access rights than you have yourself. Console refuses to save a role with more access rights than your own roles give you.
