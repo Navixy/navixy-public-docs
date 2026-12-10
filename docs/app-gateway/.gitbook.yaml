@@ -6,4 +6,4 @@ structure:
 
 # Add a redirect whenever a published page moves or is renamed.
 # Keys are old published paths; values are current files. Read the gitbook skill first.
-redirects:
+redirects: {}
