@@ -10,10 +10,10 @@
 
 ## MCP servers
 
-* [Navixy MCP Server](core-mcp/README.md "Core MCP")
-  * [Connect Navixy MCP Server](core-mcp/connect-navixy-mcp-server.md "Connect")
-  * [Navixy MCP Server capabilities](core-mcp/capabilities.md "Capabilities")
-  * [Navixy MCP Server tools](core-mcp/tools.md "Tools")
+* [Core MCP](core-mcp/README.md)
+  * [Connect Core MCP](core-mcp/connect-core-mcp.md "Connect")
+  * [Core MCP capabilities](core-mcp/capabilities.md "Capabilities")
+  * [Core MCP tools](core-mcp/tools.md "Tools")
   * [Troubleshooting](core-mcp/troubleshooting.md)
 * [Analytics MCP](analytics-mcp/README.md)
   * [Connect Analytics MCP](analytics-mcp/connect-analytics-mcp.md "Connect")

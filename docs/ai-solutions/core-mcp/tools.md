@@ -1,30 +1,29 @@
 ---
-hidden: true
-noIndex: true
 description: >-
-  Every tool of Navixy MCP Server with its parameters and an example prompt, for
+  Every tool of Core MCP with its parameters and an example prompt, for
   developers who build integrations or check which tool an AI client used.
 tags:
   - reference
   - beta
 ---
 
-# Navixy MCP Server tools
+# Core MCP tools
 
-Navixy MCP Server gives your AI client tools: operations that the AI client performs in Navixy. The client chooses the tools itself, so you don't need this page to work with it. The page lists every tool with its parameters for developers who build integrations or want to know which tool the AI client used. To learn what you can ask, see [Navixy MCP Server capabilities](capabilities.md).
+Core MCP gives your AI client tools: operations that the AI client performs in Navixy. The client chooses the tools itself, so you don't need this page to work with it. The page lists every tool with its parameters for developers who build integrations or want to know which tool the AI client used. To learn what you can ask, see [Core MCP capabilities](capabilities.md).
 
 A tool that reads one asset, device, or geo object needs its ID. The AI client can find the ID with a search tool or `execute_query`. Most tools that read the data of an asset also read a single device, including a device that isn't linked to an asset. Such a tool takes `assetId` or `deviceId`, never both. Times are date-times with an offset, such as `2026-10-20T00:00:00Z`.
 
-Every tool that changes, deletes, or activates something also requires `operationId`, an ID that the AI client chooses for the change. When the client repeats a request with the same `operationId`, Navixy doesn't make the change twice. A tool that changes or deletes something requires its `version` to avoid overwriting a change made by someone else.
+Every tool except `list_workspaces` also requires `workspaceId`, the workspace that the AI client works in. Every tool that changes something also requires `operationId`, an ID that the AI client chooses for the change. When the client repeats a request with the same `operationId`, Navixy doesn't make the change twice. A tool that changes an existing asset, geo object, or asset group requires its `version` to avoid overwriting a change made by someone else.
 
 ## Workspace and search
 
 | Tool | What it does | Parameters | Example prompt |
 | ---- | ------------ | ---------- | -------------- |
-| `get_workspace` | Returns the name and ID of the connected workspace. | None | "Which Navixy workspace are you connected to?" |
+| `list_workspaces` | Lists the workspaces that the API key's role covers, up to 50. | None | "Which workspaces can you see?" |
+| `get_workspace` | Returns the ID and name of the workspace that the request names. | None | "What's the name of the workspace you're working in?" |
 | `search_assets` | Finds assets whose title or license plate contains a text. | `text` (required, 2 to 100 characters) | "Find the Volvo trucks." |
 | `search_asset_groups` | Finds up to 20 asset groups whose title contains a text. | `text` (required, 2 to 100 characters) | "Which asset groups have North in the name?" |
-| `search_devices` | Finds devices whose title or identifier, such as the IMEI, contains a text. It lists up to 20 devices for each kind of match, with the asset that each device is linked to. | `text` (required, up to 100 characters) | "Find the device with IMEI ending in 441013." |
+| `search_devices` | Finds devices whose title or identifier, such as the IMEI, contains a text. It lists up to 20 devices for each kind of match, with the asset that each device is linked to. | `text` (required, 2 to 100 characters) | "Find the device with IMEI ending in 441013." |
 | `search_geo_objects` | Finds up to 20 geo objects whose title contains a text. | `text` (required, 2 to 100 characters) | "Find the depot geo objects." |
 | `list_asset_types` | Lists the workspace's asset types with their fields. | None | "Which fields does a vehicle asset have?" |
 
@@ -75,27 +74,8 @@ The `list` parameter decides what the answer lists: `assets`, the default, or `d
 | `asset_group_create` | Creates an empty asset group. | `title` (required), `typeId`, `color` (optional) | "Create a blue asset group named Winter fleet." |
 | `asset_group_update` | Changes an asset group's title or color. | `id`, `version` (required), `title`, `color` (optional) | "Change the Winter fleet group's color to orange." |
 
-## Deletions
-
-Every deletion waits for a person's approval in Navixy. See [How changes work](capabilities.md#how-changes-work).
-
-| Tool | What it does | Parameters | Example prompt |
-| ---- | ------------ | ---------- | -------------- |
-| `asset_delete` | Deletes an asset. | `id`, `version` (both required) | "Delete the asset Old trailer 3." |
-| `geo_object_delete` | Deletes a geo object. | `id`, `version` (both required) | "Delete the geo object Temporary site." |
-| `asset_group_delete` | Deletes an asset group. The group's assets aren't deleted. | `id`, `version` (both required) | "Delete the Winter fleet group." |
-
-## Device activation
-
-Every activation waits for a person's approval in Navixy. See [How changes work](capabilities.md#how-changes-work).
-
-| Tool | What it does | Parameters | Example prompt |
-| ---- | ------------ | ---------- | -------------- |
-| `device_activate` | Activates a GPS device and sends its settings to the SIM card by SMS, for the models that support it. | `modelId`, `imei`, `phone`, `apnName` (required), `title`, `apnUser`, `apnPassword` (optional) | "Activate an FMB920 with IMEI 356307042441013, SIM 491701234567, APN internet." |
-| `device_activate_manual` | Activates a GPS device without sending anything to it. You enter the server address on the device yourself. | `modelId`, `imei` (required), `title`, `phone` (optional) | "Activate an FMB920 with IMEI 356307042441013. I set it up myself." |
-
 ## See also
 
-* [Navixy MCP Server capabilities](capabilities.md): Learn what the AI client can do in Navixy, with example prompts.
-* [Connect Navixy MCP Server](connect-navixy-mcp-server.md): Create an API key and add the server to your AI client.
+* [Core MCP capabilities](capabilities.md): Learn what the AI client can do in Navixy, with example prompts.
+* [Connect Core MCP](connect-core-mcp.md): Create an API key and add the server to your AI client.
 * [Troubleshooting](troubleshooting.md): Fix an AI client that can't connect or can't make a change.

@@ -17,3 +17,5 @@ redirects:
   navixy-mcp-server/getting-started/connecting-other-ai-tools: README.md
   navixy-mcp-server/navixy-user-mcp: README.md
   navixy-mcp-server/navixy-panel-mcp: README.md
+  # 2026-12-10: Navixy MCP Server took the name Core MCP, and its connect page with it.
+  core-mcp/connect-navixy-mcp-server: core-mcp/connect-core-mcp.md

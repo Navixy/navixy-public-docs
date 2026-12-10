@@ -1,19 +1,17 @@
 ---
-hidden: true
-noIndex: true
 description: >-
   Find out what your AI client can do in your Navixy workspace, from finding a
-  vehicle to deleting a geo object, with example prompts.
+  vehicle to creating a geo object, with example prompts.
 tags:
   - reference
   - beta
 ---
 
-# Navixy MCP Server capabilities
+# Core MCP capabilities
 
-You can ask your AI client to find a vehicle, review its trips, or create a geo object. The client will do it in your Navixy workspace. It uses the so-called tools provided by Navixy MCP Server: operations that the server supports. Your AI client decides which tool to use, so you never need to call a tool by name. When you aren't sure what's possible, ask the client what it can do in Navixy.
+You can ask your AI client to find a vehicle, review its trips, or create a geo object. The client will do it in your Navixy workspace. It uses the so-called tools provided by Core MCP: operations that the server supports. Your AI client decides which tool to use, so you never need to call a tool by name. When you aren't sure what's possible, ask the client what it can do in Navixy.
 
-This page describes what you can achieve through the AI client. For the list of tools with their parameters, see [Navixy MCP Server tools](tools.md). If the AI client isn't connected to the MCP server yet, see [Connect Navixy MCP Server](connect-navixy-mcp-server.md).
+This page describes what you can achieve through the AI client. For the list of tools with their parameters, see [Core MCP tools](tools.md). If the AI client isn't connected to the MCP server yet, see [Connect Core MCP](connect-core-mcp.md).
 
 ## What you can do
 
@@ -79,7 +77,7 @@ Who changed Volvo FH 4521 last, and when?
 
 ### Make changes
 
-The AI client can create or rename an asset, create or change a geo object, and create or change an asset group. It can also create an asset type or a geo object type with its custom fields. When it creates an asset, it also fills in the asset's custom fields and can assign it a GPS device that isn't already assigned to another asset. It can also delete an asset, a geo object, or an asset group after a person approves the deletion in Navixy. See [How changes work](#how-changes-work).
+The AI client can create or rename an asset, create or change a geo object, and create or change an asset group. It can also create an asset type or a geo object type with its custom fields. When it creates an asset, it also fills in the asset's custom fields. It can assign the asset a GPS device that no other asset uses.
 
 ```
 Create a Vehicle asset named Volvo FH 4530: a truck with the license plate B-TR 4530.
@@ -97,25 +95,9 @@ Create an asset type named Refrigerated trailer with a Text field Serial number 
 Create a Depot geo object named North yard: a square of 200 meters around 52.52, 13.40.
 ```
 
-### Activate GPS devices
-
-The AI client can activate a GPS device based on its model and IMEI. Knowing the SIM card's phone number and APN, Navixy can send the settings to the device by SMS. Navixy can't send the SMS for every model, and the AI client tells you when you need to set up the device yourself. Every activation waits for a person's approval.
-
-```
-Activate a Teltonika FMB920 with IMEI 356307042441013. The SIM number is 491701234567, and the APN is internet.
-```
-
 ## How changes work
 
 The AI client makes one change with each request. It makes a change only when the API key's role allows it. Every change is recorded in the audit log under the key's name.
-
-Creating, renaming, and other changes happen at once. These changes wait for a person's approval first:
-
-* Every deletion
-* Every device activation
-* Any change after the daily limit is reached
-
-When a change needs approval, the AI client gives you a link to the approval page in Navixy. A person whose role allows making this change opens the link, signs in again if Navixy asks for it, and approves or rejects it. After the approval, ask the AI client to continue. The approval and change must both happen within 24 hours of the request. After that, the request expires, and you should ask the AI client again.
 
 The AI client can't do all operations available in the Navixy UI:
 
@@ -123,9 +105,8 @@ The AI client can't do all operations available in the Navixy UI:
 * It can't create a geo object or change an asset or a geo object while a required custom field has no value.
 * It can't move a GPS device from one asset to another. A new asset can't get a device that another asset uses.
 * It creates custom fields of these types only: Text, Text area, Integer, Decimal, Checkbox, Date, Date and time, Dropdown, and Device. A geo object type can't get a Device field.
-* It can't change or delete an asset type or a geo object type.
+* It can't change an asset type or a geo object type.
 * It can't add assets to a group or remove them from it.
-* It can't delete an asset, a geo object, or an asset group that is still in use, such as an asset that belongs to a group.
 
 ## Limits
 
@@ -134,14 +115,13 @@ Navixy sets these limits on its servers and can change them.
 | Limit | Value |
 | ----- | ----- |
 | Requests | 100 per minute for each API key |
-| Changes without approval | 50 per day for each API key and 300 per day for each workspace. Approved changes count too. Further changes wait for approval. The day starts at 00:00 UTC. |
-| Time to approve and make a change | 24 hours from the request |
+| Changes | 50 per day for each API key and 300 per day for each workspace. The day starts at 00:00 UTC. |
 | Vehicles in one fleet check | Up to 1,000 checked, up to 100 listed |
 | Answer size | A long period of trips or readings comes in parts. The AI client reads the parts one after another. |
 
 ## See also
 
-* [Navixy MCP Server tools](tools.md): Find every tool with its parameters.
-* [Connect Navixy MCP Server](connect-navixy-mcp-server.md): Create an API key and add the server to your AI client.
+* [Core MCP tools](tools.md): Find every tool with its parameters.
+* [Connect Core MCP](connect-core-mcp.md): Create an API key and add the server to your AI client.
 * [Troubleshooting](troubleshooting.md): Fix an AI client that can't connect or can't make a change.
 * [API keys](https://app.gitbook.com/s/9BfYVQ80Aby5RbZ9vQVj/api-keys) in the Console documentation: Learn how the key's role limits what the AI client can do.

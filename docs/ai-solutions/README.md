@@ -13,10 +13,6 @@ To find an answer about your fleet, you usually open the right screen, set filte
 
 Three of these tools connect your own AI client to Navixy through [MCP (Model Context Protocol)](https://modelcontextprotocol.io/). MCP is an open standard that Claude, Cursor, and many other AI tools support. Two of the three connect the client to your data, and the third connects it to the Navixy documentation.
 
-{% hint style="info" %}
-**Coming soon.** Navixy MCP Server isn't available yet. You can already use Navixy AI Assistant, Analytics MCP, and Navixy Documentation MCP Server.
-{% endhint %}
-
 You can ask questions like these:
 
 * "Where is Volvo FH 4521 now?"
@@ -32,7 +28,7 @@ Navixy offers four AI tools:
 | ---- | ------------ | -------------- |
 | [Navixy AI Assistant](navixy-ai-assistant/README.md) | Built into Navixy products. It answers questions about your work from your live data. | None |
 | [Analytics MCP](analytics-mcp/README.md) | Connects your AI client to the data of Reports and Dashboards in every workspace that the API key's role covers. It only reads data. | Create an API key in Console and add the server address of your region to your client. |
-| Navixy MCP Server | Connects your AI client to the live data of your Navixy workspace and lets it make changes that you ask for. | Coming soon |
+| [Core MCP](core-mcp/connect-core-mcp.md) | Connects your AI client to the live data of your Navixy workspaces and lets it make changes that you ask for. | Create an API key and connect your client to your region's server address. |
 | [Navixy Documentation MCP Server](use-navixy-documentation-with-ai.md) | Gives your AI client access to the full Navixy documentation, so it can find an answer on any page when it needs one. | Connect your client to the documentation address. It needs no key. |
 
 The tools work independently. You can use any of them or all of them.
@@ -45,20 +41,19 @@ The tools work independently. You can use any of them or all of them.
 
 [Analytics MCP](analytics-mcp/README.md) connects your own AI client to Reports and Dashboards data. The client reads report figures, such as trips, driving violations, fuel use, and sensor readings. It also reads single trips, violations, and visits, and the track of each trip. It also reads the panels of your dashboards. It can also prepare a report and give you a link that opens it in Reports. One connection serves every workspace that the API key's role covers. Analytics MCP only reads data.
 
-## Navixy MCP Server
+## Core MCP
 
-Navixy MCP Server connects your own AI client to one Navixy workspace. Once connected, your AI client can:
+Core MCP connects your own AI client to the Navixy workspaces that the API key's role covers. Once connected, your AI client can:
 
 * Find assets and check their position, motion status, and latest sensor values
 * Review trips, stops, routes, harsh driving events, and sensor history
 * Find assets whose devices stopped reporting, assets that haven't moved, and assets inside a geo object
 * Look up asset types, asset groups, devices, geo objects, schedules, tags, and the audit log
-* Create, rename, and delete assets
+* Create and rename assets
 * Create asset types and geo object types
-* Create, change, and delete geo objects and asset groups
-* Activate GPS devices
+* Create and change geo objects and asset groups
 
-Deletions and device activations wait for a person's approval in Navixy. You name assets, geo objects, and asset groups as you see them in Navixy, and the AI client finds them on its own.
+You name assets, geo objects, and asset groups as you see them in Navixy, and the AI client finds them on its own. See [Core MCP capabilities](core-mcp/capabilities.md) to learn everything that the client can do.
 
 For example, ask your AI client:
 
@@ -70,11 +65,11 @@ For example, ask your AI client:
 
 An AI client can't see your data on its own. If you ask Claude or any other AI about your fleet, it doesn't know that your vehicles exist.
 
-Navixy MCP Server connects your AI client to a single Navixy workspace. When you ask, the client looks up live data in Navixy and makes the changes that you ask for. You don't need to understand MCP to use it. The server describes its own tools to your AI client, so the client already knows what it can do with Navixy. When you aren't sure how to do something, ask the client.
+Core MCP connects your AI client to your Navixy workspaces. When you ask, the client looks up live data in Navixy and makes the changes that you ask for. You don't need to understand MCP to use it. The server describes its own tools to your AI client, so the client already knows what it can do with Navixy. When you aren't sure how to do something, ask the client.
 
 The AI client signs in to Navixy with an API key created in Console. The key decides what the client can do:
 
-* It works with one workspace, the workspace that you connect it to.
+* It works with the workspaces that the key's role covers, one workspace in each request.
 * It sees and changes only what the key's role allows.
 * Every change that it makes is recorded in the audit log under the key's name.
 * Deleting the key in Console disconnects the AI client within 5 minutes.
@@ -83,7 +78,7 @@ Create a separate key for each AI client, with a role that covers only what the 
 
 ### Supported AI clients
 
-Navixy MCP Server works with AI clients that connect to a remote MCP server and send an API key with every request. These clients can do that:
+Core MCP works with AI clients that connect to a remote MCP server and send an API key with every request. These clients can do that:
 
 * Claude Code
 * Claude Desktop
@@ -104,33 +99,35 @@ Navixy MCP Server works with AI clients that connect to a remote MCP server and 
 | Ask about your fleet while you work in Navixy | Navixy AI Assistant |
 | Ask about trips, driving, and sensor readings in your reports from your AI client | Analytics MCP |
 | Read your dashboards from your AI client and compare a period with the period before it | Analytics MCP |
-| Ask about several workspaces through one connection | Analytics MCP |
-| Ask about your fleet from the AI client that you already use every day | Navixy MCP Server |
-| Create, change, or delete assets, geo objects, and asset groups, or activate devices, from your AI client | Navixy MCP Server |
-| Let a coding agent see your real data while it builds an app | Navixy MCP Server |
+| Ask about your fleet from the AI client that you already use every day | Core MCP |
+| Create or change assets, geo objects, and asset groups from your AI client | Core MCP |
+| Let a coding agent see your real data while it builds an app | Core MCP |
 | Give your AI client access to Navixy documentation | Navixy Documentation MCP Server |
 | Ask an AI tool that supports MCP about Navixy features, even without a Navixy workspace | Navixy Documentation MCP Server |
 
-### Analytics MCP or Navixy MCP Server
+### Analytics MCP or Core MCP
 
 Both servers connect your AI client to your data with an API key from Console. They differ in which data they read and what they can do with it:
 
-| What differs | Analytics MCP | Navixy MCP Server |
+| What differs | Analytics MCP | Core MCP |
 | ------------ | ------------- | ----------------- |
 | Data | Reports and Dashboards: figures over a period, single trips and violations, trip tracks, and dashboard panels | The live data of a workspace: assets, positions, trips, sensor readings, geo objects, and devices |
-| Changes | None. It only reads data. | Creates, changes, and deletes what you ask for |
-| Workspaces | Every workspace that the key's role covers | One workspace |
-| Server address | One for each region | One for each workspace |
+| Changes | None. It only reads data. | Creates and changes what you ask for |
+| Workspaces | Every workspace that the key's role covers | Every workspace that the key's role covers |
+| Server address | One for each region | One for each region |
 
 {% hint style="info" %}
-An app that a coding agent builds for you doesn't use Navixy MCP Server. It calls [Navixy GraphQL API](https://app.gitbook.com/s/eaPUYn5ATRhY1fALtOkq/) with an API key of its own.
+An app that a coding agent builds for you doesn't use Core MCP. It calls [Navixy GraphQL API](https://app.gitbook.com/s/eaPUYn5ATRhY1fALtOkq/) with an API key of its own.
 {% endhint %}
 
 ## Where to start
 
 * [Navixy AI Assistant](navixy-ai-assistant/README.md): Ask the assistant built into Navixy products about your fleet.
+* [Connect Core MCP](core-mcp/connect-core-mcp.md): Create an API key, add the server to your AI client, and ask your first question.
+* [Core MCP capabilities](core-mcp/capabilities.md): Learn what your AI client can do in Navixy, with example prompts.
 * [Analytics MCP](analytics-mcp/README.md): Connect your AI client to the data of Reports and Dashboards.
 * [Use Navixy documentation with AI](use-navixy-documentation-with-ai.md): Connect your AI client to the Navixy documentation.
+* [Troubleshooting](core-mcp/troubleshooting.md): Fix an AI client that can't connect or can't make a change.
 
 ## See also
 

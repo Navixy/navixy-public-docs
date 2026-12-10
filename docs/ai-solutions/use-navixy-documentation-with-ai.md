@@ -56,7 +56,7 @@ Page shortcuts work well when you already have the right page open. MCP (Model C
 
 Once connected, your AI tool retrieves answers directly from the published documentation and can link to the sections that it used.
 
-Navixy Documentation MCP Server is separate from Navixy MCP Server, which is coming soon. The documentation server gives your AI tool the documentation, and Navixy MCP Server will give it the data of your workspace.
+Navixy Documentation MCP Server is separate from [Core MCP](core-mcp/connect-core-mcp.md). The documentation server gives your AI tool the documentation, and Core MCP gives it the data of your workspaces. You can connect both.
 
 ## Find the documentation address
 
@@ -179,3 +179,4 @@ If the response includes links to specific Navixy documentation pages, the conne
 
 * [AI solutions](README.md): Learn which Navixy AI tools there are and how to choose between them.
 * [Navixy AI Assistant](navixy-ai-assistant/README.md): Ask the chat built into Navixy about your fleet.
+* [Connect Core MCP](core-mcp/connect-core-mcp.md): Connect your AI client to your Navixy workspaces.
