@@ -103,7 +103,7 @@ To remove a connection, select it and click **Unlink**. The nodes stay where the
 Nothing is saved when a check fails, so the flow on the server is still the last version that passed. A second save can find problems that the first one didn't report. See [Why flows won't save](../troubleshooting/flow-wont-save.md).
 
 {% hint style="warning" %}
-If you leave the editor with unsaved changes, the **Leave without saving?** dialog opens and asks: **Discard unsaved changes or continue editing?** **Discard** loses everything since the last successful save. **Continue editing** returns you to the canvas.
+If you leave the editor with unsaved changes, the **Discard changes?** dialog opens. It warns that your changes to this flow aren't saved and that they're lost if you leave the page. **Discard** loses everything since the last successful save. **Keep editing** returns you to the canvas.
 {% endhint %}
 
 ## Turning the flow on
