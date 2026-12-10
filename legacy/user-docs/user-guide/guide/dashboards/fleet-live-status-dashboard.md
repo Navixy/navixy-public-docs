@@ -54,7 +54,9 @@ The Live status dashboard shows the current state of your fleet rather than a hi
 
 The dashboard refreshes automatically every **90 seconds** while the browser tab is in focus. When you switch away from the tab, updates pause, and they resume when you return. Use the **Update** button in the top-right corner to force an immediate refresh at any time.
 
-Geofence and Points of Interest membership updates within a few minutes of an object entering or leaving a zone, slightly slower than connection and movement states because zone calculations check each object's position against all defined polygons.
+The **Geofences** and **Points of Interest** panels update within a few minutes after an object enters or leaves a geofence or a POI. Navixy checks the position of each object against your geofences and POIs every 5 minutes. These two panels therefore update more slowly than the connection and movement states.
+
+Changes that you make to the geofences and POIs themselves take longer to appear. Navixy copies your geofences and POIs to the dashboard every 4 hours. A new geofence or POI appears on the dashboard after the next copy, up to about 4 hours later. A change to the shape, location, radius, or name of a geofence or POI also appears after the next copy. Until then, the panels show the geofence or POI as it was before the change. A deleted geofence or POI disappears from the panels within a few minutes. The same applies to a geofence or POI that a sub-user can no longer access.
 
 ## Connection status
 
@@ -108,7 +110,7 @@ An implausible reading in Top 10 objects by speed is more often a GPS error than
 **Geofences** shows where objects are right now relative to the zones configured in your account: every zone that currently contains at least one object, with the count and labels of those objects, sorted by object count from highest to lowest.
 
 {% hint style="info" %}
-This panel lists only zones that currently contain objects. Empty zones don't appear. For the complete list of configured zones, use [Map tools → Geofences](../tracking/map-tools/geofences.md).
+This panel lists only zones that currently contain objects. Empty zones don't appear. For the complete list of configured zones, use [Map tools → Geofences](../tracking/map-tools/geofences.md). A new or changed geofence appears here up to about 4 hours after you save it. See [Data window and refresh](#data-window-and-refresh) to learn why.
 {% endhint %}
 
 ## Points of interest
@@ -116,7 +118,7 @@ This panel lists only zones that currently contain objects. Empty zones don't ap
 **Points of Interest** is the companion to Geofences for accounts organized around specific stops rather than larger zones: a customer site, a pickup point, a fuel station, a checkpoint. It lists every POI that currently has at least one object inside its radius, with the object count and an alphabetical list of object labels (objects without a label appear as `No Data`), sorted by object count from highest to lowest.
 
 {% hint style="info" %}
-The panel shows up to 100 POIs at a time, ranked by object count. POIs with no objects nearby don't appear. The panel updates within a few minutes of an object entering or leaving a POI radius.
+The panel shows up to 100 POIs at a time, ranked by object count. POIs with no objects nearby don't appear. The panel updates within a few minutes of an object entering or leaving a POI radius. A new or changed POI appears here up to about 4 hours after you save it. See [Data window and refresh](#data-window-and-refresh) to learn why.
 {% endhint %}
 
 ## Fleet details
