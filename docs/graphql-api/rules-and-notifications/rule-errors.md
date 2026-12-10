@@ -44,6 +44,7 @@ Navixy reads the input field by field and stops at the first malformed one. The 
 * A `unit` that isn't one of the accepted codes, or a `unit` on a threshold that isn't a `number`
 * A `number` with more than 38 significant digits, or with the decimal point more than 38 places away from them
 * A NUL character in a `string` threshold or in `notificationText`
+* A `bytes` threshold that isn't hexadecimal digits, two for each byte, such as `012`, `0x01`, or `zz`. The error names the value, for example `input.equations[0].threshold.value.bytes`.
 * An equation with a field of another `kind`, or without a required field of its own `kind`
 * A `null` sent for any update field except `notificationText`
 
@@ -119,7 +120,7 @@ The violation codes cover the chain, the asset list, the thresholds, and the ref
 | `CONNECTOR_ON_FIRST_EQUATION` | `input.equations[0].connector` | The first equation has a connector. | Remove `connector` from the first equation. |
 | `MISSING_CONNECTOR` | `input.equations[i].connector` | A later equation has no connector. | Set `connector` to `AND` or `OR`. |
 | `ASSETS_PER_RULE_EXCEEDED` | `input.assetIds` | `assetIds` has more than 25,000 IDs. | Send fewer assets, or an empty list to cover every asset. |
-| `OPERATOR_NOT_ALLOWED` | `input.equations[i].operator` | The operator doesn't fit the threshold type. | Use `EQ` or `NE` for a `boolean` or a `string`. See [Threshold types and operators](how-rules-work.md#threshold-types-and-operators). |
+| `OPERATOR_NOT_ALLOWED` | `input.equations[i].operator` | The operator doesn't fit the threshold type. | Use `EQ` or `NE` for a `boolean`, a `string`, or `bytes`. See [Threshold types and operators](how-rules-work.md#threshold-types-and-operators). |
 | `RANGE_BOUND_MISSING` | `input.equations[i].threshold` | `IN_RANGE` or `OUT_OF_RANGE` has no `upper`. | Add `upper`. |
 | `UNEXPECTED_RANGE_BOUND` | `input.equations[i].threshold` | An operator that isn't a range has `upper`. | Remove `upper`, or use a range operator. |
 | `RANGE_BOUNDS_OF_TWO_TYPES` | `input.equations[i].threshold` | `value` and `upper` have different types. | Use the same type for both. |

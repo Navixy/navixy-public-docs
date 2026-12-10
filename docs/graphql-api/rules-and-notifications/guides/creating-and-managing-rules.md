@@ -189,7 +189,7 @@ Response:
 You can use each entry in an equation:
 
 * Copy `field` and `index` into the equation unchanged.
-* `valueType` tells you which field of the threshold's `value` to set: `NUMBER` means `number`, `BOOLEAN` means `boolean`, `STRING` means `string`, `TIMESTAMP` means `timestamp`, and `DURATION` means `duration`. The type also decides which operators the equation accepts.
+* `valueType` tells you which field of the threshold's `value` to set: `NUMBER` means `number`, `BOOLEAN` means `boolean`, `STRING` means `string`, `BYTES` means `bytes`, `TIMESTAMP` means `timestamp`, and `DURATION` means `duration`. The type also decides which operators the equation accepts.
 * `unit` is the unit that the devices report. You can copy it into `threshold.unit` when it's one of the accepted codes, such as `km/h` or `L`.
 
 For a Teltonika device, the list also has each numbered element that the device sent, as `avl_io` with the element number in `index`. An element that has a name is listed twice: under its name and as `avl_io`. See [Raw elements of Teltonika devices](../how-rules-work.md#raw-elements-of-teltonika-devices) to learn how its value differs from the named parameter.
@@ -198,7 +198,7 @@ The list has the parameters that the devices reported, plus `speed`, `altitude`,
 
 * A parameter appears only after a device sends it. An empty list doesn't prove that a device lacks a parameter.
 * A parameter whose latest value is cleared on every device isn't listed.
-* A parameter with byte, array, or structure values isn't listed, because no operator compares such values.
+* A parameter with array or structure values isn't listed, because no operator compares such values.
 * The list can lag a little behind the latest messages.
 * The list has names only, no display titles. Show your own labels for the names.
 
@@ -388,6 +388,7 @@ fragment RuleValue on RulesValue {
   ... on RulesNumberValue { numberValue }
   ... on RulesBoolValue { boolValue }
   ... on RulesStringValue { stringValue }
+  ... on RulesBytesValue { bytesValue }
   ... on RulesTimestampValue { timestampValue }
   ... on RulesDurationValue { durationValue }
 }

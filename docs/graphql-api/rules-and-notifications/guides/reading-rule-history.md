@@ -166,7 +166,7 @@ The history shows what happened, not what didn't. When an expected notification 
 2. The asset is covered. `assetIds` lists it, or `coversAllAssets` is `true`. The `rules` query with `filter: { assetId: ... }` lists the rules that apply to an asset.
 3. The device is assigned to the asset. A device without an asset is never checked. A device moved to another asset counts there within about a minute.
 4. The rule wasn't already active. If the last event for this rule and asset is an `ACTIVATION`, the rule stayed active, and a repeat sends nothing.
-5. The equations were true. A parameter equation is false when neither the message nor the asset's recent values have the parameter. It's also false when the name differs from the device data (`lls_level` with `index: 2`, not `lls_level_2`), or when the value's unit differs from `threshold.unit`.
+5. The equations were true. A parameter equation is false when neither the message nor the asset's recent values have the parameter. It's also false when the name differs from the device data (`lls_level` with `index: 2`, not `lls_level_2`), when the value has another type than the threshold (bytes compared with a `string` threshold), or when the value's unit differs from `threshold.unit`.
 6. The message wasn't late. If the list has an `ACTIVATION` with `mayNotify: false`, the message arrived too late to notify.
 7. The message wasn't out of order. A rule doesn't check a message older than the last message from the same device that the rule checked. Such a message leaves no event.
 

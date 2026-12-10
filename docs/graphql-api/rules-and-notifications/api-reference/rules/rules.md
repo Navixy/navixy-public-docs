@@ -166,7 +166,7 @@ A field a parameter equation may name, as the devices of the assets report it. `
 | ----- | ---- | ----------- |
 | `field` | `String!` | The field's name as the telemetry carries it, without the channel suffix. |
 | `index` | `Int` | The channel, for a field that has one (`lls_level` with index 2 is `lls_level_2`). Absent otherwise. |
-| `valueType` | [RulesValueType](#rulesvaluetype)! | The type of the field's values; BOOLEAN and STRING take EQ and NE only. |
+| `valueType` | [RulesValueType](#rulesvaluetype)! | The type of the field's values; BOOLEAN, STRING and BYTES take EQ and NE only. |
 | `unit` | `String` | The unit the devices label the field with, or the telemetry contract's unit of `board_voltage`, `battery_voltage`, `battery_level` and `hw_mileage` when they send none. Absent for a field without one, and for every type but NUMBER. A threshold may name it only when it is one of the codes `RulesThresholdInput.unit` takes. |
 
 </details>
@@ -259,6 +259,7 @@ the scalar's own coercion refuses a malformed value.
 | `number` | [Decimal](../../../core-api-reference/common.md#decimal) | Arbitrary-precision decimal, string-encoded: at most 38 significant digits with the decimal point within 38 places of them. |
 | `boolean` | `Boolean` |  |
 | `string` | `String` | Compared exactly. Cannot contain the NUL character. |
+| `bytes` | `String` | Bytes as hexadecimal digits, two per byte, without separators (`0102ab`). Digits of either case are taken and read back in lower case. Compared whole with the bytes the device sent. |
 | `timestamp` | [DateTime](../../../core-api-reference/common.md#datetime) |  |
 | `duration` | [Duration](../../../core-api-reference/common.md#duration) | [ISO 8601](https://www.iso.org/standard/8601.html) duration, such as `PT5M`. |
 
@@ -393,6 +394,7 @@ the scalar's own coercion refuses a malformed value.
 | `number` | [Decimal](../../../core-api-reference/common.md#decimal) | Arbitrary-precision decimal, string-encoded: at most 38 significant digits with the decimal point within 38 places of them. |
 | `boolean` | `Boolean` |  |
 | `string` | `String` | Compared exactly. Cannot contain the NUL character. |
+| `bytes` | `String` | Bytes as hexadecimal digits, two per byte, without separators (`0102ab`). Digits of either case are taken and read back in lower case. Compared whole with the bytes the device sent. |
 | `timestamp` | [DateTime](../../../core-api-reference/common.md#datetime) |  |
 | `duration` | [Duration](../../../core-api-reference/common.md#duration) | [ISO 8601](https://www.iso.org/standard/8601.html) duration, such as `PT5M`. |
 
@@ -608,6 +610,16 @@ What a parameter condition compares the field with.
 
 ---
 
+<a id="rulesbytesvalue"></a>
+
+### RulesBytesValue
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `bytesValue` | `String!` | The bytes as hexadecimal digits: two per byte, lower case, without separators (`0102ab`). `TrackingBytesValue` gives the same bytes in Base64. |
+
+---
+
 <a id="rulestimestampvalue"></a>
 
 ### RulesTimestampValue
@@ -663,7 +675,7 @@ A field a parameter equation may name, as the devices of the assets report it. `
 | ----- | ---- | ----------- |
 | `field` | `String!` | The field's name as the telemetry carries it, without the channel suffix. |
 | `index` | `Int` | The channel, for a field that has one (`lls_level` with index 2 is `lls_level_2`). Absent otherwise. |
-| `valueType` | [RulesValueType](#rulesvaluetype)! | The type of the field's values; BOOLEAN and STRING take EQ and NE only. |
+| `valueType` | [RulesValueType](#rulesvaluetype)! | The type of the field's values; BOOLEAN, STRING and BYTES take EQ and NE only. |
 | `unit` | `String` | The unit the devices label the field with, or the telemetry contract's unit of `board_voltage`, `battery_voltage`, `battery_level` and `hw_mileage` when they send none. Absent for a field without one, and for every type but NUMBER. A threshold may name it only when it is one of the codes `RulesThresholdInput.unit` takes. |
 
 ---
@@ -711,6 +723,7 @@ the scalar's own coercion refuses a malformed value.
 | `number` | [Decimal](../../../core-api-reference/common.md#decimal) | Arbitrary-precision decimal, string-encoded: at most 38 significant digits with the decimal point within 38 places of them. |
 | `boolean` | `Boolean` |  |
 | `string` | `String` | Compared exactly. Cannot contain the NUL character. |
+| `bytes` | `String` | Bytes as hexadecimal digits, two per byte, without separators (`0102ab`). Digits of either case are taken and read back in lower case. Compared whole with the bytes the device sent. |
 | `timestamp` | [DateTime](../../../core-api-reference/common.md#datetime) |  |
 | `duration` | [Duration](../../../core-api-reference/common.md#duration) | [ISO 8601](https://www.iso.org/standard/8601.html) duration, such as `PT5M`. |
 
@@ -888,7 +901,14 @@ Fields available for ordering rules.
 
 The type of a field's values, which decides the threshold's member of `RulesValueInput` and the operators.
 
-**Values:** `NUMBER`, `BOOLEAN`, `STRING`, `TIMESTAMP`, `DURATION`
+| Value | Description |
+| ----- | ----------- |
+| `NUMBER` |  |
+| `BOOLEAN` |  |
+| `STRING` |  |
+| `BYTES` | A value the device sends as bytes. |
+| `TIMESTAMP` |  |
+| `DURATION` |  |
 
 ---
 
@@ -913,7 +933,7 @@ A typed value: a threshold's bound, or a value an equation was satisfied with. E
 its field after the kind of value it holds (`numberValue`, `boolValue`, …), as `TrackingValue`'s
 members do, so a selection reading several members needs no aliases.
 
-**One of:** [RulesNumberValue](#rulesnumbervalue), [RulesBoolValue](#rulesboolvalue), [RulesStringValue](#rulesstringvalue), [RulesTimestampValue](#rulestimestampvalue), [RulesDurationValue](#rulesdurationvalue)
+**One of:** [RulesNumberValue](#rulesnumbervalue), [RulesBoolValue](#rulesboolvalue), [RulesStringValue](#rulesstringvalue), [RulesBytesValue](#rulesbytesvalue), [RulesTimestampValue](#rulestimestampvalue), [RulesDurationValue](#rulesdurationvalue)
 
 ---
 

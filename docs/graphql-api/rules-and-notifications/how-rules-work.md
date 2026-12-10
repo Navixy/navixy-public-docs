@@ -71,14 +71,14 @@ A raw element differs from a named parameter in these ways:
 * Navixy compares the value as the device sends it, with no scaling and no unit. For example, element 66 is in millivolts and `board_voltage` is in volts, so a threshold of `12` on element 66 means 12 millivolts.
 * When a sensor has no reading, the device sends a special code in the element, and the rule compares this code like a reading.
 * The same element number can mean different things on different Teltonika product lines. A rule over assets with devices of several product lines can compare different values.
-* The value is a number or text, such as a VIN, as the device sends it.
+* The value is a number, text such as a VIN, or bytes, as the device sends it.
 * An equation on `avl_io` matches only Teltonika devices.
 
 A rule event shows the value of such an equation under `avl_io` and the element number, without a unit.
 
 ### Threshold types and operators
 
-The threshold's `value` has exactly one of five fields: `number`, `boolean`, `string`, `timestamp`, or `duration`. The type decides the operators that the equation accepts:
+The threshold's `value` has exactly one of six fields: `number`, `boolean`, `string`, `bytes`, `timestamp`, or `duration`. The type decides the operators that the equation accepts:
 
 | Threshold type | Format | Operators |
 | --- | --- | --- |
@@ -87,8 +87,11 @@ The threshold's `value` has exactly one of five fields: `number`, `boolean`, `st
 | `duration` | ISO 8601 duration in days, hours, minutes, and seconds, such as `"PT5M"` for five minutes. Years, months, and weeks are refused. | The same eight |
 | `boolean` | `true` or `false` | `EQ`, `NE` |
 | `string` | Text, compared exactly | `EQ`, `NE` |
+| `bytes` | Hexadecimal digits, two for each byte, without spaces, separators, or a `0x` prefix, such as `"0102ab"`. Uppercase and lowercase digits are both accepted, and a read returns lowercase. | `EQ`, `NE` |
 
-A reported value of another type than the threshold makes every operator false, including `NE`. For example, a `number` threshold never matches a value that the device reports as text.
+A reported value of another type than the threshold makes every operator false, including `NE`. For example, a `number` threshold never matches a value that the device reports as text, and a `string` threshold never matches a value that the device sends as bytes, even with the same digits.
+
+A `bytes` threshold is compared with the whole value. `EQ` is true when the device sent exactly these bytes, and `NE` is true when it sent any other bytes. A rule can't compare a part of the value. The Tracking API returns the same bytes in [Base64](https://datatracker.ietf.org/doc/html/rfc4648#section-4), in `TrackingBytesValue`. Convert a value that you copy from Tracking to hexadecimal: for example, `AQKr` in Base64 is `0102ab`.
 
 `IN_RANGE` and `OUT_OF_RANGE` need `threshold.upper`, of the same type as `value` and not less than it. Both ends belong to the range. With any other operator, `upper` is refused.
 

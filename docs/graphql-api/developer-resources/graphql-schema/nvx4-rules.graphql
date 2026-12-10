@@ -1,4 +1,4 @@
-# Version: 0.16.44
+# Version: 0.16.45
 
 # @category: rules/rules
 "A rule a workspace wrote over the telemetry of its assets."
@@ -94,6 +94,7 @@ union RulesValue =
     RulesNumberValue
   | RulesBoolValue
   | RulesStringValue
+  | RulesBytesValue
   | RulesTimestampValue
   | RulesDurationValue
 
@@ -113,6 +114,16 @@ type RulesBoolValue
 type RulesStringValue
   @dataClass(class: ORDINARY) {
   stringValue: String!
+}
+
+# @category: rules/rules
+type RulesBytesValue
+  @dataClass(class: ORDINARY) {
+  """
+  The bytes as hexadecimal digits: two per byte, lower case, without separators (`0102ab`). `TrackingBytesValue`
+  gives the same bytes in Base64.
+  """
+  bytesValue: String!
 }
 
 # @category: rules/rules
@@ -245,6 +256,11 @@ input RulesValueInput @oneOf {
   boolean: Boolean
   "Compared exactly. Cannot contain the NUL character."
   string: String
+  """
+  Bytes as hexadecimal digits, two per byte, without separators (`0102ab`). Digits of either case are taken and read
+  back in lower case. Compared whole with the bytes the device sent.
+  """
+  bytes: String
   timestamp: DateTime
   "ISO 8601 duration, such as `PT5M`."
   duration: Duration
@@ -475,7 +491,7 @@ type RulesParameterField
   field: String!
   "The channel, for a field that has one (`lls_level` with index 2 is `lls_level_2`). Absent otherwise."
   index: Int
-  "The type of the field's values; BOOLEAN and STRING take EQ and NE only."
+  "The type of the field's values; BOOLEAN, STRING and BYTES take EQ and NE only."
   valueType: RulesValueType!
   """
   The unit the devices label the field with, or the telemetry contract's unit of `board_voltage`, `battery_voltage`,
@@ -491,6 +507,8 @@ enum RulesValueType {
   NUMBER
   BOOLEAN
   STRING
+  "A value the device sends as bytes."
+  BYTES
   TIMESTAMP
   DURATION
 }
