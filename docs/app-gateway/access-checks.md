@@ -101,7 +101,7 @@ App Gateway refuses a request that breaks one of these rules:
 * A check has no fields other than the 4 in the table.
 * The request body can have up to 1 MiB.
 
-The full request and responses are in [API reference](api-reference.md#post-v1-iam-check).
+The full request and responses are in [API reference](api-reference/README.md#post-v1-iam-check).
 
 ## List the items a person may act on
 
@@ -147,7 +147,7 @@ The response repeats `product`, `resource`, and `action`, and adds these fields:
 
 A person who isn't a member of the workspace gets `all` as `false` and an empty list.
 
-The full request and responses are in [API reference](api-reference.md#post-v1-iam-allowed-items).
+The full request and responses are in [API reference](api-reference/README.md#post-v1-iam-allowed-items).
 
 ### When the list is too large
 
@@ -161,7 +161,7 @@ TODO: nobody has sent the requests on this page yet. The examples come from the 
 
 ## Access check errors
 
-Both operations return errors in the format of the other App Gateway paths: a JSON body with a code and a message. See [API reference](api-reference.md).
+Both operations return errors in the format of the other App Gateway paths: a JSON body with a code and a message. See [API reference](api-reference/README.md).
 
 | Code | When it occurs | How to resolve |
 | --- | --- | --- |
@@ -196,5 +196,5 @@ Remove that part from the request. If your application needs the check, add the 
 ## See also
 
 * [Person sign-in](person-sign-in.md): Learn how your application gets the viewer token.
-* [API reference](api-reference.md): Read the full request and response of each App Gateway operation.
+* [API reference](api-reference/README.md): Read the full request and response of each App Gateway operation.
 * [App Gateway](README.md): Learn what App Gateway does and how your application works with it.

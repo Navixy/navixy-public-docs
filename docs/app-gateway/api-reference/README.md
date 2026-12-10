@@ -9,15 +9,11 @@ tags:
 
 # API reference
 
-This page is the reference of the App Gateway operations: the error format, the limits, and each operation with its request and responses. It's for developers who build applications for Marketplace. For what the operations are for, start with [App Gateway](README.md).
+This page is the reference of the App Gateway operations: the error format, the limits, and each operation with its request and responses. It's for developers who build applications for Marketplace. For what the operations are for, start with [App Gateway](../README.md).
 
 The base address is the `app_gateway_url` of the `installed` call. Each region has its own address. The operations under `/v1` and `POST /signin/token` need your installation's application token in the `Authorization` header.
 
-The operation blocks on this page come from the [OpenAPI specification of App Gateway](reference/app-gateway-openapi.yaml).
-
-{% hint style="warning" %}
-TODO: the operation blocks don't work until the specification is added to GitBook under the name `app-gateway`. The specification is a copy of `contracts/openapi/app-gateway-openapi.yaml` from the Marketplace repository, at commit 366e895 of 2026-12-09. It describes itself as a preview that Navixy hasn't published. Sofia Shcherbakova decides how the specification reaches GitBook and how the copy stays up to date.
-{% endhint %}
+The operation blocks on this page come from the [OpenAPI specification of App Gateway](../reference/app-gateway-openapi.yaml). The pages under this one show the whole specification: every operation, the lifecycle calls, and the models. GitBook generates them from the specification.
 
 ## Error format
 
@@ -67,7 +63,7 @@ Your application can get a code that this page doesn't list, because a later ver
 ## Installation
 
 {% openapi-operation spec="app-gateway" path="/v1/console/installation" method="get" %}
-[OpenAPI app-gateway](reference/app-gateway-openapi.yaml)
+[OpenAPI app-gateway](../reference/app-gateway-openapi.yaml)
 {% endopenapi-operation %}
 
 ## Application token
@@ -75,33 +71,33 @@ Your application can get a code that this page doesn't list, because a later ver
 Your application sends this request to the `token_endpoint` of the `installed` call, not to App Gateway.
 
 {% openapi-operation spec="app-gateway" path="/realms/{realm}/protocol/openid-connect/token" method="post" %}
-[OpenAPI app-gateway](reference/app-gateway-openapi.yaml)
+[OpenAPI app-gateway](../reference/app-gateway-openapi.yaml)
 {% endopenapi-operation %}
 
 ## Person sign-in
 
-The steps are in [Person sign-in](person-sign-in.md).
+The steps are in [Person sign-in](../person-sign-in.md).
 
 {% openapi-operation spec="app-gateway" path="/signin" method="get" %}
-[OpenAPI app-gateway](reference/app-gateway-openapi.yaml)
+[OpenAPI app-gateway](../reference/app-gateway-openapi.yaml)
 {% endopenapi-operation %}
 
 {% openapi-operation spec="app-gateway" path="/signin/token" method="post" %}
-[OpenAPI app-gateway](reference/app-gateway-openapi.yaml)
+[OpenAPI app-gateway](../reference/app-gateway-openapi.yaml)
 {% endopenapi-operation %}
 
 ## Access checks
 
-The rules are in [Access checks](access-checks.md).
+The rules are in [Access checks](../access-checks.md).
 
 {% openapi-operation spec="app-gateway" path="/v1/iam/check" method="post" %}
-[OpenAPI app-gateway](reference/app-gateway-openapi.yaml)
+[OpenAPI app-gateway](../reference/app-gateway-openapi.yaml)
 {% endopenapi-operation %}
 
 {% openapi-operation spec="app-gateway" path="/v1/iam/allowed-items" method="post" %}
-[OpenAPI app-gateway](reference/app-gateway-openapi.yaml)
+[OpenAPI app-gateway](../reference/app-gateway-openapi.yaml)
 {% endopenapi-operation %}
 
 {% hint style="warning" %}
-TODO: add the blocks of `POST /v1/billing/usage` when applications can be paid, and of `POST /v1/bi/events` when the path is on in a region. The specification also describes the 4 lifecycle calls as webhooks. Decide whether [Lifecycle calls](lifecycle-calls/README.md) embeds them.
+TODO: the generated pages show every operation of the specification. That includes `POST /v1/billing/usage` and `POST /v1/bi/events`, which the other pages leave out. Every application is free (D4), and the events path is off in every region. Decide with Danil Zakharov whether the specification hides them with `x-internal: true` until they apply.
 {% endhint %}

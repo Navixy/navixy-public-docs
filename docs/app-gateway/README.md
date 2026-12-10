@@ -79,7 +79,7 @@ The response has the installation's IDs and these 2 fields:
 | `state` | `enabled`, `not_enabled`, or `removed`. |
 | `reason` | Why the installation isn't enabled. `not_covered`: the application isn't available to the workspace's organization, for example while Navixy blocks it, or just after a Marketplace administrator added it. `disabled`: the application was disabled, or wasn't enabled yet. `workspace_inactive`: the workspace isn't active. It comes only with `not_enabled`, and it can be absent. |
 
-The full request, the response, and the errors are in [API reference](api-reference.md#get-v1-console-installation).
+The full request, the response, and the errors are in [API reference](api-reference/README.md#get-v1-console-installation).
 
 ## When an application gets no token
 
@@ -95,7 +95,7 @@ A token that Navixy issued earlier works for up to 10 minutes.
 
 The audit log records your application's GraphQL calls. Each event names your application. When your application gets its token together with a person's viewer token, the events also name that person.
 
-App Gateway accepts up to 20 requests a second for each installation. The other limits are in [API reference](api-reference.md#limits). The Navixy GraphQL API applies its own limits to your GraphQL requests.
+App Gateway accepts up to 20 requests a second for each installation. The other limits are in [API reference](api-reference/README.md#limits). The Navixy GraphQL API applies its own limits to your GraphQL requests.
 
 ## When App Gateway isn't available
 
@@ -110,7 +110,7 @@ TODO: the limits come from the OpenAPI specification and the App Gateway code, a
 * [Lifecycle calls](lifecycle-calls/README.md): Learn which calls Navixy sends to your application and how your application responds to them.
 * [Person sign-in](person-sign-in.md): Learn how your application signs a person in and gets a viewer token.
 * [Access checks](access-checks.md): Learn how to ask what the signed-in person may do.
-* [API reference](api-reference.md): Read the error format, the limits, and each operation.
+* [API reference](api-reference/README.md): Read the error format, the limits, and each operation.
 
 {% hint style="warning" %}
 TODO: add a page for the token exchange, and the addresses of the test stand for the examples. Link the Marketplace documentation on publishing applications when its space exists (TD-555). The token that names a person may not work in every region yet.

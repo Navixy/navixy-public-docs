@@ -173,7 +173,7 @@ Navixy builds and signs each call, and App Gateway delivers it to the lifecycle 
 * Each attempt must finish within 5 seconds. App Gateway makes up to 3 attempts within 20 seconds, and waits 1 second and then 2 seconds between them. It retries after a connection failure, a timeout, the status 429, or a 5xx status. Any other status is final.
 * When no attempt gets a final status, Navixy repeats the call after 30 seconds, and doubles the wait each time, for 10 minutes. Navixy repeats a `removed` call for 7 days.
 * After a workspace updates your application to a new version, Navixy sends later calls to the lifecycle address of the new version. A call that was already waiting keeps the old address.
-* Navixy doesn't send a failed `enabled` or `suspended` call again later. Console hub shows the failure until the application is enabled or disabled again. When your application may have missed a call, read its state with [`GET /v1/console/installation`](../api-reference.md#get-v1-console-installation).
+* Navixy doesn't send a failed `enabled` or `suspended` call again later. Console hub shows the failure until the application is enabled or disabled again. When your application may have missed a call, read its state with [`GET /v1/console/installation`](../api-reference/README.md#get-v1-console-installation).
 
 {% hint style="warning" %}
 TODO: the body fields, the timeouts, the retry counts, and the size limits come from the OpenAPI specification, which is a preview. Check them again when App Gateway is on production. Danil Zakharov can supply the current values.
@@ -188,4 +188,4 @@ A repeated call has the same body and the same `generation` as the first attempt
 ## See also
 
 * [App Gateway](../README.md): Learn what App Gateway does and how your application works with it.
-* [API reference](../api-reference.md): Read the error format, the limits, and each operation.
+* [API reference](../api-reference/README.md): Read the error format, the limits, and each operation.

@@ -58,7 +58,7 @@ Parameters:
 | `redirect_uri` | One of the redirect addresses of the version that the workspace has. If the address has a query of its own, App Gateway keeps it and adds its parameters after it. |
 | `state` | A value that your application creates: 1 to 512 printable ASCII characters. App Gateway returns it unchanged. Make it hard to guess, and store it for this browser, so that your application can refuse a response that another browser started. |
 
-All 4 parameters are required. The full description of the operation is in [API reference](api-reference.md#get-signin).
+All 4 parameters are required. The full description of the operation is in [API reference](api-reference/README.md#get-signin).
 
 App Gateway redirects the browser to the Navixy sign-in page and sets a cookie that connects the sign-in to this browser. The person has 10 minutes to finish the sign-in, in the same browser.
 
@@ -130,7 +130,7 @@ Response:
 | `viewer_token` | The viewer token of the person. |
 | `expires_in` | The number of seconds until the viewer token expires. |
 
-A code works for 60 seconds and only once. Any request with the code uses it up, whether the request succeeds or not, so don't retry a request with the same code. The request body can have up to 4 KiB. The full request and responses are in [API reference](api-reference.md#post-signin-token).
+A code works for 60 seconds and only once. Any request with the code uses it up, whether the request succeeds or not, so don't retry a request with the same code. The request body can have up to 4 KiB. The full request and responses are in [API reference](api-reference/README.md#post-signin-token).
 
 {% hint style="warning" %}
 TODO: nobody has sent the requests on this page yet. The examples come from the OpenAPI specification, because the test stand has no application with a token. Danil Zakharov can supply a sample application on the test stand.
@@ -172,7 +172,7 @@ No API accepts a viewer token in the `Authorization` header.
 
 ## Sign-in errors
 
-`POST /signin/token` returns errors in the format of the other App Gateway paths: a JSON body with a code and a message. See [API reference](api-reference.md).
+`POST /signin/token` returns errors in the format of the other App Gateway paths: a JSON body with a code and a message. See [API reference](api-reference/README.md).
 
 | Code | When it occurs | How to resolve |
 | --- | --- | --- |
@@ -209,5 +209,5 @@ Don't send the same code again, because any request uses the code up. Start a ne
 ## See also
 
 * [Access checks](access-checks.md): Learn how to ask what the signed-in person may do.
-* [API reference](api-reference.md): Read the full request and response of each App Gateway operation.
+* [API reference](api-reference/README.md): Read the full request and response of each App Gateway operation.
 * [App Gateway](README.md): Learn what App Gateway does and how your application works with it.
