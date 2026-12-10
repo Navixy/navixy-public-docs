@@ -27,7 +27,7 @@ Use TCP. Navixy doesn't support UDP or TLS on this port, so Navixy receives the 
 
 A sender sends no user name, password, or key. Navixy saves each packet for the device whose identifier is in the packet's `device_id`.
 
-Anyone who knows a device identifier can send data for this device. Use identifiers that other people can't guess, and choose them before you activate the devices. For example, `fleet7-3f9c2a81` is harder to guess than `truck-01`. Don't use the identifiers from the examples on these pages.
+Anyone who knows a device identifier can send data for this device. Use identifiers that other people can't guess, and choose them before you create the devices. For example, `fleet7-3f9c2a81` is harder to guess than `truck-01`. Don't use the identifiers from the examples on these pages.
 
 ## Frame format
 

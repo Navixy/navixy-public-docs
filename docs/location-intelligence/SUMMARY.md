@@ -20,7 +20,7 @@
 * [Tracking](tracking/README.md)
   * [Track assets](tracking/track-assets.md)
 * [Device management](device-management/README.md)
-  * [Activate a device](device-management/activate-device.md)
+  * [Create a device](device-management/activate-device.md)
   * [Manage devices](device-management/manage-devices.md)
 * [Dashboards](dashboards/README.md)
   * [Live status](dashboards/live-status.md)

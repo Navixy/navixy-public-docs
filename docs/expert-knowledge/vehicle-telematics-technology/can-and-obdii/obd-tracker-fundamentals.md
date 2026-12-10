@@ -245,4 +245,4 @@ GPS device certification documents describe which carriers a device can operate 
 
 ## Navixy-supported OBD devices
 
-Navixy supports Teltonika OBD devices, such as FMB001 and FMB003. To see every model that Navixy can activate, see the model list in [Activate a device](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/device-management/activate-device).
+Navixy supports Teltonika OBD devices, such as FMB001 and FMB003. To see every model that Navixy supports, see the model list in [Create a device](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/device-management/activate-device).

@@ -45,11 +45,11 @@ When the speed equation is last and joined with **or**, the rule is true in eith
 * The speed is over 90 km/h, anywhere.
 * The asset is inside Depot, and the time is within the Working hours schedule.
 
-## Parameter equations
+## Attribute equations
 
-A parameter equation compares a value in the message with the value that you enter. For a number, Navixy compares the value in the units that the GPS device reports and doesn't convert units. For example, speed is in kilometers per hour, so a speed value of 90 means 90 km/h. For a duration, Navixy compares lengths of time, so 2 hours and 120 minutes are the same value.
+An attribute equation compares a value in the message with the value that you enter. For a number, Navixy compares the value in the units that the GPS device reports and doesn't convert units. For example, speed is in kilometers per hour, so a speed value of 90 means 90 km/h. For a duration, Navixy compares lengths of time, so 2 hours and 120 minutes are the same value.
 
-When a message doesn't contain the parameter, Navixy uses the latest value that any of the asset's GPS devices reported for that parameter. Navixy uses this value only when the device recorded the value at most 15 minutes before or after the message. Otherwise, the equation is false. A missing value makes every operator false, including **≠** and **out of range**.
+When a message doesn't contain the attribute, Navixy uses the latest value that any of the asset's GPS devices reported for that attribute. Navixy uses this value only when the device recorded the value at most 15 minutes before or after the message. Otherwise, the equation is false. A missing value makes every operator false, including **≠** and **out of range**.
 
 For **in range** and **out of range**, the range includes both end values.
 

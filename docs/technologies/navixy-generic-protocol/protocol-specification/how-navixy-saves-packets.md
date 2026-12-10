@@ -26,7 +26,7 @@ Navixy doesn't save a packet in the following cases:
 
 | Check | Navixy doesn't save the packet when |
 | --- | --- |
-| Device | `device_id` is empty, has more than 64 characters, or belongs to no NGP device in the region of the host that you connect to. After a packet with an unknown identifier, Navixy treats this identifier as unknown for 45 seconds, even if you activate the device. So wait a minute after the activation before you send again. |
+| Device | `device_id` is empty, has more than 64 characters, or belongs to no NGP device in the region of the host that you connect to. After a packet with an unknown identifier, Navixy treats this identifier as unknown for 45 seconds, even if you create the device. So wait a minute after you create the device before you send again. |
 | Position values | The packet has a position, and a position field is outside its range in the [Packet fields](message-structure-and-attributes.md#packet-fields) table. This check applies to `latitude`, `longitude`, `altitude`, `speed`, `heading`, `satellites`, `hdop`, and `accuracy`. |
 | Finite numbers | A `double_value` is NaN or infinite. |
 | Text | A `string_value` has the character U+0000. |
@@ -99,7 +99,7 @@ To check that Navixy saved data for a device, use one of the following ways:
 * **Last activity**: In Location Intelligence, go to **Device management** and click the device in the **Devices** list. **Last activity** shows the newest saved packet's time. If the **Devices** list was open while you sent data, reload the page: the list doesn't update **Last activity** by itself.
 * **Data Stream Analyzer**: In an IoT Logic flow with the device, Data Stream Analyzer shows the saved packets' values. [See NGP data](../see-ngp-data.md) shows how to set up this flow.
 
-**Last activity** shows the time that Navixy used for the newest saved packet. After a packet with a future time, **Last activity** shows this future time. Until the current time reaches it, packets with a correct time are late: see [In which order Navixy saves packets](#in-which-order-navixy-saves-packets). Correct the sender's clock. For a test device, you can activate a new device instead of waiting.
+**Last activity** shows the time that Navixy used for the newest saved packet. After a packet with a future time, **Last activity** shows this future time. Until the current time reaches it, packets with a correct time are late: see [In which order Navixy saves packets](#in-which-order-navixy-saves-packets). Correct the sender's clock. For a test device, you can create a new device instead of waiting.
 
 To test a sender, send a packet with the current time and an attribute whose value changes on every test. For example, send `test_marker` with the current Unix time in seconds as its `int_value`. If Data Stream Analyzer shows this exact value, Navixy saved the packet.
 

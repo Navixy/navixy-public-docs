@@ -36,8 +36,8 @@ The NGP pages use the following terms:
 | Location Intelligence | The Navixy web app where you manage devices and assets. |
 | IoT Logic | The Location Intelligence product that processes all device data. |
 | Flow | A set of connected processing steps in IoT Logic. |
-| NGP device | A device activated in Location Intelligence with the vendor **Navixy** and the model **NGP device**. Navixy saves NGP data only for such devices. |
-| Device identifier | The text that identifies a device in NGP data, up to 64 characters. It's a different value from the device's name, which the **Devices** list shows. You enter it when you activate the device, and every packet for the device has it in `device_id`. |
+| NGP device | A device created in Location Intelligence with the vendor **Navixy** and the model **NGP device**. Navixy saves NGP data only for such devices. |
+| Device identifier | The text that identifies a device in NGP data, up to 64 characters. It's a different value from the device's name, which the **Devices** list shows. You enter it when you create the device, and every packet for the device has it in `device_id`. |
 | Reading | One value that a device reports, such as a temperature or a speed. |
 | Packet | A device's data at one moment: the device identifier, a time, an optional position, an optional event, and attributes. The message type is `Navixy3Packet`. |
 | Attribute | A named reading in a packet, such as `battery_level` or `temperature_1`. Its value is a boolean, an integer, a decimal number, or text. |
@@ -54,7 +54,7 @@ The NGP pages use the following terms:
 
 ## How a sender works with Navixy
 
-Before a sender sends data, you activate the device in Location Intelligence with the **NGP device** model: see [Enter the details of an NGP device](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/device-management/activate-device#enter-the-details-of-an-ngp-device). Then the sender works with Navixy in the following order:
+Before a sender sends data, you create the device in Location Intelligence with the **NGP device** model: see [Enter the details of an NGP device](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/device-management/activate-device#enter-the-details-of-an-ngp-device). Then the sender works with Navixy in the following order:
 
 1. Open a TCP connection to your region's data gateway, port `30006`.
 2. Encode the device's readings as packets in a batch.

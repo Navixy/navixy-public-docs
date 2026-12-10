@@ -192,7 +192,7 @@ A `Navixy3Packet` has the following fields. Only `device_id` is required.
 
 | Packet field | Type | Description |
 | --- | --- | --- |
-| `device_id` | `string` | The device identifier that you entered when you activated the device, 1 to 64 characters. Required. |
+| `device_id` | `string` | The device identifier that you entered when you created the device, 1 to 64 characters. Required. |
 | `time_ms` | `int64` | When the device recorded the readings, in milliseconds since the Unix epoch, UTC. Navixy can use the receive time instead: see [Which time Navixy uses](how-navixy-saves-packets.md#which-time-navixy-uses). |
 | `latitude` | `double` | Latitude in decimal degrees, from −90 to 90. |
 | `longitude` | `double` | Longitude in decimal degrees, from −180 to 180. |

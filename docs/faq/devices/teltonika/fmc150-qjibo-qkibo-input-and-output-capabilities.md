@@ -1,6 +1,6 @@
 ---
 title: FMC150 (QJIBO/QKIBO) input and output capabilities
-description: Compare FMC150-QJIB0 (3 digital inputs, 2 outputs) and FMC150-QKIB0 (2 digital inputs, 3 outputs) specifications and select during device activation
+description: Compare FMC150-QJIB0 (3 digital inputs, 2 outputs) and FMC150-QKIB0 (2 digital inputs, 3 outputs) specifications and select the right one when you create the device
 tags:
   - reference
 ---

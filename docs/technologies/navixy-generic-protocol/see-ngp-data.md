@@ -107,7 +107,7 @@ Assign the NGP device to an asset, as [Assign a device to an asset](https://app.
 
 Read the device's current state with the [deviceStates](https://app.gitbook.com/s/eaPUYn5ATRhY1fALtOkq/products/tracking/api-reference/state#devicestates) query. The query returns a page of device states in `nodes`, up to 100 devices. Each state has the position, the newest saved packet's time, and the newest value of every attribute. Send it as an HTTP POST request to `https://nvx4.<REGION>.navixy.com/api/graphql`, where `<REGION>` is `eu` or `us`. The request needs an access token: see [Authentication](https://app.gitbook.com/s/eaPUYn5ATRhY1fALtOkq/authentication).
 
-The query needs the device's UUID, such as `01a20e36-8953-8000-8001-44455643b575`. Navixy creates the UUID when you activate the device. It isn't the text that you send in `device_id`. The address of the device's page in Device management ends with the UUID.
+The query needs the device's UUID, such as `01a20e36-8953-8000-8001-44455643b575`. Navixy creates the UUID when you create the device. It isn't the text that you send in `device_id`. The address of the device's page in Device management ends with the UUID.
 
 The following query reads one device's position, readings, and latest events:
 

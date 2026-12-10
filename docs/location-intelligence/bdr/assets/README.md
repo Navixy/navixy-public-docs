@@ -117,7 +117,7 @@ Two of them ask for more once you select them.
 
 A **Device** field has an extra setting. **Primary device** indicates which device's position becomes the asset's position when the asset has more than one device. If you select a device that already belongs to another asset, Navixy asks right away whether to reassign it. Confirming moves the device rather than sharing it.
 
-<picture><source srcset="../../.gitbook/assets/icons/add-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../.gitbook/assets/icons/add.svg" alt="Create" data-size="line"></picture> in a **Device** field activates a new device without leaving the asset. It opens the same activation steps as Device Management, and the device you activate is selected in the field.
+<picture><source srcset="../../.gitbook/assets/icons/add-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../.gitbook/assets/icons/add.svg" alt="Create" data-size="line"></picture> in a **Device** field creates a new device without leaving the asset. It opens the same steps as **Create device** in Device management, and the device you create is selected in the field.
 
 ## Asset groups
 

@@ -22,7 +22,7 @@ NGP 1.2 and NGP 4.0 describe the same readings, but they encode and send them di
 | Transport | HTTP, HTTPS, or MQTT | TCP, without encryption. See [Regional hosts](protocol-specification/transport-layer.md#regional-hosts). |
 | Messages in one request | One | A batch of packets |
 | Reply | HTTP status code, or none over MQTT | An acknowledgment with the batch's sequence number. It doesn't show packets that Navixy didn't save: see [What an acknowledgment confirms](protocol-specification/how-navixy-saves-packets.md#what-an-acknowledgment-confirms). |
-| Device | Registered with the NGP model | Activated with the **NGP device** model in Location Intelligence |
+| Device | Registered with the NGP model | Created with the **NGP device** model in Location Intelligence |
 | Time format | ISO 8601 text | Milliseconds since the Unix epoch, UTC |
 | Readings outside the `location` object | Keys at the JSON object's top level | Attributes in the `attributes` list |
 
@@ -33,8 +33,8 @@ To move a sender from NGP 1.2 to NGP 4.0, follow these steps:
 1. Check the device identifiers. NGP 4.0 has no credentials, so the identifiers must be hard to guess: see [Device identifiers instead of credentials](protocol-specification/transport-layer.md#device-identifiers-instead-of-credentials).
 2. If an identifier is easy to guess, give the device a new random identifier. For example, an IMEI, the serial number of a GPS device's modem, is easy to guess.
 3. In your converter, keep a table that maps each old identifier to the new identifier. The converter then sends the new identifier in `device_id`.
-4. Activate each device in Location Intelligence with the **NGP device** model and the identifier from steps 1 and 2. The model is under the vendor **Navixy**. Navixy doesn't use the NGP 1.2 device registrations. See [Enter the details of an NGP device](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/device-management/activate-device#enter-the-details-of-an-ngp-device). To activate many devices from your own code, use the `deviceActivate` mutation: see [Activating a device](https://app.gitbook.com/s/eaPUYn5ATRhY1fALtOkq/products/business-data-repository/guides/activating-a-device#how-activation-works).
-5. Activate a separate NGP device for tests of the converter. Don't send test packets with a real device's identifier. A test packet with the current time stops Navixy from saving this device's older messages.
+4. Create each device in Location Intelligence with the **NGP device** model and the identifier from steps 1 and 2. The model is under the vendor **Navixy**. Navixy doesn't use the NGP 1.2 device registrations. See [Enter the details of an NGP device](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/device-management/activate-device#enter-the-details-of-an-ngp-device). To create many devices from your own code, use the `deviceActivate` mutation: see [Activating a device](https://app.gitbook.com/s/eaPUYn5ATRhY1fALtOkq/products/business-data-repository/guides/activating-a-device#how-activation-works).
+5. Create a separate NGP device for tests of the converter. Don't send test packets with a real device's identifier. A test packet with the current time stops Navixy from saving this device's older messages.
 6. Generate code for your language from the [message definition](protocol-specification/message-structure-and-attributes.md#message-definition).
 7. Replace the HTTP or MQTT client with a TCP client that sends batches in frames and reads the acknowledgments. See [Transport layer](protocol-specification/transport-layer.md).
 8. Convert each message's location keys into packet fields. See [Location and top-level keys](#location-and-top-level-keys).

@@ -60,33 +60,33 @@ When you leave the editor with unsaved changes, the editor asks you to confirm t
 
 ## Equations
 
-In **Equations**, you add the rule's equations and choose how to join them. Each equation has a **Type**: **Parameter**, **Geo object**, or **Schedule**. Each equation after the first has an **and** or **or** switch that joins the equation to the equations before it. The switch is set to **and** by default. To learn how the order of equations changes the result, see [How equations combine](how-rules-work.md#how-equations-combine).
+In **Equations**, you add the rule's equations and choose how to join them. Each equation has a **Type**: **Attribute**, **Geo object**, or **Schedule**. Each equation after the first has an **and** or **or** switch that joins the equation to the equations before it. The switch is set to **and** by default. To learn how the order of equations changes the result, point to <picture><source srcset="../.gitbook/assets/icons/help_outline-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/help_outline.svg" alt="About equations" data-size="line"></picture> at the right end of the **Equations** heading, or see [How equations combine](how-rules-work.md#how-equations-combine).
 
 **Create equation** adds an equation at the end. It's unavailable when the rule has 16 equations. You can't delete a rule's only equation.
 
 When an equation uses a geo object or a schedule that your role doesn't let you see, the equation shows that item as unavailable. You can delete such an equation, but you can't edit it.
 
-### Parameter equations
+### Attribute equations
 
-A parameter equation compares a value in the GPS device's message with the value that you enter.
+An attribute equation compares a value in the GPS device's message with the value that you enter.
 
 | Element | Description |
 |---|---|
-| **Parameter** | The parameter to compare. The list shows each parameter that the GPS devices of the covered assets reported, with its type and unit, such as `speed · number · km/h`. The parameter that you select decides which operators you can select. |
+| **Attribute** | The attribute to compare. The list shows each attribute that the GPS devices of the covered assets reported, with its type and unit, such as `speed · number · km/h`. The attribute that you select decides which operators you can select. |
 | **Value** | For **in range** and **out of range**, the equation has **Min** and **Max** instead. **Max** can't be less than **Min**. |
 | **Unit** | For a duration only: **Seconds**, **Minutes**, **Hours**, or **Days**. It starts on **Hours**. |
 
-Each parameter type has its own operators and its own way to enter the value:
+Each attribute type has its own operators and its own way to enter the value:
 
-| Parameter type | Operators | Value |
+| Attribute type | Operators | Value |
 |---|---|---|
 | Number | **=**, **≠**, **>**, **≥**, **<**, **≤**, **in range**, **out of range** | A number |
 | Date and time | The same operators as for a number | A date and a time |
 | Duration | The same operators as for a number | A number, and a unit in **Unit** |
-| Yes or no | **=**, **≠** | Yes or no, from a list |
+| Yes or no | **=**, **≠** | **true** or **false**, from a list |
 | Text | **=**, **≠** | Text that has to match exactly |
 
-To learn how Navixy compares values and what happens when a message doesn't contain the parameter, see [Parameter equations](how-rules-work.md#parameter-equations).
+To learn how Navixy compares values and what happens when a message doesn't contain the attribute, see [Attribute equations](how-rules-work.md#attribute-equations).
 
 ### Geo object equations
 

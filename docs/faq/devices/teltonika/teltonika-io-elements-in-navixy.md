@@ -24,6 +24,6 @@ The device decides which elements it sends. Set this up in Teltonika Configurato
 * Any other priority works. The priority **Panic** marks the record as an alarm.
 * **Event only** and **Operand** decide when the device includes an element in a record. See the Teltonika documentation.
 
-The configuration SMS that Navixy sends at activation doesn't change these settings.
+The configuration SMS that Navixy sends when you create the device doesn't change these settings.
 
 Teltonika numbers elements in two ways: parameter IDs in configuration commands, such as `setparam`, and AVL IDs in the data that the device sends. The names in Navixy follow the AVL ID. In a Teltonika SMS command, `setparam` starts with two spaces when the device has no SMS login and password.

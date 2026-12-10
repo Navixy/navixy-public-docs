@@ -13,12 +13,9 @@ Can I delete a device that an IoT Logic flow uses?
 
 ## Answer
 
-Not while the flow uses it. A device that is in a **Data Source** node of a flow can't be deleted or deactivated. Remove the device from every **Data Source** node that has it, or delete the flow, and then delete the device. A deleted flow doesn't stop the delete.
+Not while the flow uses it. A device that is in a **Data Source** node of a flow can't be deleted. Remove the device from every **Data Source** node that has it, or delete the flow, and then delete the device. A deleted flow doesn't stop the deletion.
 
-If you try while a flow still uses the device, the delete fails:
-
-* In **Business Data Repository**, the message says that the device is still referenced by an IoT Logic Flow.
-* In **Device management**, **Deactivate** shows the message "Failed to complete the action. Try again."
+If you try while a flow still uses the device, **Delete device** in **Device management** shows the message "Failed to complete the action. Try again."
 
 A flow that still lists a deleted device saves and keeps running, and the **Connected devices** count in the flow list still includes the deleted device.
 

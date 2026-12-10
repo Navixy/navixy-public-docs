@@ -16,10 +16,10 @@ The space is for developers: firmware engineers, integrators who move data betwe
 
 The space has the following sections:
 
-* [Navixy Generic Protocol](navixy-generic-protocol/overview.md): An open protocol for sending telematics data to Navixy from your own devices or systems. In Navixy Generic Protocol (NGP) 4.0, your device or server sends Protocol Buffers (protobuf) packets over TCP. Navixy saves the data for devices that you activate in Location Intelligence with the **NGP device** model. The section has guides, a migration page for NGP 1.2 senders, and the protocol specification.
+* [Navixy Generic Protocol](navixy-generic-protocol/overview.md): An open protocol for sending telematics data to Navixy from your own devices or systems. In Navixy Generic Protocol (NGP) 4.0, your device or server sends Protocol Buffers (protobuf) packets over TCP. Navixy saves the data for devices that you create in Location Intelligence with the **NGP device** model. The section has guides, a migration page for NGP 1.2 senders, and the protocol specification.
 * [Navixy IoT Logic Expression Language](navixy-iot-logic-expression-language/overview.md): The full syntax of IoT Logic formulas, with operator and function tables and all formula errors.
 
 ## See also
 
 * [IoT Logic](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/iot-logic): Write formulas in the IoT Logic interface of Location Intelligence.
-* [Activate a device](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/device-management/activate-device#enter-the-details-of-an-ngp-device): Connect a GPS device, including an NGP device.
+* [Create a device](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/device-management/activate-device#enter-the-details-of-an-ngp-device): Connect a GPS device, including an NGP device.

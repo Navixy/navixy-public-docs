@@ -1,15 +1,15 @@
 ---
-description: "Activate a GPS device in Device management: choose automatic or manual setup, select the model, enter the details, and wait for the device to connect."
+description: "Create a GPS device in Device management: choose automatic or manual setup, select the model, enter the details, and wait for the device to connect."
 tags:
   - guide
   - beta
 ---
 
-# Activate a device
+# Create a device
 
-Activating a GPS device connects it to the Navixy platform. After activation, the device appears in the **Devices** list. It starts to send its data as soon as its settings tell it where to send them.
+Creating a GPS device in Device management connects it to the Navixy platform. After you create it, the device appears in the **Devices** list. It starts to send its data as soon as its settings tell it where to send them.
 
-This page is for anyone who adds GPS devices to a workspace. Activate each device once, when you install it.
+This page is for anyone who adds GPS devices to a workspace. Create each device once, when you install it.
 
 A device needs two settings before it can send data: the address of the Navixy server and the access point name (APN) of the mobile carrier of its SIM card. You choose who sets them:
 
@@ -17,7 +17,7 @@ A device needs two settings before it can send data: the address of the Navixy s
 - **Manual setup:** You set the server address, the port, and the APN on the device yourself, for example in the configuration tool of the manufacturer. Navixy sends nothing to the device.
 
 {% hint style="info" %}
-Automatic setup is coming soon. Until then, activate devices with manual setup.
+Automatic setup is coming soon. Until then, create devices with manual setup.
 {% endhint %}
 
 Choose automatic setup when the SIM card can receive SMS. Choose manual setup when you configure devices before you install them, or when the SIM card can't receive SMS. For an NGP device, always choose manual setup.
@@ -36,38 +36,38 @@ If Navixy doesn't decode the protocol of your device, you can still connect it w
 
 An NGP device needs only its device identifier and the role. It needs no SIM card, APN, or phone number.
 
-## 1. Start activation
+## 1. Start creating the device
 
 Device management is part of Business Data Repository, so it's in the menu of every workspace that has Business Data Repository.
 
 1. Go to **Device management**.
-2. Point to **Activate device**, and then click the setup you want:
+2. Point to **Create device**, and then click the setup you want:
    * **Automatic setup** (coming soon): "The platform configures the device by SMS"
    * **Manual setup**: "You set the server address and port on the device"
 
-   The **Activate device** page opens on the **Model** step. The setup you chose shows next to the page title.
+   The **Create device** page opens on the **Model** step. The setup you chose shows next to the page title.
 
-If the workspace has no devices yet, the **Devices** list shows "No devices yet" and an **Activate device** button with the same two setups.
+If the workspace has no devices yet, the **Devices** list shows "No devices yet" and a **Create device** button with the same two setups.
 
 To stop at any step, click **Cancel**. Navixy returns you to the **Devices** list and doesn't keep what you entered.
 
 ### Start from an asset
 
-You can also start the activation from the asset that the device will belong to, such as a vehicle. You then activate the device and assign it to the asset in one step.
+You can also start from the asset that the device will belong to, such as a vehicle. Navixy then creates the device and assigns it to the asset in one step.
 
 1. Go to **Assets**, open the tab of the asset type, and click <picture><source srcset="../.gitbook/assets/icons/edit-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/edit.svg" alt="Edit" data-size="line"></picture> in the asset's row.
 2. Next to the **Device** field, click <picture><source srcset="../.gitbook/assets/icons/add-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/add.svg" alt="Create" data-size="line"></picture>.
-   The **Activate device** panel opens on the **Setup** step.
+   The **Create device** panel opens on the **Setup** step.
 3. Select **Automatic setup** or **Manual setup**, and click **Next**.
    Until automatic setup is available, **Manual setup** is selected. The **Model** step opens. To change the setup, click **Back**.
 
 The **Device** field has the same icon when you create an asset.
 
-After the **Setup** step, the panel has the same steps as the **Activate device** page, but no **Cancel** button. To stop, click <picture><source srcset="../.gitbook/assets/icons/close-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/close.svg" alt="Close" data-size="line"></picture>.
+After the **Setup** step, the panel has the same steps as the **Create device** page, but no **Cancel** button. To stop, click <picture><source srcset="../.gitbook/assets/icons/close-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/close.svg" alt="Close" data-size="line"></picture>.
 
 ## 2. Select the model
 
-The list shows the models that Navixy can activate, grouped by vendor. Each vendor shows the number of its models.
+The list shows the models that Navixy supports, grouped by vendor. Each vendor shows the number of its models.
 
 1. In the search field, enter the model name, the model code, or the vendor name.
    Search ignores letter case, spaces, and the `-`, `_`, `.`, and `/` characters, so `fmb 920` finds **FMB920**.
@@ -121,9 +121,9 @@ The **Details** step of manual setup has no phone number and no APN fields. Inst
 2. In **IMEI**, enter the 15-digit IMEI of the device.
    The IMEI is printed on the device and on its box.
 
-You set the server address and the port on the device in [4. Activate the device](#id-4.-activate-the-device). The device page shows them again after activation. The port depends on the model.
+You set the server address and the port on the device in [4. Create the device](#id-4.-create-the-device). The device page shows them again after you create the device. The port depends on the model.
 
-If the server address doesn't load, the form shows "Failed to load the server address." You can still activate the device. If the form shows "The server address isn't available yet.", your installation of Navixy doesn't publish a server address yet, and you can't set up the device by hand. Use automatic setup, or ask [your account administrator](../who-manages-your-workspace.md).
+If the server address doesn't load, the form shows "Failed to load the server address." You can still create the device. If the form shows "The server address isn't available yet.", your installation of Navixy doesn't publish a server address yet, and you can't set up the device by hand. Use automatic setup, or ask [your account administrator](../who-manages-your-workspace.md).
 
 ### Enter the details of a Suntech device
 
@@ -139,7 +139,7 @@ NGP is an open protocol for sending device data to Navixy. Navixy receives data 
 - Navixy doesn't decode the protocol of your device, and you don't want to wait until it does. You make the device, or your own server, send the data in NGP 4.0.
 - Your own system receives data from devices and sends it on to Navixy, for example your own server or another tracking platform.
 
-Activate one NGP device for each device whose data you send. [Protocol overview](https://app.gitbook.com/s/8Ti8OItwJGZAFzK8jsG6/navixy-generic-protocol/overview) explains how NGP 4.0 works.
+Create one NGP device for each device whose data you send. [Protocol overview](https://app.gitbook.com/s/8Ti8OItwJGZAFzK8jsG6/navixy-generic-protocol/overview) explains how NGP 4.0 works.
 
 Use manual setup for an NGP device. Navixy sends no configuration SMS to an NGP device, so automatic setup doesn't configure it. An NGP device needs no SIM card, phone number, or APN.
 
@@ -150,32 +150,32 @@ For an NGP device, the **Details** step has a **Device identifier** field in pla
 - Choose an identifier that other people can't guess, and don't use the IMEI of the device. NGP has no password: the identifier alone tells Navixy which device the data belongs to. See [Device identifiers instead of credentials](https://app.gitbook.com/s/8Ti8OItwJGZAFzK8jsG6/navixy-generic-protocol/protocol-specification/transport-layer#device-identifiers-instead-of-credentials).
 - If you leave **Name (optional)** empty, Navixy names the device after its model and identifier, for example `NGP device fleet7-3f9c2a81`.
 
-After the activation, set up your device or system to send the data. The NGP 4.0 pages give the connection settings and the message format. Start with [Getting started](https://app.gitbook.com/s/8Ti8OItwJGZAFzK8jsG6/navixy-generic-protocol/getting-started).
+After you create the device, set up your device or system to send the data. The NGP 4.0 pages give the connection settings and the message format. Start with [Getting started](https://app.gitbook.com/s/8Ti8OItwJGZAFzK8jsG6/navixy-generic-protocol/getting-started).
 
-If your device or system sent data before the activation, wait a minute before you send again. Navixy ignores data with an identifier that no device has. It keeps ignoring that identifier for up to 45 seconds, even if you activate the device in that time.
+If your device or system sent data before you created the device, wait a minute before you send again. Navixy ignores data with an identifier that no device has. It keeps ignoring that identifier for up to 45 seconds, even if you create the device in that time.
 
 ### Check the IMEI
 
-Check the IMEI, the device factory ID of a Suntech device, or the device identifier of an NGP device before you click **Activate**. To correct a wrong IMEI or identifier later, you cancel the activation and activate the device again: see [Cancel the activation](#cancel-the-activation).
+Check the IMEI, the device factory ID of a Suntech device, or the device identifier of an NGP device before you click **Create**. To correct a wrong IMEI or identifier later, you delete the device and create it again: see [Delete a device that doesn't connect](#delete-a-device-that-doesnt-connect).
 
-## 4. Activate the device
+## 4. Create the device
 
-1. Click **Activate**.
-   The device page opens, with **Awaiting connection** next to the name of the device. With automatic setup, Navixy shows "Activation started. Configuration SMS queued." With manual setup, it shows "Activation started. Waiting for the device to connect."
+1. Click **Create**.
+   The device page opens, with **Awaiting connection** next to the name of the device. With automatic setup, Navixy shows "Device created. Configuration SMS queued." With manual setup, it shows "Device created. Waiting for the device to connect."
 2. With manual setup, set the server address, the port, and the APN of the mobile carrier on the device.
    Use the configuration tool or the SMS commands of the manufacturer, for example Teltonika Configurator. The device page shows the server address and the port under **Manual setup**.
    For an NGP device, set up your device or system as the [NGP 4.0 pages](https://app.gitbook.com/s/8Ti8OItwJGZAFzK8jsG6/navixy-generic-protocol/getting-started) describe.
 
-If you started from an asset, Navixy shows the same message and closes the panel. No device page opens, and the **Device** field of the asset shows the new device. If the field already had a device, the new device replaces it. Click **Save** to save the asset. To follow the activation, go to **Device management** and click the device.
+If you started from an asset, Navixy shows the same message and closes the panel. No device page opens, and the **Device** field of the asset shows the new device. If the field already had a device, the new device replaces it. Click **Save** to save the asset. To follow the connection, go to **Device management** and click the device.
 
-If a field is missing or has the wrong format, the form shows the error under the field and doesn't activate the device. For example, an IMEI that doesn't have 15 digits shows "Use 15 digits". A device factory ID that doesn't have 6 to 10 digits shows "Use 6 to 10 digits". The **Device identifier** field accepts no more than 64 characters. A phone number that is too short or too long shows "Use 5 to 20 digits". If an APN field has an error, **GPRS settings** expands so you can see it.
+If a field is missing or has the wrong format, the form shows the error under the field and doesn't create the device. For example, an IMEI that doesn't have 15 digits shows "Use 15 digits". A device factory ID that doesn't have 6 to 10 digits shows "Use 6 to 10 digits". The **Device identifier** field accepts no more than 64 characters. A phone number that is too short or too long shows "Use 5 to 20 digits". If an APN field has an error, **GPRS settings** expands so you can see it.
 
 {% hint style="warning" %}
-**If Navixy refuses the activation**
+**If Navixy refuses to create the device**
 
 The following messages mean that the phone number or the device is already in use. Each shows under its field:
 
-- "This phone number is already in use": a device already uses this SIM card, in this workspace or in any other. Check the phone number. If the SIM card moved from another device in your workspace, deactivate that device or cancel its activation first. The form checks the number when you leave the **Phone number** or the **IMEI** field, so this message can show before you click **Activate**.
+- "This phone number is already in use": a device already uses this SIM card, in this workspace or in any other. Check the phone number. If the SIM card moved from another device in your workspace, delete that device first. The form checks the number when you leave the **Phone number** or the **IMEI** field, so this message can show before you click **Create**.
 - "A device with this IMEI is already on the platform": the IMEI belongs to a device that is already connected, or to a device in another workspace. Check the IMEI on the device label.
 - "A device with this factory ID is already on the platform": the device factory ID of a Suntech device belongs to a device that is already on the platform, in any workspace and with any status, also one that is still awaiting connection. Check the device factory ID on the device label.
 - "A device with this identifier is already on the platform": another NGP device already has this identifier. That device can be in any workspace and have any status, also awaiting connection. Check the identifier against the `device_id` that your device or system sends.
@@ -187,39 +187,40 @@ While the device waits for its first data, **Awaiting connection** shows next to
 
 The device page shows how the device gets its settings:
 
-- With automatic setup, **Automatic configuration by SMS** says that the configuration SMS is queued, and shows the time left until you can retry the activation. The SMS usually arrives in 1–2 minutes. It sets the APN in the device and the address that the device sends its data to.
+- With automatic setup, **Automatic configuration by SMS** says that the configuration SMS is queued, and shows the time left until you can send the settings again. The SMS usually arrives in 1–2 minutes. It sets the APN in the device and the address that the device sends its data to.
 - With manual setup, **Manual setup** shows the server address and the port to set on the device, and "Waiting for the device to connect…".
 
-Under it, **Activation progress** shows the three steps of the activation:
+Under it, **Connection progress** shows the three steps of the connection:
 
 | Step | Automatic setup | Manual setup |
 |---|---|---|
-| **Registered** | "Device added to the platform", with the time of the activation | The same |
+| **Registered** | "Device added to the platform", with the time when you created the device | The same |
 | **Configured** | "Configuration SMS queued", with the APN you entered | "Server address and port set on the device manually", with the server address and the port |
 | **Connected** | "Waiting for the first data from the device" | The same |
 
-With manual setup, Navixy can't see the settings of the device, so it marks **Configured** as done as soon as you activate the device. The device connects only after you set the server address, the port, and the APN on it.
+With manual setup, Navixy can't see the settings of the device, so it marks **Configured** as done as soon as you create the device. The device connects only after you set the server address, the port, and the APN on it.
 
-The device connects when it's powered on, within cellular coverage, and has its settings. When the first data arrives, **Awaiting connection** disappears, and **Last activity** shows when the device sent its data. If the device page is open at that moment, **Connected** changes to "Device connected, activation complete", and the page shows **Activation complete**: "The device is connected and sending data. It's ready to use." If you open the page later, it shows the device without the activation progress.
+The device connects when it's powered on, within cellular coverage, and has its settings. When the first data arrives, **Awaiting connection** disappears, and **Last activity** shows when the device sent its data. If the device page is open at that moment, **Connected** changes to "Device connected", and the page shows **Device connected**: "The device is connected and sending data. It's ready to use." If you open the page later, it shows the device without the connection progress.
 
 ## If the device is already on the platform
 
-A device can already be in your workspace without being connected: it isn't activated yet, or it's still awaiting connection. If you enter the IMEI of such a device, **Activate** opens a dialog with the name of that device: **Update the "{title}" device?**. Activation then updates that device instead of creating a second one.
+A device can already be in your workspace without being connected: it isn't set up yet, or it's still awaiting connection. If you enter the IMEI of such a device, **Create** opens a dialog with the name of that device: **Update the "{title}" device?**. Navixy then updates that device instead of creating a second one.
 
-* To activate that device, click **Update device**.
+* To update that device, click **Update device**.
+  Navixy shows "Device updated. Configuration SMS queued." with automatic setup, or "Device updated. Waiting for the device to connect." with manual setup.
 * To go back to the form, click **Cancel**.
 
 The device takes the model you selected and the details you entered. It also takes the setup you chose, so you can change the setup of a device that hasn't connected yet. If you leave **Name (optional)** empty, the device keeps the name it already has. You need permission to change that device.
 
-If Navixy hasn't sent the configuration SMS of the earlier activation yet, it cancels that SMS.
+If Navixy hasn't sent the earlier configuration SMS of the device yet, it cancels that SMS.
 
-The dialog opens only for an IMEI. A Suntech or an NGP device can't be activated a second time. Instead, the form shows the message about the device factory ID or the identifier. To activate such a device again, for example with the other setup, [cancel the activation](#cancel-the-activation) first.
+The dialog opens only for an IMEI. A Suntech or an NGP device can't be updated this way. Instead, the form shows the message about the device factory ID or the identifier. To set up such a device again, for example with the other setup, [delete it](#delete-a-device-that-doesnt-connect) first, and then create it again.
 
 ## If the device doesn't connect
 
-If the device sends no data within 2 minutes of the activation, its page shows "Device not connected". Under it, the page lists possible causes in groups. Expand each group to see its causes.
+If the device sends no data within 2 minutes after you create it, its page shows "Device not connected". Under it, the page lists possible causes in groups. Expand each group to see its causes.
 
-"Device not connected" doesn't mean that the activation failed. The page keeps checking, and when the device connects later, the activation completes. Until it does, the device stays **Awaiting connection**.
+"Device not connected" doesn't mean that Navixy failed to create the device. The page keeps checking until the device connects. Until it does, the device stays **Awaiting connection**.
 
 ### If a device with manual setup doesn't connect
 
@@ -236,14 +237,14 @@ The page shows two groups of causes, **Device** and **SIM card**. Navixy can't c
 - **Roaming:** The SIM card is roaming while data roaming is off.
 - **Carrier:** The carrier blocks connections to the platform server.
 
-Fix the causes that apply. You don't need to activate the device again: when the device connects, the activation completes.
+Fix the causes that apply. You don't need to create the device again: the device connects as soon as it can reach Navixy.
 
 For an NGP device, check what your device or system sends: see [Error handling](https://app.gitbook.com/s/8Ti8OItwJGZAFzK8jsG6/navixy-generic-protocol/getting-started#error-handling) in the NGP 4.0 guide.
 
 ### If a device with automatic setup doesn't connect
 
 {% hint style="info" %}
-Automatic setup is coming soon. This section applies to devices activated with it.
+Automatic setup is coming soon. This section applies to devices created with it.
 {% endhint %}
 
 The page shows three groups of causes: **Device**, **SIM card**, and **Platform**. The causes in the **Device** and **SIM card** groups are on the device or with the mobile carrier. Navixy can't check them or change the settings of the device. These causes are the following:
@@ -251,7 +252,7 @@ The page shows three groups of causes: **Device**, **SIM card**, and **Platform*
 - **Power:** The device is powered off, or its battery is empty.
 - **Sleep mode:** Sleep mode or power saving is on, so the device connects rarely or on a schedule.
 - **Cold start:** The first search for satellites after a cold start can take up to 15 minutes under an open sky. Give a new device that time before you change anything.
-- **SMS password:** The device has an SMS password that isn't the default password, so it rejects the configuration commands. Remove the password on the device, for example in Teltonika Configurator, and retry the activation.
+- **SMS password:** The device has an SMS password that isn't the default password, so it rejects the configuration commands. Remove the password on the device, for example in Teltonika Configurator, and send the settings again.
 - **Time zone:** The time zone of the device isn't UTC, so its data arrives with an out-of-date time and is left out of the track.
 - **Stored data:** The device keeps its data in its internal memory and sends it later.
 - **Firmware:** The firmware is out of date. Update it to the latest version.
@@ -260,7 +261,7 @@ The page shows three groups of causes: **Device**, **SIM card**, and **Platform*
 - **Roaming:** The SIM card is roaming while data roaming is off.
 - **Carrier:** The carrier blocks connections to the platform server, or it shut down the network standard that the device uses, such as 2G or 3G, in this region.
 
-The **Platform** group lists the reasons why the configuration SMS might not reach the device. "Configuration SMS queued" doesn't confirm that the SMS was sent. Three of the reasons are settings of your installation of Navixy: the SMS gateway isn't configured, the daily SMS limit is reached or the SMS balance is too low, or the platform doesn't send default settings. Report them to your account administrator. The fourth reason is an SMS that was lost on the way: retrying the activation sends the SMS again.
+The **Platform** group lists the reasons why the configuration SMS might not reach the device. "Configuration SMS queued" doesn't confirm that the SMS was sent. Three of the reasons are settings of your installation of Navixy: the SMS gateway isn't configured, the daily SMS limit is reached or the SMS balance is too low, or the platform doesn't send default settings. Report them to your account administrator. The fourth reason is an SMS that was lost on the way: **Resend settings** sends the SMS again.
 
 Other settings on the device can also make it reject the configuration SMS. Navixy sends the SMS with an empty SMS login and password, so a device that has its own SMS login rejects it. A device that accepts SMS only from authorized phone numbers rejects it too. For most Teltonika models, the SMS starts with two spaces: the empty login and the empty password. If a carrier or an SMS gateway between Navixy and the device removes these spaces, the device can reject the command.
 
@@ -270,30 +271,30 @@ To check the causes and try again, follow these steps:
 2. Expand each group and check its causes.
    For example, check that the device is powered on and that the SIM card plan includes SMS and mobile data. Also check that the SIM card doesn't ask for a PIN code.
 3. Fix the causes that apply.
-4. Click **Retry activation**.
-   The **Activate device** page opens on the **Details** step, with the details you entered before.
+4. Click **Resend settings**.
+   The **Create device** page opens on the **Details** step, with the details you entered before.
 5. Correct the phone number or the APN settings, if they were wrong.
 6. If the carrier uses an APN password, enter it again in **APN password (optional)**.
-7. Click **Activate**.
-   Navixy queues the configuration SMS again, and the 2-minute wait starts again.
+7. Click **Create**.
+   Navixy shows "Device updated. Configuration SMS queued." It queues the configuration SMS again, and the 2-minute wait starts again.
 
-If the model of the device is no longer supported, the **Activate device** page stays on the **Model** step and shows "The model of this device is no longer available for activation."
+If the model of the device is no longer supported, the **Create device** page stays on the **Model** step and shows "This model is no longer available."
 
-If the device can't receive the configuration SMS, set it up by hand instead. Point to **Activate device**, click **Manual setup**, and activate the device again with the same IMEI. See [If the device is already on the platform](#if-the-device-is-already-on-the-platform).
+If the device can't receive the configuration SMS, set it up by hand instead. Point to **Create device**, click **Manual setup**, and create the device again with the same IMEI. See [If the device is already on the platform](#if-the-device-is-already-on-the-platform).
 
-### Cancel the activation
+### Delete a device that doesn't connect
 
-If the device still doesn't connect, you can cancel the activation. **Cancel activation** shows on the device page 2 minutes after the activation.
+If the device still doesn't connect, you can delete it. **Delete device** shows on the device page 2 minutes after you create the device.
 
-1. Click **Cancel activation**.
+1. Click **Delete device**.
 2. Select the **I understand that this action can't be undone** check box.
-3. Click **Cancel activation**.
+3. Click **Delete device**.
 
-Navixy shows "Activation canceled" and returns you to the **Devices** list. Navixy removes the device from the **Devices** list, and the device stops reporting to the platform. Its phone number and its IMEI, the device factory ID of a Suntech device, or the device identifier of an NGP device become available again. You can activate the device later, in this workspace or in any other. If the device is in an optional device field of an asset, Navixy clears that field. You can't undo the cancellation.
+Navixy shows "Device deleted" and returns you to the **Devices** list. Navixy deletes the device from the platform, and the device stops reporting. Its phone number and its IMEI, the device factory ID of a Suntech device, or the device identifier of an NGP device become available again. You can create the device again later, in this workspace or in any other. If the device is in an optional device field of an asset, Navixy clears that field. You can't undo the deletion.
 
-You can't cancel the activation of a device that an IoT Logic flow uses. Remove the device from every **Data Source** node that has it, or delete the flow, and then cancel the activation. If you try while a flow still uses the device, canceling fails with the message "Failed to complete the action. Try again." You also can't cancel the activation while the device is in a required device field of an asset or a geo object: assign another device to the field first.
+You can't delete a device that an IoT Logic flow uses. Remove the device from every **Data Source** node that has it, or delete the flow, and then delete the device. If you try while a flow still uses the device, the deletion fails with the message "Failed to complete the action. Try again." You also can't delete the device while it's in a required device field of an asset or a geo object: assign another device to the field first.
 
-To correct a wrong IMEI, cancel the activation, and then [activate the device](#id-1.-start-activation) again with the correct IMEI.
+To correct a wrong IMEI, delete the device, and then [create it](#id-1.-start-creating-the-device) again with the correct IMEI.
 
 ## Next steps
 
