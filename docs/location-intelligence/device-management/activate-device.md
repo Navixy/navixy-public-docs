@@ -7,7 +7,7 @@ tags:
 
 # Create a device
 
-Creating a GPS device in Device management connects it to the Navixy platform. After you create it, the device appears in the **Devices** list. It starts to send its data as soon as its settings tell it where to send them.
+Creating a GPS device in Device management connects it to the Navixy platform. After you create it, the device appears in the **Device list**. It starts to send its data as soon as its settings tell it where to send them.
 
 This page is for anyone who adds GPS devices to a workspace. Create each device once, when you install it.
 
@@ -47,9 +47,9 @@ Device management is part of Business Data Repository, so it's in the menu of ev
 
    The **Create device** page opens on the **Model** step. The setup you chose shows next to the page title.
 
-If the workspace has no devices yet, the **Devices** list shows "No devices yet" and a **Create device** button with the same two setups.
+If the workspace has no devices yet, the **Device list** shows "No devices yet" and a **Create device** button with the same two setups.
 
-To stop at any step, click **Cancel**. Navixy returns you to the **Devices** list and doesn't keep what you entered.
+To stop at any step, click **Cancel**. Navixy returns you to the **Device list** and doesn't keep what you entered.
 
 ### Start from an asset
 
@@ -183,7 +183,7 @@ The following messages mean that the phone number or the device is already in us
 
 ## 5. Wait for the device to connect
 
-While the device waits for its first data, **Awaiting connection** shows next to its name on the device page, and in the **Last activity** column of the **Devices** list.
+While the device waits for its first data, **Awaiting connection** shows next to its name on the device page, and in the **Last activity** column of the **Device list**.
 
 The device page shows how the device gets its settings:
 
@@ -290,7 +290,7 @@ If the device still doesn't connect, you can delete it. **Delete device** shows 
 2. Select the **I understand that this action can't be undone** check box.
 3. Click **Delete device**.
 
-Navixy shows "Device deleted" and returns you to the **Devices** list. Navixy deletes the device from the platform, and the device stops reporting. Its phone number and its IMEI, the device factory ID of a Suntech device, or the device identifier of an NGP device become available again. You can create the device again later, in this workspace or in any other. If the device is in an optional device field of an asset, Navixy clears that field. You can't undo the deletion.
+Navixy shows "Device deleted" and returns you to the **Device list**. Navixy deletes the device from the platform, and the device stops reporting. Its phone number and its IMEI, the device factory ID of a Suntech device, or the device identifier of an NGP device become available again. You can create the device again later, in this workspace or in any other. If the device is in an optional device field of an asset, Navixy clears that field. You can't undo the deletion.
 
 You can't delete a device that an IoT Logic flow uses. Remove the device from every **Data Source** node that has it, or delete the flow, and then delete the device. If you try while a flow still uses the device, the deletion fails with the message "Failed to complete the action. Try again." You also can't delete the device while it's in a required device field of an asset or a geo object: assign another device to the field first.
 

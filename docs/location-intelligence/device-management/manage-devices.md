@@ -17,14 +17,14 @@ Each task on this page needs a role that allows it. For example, to rename a dev
 
 ## Find a device
 
-The **Devices** list in Device management shows every device in your workspace. Search finds a device by its name, its device identifier, or the phone number of its SIM card. You can enter a phone number with spaces, brackets, dashes, or a plus sign.
+The **Device list** in Device management shows every device in your workspace. Search finds a device by its name, its device identifier, or the phone number of its SIM card. You can enter a phone number with spaces, brackets, dashes, or a plus sign.
 
 1. Go to **Device management**.
 2. In the search field, enter the name of the device, its device identifier, such as the IMEI, or its phone number.
 3. Click the device.
    The device page opens.
 
-If nothing matches, the list shows "No devices match your search."
+When you search, the list shows how many devices match next to the search field, for example "Found: 3". If nothing matches, the list shows "No devices match your search."
 
 Some devices are added without setup, for example through the Navixy GraphQL API. Such a device shows **Not set up** next to its name on the device page. It never went through automatic or manual setup in Device management, but it can still send data if someone configured it by hand. Its page offers **Rename** only. To set it up, create a device with its IMEI and click **Update device**: see [If the device is already on the platform](activate-device.md#if-the-device-is-already-on-the-platform).
 
@@ -54,7 +54,7 @@ Delete a device when you stop using it, for example when you take it out of a ve
 3. Select the **I understand that this action can't be undone** check box.
 4. Click **Delete device**.
 
-Navixy shows "Device deleted" and returns you to the **Devices** list. You can't undo the deletion. If the device is assigned to an asset, Navixy removes it from the asset.
+Navixy shows "Device deleted" and returns you to the **Device list**. You can't undo the deletion. If the device is assigned to an asset, Navixy removes it from the asset.
 
 You can't delete a device that an IoT Logic flow uses, even a disabled flow. Remove the device from every **Data Source** node that has it, or delete the flow, and then delete the device. If you try while a flow still uses the device, the deletion fails with the message "Failed to complete the action. Try again." The same applies when the device is in a required device field of an asset or a geo object: assign another device to the field first. A device in an optional field doesn't stop the deletion: Navixy clears that field.
 
