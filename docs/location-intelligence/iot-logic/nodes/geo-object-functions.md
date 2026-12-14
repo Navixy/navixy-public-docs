@@ -32,14 +32,14 @@ Both are written the same way as any other formula. See [Expressions](../express
 Both take an optional index, so you can ask where the device was at an earlier reading rather than at this one:
 
 ```
-inGeofence(123, 1)
+inGeofence('7c9e6679-7425-40de-944b-e07fc1f90ae7', 1)
 ```
 
 {% hint style="warning" %}
 **Neither function checks that index.** An index above 11 saves without complaint and then returns nothing on every message. The attribute stays empty for good, with nothing to explain it. Keep it within 0 to 11. See [Earlier values](../expressions/history.md).
 {% endhint %}
 
-The save does check that every geo object ID in a formula exists and that you can read it. A deleted or inaccessible area fails the save rather than failing silently later.
+The save checks every geo object ID that you add to a formula or change in it. The ID must exist in your workspace, and you must be able to read it. A number is never accepted as an ID. A geo object that is deleted after the save isn't caught: from then on, the function returns nothing.
 
 ## Choosing a geo object in a formula
 
@@ -56,7 +56,7 @@ If the list is empty, the workspace has no geo objects yet. Create one first, in
 **Route messages from vehicles inside the depot down their own branch**, in an IF/THEN Logic node:
 
 ```
-inGeofence(123)
+inGeofence('7c9e6679-7425-40de-944b-e07fc1f90ae7')
 ```
 
 **Record which area the device is in**, in an Initiate Attribute node:
@@ -68,7 +68,7 @@ geofenceName()
 **Detect that a device has left an area since its previous reading**, in an IF/THEN Logic node:
 
 ```
-inGeofence(123, 1) && !inGeofence(123)
+inGeofence('7c9e6679-7425-40de-944b-e07fc1f90ae7', 1) && !inGeofence('7c9e6679-7425-40de-944b-e07fc1f90ae7')
 ```
 
 ## Things to know

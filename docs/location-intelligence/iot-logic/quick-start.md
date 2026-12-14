@@ -23,7 +23,7 @@ There are three ways to start. This page builds a flow by hand, which is the way
 | **Upload flow** | A file downloaded from a flow you or a colleague already built |
 | **Flow templates** | A prepared flow for a common case, which you then connect to your own devices. See [Flow templates](flow-management/templates.md) |
 
-1. Open IoT Logic. The **Created flows** table lists the flows in your workspace. The table is empty if you have no flows yet.
+1. Open IoT Logic. The flow list shows the flows in your workspace. The list is empty if you have no flows yet.
 2. Click **Create flow**.
 3. Enter a **Flow name** that says what the flow is for, such as `Reefer temperature`. Use only characters from a standard English keyboard: accented and Cyrillic letters are refused when you save. Add a description if others will maintain it.
 4. Leave **Flow enabled** on, and click **Save**.
@@ -32,7 +32,7 @@ The flow isn't created yet: it is created, and switched on, the first time you s
 
 The flow opens on the canvas, empty, next to the **Nodes** panel.
 
-You now have an empty flow open on the canvas. It appears in **Created flows** once you save it.
+You now have an empty flow open on the canvas. It appears in the flow list once you save it.
 
 ## 2. Choose the devices
 
@@ -125,7 +125,7 @@ A device that reports every few minutes takes a few minutes to show the new attr
 {% hint style="success" %}
 Now you have:
 
-* A flow with the status **Enabled** in **Created flows**
+* A flow with the status **Enabled** in the flow list
 * Every selected device sending its data through it
 * A new attribute, `temp_fahrenheit`, on every message those devices send from now on
 {% endhint %}

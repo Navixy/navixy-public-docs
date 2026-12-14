@@ -17,7 +17,7 @@ A template is a prepared flow that you can start from, instead of building a flo
 {% step %}
 ### Open the gallery
 
-The **Flow templates** gallery is on the IoT Logic start page, above the **Created flows** table.
+The **Flow templates** gallery is on the IoT Logic start page, above the flow list.
 {% endstep %}
 
 {% step %}

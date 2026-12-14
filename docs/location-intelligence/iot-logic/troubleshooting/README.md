@@ -28,7 +28,7 @@ The flow is enabled, the device is reporting, and the attribute isn't in the dat
 {% step %}
 ### Confirm that the flow is switched on
 
-Only a flow with the status **Enabled** processes data. Check the **Status** column in **Created flows**.
+Only a flow with the status **Enabled** processes data. Check the **Status** column in the flow list.
 {% endstep %}
 
 {% step %}
@@ -103,7 +103,7 @@ Readings can be missing for many devices at once, for a short period. IoT Logic 
 
 ## The flow can't be switched on
 
-Switching the flow on in **Created flows** fails with "The flow can't be enabled while it has problems. Open it and fix them."
+Switching the flow on in the flow list fails with "The flow can't be enabled while it has problems. Open it and fix them."
 
 Switching a flow on runs the same checks as a save. Open the flow and click **Save flow** to see the problems on the canvas. Fix them, save, and switch the flow on again. See [Why flows won't save](flow-wont-save.md).
 
@@ -117,7 +117,7 @@ Someone else saved the same flow after you opened it, or you saved it in another
 
 The **Data Stream Analyzer** tab can't be selected, and its tooltip reads "Save the flow and enable it to watch its data".
 
-The tab is available only for a flow that has no unsaved changes and is switched on. Click **Save flow**, and check that the flow shows **Enabled** in **Created flows**. See [Flow monitoring](../monitoring.md).
+The tab is available only for a flow that has no unsaved changes and is switched on. Click **Save flow**, and check that the flow shows **Enabled** in the flow list. See [Flow monitoring](../monitoring.md).
 
 ## Calculated values stop when a flow is switched off
 
@@ -159,4 +159,4 @@ A request is sent at most once, so a request that fails isn't sent again. See [W
 
 * Confirm that the flow is switched on, in the **Status** column.
 * Confirm that the path reaches an **Output Endpoint** node. A path that stops before an **Output Endpoint** node keeps nothing that the flow calculated. A path that ends at a **Device Action** or **Webhook** node keeps nothing either, so connect an **Output Endpoint** node to the same branch as well.
-* Confirm that the reporting devices are the devices that you expect. Check the **Connected devices** count in **Created flows**.
+* Confirm that the reporting devices are the devices that you expect. Check the **Connected devices** count in the flow list.
