@@ -90,6 +90,7 @@ Change the records in `blockers` through their own mutations, then send the dele
 | `currentAssets` | Remove the asset from the groups with `assetGroupItemsRemove` |
 | `inventory` | Unassign the devices with `deviceInventoryUnlink` |
 | `relationsFrom` | Remove the relations with `deviceRelationRemove` |
+| `tags` | Send `deviceUpdate` with a `tags` list without the tag, or delete the devices |
 | `customFields.<code>` | Change the value on the asset or geo object, unset it if the field isn't required, delete the field with `onValues: CASCADE`, or delete the record that holds it. The value of an archived field can only be unset. For a required `DEVICE` field, put another device in the field or make the field not required |
 | `customFieldDefinitions.<code>.params.*` | Change `refSubtypeIds` or `defaultRefIds` of the field on its type, delete the field, or delete the type |
 | `nodes.devices` | Remove the device from the flow's data source node with `flowUpdate`, or delete the flow |

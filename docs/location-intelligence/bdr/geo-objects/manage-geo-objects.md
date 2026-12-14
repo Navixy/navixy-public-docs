@@ -64,6 +64,8 @@ Tags are a [field type](README.md#custom-field-types) rather than a setting, so 
 
 A tags field accepts several tags at once, because **Multiple selection** is on by default for it.
 
+Tags belong to the workspace, so the same tags are available for assets, geo objects, and devices. To tag a device, see [Tag a device](../../device-management/manage-devices.md#tag-a-device).
+
 ## Assign a geo object to an asset
 
 You assign a geo object to an asset through a [**Reference** field](README.md#custom-field-types) in the asset's type. If the asset type has no such field yet, follow steps 1 to 6 to add it. The field will then appear on every asset of that type, empty until someone fills it in.

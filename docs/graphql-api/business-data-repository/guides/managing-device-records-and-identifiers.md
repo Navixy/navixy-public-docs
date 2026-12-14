@@ -9,7 +9,7 @@ tags:
 
 A device in Business Data Repository represents a physical hardware unit: a GPS tracker, sensor, beacon, or any other piece of trackable hardware. Devices hold the identifying information, such as IMEI numbers and serial numbers, that connects physical hardware to the rest of your platform data. When linked to an asset through a `DEVICE`-type custom field, a device lets tracking data flow from the hardware into the platform. The link works in both directions: on the asset, `primaryDevice` returns the primary device and `customFields` returns every linked device, while on the device, the `asset` field returns the asset it belongs to.
 
-This guide covers the full device lifecycle: looking up the required catalog records, registering a device, managing its identifiers, creating device relations, updating device properties, and decommissioning it.
+This guide covers the full device lifecycle: looking up the required catalog records, registering a device, and managing its identifiers. It also covers device relations, updates, tags, and decommissioning.
 
 ## Prerequisites
 
@@ -83,11 +83,49 @@ An identifier must be unique. Uniqueness is checked on the combination of `type`
 
 ### Device status and properties
 
-Devices don't support [custom fields](defining-and-using-custom-fields.md). The only properties you can change are `title` and `modelId`. Device status is controlled by the platform: every new device starts with the system status `Not Activated`. The platform provides four built-in statuses (`Not Activated`, `Awaiting Connection`, `Active`, `Inactive`) visible to all workspaces. You can create additional custom statuses with [deviceStatusCreate](../api-reference/devices/#devicestatuscreate), but status cannot be changed through the public API.
+Devices don't support [custom fields](defining-and-using-custom-fields.md). The only properties you can change are `title`, `modelId`, and `tags`. Device status is controlled by the platform: every new device starts with the system status `Not Activated`. The platform provides 4 built-in statuses (`Not Activated`, `Awaiting Connection`, `Active`, `Inactive`) visible to all workspaces. You can create additional custom statuses with [deviceStatusCreate](../api-reference/devices/#devicestatuscreate), but status can't be changed through the public API.
 
 #### Asset link
 
 The `asset` field returns the linked asset as a full [Asset](../api-reference/assets/#asset) object, so you can query any of its fields directly, or `null` if the device isn't assigned to any asset. This is the same link seen from the device side: assets link to devices through custom fields of type `DEVICE`, and `Device.asset` follows that link back. The link is managed entirely from the asset side. See [Creating assets and assigning devices](creating-assets-and-assigning-devices.md) for details.
+
+### Device tags
+
+A tag is a label from your workspace's list of tags, for example, Spare or Reefer. Devices, assets, and geo objects use the same tags, so a tag created for assets can also be set on a device. A device has its tags in its own `tags` field. An asset or a geo object has tags through a [custom field](defining-and-using-custom-fields.md) that refers to tags.
+
+Set the tags of a device with the `tags` list of `deviceCreate` or `deviceUpdate`. The list contains tag IDs, and the device keeps them in the order of the list. These rules apply:
+
+* Each tag must belong to your workspace and appear in the list once.
+* Each tag must allow devices. The `entityTypes` field of a tag lists the entity types it can be set on, and an empty list allows every type. So a tag limited to assets can't be set on a device.
+* `deviceCreate` and `deviceUpdate` don't create tags. To use a new tag, create it with [tagCreate](../api-reference/catalogs/tags.md#tagcreate) first.
+* In `deviceUpdate`, the list replaces the current tags of the device. An empty list removes all of them. Leave out `tags` to keep the tags as they are.
+
+When a rule isn't met, the mutation returns `VALIDATION_ERROR` with `field` set to `input.tags` and changes nothing. When an ID in the list isn't a tag ID, for example the ID of a device type, `field` is `input.tags[<index>]`.
+
+A tag can't be deleted while a device has it. `tagDelete` returns [`IN_USE`](../../error-handling.md#in-use-409), and `extensions.blockers` names the devices with the path `tags`:
+
+```json
+{
+  "errors": [{
+    "message": "Cannot delete Tag 019a6b2f-793e-807b-8001-435441470001: it is still referenced by Device (tags)",
+    "extensions": {
+      "code": "IN_USE",
+      "entityType": "TAG",
+      "entityId": "019a6b2f-793e-807b-8001-435441470001",
+      "blockers": [
+        {
+          "entityType": "DEVICE",
+          "path": "tags",
+          "ids": ["019a6b2f-793e-807b-8001-444556430011"]
+        }
+      ],
+      "hasMoreBlockers": false
+    }
+  }]
+}
+```
+
+Remove the tag from those devices with `deviceUpdate`, or delete the devices, then delete the tag. A deleted device doesn't block the delete of its tags. For the same reason, `tagUpdate` refuses an `entityTypeIds` list that leaves out devices while a device has the tag. It returns `VALIDATION_ERROR` on `input.entityTypeIds`.
 
 ### Device relations
 
@@ -107,7 +145,7 @@ A relation has two endpoints: `first` and `second`. On the device the relation w
 
 ## Example scenario: Onboarding a tracker shipment
 
-FleetOps Ltd receives a shipment of Teltonika FMB003 GPS trackers for installation across their delivery fleet. This scenario walks through registering a device, recording its identifiers, linking it to a companion beacon, renaming it once installed, and decommissioning it at end of life.
+FleetOps Ltd receives a shipment of Teltonika FMB003 GPS trackers for installation across their delivery fleet. This scenario registers a device, records its identifiers, and links it to a companion beacon. Then it renames and tags the device once installed, and decommissions it at end of life.
 
 {% stepper %}
 {% step %}
@@ -462,10 +500,82 @@ Response:
 Providing `version` turns on optimistic locking: if the device changed since you last fetched it, the API returns a [409 Conflict](../../error-handling.md#version-conflict-409) error instead of overwriting the change without warning. Without `version`, the update always applies. See [Handling version conflicts](managing-device-records-and-identifiers.md#handling-version-conflicts) for details.
 {% endhint %}
 {% endstep %}
+
+{% step %}
+### Tag a device
+
+FleetOps marks every device in a refrigerated truck with the Reefer tag. Then one query lists these devices.
+
+First, check whether the tag exists. The `titleContains` filter of `tags` matches part of the title, without regard to letter case:
+
+```graphql
+query FindReeferTag {
+  bdr {
+    tags(filter: { titleContains: "reefer" }, first: 5) {
+      nodes { id title entityTypes { code } }
+    }
+  }
+}
+```
+
+An empty `entityTypes` list means that the tag can be set on any entity type, devices included. If the tag doesn't exist, create it. Without `entityTypeIds`, the new tag can be set on any entity type:
+
+```graphql
+mutation CreateReeferTag {
+  bdr {
+    tagCreate(input: { title: "Reefer" }) {
+      tag { id title }
+    }
+  }
+}
+```
+
+Then set the tag on the device. The `tags` list replaces the current tags of the device, so include every tag that the device keeps:
+
+```graphql
+mutation TagDevice {
+  bdr {
+    deviceUpdate(input: {
+      id: "019a6b2f-793e-807b-8001-444556430011"
+      version: 2
+      tags: ["019a6b2f-793e-807b-8001-435441470001"]
+    }) {
+      device {
+        id
+        version
+        tags { id title }
+      }
+    }
+  }
+}
+```
+
+Response:
+
+```json
+{
+  "data": {
+    "bdr": {
+      "deviceUpdate": {
+        "device": {
+          "id": "019a6b2f-793e-807b-8001-444556430011",
+          "version": 3,
+          "tags": [
+            { "id": "019a6b2f-793e-807b-8001-435441470001", "title": "Reefer" }
+          ]
+        }
+      }
+    }
+  }
+}
+```
+
+To remove all tags from the device, send `tags: []`. To find the tagged devices, see [Filtering](#filtering).
+{% endstep %}
 {% endstepper %}
 
 {% hint style="success" %}
-You now have a device record with several identifiers, assigned to an asset, related to a companion beacon, and renamed once installed.
+You now have a device record with several identifiers, assigned to an asset, related to a companion beacon, renamed once installed, and tagged.
 {% endhint %}
 
 ## Listing devices
@@ -531,6 +641,7 @@ query FindActiveTrackers {
 | `statusIds`          | One or more device status IDs                           |
 | `vendorIds`          | One or more manufacturer IDs                            |
 | `inventoryIds`       | One or more inventory IDs                               |
+| `tagIds`             | One or more tag IDs. A device matches when it has any of them. |
 | `titleContains`      | Partial, case-insensitive match on the device title     |
 | `identifierContains` | Partial, case-insensitive match on any identifier value |
 | `search`             | Partial match on the title, on any identifier value, or on the activation phone number. A device matches when any of the three matches. |
@@ -553,6 +664,27 @@ query FindByIMEI {
   }
 }
 ```
+
+To list the devices that have a tag, use `tagIds`:
+
+```graphql
+query FindReeferTrackers {
+  bdr {
+    devices(
+      filter: { tagIds: ["019a6b2f-793e-807b-8001-435441470001"] }
+      first: 20
+    ) {
+      nodes {
+        id
+        title
+        tags { title }
+      }
+    }
+  }
+}
+```
+
+`tagIds` works the same way in `devices`, `Workspace.devices`, and `Inventory.devices`.
 
 ### Search box filter
 
@@ -629,6 +761,8 @@ For a full explanation of how versioning works, see [Optimistic locking](../../o
 
 When a tracker reaches end of life and needs to be permanently removed, use `deviceDelete`. It hides the device from every query. Its identifiers are freed, so a new device in this workspace or another one can use the same `type`, `value`, and `namespace`.
 
+The tags of a device don't block its delete. After the delete, the device no longer blocks the delete of those tags.
+
 `deviceDelete` doesn't close an active inventory assignment either. Unlink the device from its inventory first with `deviceInventoryUnlink` (see [Managing device inventory](managing-device-inventory.md)), then delete it.
 
 `deviceDelete` is refused with [`IN_USE`](../../error-handling.md#in-use-409) while another device has a relation whose `second` is this device. `extensions.blockers` names those devices with the path `relationsFrom`. Remove the relations with `deviceRelationRemove` first. The relations that this device holds as `first` don't block the delete.
@@ -663,7 +797,7 @@ mutation DecommissionDevice {
   bdr {
     deviceDelete(input: {
       id: "019a6b2f-793e-807b-8001-444556430011"
-      version: 2
+      version: 3
     }) {
       deletedId
     }

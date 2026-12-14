@@ -86,6 +86,8 @@ Tags are a field type rather than a setting, so an asset can have tags only when
 
 A tags field accepts several tags at once, so you don't need to turn on **Multiple selection** for it.
 
+Tags belong to the workspace, so the same tags are available for assets, geo objects, and devices. To tag a device, see [Tag a device](../../device-management/manage-devices.md#tag-a-device).
+
 ## Delete an asset
 
 1. On the **Assets** page, open the tab of the asset type.

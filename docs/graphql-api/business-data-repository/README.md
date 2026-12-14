@@ -25,6 +25,7 @@ Business Data Repository API enables you to:
 * Describe working hours, service windows, and other repeating times as schedules
 * Add fields of your own to asset types and geo object types
 * Keep your own lists and tags, and pick values from them in your fields
+* Label devices with the same tags as your assets and geo objects, and find devices by their tags
 * See who created, changed, or deleted a record, and when, in the audit log
 
 Your access token names one workspace, and every operation acts in it. No operation takes a workspace ID, so a request can't read or change the data of another workspace.
@@ -51,7 +52,7 @@ Three parties share the work on the business data of a workspace:
 
 Business Data Repository stores schedules but doesn't act on them. What a schedule means, such as whether a vehicle may move outside a shift, is up to the product that reads it.
 
-A record that other records point at can't be deleted. The link can be one of their own fields, such as the type of an asset or the inventory of a device. It can also be a custom field value, such as an asset that names a schedule, or a custom field definition that names the record.
+A record that other records point at can't be deleted. The link can be one of their own fields, such as the type of an asset or the tags of a device. It can also be a custom field value, such as an asset that names a schedule, or a custom field definition that names the record.
 
 In a workspace that has IoT Logic, a device also can't be deleted while a flow lists it, whether the flow is enabled or not. In a workspace that has Rules, a rule also blocks the delete of each asset, geo object, and schedule that it names. A rule that is off blocks the delete too. The delete is refused with `IN_USE`, and the error names the records to change first.
 
@@ -64,7 +65,7 @@ The Business Data Repository documentation has eight guides and an API reference
 The guides cover the tasks that you can do with the Business Data Repository API for your workspace:
 
 * [Activating a device](guides/activating-a-device.md): Activate a batch of GPS devices, correct a wrong SIM number, resend a lost SMS, and see which devices are still waiting to connect.
-* [Managing device records and identifiers](guides/managing-device-records-and-identifiers.md): Register a device and manage its hardware identifiers.
+* [Managing device records and identifiers](guides/managing-device-records-and-identifiers.md): Register a device, manage its hardware identifiers, and tag it.
 * [Managing device inventory](guides/managing-device-inventory.md): Create inventories, move devices between them, and read the history of each move.
 * [Creating assets and assigning devices](guides/creating-assets-and-assigning-devices.md): Create an asset and assign a device to it.
 * [Organizing assets into groups](guides/organizing-assets-into-groups.md): Gather assets into groups and change who is in them.

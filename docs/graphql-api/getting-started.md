@@ -391,7 +391,7 @@ Read `field`. When `field` is `input.identifier`, another device already has thi
 
 * [Authentication](authentication/README.md): Renew the access token in your app, work with several workspaces, and handle every authentication error.
 * [Roles and products](authentication/roles-and-products.md): Learn what the key's role and your workspace's products allow.
-* [Managing device records and identifiers](business-data-repository/guides/managing-device-records-and-identifiers.md): Update and delete the device, manage its identifiers, and link it to other devices.
+* [Managing device records and identifiers](business-data-repository/guides/managing-device-records-and-identifiers.md): Update and delete the device, manage its identifiers and tags, and link it to other devices.
 * [Creating assets and assigning devices](business-data-repository/guides/creating-assets-and-assigning-devices.md): Create the vehicles and equipment that devices track and link a device to an asset.
 * [Building a live fleet map](tracking/guides/building-a-live-fleet-map.md): Show where your assets are and keep the map current with a state stream.
 * [Devices](business-data-repository/api-reference/devices/#deviceactivate): Learn how `deviceActivate`, the `DeviceActivation` type, and every other device operation work.

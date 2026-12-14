@@ -1,7 +1,7 @@
 ---
 description: >-
-  How to find a device, rename it, change its phone number or APN, and
-  delete it.
+  How to find a device, rename it, tag it, change its phone number or APN,
+  and delete it.
 tags:
   - how-to
   - beta
@@ -26,7 +26,7 @@ The **Device list** in Device management shows every device in your workspace. S
 
 When you search, the list shows how many devices match next to the search field, for example "Found: 3". If nothing matches, the list shows "No devices match your search."
 
-Some devices are added without setup, for example through the Navixy GraphQL API. Such a device shows **Not set up** next to its name on the device page. It never went through automatic or manual setup in Device management, but it can still send data if someone configured it by hand. Its page offers **Rename** only. To set it up, create a device with its IMEI and click **Update device**: see [If the device is already on the platform](activate-device.md#if-the-device-is-already-on-the-platform).
+Some devices are added without setup, for example through the Navixy GraphQL API. Such a device shows **Not set up** next to its name on the device page. It never went through automatic or manual setup in Device management, but it can still send data if someone configured it by hand. Its page offers only **Rename** and the **Tags** field. To set it up, create a device with its IMEI and click **Update device**: see [If the device is already on the platform](activate-device.md#if-the-device-is-already-on-the-platform).
 
 ## Rename a device
 
@@ -34,6 +34,20 @@ Some devices are added without setup, for example through the Navixy GraphQL API
 2. Click **Rename**.
 3. In **Name**, enter the new name.
 4. Click **Save**.
+
+## Tag a device
+
+Tags are labels that help you sort devices, for example, Spare or Reefer. A device can have several tags. Tags belong to the workspace, not to one device. Assets and geo objects in Business Data Repository use the same tags, so a tag that you create here is available for them too.
+
+1. In **Device management**, click the device.
+2. In **Tags**, click **Add tag**.
+3. Select the check box of each tag that you want. To find a tag, enter part of its name in the search field.
+4. To create a new tag, enter its name in the search field. Then click the option that creates it, for example **Create the "Reefer" tag**.
+   Navixy creates the tag and adds it to the device. The option doesn't show when a tag with this name already exists.
+
+Navixy saves each change right away, so the page has no **Save** button for tags. To remove a tag, open the list of tags again and clear its check box.
+
+You can also change the tags in the **Device list**: click the **Tags** cell of the device, and the same list of tags opens.
 
 ## Change the phone number or the APN
 

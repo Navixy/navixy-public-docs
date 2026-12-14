@@ -17,7 +17,9 @@ A GPS device that you install in a vehicle sends nothing to your workspace until
 
 **Follow each device until it connects.** The device page shows the connection progress, and the device list marks each device that is still awaiting connection. If the device doesn't connect, the page lists the possible causes. For a device with automatic setup, you can also send the configuration SMS again from the page.
 
-**See every device in one list.** For each device, the list shows the model, the device identifier, the phone number, and the time when the device last sent data. Search finds a device by its name, its device identifier, or the phone number of its SIM card.
+**See every device in one list.** For each device, the list shows the model, the device identifier, the phone number, the time when the device last sent data, and the tags. Search finds a device by its name, its device identifier, or the phone number of its SIM card.
+
+**Label devices with tags.** Add tags, for example, Spare or Reefer, to a device from its page or from the list. The tags are the same ones that your assets and geo objects use in Business Data Repository.
 
 **Create a device from its asset.** Start from the **Device** field of the asset that the device will belong to. You create the device and assign it to the asset in one step.
 
@@ -50,7 +52,7 @@ Device management follows your access to devices and inventories in [Business Da
 
 * The device list shows only the devices that your role lets you see.
 * To create a device, your role must let you create devices. If the device is already in your workspace and isn't connected yet, your role must also let you view and edit it.
-* To change a device, such as renaming it, your role must let you view and edit devices.
+* To change a device, such as renaming it or changing its tags, your role must let you view and edit devices. To see the list of tags, your role must let you view types and tags. To create a new tag, it must also let you create them.
 
 Everyone sees **Create device** and the other actions. If your role doesn't allow the action, an error message appears when you try it. To learn more, see [Access and roles](../access-and-roles.md).
 
@@ -61,4 +63,4 @@ Start with [Create a device](activate-device.md). It takes you from a GPS device
 ## Section contents
 
 * [Create a device](activate-device.md): Choose automatic or manual setup, select the model, enter the device details, and wait for the device to connect.
-* [Manage devices](manage-devices.md): Find a device, rename it, change its phone number or APN, and delete it.
+* [Manage devices](manage-devices.md): Find a device, rename it, tag it, change its phone number or APN, and delete it.

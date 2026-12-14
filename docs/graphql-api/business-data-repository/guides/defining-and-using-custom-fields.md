@@ -15,10 +15,13 @@ You need an access token for the workspace you work in. The API takes the worksp
 
 ## How custom fields work
 
-Custom fields can be user-defined or predefined. User-defined fields are ones you create, and each belongs to a single entity type: a `cf_vin` field defined on the "Vehicle" asset type appears on vehicles and nowhere else. Predefined fields are built into the platform for certain entity types. For example, geo objects have `geojson_data`, which you read through its own field, `GeoObject.geojsonData`.
+Custom fields can be user-defined or predefined. User-defined fields are ones you create, and each belongs to a single entity type: a `cf_vin` field defined on the "Vehicle" asset type appears on vehicles and nowhere else. Predefined fields are built into the platform for certain entity types:
+
+* Geo objects have `geojson_data`, which you read through its own field, `GeoObject.geojsonData`.
+* Devices have `tags`, which you read through their own field, `Device.tags`, and set with the `tags` list of `deviceCreate` and `deviceUpdate`.
 
 {% hint style="warning" %}
-This guide covers user-defined fields. Every user-defined code must start with `cf_`, so a custom field can never share a name with a built-in field like `title`. If you omit `code` entirely, the API generates it from the title, prefix included; a code you supply yourself must already start with `cf_`, or the API rejects it with a validation error. The code `geojson_data` is reserved by the platform, so a definition can't claim it.
+This guide covers user-defined fields. Every user-defined code must start with `cf_`, so a custom field can never share a name with a built-in field like `title`. If you omit `code` entirely, the API generates it from the title, prefix included. A code you supply yourself must already start with `cf_`, or the API rejects it with a validation error. The codes `geojson_data` and `tags` are reserved by the platform, so a definition can't claim them.
 {% endhint %}
 
 Every custom field has a [FieldType](../api-reference/custom-fields.md#fieldtype) that determines what kind of data it stores and what validation options are available. You can add fields of different types to a given entity type, up to 50 active definitions and 100 including archived ones.
@@ -957,7 +960,7 @@ Keep in mind the following:
 * `code`\*\* is stable once in use:\*\* `code` must start with `cf_` and be unique within the owner type and workspace. As this is the key used to read and write values across all entity mutations and queries, avoid recreating it under a different name if records contain values paired with it. If you rely on auto-generation, verify the generated code before any records are written under it.
 * `params`\*\* takes exactly one params block:\*\* `FieldParamsInput` is [@oneOf](../../core-api-reference/directives.md#oneof), so provide exactly the block that matches your `fieldType`. Providing `string: { ... }` when `fieldType` is `DECIMAL` returns a validation error.
 * **Multi-value fields and filtering:** For `OPTIONS` and `REFERENCE` fields configured with `isMulti: true`, a filter matches if _any_ value in the list satisfies the condition. For example, if an asset has `cf_fuel_type` set to `["diesel", "hybrid"]`, filtering with `EQ: "diesel"` matches it.
-* **Predefined fields:** The platform manages `geojson_data`, which is excluded from `customFields` responses and returned through `GeoObject.geojsonData` instead. Its code is reserved and can't be used for a user-defined field.
+* **Predefined fields:** The platform manages `geojson_data` and `tags`. They aren't in `customFields` responses: `geojson_data` is returned through `GeoObject.geojsonData`, and `tags` through `Device.tags`. Their codes are reserved and can't be used for a user-defined field.
 * **Owners are `Customizable` types only:** custom fields are defined on an `AssetType` or a `GeoObjectType`, so assets and geo objects are the entities that have them. `DEVICE` fields are narrower still: they may only be defined on an `AssetType`.
 * `isPrimary`\*\* is required on **`DEVICE`** and **`REFERENCE`** values:\*\* stating it on every write prevents an update from silently demoting the entity's current primary value.
 

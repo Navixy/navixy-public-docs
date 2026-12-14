@@ -1,7 +1,8 @@
 ---
 description: >-
   Complete reference for devices: register GPS trackers and sensors, manage
-  hardware identifiers, link devices to assets, and track relations.
+  hardware identifiers, tag devices, link devices to assets, and track
+  relations.
 tags:
   - reference
   - beta
@@ -424,7 +425,7 @@ A tracking device such as a GPS tracker, sensor, or beacon.
 | `model` | [DeviceModel](#devicemodel)! | The specific device model. |
 | `status` | [DeviceStatus](#devicestatus)! | The current operational status. |
 | `createdAt` | [DateTime](../../../core-api-reference/common.md#datetime)! | When this device record was created. |
-| `tags` | [[Tag](../catalogs/tags.md#tag)!]! | The tags on this device, in the order they were set. Tags are shared with the other entities of the workspace: a tag created for assets can be set on a device, and a tag a live device holds cannot be deleted. |
+| `tags` | [[Tag](../catalogs/tags.md#tag)!]! | The tags on this device, in the order they were set. Devices, assets, and geo objects use the same tags of the workspace: a tag created for assets can be set on a device, unless its `entityTypes` leaves out devices. A tag can't be deleted while a device has it. |
 | `activation` | [DeviceActivation](#deviceactivation) | SIM/APN activation data, present once the device has gone through `deviceActivate`. Null for a device created only via `deviceCreate`. Also null, with an `INTERNAL_ERROR` on this field alone, for a stored activation the server cannot read, such as one with a missing key; the device itself and the list it is in are served. |
 | `identifiers` | [[DeviceIdentifier](#deviceidentifier)!]! | The hardware identifiers for this device (IMEI, serial number, MAC address, etc.). |
 | `asset` | [Asset](../assets/README.md#asset) | The asset this device is currently linked to. |
@@ -611,7 +612,7 @@ Input for creating a new device.
 | `title` | `String` | The device display name. If omitted or blank, the server generates "<vendor.title> <model.title> <identifier.value>" where the identifier is chosen by type priority: IMEI > SERIAL_NUMBER > MAC_ADDRESS, with fallback to identifiers[0] when none of the priority types are present. With no identifiers at all the generated title is "<vendor.title> <model.title>". |
 | `identifiers` | [[DeviceIdentifierInput](#deviceidentifierinput)!] | The hardware identifiers. Optional: a device may be registered before its hardware is known. Identifiers can be added later with `deviceIdentifierAdd`. |
 | `inventoryId` | `ID` | Optionally assign the new device to an existing inventory. When provided, the inventory must belong to the same workspace; the assignment is atomic with device creation (the device is not created if the assignment fails). |
-| `tags` | `[ID!]` | The IDs of the tags to set on the device, in order. Omitted: no tags. Each tag must belong to the workspace and be named once; otherwise the mutation answers `VALIDATION_ERROR` on `input.tags`, and on `input.tags[<index>]` for an ID of another type. |
+| `tags` | `[ID!]` | The IDs of the tags to set on the device, in order. Omitted: no tags. Each tag must belong to the workspace, appear once, and allow devices: its `entityTypes` is empty or lists devices. Otherwise the mutation returns `VALIDATION_ERROR` on `input.tags`, or on `input.tags[<index>]` for an ID that isn't a tag. The mutation doesn't create tags: create them with `tagCreate` first. |
 
 </details>
 
@@ -661,7 +662,7 @@ A tracking device such as a GPS tracker, sensor, or beacon.
 | `model` | [DeviceModel](#devicemodel)! | The specific device model. |
 | `status` | [DeviceStatus](#devicestatus)! | The current operational status. |
 | `createdAt` | [DateTime](../../../core-api-reference/common.md#datetime)! | When this device record was created. |
-| `tags` | [[Tag](../catalogs/tags.md#tag)!]! | The tags on this device, in the order they were set. Tags are shared with the other entities of the workspace: a tag created for assets can be set on a device, and a tag a live device holds cannot be deleted. |
+| `tags` | [[Tag](../catalogs/tags.md#tag)!]! | The tags on this device, in the order they were set. Devices, assets, and geo objects use the same tags of the workspace: a tag created for assets can be set on a device, unless its `entityTypes` leaves out devices. A tag can't be deleted while a device has it. |
 | `activation` | [DeviceActivation](#deviceactivation) | SIM/APN activation data, present once the device has gone through `deviceActivate`. Null for a device created only via `deviceCreate`. Also null, with an `INTERNAL_ERROR` on this field alone, for a stored activation the server cannot read, such as one with a missing key; the device itself and the list it is in are served. |
 | `identifiers` | [[DeviceIdentifier](#deviceidentifier)!]! | The hardware identifiers for this device (IMEI, serial number, MAC address, etc.). |
 | `asset` | [Asset](../assets/README.md#asset) | The asset this device is currently linked to. |
@@ -740,7 +741,7 @@ A tracking device such as a GPS tracker, sensor, or beacon.
 | `model` | [DeviceModel](#devicemodel)! | The specific device model. |
 | `status` | [DeviceStatus](#devicestatus)! | The current operational status. |
 | `createdAt` | [DateTime](../../../core-api-reference/common.md#datetime)! | When this device record was created. |
-| `tags` | [[Tag](../catalogs/tags.md#tag)!]! | The tags on this device, in the order they were set. Tags are shared with the other entities of the workspace: a tag created for assets can be set on a device, and a tag a live device holds cannot be deleted. |
+| `tags` | [[Tag](../catalogs/tags.md#tag)!]! | The tags on this device, in the order they were set. Devices, assets, and geo objects use the same tags of the workspace: a tag created for assets can be set on a device, unless its `entityTypes` leaves out devices. A tag can't be deleted while a device has it. |
 | `activation` | [DeviceActivation](#deviceactivation) | SIM/APN activation data, present once the device has gone through `deviceActivate`. Null for a device created only via `deviceCreate`. Also null, with an `INTERNAL_ERROR` on this field alone, for a stored activation the server cannot read, such as one with a missing key; the device itself and the list it is in are served. |
 | `identifiers` | [[DeviceIdentifier](#deviceidentifier)!]! | The hardware identifiers for this device (IMEI, serial number, MAC address, etc.). |
 | `asset` | [Asset](../assets/README.md#asset) | The asset this device is currently linked to. |
@@ -1036,7 +1037,7 @@ A tracking device such as a GPS tracker, sensor, or beacon.
 | `model` | [DeviceModel](#devicemodel)! | The specific device model. |
 | `status` | [DeviceStatus](#devicestatus)! | The current operational status. |
 | `createdAt` | [DateTime](../../../core-api-reference/common.md#datetime)! | When this device record was created. |
-| `tags` | [[Tag](../catalogs/tags.md#tag)!]! | The tags on this device, in the order they were set. Tags are shared with the other entities of the workspace: a tag created for assets can be set on a device, and a tag a live device holds cannot be deleted. |
+| `tags` | [[Tag](../catalogs/tags.md#tag)!]! | The tags on this device, in the order they were set. Devices, assets, and geo objects use the same tags of the workspace: a tag created for assets can be set on a device, unless its `entityTypes` leaves out devices. A tag can't be deleted while a device has it. |
 | `activation` | [DeviceActivation](#deviceactivation) | SIM/APN activation data, present once the device has gone through `deviceActivate`. Null for a device created only via `deviceCreate`. Also null, with an `INTERNAL_ERROR` on this field alone, for a stored activation the server cannot read, such as one with a missing key; the device itself and the list it is in are served. |
 | `identifiers` | [[DeviceIdentifier](#deviceidentifier)!]! | The hardware identifiers for this device (IMEI, serial number, MAC address, etc.). |
 | `asset` | [Asset](../assets/README.md#asset) | The asset this device is currently linked to. |
@@ -1743,7 +1744,7 @@ A tracking device such as a GPS tracker, sensor, or beacon.
 | `model` | [DeviceModel](#devicemodel)! | The specific device model. |
 | `status` | [DeviceStatus](#devicestatus)! | The current operational status. |
 | `createdAt` | [DateTime](../../../core-api-reference/common.md#datetime)! | When this device record was created. |
-| `tags` | [[Tag](../catalogs/tags.md#tag)!]! | The tags on this device, in the order they were set. Tags are shared with the other entities of the workspace: a tag created for assets can be set on a device, and a tag a live device holds cannot be deleted. |
+| `tags` | [[Tag](../catalogs/tags.md#tag)!]! | The tags on this device, in the order they were set. Devices, assets, and geo objects use the same tags of the workspace: a tag created for assets can be set on a device, unless its `entityTypes` leaves out devices. A tag can't be deleted while a device has it. |
 | `activation` | [DeviceActivation](#deviceactivation) | SIM/APN activation data, present once the device has gone through `deviceActivate`. Null for a device created only via `deviceCreate`. Also null, with an `INTERNAL_ERROR` on this field alone, for a stored activation the server cannot read, such as one with a missing key; the device itself and the list it is in are served. |
 | `identifiers` | [[DeviceIdentifier](#deviceidentifier)!]! | The hardware identifiers for this device (IMEI, serial number, MAC address, etc.). |
 | `asset` | [Asset](../assets/README.md#asset) | The asset this device is currently linked to. |
@@ -1981,7 +1982,7 @@ Input for creating a new device.
 | `title` | `String` | The device display name. If omitted or blank, the server generates "<vendor.title> <model.title> <identifier.value>" where the identifier is chosen by type priority: IMEI > SERIAL_NUMBER > MAC_ADDRESS, with fallback to identifiers[0] when none of the priority types are present. With no identifiers at all the generated title is "<vendor.title> <model.title>". |
 | `identifiers` | [[DeviceIdentifierInput](#deviceidentifierinput)!] | The hardware identifiers. Optional: a device may be registered before its hardware is known. Identifiers can be added later with `deviceIdentifierAdd`. |
 | `inventoryId` | `ID` | Optionally assign the new device to an existing inventory. When provided, the inventory must belong to the same workspace; the assignment is atomic with device creation (the device is not created if the assignment fails). |
-| `tags` | `[ID!]` | The IDs of the tags to set on the device, in order. Omitted: no tags. Each tag must belong to the workspace and be named once; otherwise the mutation answers `VALIDATION_ERROR` on `input.tags`, and on `input.tags[<index>]` for an ID of another type. |
+| `tags` | `[ID!]` | The IDs of the tags to set on the device, in order. Omitted: no tags. Each tag must belong to the workspace, appear once, and allow devices: its `entityTypes` is empty or lists devices. Otherwise the mutation returns `VALIDATION_ERROR` on `input.tags`, or on `input.tags[<index>]` for an ID that isn't a tag. The mutation doesn't create tags: create them with `tagCreate` first. |
 
 ---
 

@@ -1,7 +1,7 @@
 ---
 description: >-
   Complete reference for tags. Create and manage flexible labels for classifying
-  assets, geo objects, and other entities.
+  devices, assets, geo objects, and other entities.
 tags:
   - reference
   - beta
@@ -204,7 +204,7 @@ Input for updating a tag.
 | `version` | `Int` | The current version for optimistic locking. If omitted, auto-increments without conflict check. |
 | `title` | `String` | The new display name. |
 | `order` | `Int` | The new display order. |
-| `entityTypeIds` | `[ID!]` | Replace entity types. Null means no change, empty means universal. |
+| `entityTypeIds` | `[ID!]` | Replace entity types. Null means no change, empty means universal. A list that leaves out the type of an entity that has the tag, such as a device, returns `VALIDATION_ERROR` on `input.entityTypeIds`. |
 | `meta` | [CatalogItemMetaInput](catalog-items.md#catalogitemmetainput) | The display properties. |
 
 </details>
@@ -389,7 +389,7 @@ Input for updating a tag.
 | `version` | `Int` | The current version for optimistic locking. If omitted, auto-increments without conflict check. |
 | `title` | `String` | The new display name. |
 | `order` | `Int` | The new display order. |
-| `entityTypeIds` | `[ID!]` | Replace entity types. Null means no change, empty means universal. |
+| `entityTypeIds` | `[ID!]` | Replace entity types. Null means no change, empty means universal. A list that leaves out the type of an entity that has the tag, such as a device, returns `VALIDATION_ERROR` on `input.entityTypeIds`. |
 | `meta` | [CatalogItemMetaInput](catalog-items.md#catalogitemmetainput) | The display properties. |
 
 ---
