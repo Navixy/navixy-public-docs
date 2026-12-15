@@ -29975,6 +29975,10 @@
           "registered_street_address": {
             "type": "string",
             "description": "Street part of the registered address."
+          },
+          "nvx4_migration_allowed": {
+            "type": "boolean",
+            "description": "Whether the account may migrate to the current generation of the Navixy platform. Always present. `false` by default: Navixy sets it to `true` for each account that may migrate. For a sub-user, the value of their master account."
           }
         }
       },
