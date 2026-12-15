@@ -29,19 +29,21 @@ Follow these steps to learn how to work with X-GPS Mobile:
 
 {% columns %}
 {% column %}
-1. Open the app.
-2. Enter your username and password and tap **Sign in**.
-3. If required, enter your server URL (by default, the Navixy server is used). Alternatively, use a QR code to bypass entering the URL and automatically configure your settings.\
-   To view the QR code, click the <img src="../../../.gitbook/assets/image (34).png" alt="" data-size="line">button under the Navixy platform's [login form](https://tracking.navixy.com/).
+1. Open the app and tap **Sign in**. The **Sign in to X-GPS** page opens in a browser window over the app.
+2. Enter your email address and tap **Continue**. You can also tap **Continue with Google** or **Continue with Microsoft**.
+3. If the page asks **Where is your account?**, select your region under **Legacy (v3)**.
+4. Enter your password and sign in. The browser window closes, and the app opens your assets.
+
+If your company runs its own server, tap **Server URL** on the start screen and enter the server's address. You can also tap **Setup with QR-code** and scan the QR code. To view the QR code, click the <img src="../../../.gitbook/assets/image (34).png" alt="Mobile apps" data-size="line"> button under the platform's [login form](https://tracking.navixy.com/). The app then shows its own form: enter your email address and password and tap **Sign in**.
 {% endcolumn %}
 
 {% column %}
-<figure><img src="../../../.gitbook/assets/Untitled (2).jpg" alt="Login screen" width="301"><figcaption><p>Login screen</p></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/x-gps-mobile-start-screen.png" alt="The app's start screen. Under the X-GPS Mobile logo is the Sign in button. At the bottom are the Demo and Server URL links and the Setup with QR-code link." width="280"><figcaption><p>Start screen</p></figcaption></figure>
 {% endcolumn %}
 {% endcolumns %}
 
 {% hint style="warning" %}
-If you forgot your password, tap the corresponding button and enter your email address. You will receive an email with a link to reset your password.
+If you forgot your password, tap **Forgot password?** on the **Sign in to X-GPS** page and enter your email address. The app opens its password recovery screen. You will receive an email with a link to reset your password.
 {% endhint %}
 
 ### Step 3. Set permissions
