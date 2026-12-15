@@ -21,6 +21,8 @@ The **Nodes** panel shows six node types in four groups, in the order that you u
 
 Formulas in an **Initiate Attribute** node and conditions in an **IF/THEN Logic** node work on the values that a device sends. A value that the device left out of a message changes where that message goes. See [Missing values](../expressions/missing-values.md) to learn how a flow handles such a message.
 
+These 2 nodes can also check the position of a device against your geo objects. A flow can then act when a device is inside an area, enters it, or leaves it. See [Geo object functions](../expressions/geo-object-functions.md).
+
 ## How nodes connect
 
 Three rules apply to every flow:

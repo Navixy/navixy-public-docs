@@ -77,6 +77,8 @@ math:round(fuel_raw * 0.1)
 
 Use the names of the device's readings exactly as the device sends them, as shown in [Flow monitoring](../monitoring.md). The attribute button in the field inserts the names of the readings that the flow's devices have sent and of the attributes that this flow calculates. A name that matches nothing returns nothing, and the attribute is left out.
 
+A formula can also check the position of the device against your geo objects. For example, `geofenceName()` returns the name of the geo object that the device is in. The **Expression** field has no geo object button, so copy a function with its ID from an **IF/THEN Logic** condition. See [Geo object functions](../expressions/geo-object-functions.md).
+
 See [Expressions](../expressions/) to learn the operators, the functions, and how to read earlier values.
 
 ## How to configure an Initiate Attribute node

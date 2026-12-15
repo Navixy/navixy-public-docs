@@ -36,7 +36,7 @@ Keep the index within 0 to 11. Because the count starts at 0, index `11` gives t
 genTime('fuel_level', 1)
 ```
 
-Keep the index of these functions within 0 to 11 too.
+Keep the index of these functions within 0 to 11 too. `inGeofence` and `geofenceName` also accept an index, to check an earlier position of the device. See [Geo object functions](geo-object-functions.md#checking-an-earlier-position).
 
 ## Index 0 is the current message
 

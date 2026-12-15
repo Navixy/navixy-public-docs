@@ -92,6 +92,7 @@ New to IoT Logic? Build your first flow in [Quick start](quick-start.md).
   * [Attribute names](expressions/attributes.md)
   * [Earlier values](expressions/history.md)
   * [Missing values](expressions/missing-values.md)
+  * [Geo object functions](expressions/geo-object-functions.md)
   * [Formula examples](expressions/examples.md)
 * [Flow monitoring](monitoring.md)
 * [Troubleshooting](troubleshooting/)

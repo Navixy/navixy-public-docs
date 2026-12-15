@@ -115,6 +115,8 @@ Rules:
 
 An expression can read the earlier values of an attribute with `value()`, for example `value('fuel_level_l', 1, 'valid')` for the previous valid value. Navixy stores the last 12 values of each attribute of a device. See [Full syntax](https://app.gitbook.com/s/8Ti8OItwJGZAFzK8jsG6/navixy-iot-logic-expression-language/expression-syntax-reference#full-syntax-historical-and-advanced).
 
+An expression or a condition can check the position of the device against the geo objects of the workspace with `inGeofence`, `enterGeofence`, `leaveGeofence`, and `geofenceName`. A geo object ID is text in single quotes, such as `inGeofence('<geo object ID>')`. A write fails with `UNKNOWN_GEO_OBJECT` when the ID isn't one of a geo object that you can read. See [Geo object functions](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/iot-logic/expressions/geo-object-functions).
+
 ## IF/THEN Logic
 
 **`type`: `LOGIC`. Object type in a read: `IotLogicFlowLogicNode`.**

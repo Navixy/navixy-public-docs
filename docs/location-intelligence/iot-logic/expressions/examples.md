@@ -163,6 +163,16 @@ fuel_percent - value('fuel_percent', 1, 'valid')
 
 Chaining also works inside one node. A node calculates its attributes in the order that they are listed, and each attribute can read the attributes above it. Separate nodes make the dependency visible on the canvas.
 
+## Storing the area that the device is in
+
+Store the name of the geo object that the device is in, as `current_area`:
+
+```
+geofenceName()
+```
+
+When the device is in no geo object, the value is empty text. A message without a position gets no `current_area`. See [Geo object functions](geo-object-functions.md) to learn how to check entering and leaving a geo object.
+
 ## Calculating a value only for some messages
 
 Some values make sense only for some messages. In a mixed fleet, only some trucks carry a fuel probe. An **IF/THEN Logic** node sends the messages that have a probe reading to an **Initiate Attribute** node, and sends the other messages directly to the **Output Endpoint** node.

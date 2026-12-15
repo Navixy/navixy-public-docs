@@ -98,13 +98,23 @@ math:abs(temperature_delta)
 
 Utility functions use a `util:` prefix. `util:clear()` produces an empty value. A formula uses `util:clear()` to remove an attribute on purpose, instead of giving the attribute a number.
 
+### Geo objects
+
+4 functions check the position of the device against your geo objects: `inGeofence`, `enterGeofence`, `leaveGeofence`, and `geofenceName`. They have no prefix:
+
+```
+enterGeofence('01a24c5e-1f20-8000-8001-47454f420001')
+```
+
+See [Geo object functions](geo-object-functions.md).
+
 ## What an expression can't do
 
-A formula works with the current message and the earlier readings of the same device.
+A formula works with the current message, the earlier readings of the same device, and the geo objects of your workspace.
 
 * **Time comes from the message.** Use `event_time` to get the time when the device recorded the message. There is no `now()`.
 * **It can't loop, and it can't define a function.** Every formula is a single calculation.
-* **It can't reach outside the message.** A formula can't read the data of another device, call another system, or read a database.
+* **It can't read other data, except your geo objects.** A formula can't read the data of another device, call another system, or read other records of your workspace.
 
 {% hint style="warning" %}
 Before you write a condition on a value, check in [Flow monitoring](../monitoring.md) which data type the device sends for that value. The formula saves even when a value arrives as text and you expected a number, so rule out this case early.
@@ -131,4 +141,5 @@ These pages explain how to use expressions in the nodes. The language itself is 
 * [Attribute names](attributes.md): Learn which names are legal and what happens when a name is wrong.
 * [Earlier values](history.md): Learn how to read what a device sent before this message.
 * [Missing values](missing-values.md): Learn what happens when the value isn't in the message, and which operators still return a result.
+* [Geo object functions](geo-object-functions.md): Learn how to check whether a device is inside a geo object, enters it, or leaves it.
 * [Formula examples](examples.md): See worked formulas for common cases.

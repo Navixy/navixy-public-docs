@@ -57,6 +57,14 @@ The message **A device already reports an attribute with this name.** can appear
 
 The message appears only for a device that you add. A device that was already attached and was deleted later doesn't stop the flow from saving. The same message appears for a device that your role doesn't let you see.
 
+## A geo object isn't found
+
+**Geofences do not exist or belong to another workspace:** The message ends with one or more IDs. A formula names a geo object that isn't in this workspace, or that your role doesn't let you see. In an **IF/THEN Logic** node, choose the geo object again with the geo object button in the **Condition expression** field. In an **Initiate Attribute** node, replace the ID with the ID of an existing geo object. Or remove the function from the formula.
+
+An ID written as a number, without quotes, always gives this message. See [Geo object functions](../expressions/geo-object-functions.md#what-the-save-checks).
+
+The save checks only the formulas that you added or changed. A geo object that was deleted after the formula was saved doesn't stop the flow from saving, as long as you don't change that formula.
+
 ## A Device Action node isn't valid
 
 The settings dialog of a **Device Action** node catches most of these problems before you click **Apply changes**. The save checks them again.

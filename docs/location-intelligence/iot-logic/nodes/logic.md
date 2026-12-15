@@ -30,7 +30,7 @@ The node has three uses:
 
 * Calculate only when it applies. Put an **Initiate Attribute** node on the then branch, and its values appear only on the messages that match. For example, in a fleet where only some trucks have a fuel probe, the flow can calculate liters, a percentage, and the change since the last message for those trucks. The messages from the other trucks stay unchanged.
 * Mark the matching messages. When you enter an **Expression name**, the node stores its answer, true or false, under that name on every message where the condition gives an answer. Data Stream Analyzer and Tracking show it like any other attribute.
-* Send a command only when it applies. Put a **[Device Action](device-action.md)** node on the then branch, and the command is sent only for the messages that match. For example, a vehicle over the speed limit gets a command, and the other vehicles get nothing. A **[Webhook](webhook.md)** node on the then branch works the same way for a request to another system.
+* Send a command only when it applies. Put a **[Device Action](device-action.md)** node on the then branch, and the command is sent only for the messages that match. For example, a vehicle over the speed limit gets a command, and the other vehicles get nothing. A **[Webhook](webhook.md)** node on the then branch works the same way for a request to another system. The condition can also check the position of the device, so that a request goes out when a vehicle arrives at a customer's site.
 
 Both branches end at an **Output Endpoint** node, and they can share one **Output Endpoint** node. See [Formula examples](../expressions/examples.md#calculating-a-value-only-for-some-messages) to learn how the complete fuel probe flow is built.
 
@@ -52,7 +52,7 @@ The node has one condition. The optional **Expression name** is the name of its 
 {% endcolumn %}
 
 {% column width="42%" %}
-<figure><img src="../../.gitbook/assets/iot-logic-logic-form.png" alt="The IF/THEN Logic node settings dialog, showing the node name, the expression name, and the condition expression field."><figcaption>A condition and the name that stores its result</figcaption></figure>
+<figure><img src="../../.gitbook/assets/iot-logic-logic-form.png" alt="The IF/THEN Logic node settings dialog, showing the node name, the expression name, and the condition expression field with the attribute button and the geo object button."><figcaption>A condition and the name that stores its result</figcaption></figure>
 {% endcolumn %}
 {% endcolumns %}
 
@@ -60,7 +60,7 @@ The node has one condition. The optional **Expression name** is the name of its 
 | --- | --- |
 | **Name** | Required. What the node is called on the canvas |
 | **Expression name** | Optional. The node stores the condition's result under this name, true or false, which later nodes can read. The field is empty on a new node. When you leave it empty, the node only sends each message to one of its branches and stores no result. The value is an attribute, so the name follows the [attribute naming rules](../expressions/attributes.md) and has to be unique for the devices it reaches. Up to 64 characters |
-| **Condition expression** | Required. The condition. It must return true or false. Up to 480 characters |
+| **Condition expression** | Required. The condition. It must return true or false. Up to 480 characters. The buttons in the field insert attribute names and geo objects |
 
 **Apply changes** doesn't accept a node with no condition, and the **Condition expression** field shows an error.
 
@@ -105,6 +105,16 @@ value('fuel_level', 0) < value('fuel_level', 1) - 40
 
 See [Earlier values](../expressions/history.md) to learn how to read earlier values.
 
+### Checking the position of a device
+
+A condition can check whether the device is inside one of your geo objects, has entered it, or has left it:
+
+```
+enterGeofence('01a24c5e-1f20-8000-8001-47454f420001' /*Depot*/)
+```
+
+The geo object button in the **Condition expression** field lists the geo objects of your workspace and enters the function with the ID for you. See [Geo object functions](../expressions/geo-object-functions.md).
+
 {% hint style="warning" %}
 **A missing value doesn't always send the message down the else branch.** It depends on the operator: `>` and `<` produce nothing, so the message goes to the else branch and the node stores no result, but `!=` and `!~` give a real answer of true, so the message goes to the then branch. A condition like `speed != 60` fires on every message from a device that reports no speed at all.
 
@@ -137,7 +147,7 @@ Enter a **Name** that states the condition, such as `Over speed limit`. The name
 {% step %}
 ### Write the condition
 
-Enter the **Condition expression**. Use the attribute button in the field to insert attribute names from the flow instead of entering them.
+Enter the **Condition expression**. Use the attribute button in the field to insert attribute names from the flow instead of entering them. Use the geo object button below it to insert a geo object.
 {% endstep %}
 
 {% step %}
