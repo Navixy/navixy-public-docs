@@ -101,7 +101,7 @@ The `version` field is optional (see [Optimistic locking](../../optimistic-locki
 
 **2.1 Create an asset type for this walkthrough**
 
-A new workspace starts with three preset asset types: Workforce, Vehicle, and Cargo. Each of them already has custom fields. The preset Vehicle type defines `cf_vin` and `cf_fuel_type` among others, so creating those two fields on it fails with a [validation error](../../error-handling.md#validation-error-400) that says the code already exists for this catalog item. To keep the examples runnable in any workspace, this walkthrough defines its fields on a new type:
+A new workspace starts with three preset asset types: Workforce, Vehicle, and Cargo. Each of them already has custom fields. The preset Vehicle type defines `cf_vin` and `cf_fuel_type` among others. Creating those two fields on it fails with a [duplicate error](../../error-handling.md#duplicate-409) that says the code already exists for this type. To keep the examples runnable in any workspace, this walkthrough defines its fields on a new type:
 
 ```graphql
 mutation CreateDeliveryTruckType {

@@ -1,4 +1,4 @@
-# Version: 0.17.12
+# Version: 0.17.44
 
 # @category: console/organizations
 """
@@ -350,7 +350,7 @@ type ConsoleWorkspaceOperationPayload {
   operation: ConsoleWorkspaceOperationReceipt!
 }
 
-# @category: console/api-keys
+# @category: console/preferences
 """
 Console module queries — the organizations and workspaces a caller can reach, the members of their
 organization, and workspace products, as Console reports them, and Console's audit events of the

@@ -415,7 +415,7 @@ A trip's `points` are in time order. A stop has one representative `point`, the 
 
 The example keeps the default `[GNSS, NETWORK]` fitness selection. To receive repeated last-known positions as well, add `LAST_KNOWN` to `options.fitness`. Those points never contribute to the API's distance sum. A different `fitness` selection can move the start or the end of a segment, and then the segment gets a new ID. `maxPoints`, `includePoints`, `readingCodes`, and `eventCodes` don't change IDs.
 
-The API returns coordinates, not street addresses.
+To get street addresses, select `startAddress` and `endAddress` on a trip. Each is one line of text in the language of the caller's Console preferences. A caller without that preference gets the language that the request's `Accept-Language` header prefers, or English. The value is `null` when the address isn't known, and that isn't an error. A stop has no address field: use the `endAddress` of the trip that ended at it. The addresses come from OpenStreetMap data, so an app that shows them must credit "© OpenStreetMap contributors."
 {% endstep %}
 {% endstepper %}
 

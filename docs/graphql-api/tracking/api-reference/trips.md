@@ -305,6 +305,8 @@ layout, and a content hash does not fit in it without collisions inside a single
 | `avgSpeed` | `Float` | Mean of the ground speeds the trip's points report, km/h, over all the points `pointCount` counts, each counted once; not `distance` divided by `duration`. Null when none of them reports a speed. |
 | `startPoint` | [GeoPoint](../../business-data-repository/api-reference/geo-objects.md#geopoint)! |  |
 | `endPoint` | [GeoPoint](../../business-data-repository/api-reference/geo-objects.md#geopoint)! |  |
+| `startAddress` | `String` | The address of `startPoint`, as one line of text, in the language the caller keeps in their preferences in Console. A caller who keeps none, or whose preferences Console does not give, gets the language the request's `Accept-Language` header prefers, English when the request has none. Null when the address is not known: the geocoder knows none for the point, refused it, or could not be reached. That is never an error of the answer. Selecting it or `endAddress` looks up the points of all the trips of the answer together; a query that selects neither looks nothing up. The addresses come from OpenStreetMap data: a display of them credits "© OpenStreetMap contributors". |
+| `endAddress` | `String` | The address of `endPoint`, on the terms of `startAddress`. |
 | `pointCount` | `Int!` |  |
 | `points` | [[TrackingTrackPoint](#trackingtrackpoint)!]! | Points of the trip. Empty unless the query asked for them. |
 | `simplified` | `Boolean!` | True when `points` was thinned to fit `TrackingTrackOptions.maxPoints`. |

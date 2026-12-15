@@ -187,6 +187,30 @@ message it last arrived in.
 
 ---
 
+### deviceAddress
+
+The address of the device's last known position, `deviceState`'s `position.point`, as one line of text, on the
+  terms of `TrackingTrack.startAddress`: at the level of a house, in the same language, from the same OpenStreetMap
+  data. Null when the device has no position, the caller cannot see it, or its address is not known; none of these is
+  an error.
+
+  Each call looks the point up, and the lookup counts toward the workspace's daily geocoding cap, so a client that
+  follows a moving device asks again only once it has moved far enough. That is why the address is a field of its own
+  and not part of the device's state: `TrackingDeviceState` would carry it into every page of `deviceStates`, and its
+  stream twin into every message of a stream.
+
+```graphql
+deviceAddress(deviceId: ID!): String
+```
+
+**Arguments**
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `deviceId` | `ID!` | The device. |
+
+---
+
 ### deviceStates
 
 Last known state of the caller's devices, linked to an asset or not. Without a filter it answers every device of the
