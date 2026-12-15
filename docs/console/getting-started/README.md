@@ -13,13 +13,13 @@ This onboarding guide takes you from the registration form to an organization yo
 
 Each step names what Navixy creates for you, so you know what already exists before you configure anything. You don't need anything except an email address. Registering is the first thing you need to do to start working with Navixy.
 
-The guide ends when your team can start working. If you also run Navixy for other companies, complete this guide for your own company first, then continue with [Set up Navixy for your customers](set-up-navixy-for-your-customers.md).
+After completing the steps, your team can start working. If you also run Navixy for other companies, complete this guide for your own company first, then continue with [Set up Navixy for your customers](set-up-navixy-for-your-customers.md).
 
 ## 1. Register
 
-Registration takes an email address and a few choices: your region, your organization name, your first workspace name, and the products you need. It ends with you signed in to Navixy Console.
+Registration requires an email address and a few choices: your region, your organization name, your first workspace name, and the Navixy products you need. It ends with you signed in to Console.
 
-To create a Navixy Console account, follow these steps:
+To create a Console account, follow these steps:
 
 {% stepper %}
 {% step %}
@@ -31,7 +31,7 @@ Go to the [Navixy registration page](https://account.navixy.com/signup?utm_sourc
 {% step %}
 **Select a region**
 
-In **Region**, select where your organization's data is stored: **United States** or **European Union**. Navixy suggests the region nearest to you, based on your IP address. Check it, and select the other region if you need it. Click **Continue**.
+In **Region**, select where your organization's data is stored: **United States** or **European Union**. Navixy suggests the region nearest to you, based on your IP address. Check it and select the other region if you need it. Click **Continue**.
 
 The region applies to your organization and to every workspace in it. You can't change it after registration. Your developers need it to connect to [Navixy GraphQL API](https://app.gitbook.com/s/eaPUYn5ATRhY1fALtOkq/graphql-basics#endpoint-and-region).
 {% endstep %}
@@ -41,7 +41,9 @@ The region applies to your organization and to every workspace in it. You can't 
 
 Enter your email address in **Email** and click **Sign up**.
 
-If your email address already has an account in another region, the page links to that region's sign-in page. To create a separate organization in the region that you selected, click **Sign up** again.
+If your email address already has an account in another region, the page will display that message with a link to sign in there. To create a separate organization in the region that you selected, click **Sign up** again.
+
+Instead of entering an email address, you can register with a Google, Microsoft, or GitHub account. Navixy will use that account's email. You don't need to set a password in this case.
 {% endstep %}
 
 {% step %}
@@ -61,7 +63,7 @@ On the **Create your password** page, enter a **Password** of at least 12 charac
 
 An organization is your company in Navixy. It owns the users, the roles, and the workspaces you create under it.
 
-Enter an **Organization name** of up to 128 characters. Use your company's name. It is how your organization appears to everyone you invite. You can change it later.
+Enter an **Organization name** of up to 128 characters. It's how your organization appears to everyone you invite. You can change the name later.
 {% endstep %}
 
 {% step %}
@@ -69,10 +71,11 @@ Enter an **Organization name** of up to 128 characters. Use your company's name.
 
 A workspace stores your business data, such as devices and assets. Each workspace has its own products and tariff plan, so you can use separate workspaces for separate fleets, teams, or departments.
 
-The **Create your first workspace** page has two steps. The **Launch preview** panel beside them shows what you have chosen so far.
+The **Create your first workspace** page has 2 steps. The **Launch preview** panel beside them shows what you have chosen so far:
 
 1. **Profile**: Keep the selected profile. Profiles marked as **Legacy** can't be selected.
-2. **Products**: The standard set of Navixy products. They are already selected and marked as **Included**, so you don't need to change anything. Enter a **Workspace name** on this step too. It's required and can be up to 128 characters long. Every organization needs at least one workspace, and you can add more later. The workspace starts on the default tariff plan.
+2. **Products**: The standard set of Navixy products. They are already selected and marked as **Included**, so you don't need to change anything.
+   Enter a **Workspace name** at this step too. It's required and can be up to 128 characters long. Every organization needs at least one workspace, and you can add more later. The workspace starts on the default tariff plan.
 
 Click **Continue** to move to the next step and **Launch** on the last one.
 {% endstep %}
@@ -80,32 +83,56 @@ Click **Continue** to move to the next step and **Launch** on the last one.
 
 Registration is complete. Now you have:
 
-* A Navixy user record: Your identity on the platform. It exists on its own, so the same user can later belong to several organizations.
+* A Navixy user record, which is your identity on the platform. The same user can later belong to several organizations.
 * An organization with the name you entered, in the region you selected. Its data is stored in that region.
 * The Owner role, assigned to you. It has full rights in the organization and all its workspaces, and nobody can edit or delete it.
 * The Admin role, assigned to nobody. It has the same full rights as the Owner role, and you can give it to the people you invite. See [Roles that Navixy creates](../users-and-roles/README.md#roles-that-navixy-creates).
 * One workspace with its name and the standard set of products, in the region of the organization.
 * A subscription for that workspace to the default tariff plan.
 
-The address of Navixy Console shows your region, for example `console.eu.navixy.com` or `console.us.navixy.com`.
-
-Your account belongs to one region. To open Navixy Console in another region, click your initials to open the **Account** menu. Under **Region**, another region shows **Sign in** when your email address has an account there. It shows **Create account** when your email address has no account there.
-
 If you want to create another workspace, see [Create a workspace](../organization/manage-workspaces.md#create-a-workspace).
 
 {% hint style="warning" %}
-If the page **Setting up your organization** appears instead, the setup service didn't respond, but your account and your organization name were saved. Click **Retry setup**. The **Create your first workspace** page opens again. Check your choices, enter the **Workspace name**, and click **Launch**.
+If the page **Setting up your organization** appears instead, the setup service didn't respond, but your account and your organization name were saved. Click **Retry setup** to open the **Create your first workspace** page again. Review your choices, enter the **Workspace name**, and click **Launch**.
 
-If you close the browser before you finish, sign in again. Registration resumes at the step where you stopped. Your password and your organization name are kept, but you make the choices on the **Create your first workspace** page again.
+If you close the browser before you finish, sign in again. Registration resumes where you stopped. Your password and your organization name are kept, but you need to make the choices on the **Create your first workspace** page again.
 {% endhint %}
+
+### Sign in after registration
+
+To come back to Console later, go to [console.navixy.com](https://console.navixy.com). If you are still signed in, Console opens in the region that you used last. Otherwise, the **Sign in to Navixy** page opens.
+
+To sign in, follow these steps:
+
+1. Enter your email address and leave **Region** empty.
+2. Click **Continue**. The sign-in page of your account's region opens.
+3. Enter your password and click **Sign in**.
+
+If you sign in with an external account, such as Google, leave **Region** empty too. If your email address has accounts in several regions, the **Select your region** page opens first. Select the region to sign in to.
+
+If your email address isn't connected to a Navixy account, the **Create your Navixy account** page opens and says so. Select a region to create an account with this email address, or click **Use a different email** to go back.
+
+{% hint style="warning" %}
+If Navixy can't find your region, the **Select your region** page opens and says so. Click **Try again**, or select the region where your account is.
+{% endhint %}
+
+The address of Console shows your region, for example, `console.eu.navixy.com` or `console.us.navixy.com`. You can also open this address to go directly to the sign-in page of that region.
+
+An account belongs to one region. To work in another region, you need a separate account there, with its own password and its own organization.
+
+To open Console in another region, click your initials to open the **Account** menu. Under **Region**, your current region has a check mark. Another region shows **Sign in** when your email address has an account there. It shows **Create account** when your email address has no account there. **Create account** registers the same email address in that region.
+
+You stay signed in to the first region when you open another region. **Sign out** in the **Account** menu signs you out of every region.
 
 ## 2. Check your products in the Console hub
 
-After **Launch**, Console opens on the Console hub. The top of the hub shows your tariff plan. To come back to the hub later, click **Console hub** on the sidebar.
+After **Launch**, Console opens on the Console hub. Creating the workspace usually takes less than a minute, and the hub updates automatically. The top of the hub shows your tariff plan. To come back to the hub later, click **Console hub** on the sidebar.
 
-While Navixy creates your workspace, the hub tells you that instead of listing products. This usually takes less than a minute, and the hub updates automatically.
+{% hint style="info" %}
+When you open Console hub for the first time, you'll see a questionnaire called **Welcome to Navixy**. Take a minute to respond. Your answers help Navixy improve the platform. In the last step, you can select **Yes, let's connect** and write a message to a Navixy solution architect, such as the topics to discuss or your phone number.
+{% endhint %}
 
-Under **My products**, each product shows its status. A product shows as **Enabling** while Navixy sets it up, which takes a few minutes. When the product is ready, a green dot appears on its icon, and the **Open** button appears next to it. A product that isn't enabled has a red dot and an **Enable** button. The label next to **My products** shows how many products are enabled, such as **6 of 9 enabled**.
+Under **My products**, each product shows its status. The product status is **Enabling** while Navixy sets it up, which takes a few minutes. When the product is ready, a green dot appears on its icon, and the **Open** button appears next to it. A product that isn't enabled has a red dot and an **Enable** button. The label next to **My products** shows how many products are enabled, such as **6 of 9 enabled**.
 
 The products that your plan requires stay enabled. You can enable or disable the other products with **Enable** and **Disable**. Disabling a product removes user access to it, but its data is kept. To use a product not covered by your plan, contact [sales@navixy.com](mailto:sales@navixy.com).
 
@@ -117,7 +144,7 @@ To add your data, follow these steps:
 
 1. On the sidebar, click **Console hub**.
 2. Next to a product under **My products**, click **Open**. The product opens in a new tab, in the same workspace.
-3. Add your data in the product, such as your GPS devices, the vehicles that they track, and the places that matter to your work.
+3. Add your data in the product. For example, [Business Data Repository](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/bdr) stores your GPS devices, vehicles, and the places that matter to your work.
 
 ## 4. Invite a user
 
@@ -134,7 +161,7 @@ To invite a user, follow these steps:
 5.  Under **Security profile**, keep **Standard** for your own employees, or select **Limited** or **Protected** for contractors.
 
     <div data-gb-custom-block data-tag="hint" data-style="info" class="hint hint-info"><p>A security profile sets how strict the sign-in rules are for that person, such as how long a session lasts. To change it after the person accepts the invitation, open their details on the <strong>Users</strong> tab and select a profile under <strong>Security profile</strong>.</p></div>
-6. Click **Send invitation**, then click **Done**.
+6. Click **Send invitation**, or **Send invitations** for several addresses, then click **Done**.
 
 The invitation appears on the **Invitations** tab with the status **Pending**. The person becomes a member when they accept, and appears on the **Users** tab with the status **Active**.
 
@@ -142,11 +169,11 @@ To accept, the person clicks the link in the invitation email. A person without 
 
 An address that already belongs to a member of the organization or already has a pending invitation won't receive another invitation.
 
-## 5. Create a role for other access
+## 5. Create a role to grant access rights
 
-A role is what an organization grants to a user. It sets which workspaces the person can access, which products they use, and what they may do with the data. A role applies only in the organization where it's created.
+A role is what an organization gives to a user. It sets which workspaces the person can access, which products they use, and what they may do with the data. A role applies only in the organization where it's created.
 
-Most people need less access than the Admin role gives, such as a dispatcher who sees only one depot's vehicles. Create a role that gives only the access they need.
+Most people need less access rights than the Admin role gives, such as a dispatcher who sees only one depot's vehicles. Create a role that gives only the permissions they need.
 
 To create a role, follow these steps:
 
@@ -182,7 +209,7 @@ Under **Products**, select each product that the role gives access to. A new rol
 {% step %}
 **Configure the access**
 
-Click <picture><source srcset="../.gitbook/assets/icons/chevron_right-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/chevron_right.svg" alt="Set access by feature and resource" data-size="line"></picture> next to a selected product. Under **Resources**, set each data type to **All** or **Specific**, and select the actions that the role allows, such as **View**, **Create**, **Edit**, and **Delete**.
+Click <picture><source srcset="../.gitbook/assets/icons/chevron_right-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/chevron_right.svg" alt="Set access by feature and resource" data-size="line"></picture> next to a selected product. Under **Resources**, set each data type to **All**, **Specific**, or **None**. Then select the actions that the role allows, such as **View**, **Create**, **Edit**, and **Delete**.
 
 Some products have **Features**. Set them to **All** or **Specific**. **All** means current and future items.
 {% endstep %}
@@ -192,12 +219,12 @@ Some products have **Features**. Set them to **All** or **Specific**. **All** me
 
 Click **Save role**. The role becomes active immediately. There is no separate publishing step.
 
-You can also assign the role to members of the organization on this page, under **Assign to users**. Then Console asks you to confirm the assignments when you save: click **Save changes**. To give the role to someone who isn't a member yet, invite them with it.
+You can also assign the role to members of the organization on this page under **Assign to users**. Console will ask you to confirm the assignments when you save. Click **Save changes**. To give the role to someone who isn't a member yet, invite them.
 {% endstep %}
 {% endstepper %}
 
 {% hint style="warning" %}
-A role that manages the organization, its workspaces, and its users needs the **Console** product. To create, edit, delete, assign, or revoke roles, to change when an assignment expires, or to invite users, the role needs the **IAM** product as well. Without **Console**, Console refuses every request from the people who have the role, including read-only requests. Without **IAM**, they can't do any of these things.
+A role that manages the organization, its workspaces, and its users requires the **Console** product. Without **Console**, the people who have the role can't view or manage the organization, its workspaces, or its users. They can only open their products. To create, edit, delete, assign, or revoke roles, change when an assignment expires, or invite users, the role needs the **IAM** product as well. Without **IAM**, they can't do any of these things.
 {% endhint %}
 
 You can't grant more access rights than you have yourself. A role with wider access than your own is rejected when you save it.
@@ -206,7 +233,7 @@ When the role is saved, invite the people who need it. Follow the steps in [4. I
 
 ## 6. Assign a role to a member
 
-Assign a role when someone's work changes, or when the role they were invited with no longer covers what they do. Roles are assigned on the **Users** tab, not on the **Roles** tab.
+Assign a role when someone's work changes, or when the role they were invited with no longer covers what they do. Assign a role on the **Users** tab. The list on the **Roles** tab can't assign roles.
 
 A member can have several roles. To give one person an extra permission, assign them another role instead of changing a role that other people share.
 
@@ -215,7 +242,7 @@ To assign a role, follow these steps:
 1. Go to **Users and roles** and open the **Users** tab.
 2. Click the person's name to open their details.
 3. Click <picture><source srcset="../.gitbook/assets/icons/add-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/add.svg" alt="Assign role" data-size="line"></picture> next to **Roles**. The **Assigned roles** window opens.
-4. Select a role under **Available roles** and click **Assign**.
+4. Next to a role under **Available roles**, click **Assign**.
 5. In the confirmation window, click **Assign**.
 
 To revoke a role, click **Revoke** next to it under **Assigned roles**, then click **Revoke** in the confirmation window.
