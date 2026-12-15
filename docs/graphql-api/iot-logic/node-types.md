@@ -134,7 +134,7 @@ Rules:
 * One outcome can have several transitions, and the message follows all of them. Only one of these paths keeps its attributes, so put the nodes of one outcome one after another. See [How a message moves through a flow](how-flows-work.md#how-a-message-moves-through-a-flow).
 * `THEN` can lead both to a Device Action node and to an Output Endpoint node. The flow then sends the commands and keeps the attributes of the path, because a Device Action node calculates nothing.
 * `THEN` and `ELSE` can lead into the same node, because a message never takes both.
-* A missing value doesn't always make the condition false. `temperature > 8` is false for a message without `temperature`, but `position_speed != 60` is true for a message without `position_speed`. A Device Action node on the `THEN` outcome of `position_speed != 60` sends its commands for every message without `position_speed`. See [Null propagation](https://app.gitbook.com/s/8Ti8OItwJGZAFzK8jsG6/navixy-iot-logic-expression-language/expression-syntax-reference#null-propagation).
+* A missing value doesn't always send the message to `ELSE`. `temperature > 8` gives no result for a message without `temperature`, so the message takes `ELSE`, but `position_speed != 60` is true for a message without `position_speed`. A Device Action node on the `THEN` outcome of `position_speed != 60` sends its commands for every message without `position_speed`. See [Null propagation](https://app.gitbook.com/s/8Ti8OItwJGZAFzK8jsG6/navixy-iot-logic-expression-language/expression-syntax-reference#null-propagation).
 
 ## Output Endpoint
 

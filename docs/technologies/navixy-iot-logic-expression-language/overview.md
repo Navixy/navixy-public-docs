@@ -52,11 +52,11 @@ For comprehensive details on node configuration and flow architecture, see the [
 
 Within IoT Logic, Navixy Expression Language allows calculations on actual data attributes that come from data sources. There are two options to access the readings:
 
-* **Current values:** Reference attributes by name directly in expressions. This provides clean, readable syntax for accessing real-time device data. [Short syntax](expression-syntax-reference.md#short-syntax-current-values) is supported in this case (e.g., `temperature` = `value('temperature', 0, 'all')`).
-* **Historical values:** Access previous readings using the `value()` function with parameters for historical depth and validation mode. Navixy stores the last 12 values per attribute, addressed by index 0 to 11, for trend analysis and change detection. Each new value pushes out the oldest one, as described in [Time and data access functions](expression-syntax-reference.md#time-and-data-access-functions). [Full syntax](expression-syntax-reference.md#full-syntax-historical-and-advanced) is needed.
+* **Current values:** Reference attributes by name directly in expressions. This provides clean, readable syntax for accessing real-time device data. [Short syntax](expression-syntax-reference.md#short-syntax-current-values) is supported in this case (e.g., `temperature` reads the same value as `value('temperature')`).
+* **Historical values:** Access previous readings using the `value()` function with parameters for historical depth and validation mode. Navixy stores the 12 values that came before the current message, for trend analysis and change detection. Index 0 is the current message, and indexes 1 to 12 are the stored values. Navixy deletes the oldest stored value when it stores a new one, as described in [Time and data access functions](expression-syntax-reference.md#time-and-data-access-functions). [Full syntax](expression-syntax-reference.md#full-syntax-historical-and-advanced) is needed.
 
 {% hint style="warning" %}
-Attribute names in expressions must exactly match device-transmitted names (case-sensitive). A mismatched name resolves to `null`, exactly like a name that the message doesn't include, and the operator that reads that `null` then stops the whole formula. Nothing reports the mismatch, at save time or at runtime.
+Attribute names in expressions must exactly match device-transmitted names. Names are lowercase, and a name with a capital letter fails the save. A misspelled lowercase name returns `null`, exactly like a name that the message doesn't include, and most operators that read that `null` then stop the whole formula. Nothing reports the misspelling, at save time or at runtime.
 {% endhint %}
 
 For complete syntax details, see [Expression syntax reference](expression-syntax-reference.md).
@@ -66,7 +66,7 @@ For complete syntax details, see [Expression syntax reference](expression-syntax
 The expression language handles numbers, strings, booleans, hexadecimal literals, and null values. Null represents missing or undefined data from devices.
 
 {% hint style="info" %}
-**Missing values:** An attribute name that the message doesn't include resolves to `null`. Equality (`==`, `!=`) and the containment operators (`=~`, `!~`) return a real `true` or `false` for it. Every other operator stops the evaluation, and the formula produces no value at all. The starts-with and ends-with operators are the one exception that depends on syntax. See [Null propagation](expression-syntax-reference.md#null-propagation).
+**Missing values:** An attribute name that the message doesn't include returns `null`. Equality (`==`, `!=`) and the containment operators (`=~`, `!~`) return a real `true` or `false` for it. The fallback operators `??` and `?:` replace it with another value. Arithmetic, comparison with `<` or `>`, the bitwise operators and `!` stop the evaluation, and the formula produces no value at all. The starts-with and ends-with operators give a different result when you read the attribute with `value()`. See [Null propagation](expression-syntax-reference.md#null-propagation).
 {% endhint %}
 
 For detailed type behavior and null handling rules, see [Data types](expression-syntax-reference.md#data-types-and-type-handling) in the Expression syntax reference.
@@ -81,21 +81,31 @@ Many IoT devices transmit data in compact binary formats to minimize bandwidth a
 
 #### Extract sensor values from HEX-encoded data
 
+This calculation uses 2 attributes of an Initiate Attribute node. The first one, `ble_voltage_mv`, extracts the value:
+
 ```javascript
-util:hexToLong(ble_additional_data_1, 1, 0) / 1000.0
+util:hexToLong(ble_additional_data_1, 1, 0)
 ```
 
-**What this expression does:** Extracts a 2-byte sensor value from BLE additional data in HEX format, reverses byte order for little-endian reading, and converts from millivolts to volts.
+The second one, `ble_voltage_v`, converts it from millivolts to volts:
 
-**Calculation example:** Device sends `ble_additional_data = "FF7A2B"` → Result: `2.991` (volts)
+```javascript
+ble_voltage_mv / 1000.0
+```
+
+**What this calculation does:** Extracts a 2-byte sensor value from BLE additional data in HEX format, reverses byte order for little-endian reading, and converts from millivolts to volts.
+
+**Calculation example:** Device sends `ble_additional_data_1 = "AF0B2B"` → `ble_voltage_mv` is `2991`, and `ble_voltage_v` is `2.991` (volts)
 
 **Formula breakdown:**
 
 * `util:hexToLong` - Converts HEX string bytes to a Long integer
-* `ble_additional_data` - Attribute containing HEX string from the device
+* `ble_additional_data_1` - Attribute containing HEX string from the device
 * `1` - First byte position (starting from left, 0-indexed)
 * `0` - Last byte position (reading right-to-left for little-endian byte swap)
 * `/ 1000.0` - Division operation to convert millivolts to volts
+
+The division needs its own attribute. When you save the flow, Navixy checks each formula with the number `1` in place of every attribute, and `util:hexToLong` returns `null` for a number. A formula that divides or compares the result of `util:hexToLong` directly fails the save. See [Calculating with a HEX conversion](expression-syntax-reference.md#calculating-with-a-hex-conversion).
 
 #### Check device status flags at bit level
 
@@ -153,7 +163,7 @@ util:signed(util:hexToLong(sensor_data, 0, 1), 2)
 
 </details>
 
-The `util:` namespace includes functions for bit manipulation, byte extraction, format conversion (BCD, IEEE 754), HEX string operations, and string padding.
+The `util:` namespace includes functions for bit manipulation, byte extraction, format conversion (BCD), HEX string operations, and string padding.
 
 For complete function reference, see [Bit-level operations](expression-syntax-reference.md#bit-level-operations) in the Expression syntax reference.
 
@@ -163,28 +173,27 @@ For complete function reference, see [Bit-level operations](expression-syntax-re
 
 Access timing information for data processing and latency analysis:
 
-* **Device generation time:** `genTime(attribute, index, validation)` returns when the device generated the value. Useful for detecting sensor delays or calculating time between events.
-* **Server reception time:** `srvTime(attribute, index, validation)` returns when the server received the value. Useful for transmission latency analysis.
+* **Device generation time:** `genTime(attribute, index, validation)` returns when the device generated the value, in Unix milliseconds. Useful for detecting sensor delays or calculating time between events.
+* **Server reception time:** `srvTime(attribute, index, validation)` returns when the server received the value, in Unix milliseconds. Useful for transmission latency analysis.
+* **Time as text:** `dtFormat(timestamp)` returns a time in Unix milliseconds as ISO 8601 text in UTC. `dtFormat(event_time)` returns text such as `"2026-12-15T15:32:50.533Z"`.
 
-{% hint style="info" %}
-Current timestamp `now()` is default for both `genTime` and `srvTime` and returns time in Unix milliseconds. Use for calculating data age or setting default timestamps.
-{% endhint %}
+The expression language has no function for the current time. `event_time` is the time of the message.
 
 For function signatures and usage examples, see [Core functions](expression-syntax-reference.md#core-functions) in the Expression syntax reference.
 
 ### Data access functions
 
-The `value()` function accesses historical attribute values with control over validation mode (include or exclude null values) and historical depth (the current value plus up to 11 previous readings).
+The `value()` function reads earlier values of an attribute. You choose how far back to read, up to 12 previous readings, and whether to skip readings without a value.
+
+{% hint style="danger" %}
+With `'valid'`, an index from 1 counts only the readings that have a value, so the value can belong to an earlier reading. Index 0 is always the current message. Consider it carefully when building expressions.
+{% endhint %}
 
 For parameter details and historical data access patterns, see [Full syntax](expression-syntax-reference.md#full-syntax-historical-and-advanced) in the Expression syntax reference.
 
 ### Bit-level functions
 
 The `util:` namespace provides functions for binary data processing, bit manipulation, format conversion, and string operations. These handle device protocols and binary data formats common in telematics applications.
-
-{% hint style="danger" %}
-When using `'valid'` validation mode, the function returns the last non-null value, which can belong to another (earlier) reading. Consider it carefully when building expressions.
-{% endhint %}
 
 For complete utility function catalog, see [Bit-level operations](expression-syntax-reference.md#bit-level-operations) in the Expression syntax reference.
 
@@ -198,11 +207,13 @@ Example combining operators:
 (speed > 80 && fuel_level < 20) || maintenance_due
 ```
 
-The language supports method chaining for function composition:
+Function calls can be nested, so that one function reads the result of another:
 
 ```javascript
 util:signed(util:hexToLong("FF7A"), 2)
 ```
+
+Method calls with a dot, such as `status.toString()`, aren't supported.
 
 For complete operator reference and precedence rules, see [Operators](expression-syntax-reference.md#operators) in the Expression syntax reference.
 
@@ -223,7 +234,7 @@ speed > 80 && fuel_level < 20
 Trend analysis:
 
 ```javascript
-temperature - value('temperature', 1, 'all') > 5
+temperature - value('temperature', 1, 'valid') > 5
 ```
 
 Status flag extraction:
@@ -238,9 +249,9 @@ Expression results integrate with the Navixy platform through multiple channels:
 
 [**Data Stream Analyzer**](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/iot-logic/monitoring)**:** Monitor expression results in real-time. View calculated attributes, historical values, and expression evaluation results for debugging and validation.
 
-[**Custom sensors**](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/iot-logic/nodes/initiate-attribute)**:** Convert calculated attributes into dashboard-visible sensors when connected to Navixy output endpoints.
+[**Output Endpoint**](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/iot-logic/nodes/output-endpoint)**:** Send calculated attributes to the Navixy platform, which stores them with the readings of the device. Tracking shows them like any other attribute.
 
-[**Third-party integration**](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/iot-logic/nodes/output-endpoint)**:** Forward transformed data to external systems via MQTT output endpoints.
+[**Third-party integration**](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/iot-logic/nodes/webhook)**:** Send a request to another system with a Webhook node, with calculated attributes in its body.
 
 ### Additional resources
 
