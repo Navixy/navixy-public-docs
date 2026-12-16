@@ -1,7 +1,7 @@
 ---
 description: >-
   Read the history of a rule through Navixy GraphQL API: when it activated and
-  deactivated for each asset, and why it did or didn't send a notification.
+  deactivated for each asset, and whether its notification was sent.
 tags:
   - guide
   - beta
@@ -9,7 +9,7 @@ tags:
 
 # Reading rule history
 
-Every time a rule activates or deactivates for an asset, Navixy records one rule event. The event names the rule, the asset, the device whose message caused the change, and the parameter values that met the equations. This guide shows how to list the events of a rule, what each event contains, and how to find out why a rule didn't send an expected notification.
+Every time a rule activates or deactivates for an asset, Navixy records one rule event. The event names the rule, the asset, the device whose message caused the change, and the parameter values that met the equations. An activation also shows whether its notification was sent. This guide shows how to list a rule's events and what each event contains. It also shows how to count a rule's activations and how to find out why a rule didn't send an expected notification.
 
 The guide is for developers who build support tools or a history screen, and for scripts that check whether a rule activated. Activation and deactivation are explained in [When a rule activates and deactivates](../how-rules-work.md#when-a-rule-activates-and-deactivates).
 
@@ -30,11 +30,14 @@ query RuleHistory($ruleId: ID!) {
       nodes {
         id
         kind
+        ruleTitle
+        isRuleDeleted
         assetId
         deviceId
         eventTime
         mayNotify
         activationCounter
+        deliveries { channel status notificationId }
         values {
           field
           index
@@ -73,21 +76,33 @@ Response:
           {
             "id": "01a14d07-22c8-8000-801f-52455654e1a7",
             "kind": "DEACTIVATION",
+            "ruleTitle": "Speeding in the depot",
+            "isRuleDeleted": false,
             "assetId": "01a1305f-50ec-8000-801f-41535354a5e1",
             "deviceId": "019dbec6-d380-8000-801f-44455643e216",
             "eventTime": "2026-10-28T10:14:52Z",
             "mayNotify": true,
             "activationCounter": null,
+            "deliveries": [],
             "values": []
           },
           {
             "id": "01a14d05-9b31-8000-801f-52455654c3f0",
             "kind": "ACTIVATION",
+            "ruleTitle": "Speeding in the depot",
+            "isRuleDeleted": false,
             "assetId": "01a1305f-50ec-8000-801f-41535354a5e1",
             "deviceId": "019dbec6-d380-8000-801f-44455643e216",
             "eventTime": "2026-10-28T10:12:07Z",
             "mayNotify": true,
             "activationCounter": 3,
+            "deliveries": [
+              {
+                "channel": "NOTIFICATIONS",
+                "status": "ACCEPTED",
+                "notificationId": "01a14d05-9c02-8000-801f-4e4f5446a2d4"
+              }
+            ],
             "values": [
               {
                 "field": "speed",
@@ -108,7 +123,7 @@ Response:
 }
 ```
 
-Truck 12 drove at 31.4 km/h inside the depot during working hours, so the rule activated for it at 10:12 and sent a notification. At 10:14, the truck no longer met the equations, and the rule deactivated.
+Truck 12 drove at 31.4 km/h inside the depot during working hours, so the rule activated for it at 10:12. The Notifications product accepted the notification, and `notificationId` is its ID. At 10:14, the truck no longer met the equations, and the rule deactivated.
 
 The events come newest first by `eventTime`. Events with the same time are ordered by event ID. To get the oldest first, add `orderBy: { field: EVENT_TIME, direction: ASC }`. `total { count }` counts the events that the filter matches. For the page arguments, see [Pagination](../../pagination.md).
 
@@ -133,12 +148,15 @@ Each event has these fields:
 | `id` | The event's ID |
 | `kind` | `ACTIVATION` when the rule activated for the asset, `DEACTIVATION` when it deactivated |
 | `ruleId`, `assetId` | The rule and the asset |
+| `ruleTitle` | The rule's current title, not the title that it had when Navixy recorded the event. A deleted rule keeps its title here. `null` only when Navixy no longer has the rule. |
+| `isRuleDeleted` | `true` when the rule is deleted. The events of a deleted rule stay in the history until they are 90 days old by `eventTime`, but `rule(id:)` no longer returns the rule. |
 | `deviceId` | The device whose message caused the change |
 | `messageId` | The ID of that message |
 | `eventTime` | When the device recorded the message. A message that the device stored and sent later can be hours or days old, so this time can be long before Navixy recorded the rule event. |
 | `mayNotify` | Whether the message could send a notification. See [Late messages in the history](#late-messages-in-the-history). |
+| `deliveries` | Where the activation's notification went, and whether it was accepted. See [Whether the notification was sent](#whether-the-notification-was-sent). |
 | `values` | One entry for each parameter equation that was true: the parameter, its channel, its value and unit, and the device and time of that value |
-| `sourceEventId` | Another ID of the activation, which Navixy uses to link the activation to its notification. `null` on a deactivation. |
+| `sourceEventId` | Another ID of the activation, which Navixy uses to link the activation to its notification. `null` on a deactivation. To find the notification, use `deliveries` instead. |
 | `activationCounter` | How many times the rule has activated for this asset, this activation included. `null` on a deactivation. |
 
 A value's `deviceId` can differ from the event's `deviceId`. When a message doesn't have a parameter, Navixy takes it from another device of the same asset, and the entry names that device. See [A parameter that the message doesn't have](../how-rules-work.md#a-parameter-that-the-message-doesnt-have).
@@ -151,12 +169,113 @@ The event doesn't contain the rule's equations as they were. Before you explain 
 
 `mayNotify` shows whether the message that caused the event could send a notification:
 
-* A message that the device sent when the event happened can notify.
-* A message that the device stored while it had no connection and sent later can notify only when it arrived within 15 minutes of its event time.
+* A message that arrived within 15 minutes of its event time can notify. The 15-minute limit applies to every message, including the messages that the device doesn't mark as stored.
+* A message that arrived more than 15 minutes after its event time can't notify.
+* A message that Navixy processed a second time never notifies.
 
-An `ACTIVATION` with `mayNotify: true` means that Navixy passed a notification on for delivery to the users who can read the asset. If the delivery can't start, Navixy retries for up to a day and then gives up. The history doesn't show whether a user received the notification. An `ACTIVATION` with `mayNotify: false` still activated the rule, but sent no notification. When the next message meets the same equations, the rule is already active, so Navixy records nothing. Nobody is notified until the rule deactivates and activates again.
+Navixy sends no notifications for a device whose clock runs more than 15 minutes behind, because every message from it looks late.
+
+An `ACTIVATION` with `mayNotify: true` means that Navixy sent a notification to Notifications. `deliveries` shows whether Notifications accepted it. See [Whether the notification was sent](#whether-the-notification-was-sent). An `ACTIVATION` with `mayNotify: false` still activated the rule, but sent no notification, and its `deliveries` is empty. When the next message meets the same equations, the rule is already active, so Navixy records nothing. Nobody is notified until the rule deactivates and activates again.
 
 A `DEACTIVATION` has `mayNotify` too, but a deactivation never notifies.
+
+## Whether the notification was sent
+
+`deliveries` has one entry for each channel that the notification went to. The only channel is `NOTIFICATIONS`, the Notifications product, which shows the notification to the users who can read the asset. Each entry has a `status`:
+
+| Status | Meaning |
+| --- | --- |
+| `PENDING` | Notifications hasn't accepted the notification yet. Navixy retries. |
+| `ACCEPTED` | Notifications accepted the notification. `notificationId` is the notification's ID. |
+| `GIVEN_UP` | Navixy retried for 1 day without success and stopped. |
+
+`ACCEPTED` doesn't mean that a user saw the notification. Notifications decides which users receive it. See [Who receives a notification](receiving-notifications.md#who-receives-a-notification). Rarely, a `GIVEN_UP` delivery changes to `ACCEPTED`, when an attempt that started before the 1-day limit succeeds after it.
+
+`deliveries` is empty for a deactivation and for an activation with `mayNotify: false`. It's also empty for an activation whose delivery ended before Navixy started to record the delivery status. Such an activation has `mayNotify: true`.
+
+To read the notification, send its `notificationId` to the `node(id:)` query:
+
+```graphql
+query Notification($id: ID!) {
+  node(id: $id) {
+    ... on NotificationsEvent { id title text occurredAt assetId }
+  }
+}
+```
+
+Variables:
+
+```json
+{
+  "id": "01a14d05-9c02-8000-801f-4e4f5446a2d4"
+}
+```
+
+Response:
+
+```json
+{
+  "data": {
+    "node": {
+      "id": "01a14d05-9c02-8000-801f-4e4f5446a2d4",
+      "title": "Speeding in the depot",
+      "text": "A truck drove faster than 25 km/h in the depot.",
+      "occurredAt": "2026-10-28T10:12:07Z",
+      "assetId": "01a1305f-50ec-8000-801f-41535354a5e1"
+    }
+  }
+}
+```
+
+The query returns the notification only when you call it as a user, the workspace has the Notifications product, and your roles let you read the asset. Otherwise, it returns `null`. With an API key, it always returns `null`. Navixy keeps notifications for 30 days and rule events for 90 days. For an event older than 30 days, `node(id:)` returns `null` too.
+
+## Count the activations of a rule
+
+To show how often each rule activated without one history request for each rule, add `activationStats` to the rule list. It returns the number of activations with an event time at or after `since`, and the event time of the latest activation:
+
+```graphql
+query RuleCards($since: DateTime!) {
+  rules {
+    rules(first: 24) {
+      nodes {
+        id
+        title
+        activationStats(since: $since) { count lastEventTime }
+      }
+    }
+  }
+}
+```
+
+Variables:
+
+```json
+{
+  "since": "2026-10-21T00:00:00Z"
+}
+```
+
+Response:
+
+```json
+{
+  "data": {
+    "rules": {
+      "rules": {
+        "nodes": [
+          {
+            "id": "01a14c2e-7d10-8000-801f-52554c45a3f1",
+            "title": "Speeding in the depot",
+            "activationStats": { "count": 3, "lastEventTime": "2026-10-28T10:12:07Z" }
+          }
+        ]
+      }
+    }
+  }
+}
+```
+
+`lastEventTime` is `null` when the rule has no activation in the period. `count` includes only the activations of the assets that your roles let you read, the same as `events`. They match `events` with the filter `{ ruleIds: [<rule ID>], kinds: [ACTIVATION], occurredFrom: <since> }`.
 
 ## Why a rule didn't send a notification
 
@@ -170,11 +289,13 @@ The history shows what happened, not what didn't. When an expected notification 
 6. The message wasn't late. If the list has an `ACTIVATION` with `mayNotify: false`, the message arrived too late to notify.
 7. The message wasn't out of order. A rule doesn't check a message older than the last message from the same device that the rule checked. Such a message leaves no event.
 
-If every condition is true and the history has the activation, the problem is in who receives the notification. See [Who receives a notification](receiving-notifications.md#who-receives-a-notification).
+If every condition is true and the history has the activation, check its `deliveries`. A `GIVEN_UP` status means that Navixy couldn't send the notification. With `ACCEPTED`, the problem is in who receives the notification. See [Who receives a notification](receiving-notifications.md#who-receives-a-notification).
 
 ## Match a notification with its rule event
 
-A notification has no rule ID, and its `id` differs from the rule event's `id`. To find the rule event behind a notification, list the events with `assetIds` set to the notification's `assetId`. Then pick the `ACTIVATION` whose `eventTime` equals the notification's `occurredAt`. The notification's `title` is the rule's `title`, which narrows the search to one rule.
+From a rule event, `deliveries` gives the notification's ID. See [Whether the notification was sent](#whether-the-notification-was-sent).
+
+A notification has no rule ID, and its `id` differs from the rule event's `id`. To find the rule event behind a notification, list the events with `assetIds` set to the notification's `assetId`. Then pick the `ACTIVATION` whose `eventTime` equals the notification's `occurredAt`. The notification's `title` is the rule's `title`, which narrows the search to one rule. To confirm the match, compare the event's `notificationId` in `deliveries` with the notification's `id`.
 
 ## Changes to a rule in the history
 
@@ -182,7 +303,7 @@ A change to a rule restarts its checks for the rule's devices. For an asset with
 
 ## How long the history is kept
 
-Navixy keeps rule events for 90 days by `eventTime` and deletes older events once a day. An activation whose notification is still waiting for delivery is kept until the delivery starts or Navixy gives up. A late message that is already older than 90 days when it arrives is recorded and then deleted at the next daily pass.
+Navixy keeps rule events for 90 days by `eventTime` and deletes older events once a day. An activation whose notification has the status `PENDING` is kept until Notifications accepts the notification or Navixy stops trying. A late message that is already older than 90 days when it arrives is recorded and then deleted at the next daily pass.
 
 ## See also
 

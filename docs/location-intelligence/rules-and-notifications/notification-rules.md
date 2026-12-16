@@ -1,7 +1,7 @@
 ---
 description: >-
-  The Notification rules page and the rule editor: a rule's equations, their
-  operators, and the assets that a rule covers.
+  Check when your rules were triggered, and set up a rule: its equations,
+  their operators, and the assets that it covers.
 tags:
   - reference
   - beta
@@ -16,25 +16,71 @@ This page describes the **Notification rules** page and the rule editor. To lear
 {% hint style="info" %}
 **Access**
 
-**Notification rules** is on the sidebar only when your workspace has the [Rules product](README.md#rules-and-notifications-products). Your role decides whether you see rules on this page and whether you can create, edit, or delete them. A role gives access to all the workspace's rules or to none of them. See [Access to Notification rules](README.md#access-to-notification-rules) to learn which products and permissions you need.
+**Events** is on the sidebar only when your workspace has the [Rules product](README.md#rules-and-notifications-products). Your role decides whether you see rules and their history on this page and whether you can create, edit, or delete rules. A role gives access to all the workspace's rules or to none of them. See [Access to Notification rules](README.md#access-to-notification-rules) to learn which products and permissions you need.
 {% endhint %}
 
-## Rule list
+**Notification rules** has 3 tabs: **History**, **Rules**, and **Notification channels**. To open it, click **Events** on the sidebar. The page opens on **History**.
 
-**Notification rules** is where you search, create, edit, and delete your workspace's rules and turn them on or off. To open it, click **Notification rules** on the sidebar.
+## History
 
-<figure><img src="../.gitbook/assets/rules-notification-rules-page.png" alt="The Notification rules page with four rules: Ignition off, Ignition on, Overspeed, and Speed above 35 km/h. Each entry shows the rule's name, an Enabled or Disabled switch, a menu icon, and the rule's equation, such as speed > 15. Under the equation are two labels: Parameter, and the number of assets or All assets. The search box and the Create rule button are at the top of the page."><figcaption><p>The Notification rules page, with one entry for each rule</p></figcaption></figure>
+**History** shows when your rules were triggered, for which assets, and whether Navixy sent the notification. For example, you can check how many times a van went over the speed limit this week, or why a dispatcher didn't get a notification. You can filter the list by period, rule, and asset.
+
+Each row is one event: a moment when a rule is triggered, which means that its equations became true for an asset. When the equations become false again, the rule is cleared, and the list gets no row. See [When a rule sends a notification](how-rules-work.md#when-a-rule-sends-a-notification) to learn when a rule is triggered and cleared. The newest events are at the top, and the list updates every 15 seconds.
+
+| Column | Description |
+|---|---|
+| **Time** | When the GPS device recorded the message that triggered the rule, in your browser's time zone. A device that was offline sends its stored data later, so the time can be hours before the event appeared in the list. |
+| **Rule** | The rule's current name. Click the name to open the rule in the rule editor. For a deleted rule, the name has the **Deleted** label, and you can't open the rule. |
+| **Asset** | The asset that the rule was triggered for. |
+| **Sent to** | Where Navixy sent the notification, and whether it was sent. See [Notification status](#notification-status) to learn what each status means. |
+
+The list shows only the events of the assets that your role lets you see in **Assets**. The **Events** number shows how many events match the filters.
+
+### Filters
+
+You can show the events of one period, one rule, and one asset. The list opens with **Last 7 days**. Navixy keeps events for 90 days, so **All time** shows the last 90 days.
+
+The **All rules** and **All assets** filters list the first 100 rules and the first 100 assets, in alphabetical order. To see the events of a rule that isn't in the filter, click the number of events in the rule's entry on the [Rules](#rules) tab.
+
+**Reset filters** sets the period to **Last 7 days** and shows all rules and all assets again.
+
+### Notification status
+
+The **Sent to** column names the channel, the place where Navixy sent the notification: **Location Intelligence**, the notification box that users see on their screens. The icon next to the name shows the notification's status:
+
+| Icon | Status |
+|---|---|
+| <picture><source srcset="../.gitbook/assets/icons/check_circle-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/check_circle.svg" alt="Sent" data-size="line"></picture> | Navixy sent the notification to the users who can see the asset. A user sees the notification only on a screen that they have open, so the status doesn't mean that a user saw it. Click **Location Intelligence** to open the notification. |
+| <picture><source srcset="../.gitbook/assets/icons/schedule-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/schedule.svg" alt="Being sent" data-size="line"></picture> | Navixy is sending the notification. Navixy keeps trying for up to 1 day. |
+| <picture><source srcset="../.gitbook/assets/icons/block-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/block.svg" alt="Failed to send" data-size="line"></picture> | Navixy couldn't send the notification because of a platform failure. Navixy tried to send it for 1 day and then stopped. |
+
+A dash in **Sent to** means that Navixy has no notification status for the event. Point to the dash to see the reason. When the message arrived late or Navixy processed it a second time, Navixy sent no notification. A message is late when it arrives more than 15 minutes after the GPS device recorded it. See [Data that arrives late](how-rules-work.md#data-that-arrives-late) to learn what happens to late data. A dash without a reason means that Navixy didn't record the status of the event.
+
+A sent notification opens in a dialog, as users got it. The dialog shows the rule's name as its title, the notification text, the asset, and the time. Navixy keeps notifications for 30 days. For an event older than 30 days, the dialog says that the notification is no longer available. The dialog says the same when your workspace doesn't have the [Notifications product](README.md#rules-and-notifications-products).
+
+## Rules
+
+**Rules** is where you search, create, edit, and delete your workspace's rules and turn them on or off.
+
+<figure><img src="../.gitbook/assets/rules-notification-rules-page.png" alt="The Rules tab of Notification rules, with 4 rules: Ignition off, Ignition on, Overspeed, and Speed above 35 km/h. Each entry shows the rule's name, an Enabled or Disabled switch, a menu icon, and the rule's equation, such as speed > 15. Under the equation are 2 labels: Attribute, and the number of assets or All assets. The last line shows the rule's events in the last 7 days, such as 5089 events in 7 days, and the time of the last event. The History, Rules, and Notification channels tabs are at the top, with the search box and the Create rule button under them. Events is selected on the sidebar."><figcaption><p>The Rules tab, with one entry for each rule</p></figcaption></figure>
 
 Here's what you can do:
 
 * Create a rule: Click **Create rule** to open the rule editor.
-* Edit a rule: Click the rule's entry, or select **Edit** in the entry's <picture><source srcset="../.gitbook/assets/icons/more_vert-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/more_vert.svg" alt="Show rule actions" data-size="line"></picture> menu.
+* Edit a rule: Click the rule's entry, or select **Edit** in the entry's <picture><source srcset="../.gitbook/assets/icons/more_vert-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/more_vert.svg" alt="Open rule actions" data-size="line"></picture> menu.
 * Turn on or turn off a rule: Click the switch in the rule's entry. A rule that is off sends no notifications.
-* Delete a rule: Select **Delete** in the entry's <picture><source srcset="../.gitbook/assets/icons/more_vert-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/more_vert.svg" alt="Show rule actions" data-size="line"></picture> menu. You can't restore a deleted rule.
+* Delete a rule: Select **Delete** in the entry's <picture><source srcset="../.gitbook/assets/icons/more_vert-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/more_vert.svg" alt="Open rule actions" data-size="line"></picture> menu. You can't restore a deleted rule. The rule's events stay in [History](#history).
+* See the rule's events: Click the number of events in the rule's entry, such as **3 events in 7 days**. **History** opens with the rule's events of the last 7 days.
 
 Each rule entry shows the rule's name, its status, and its equations, such as `speed > 15` or inside a geo object. The entry also shows the types of equation that the rule uses and its covered assets: **All assets** or the number of assets. When your role doesn't let you see a geo object or a schedule that an equation uses, the entry shows that item as unavailable.
 
+At the bottom, the entry shows how many times the rule was triggered in the last 7 days. When the rule was triggered in this period, the time of the last event is next to the number, such as **Last: 1 Dec 2026 11:20**. The number and the time include only the events of the assets that your role lets you see in **Assets**.
+
 When you turn on a rule, Navixy checks the whole rule again. The check finds changes since the rule was saved, such as a geo object that is no longer one area. If the check fails, the rule stays off, and an error message names the rule.
+
+## Notification channels
+
+**Notification channels** lists where your rules send notifications. It has one channel, **Location Intelligence**: the notification box that users see on the Location Intelligence screens. The channel is always on, and you can't turn it off.
 
 ## Assets, geo objects, and schedules that a rule uses
 
@@ -131,6 +177,7 @@ A rule can also cover assets that your role doesn't let you see. The editor does
 | Assets that a rule covers | 25,000, or all assets |
 | Name | 255 characters |
 | Notification text | 1,000 characters |
+| Events in **History** | Kept for 90 days |
 
 ## See also
 

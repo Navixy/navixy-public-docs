@@ -1,4 +1,4 @@
-# Version: 0.16.45
+# Version: 0.16.47
 
 # @category: rules/rules
 "A rule a workspace wrote over the telemetry of its assets."
@@ -24,6 +24,25 @@ type RulesRule implements Node & Titled & Versioned
   isEnabled: Boolean!
   createdAt: DateTime!
   updatedAt: DateTime!
+  """
+  The rule's activations since `since`, about the assets the caller may read: what a rule card shows without a
+  request of the history per rule. The numbers are those of `events` filtered by this rule, `ACTIVATION` and
+  `occurredFrom`.
+  """
+  activationStats(
+    "Only activations with an event time at or after this instant."
+    since: DateTime! @dataClass(class: PERSONAL)
+  ): RulesRuleActivationStats!
+}
+
+# @category: rules/history
+"How often a rule's alarm turned on within a period."
+type RulesRuleActivationStats
+  @dataClass(class: ORDINARY) {
+  "Activations with an event time at or after `since`."
+  count: Long!
+  "The event time of the latest of them. Absent when there is none."
+  lastEventTime: DateTime @dataClass(class: PERSONAL)
 }
 
 # @category: rules/rules
@@ -375,13 +394,20 @@ type RulesRuleDeletePayload {
 """
 One transition of a rule's alarm for an asset: the message that caused it and the values that
 satisfied the equations. An activation's id is the key the notification service deduplicates its
-notification on; the notification has an id of its own and does not carry this one.
+notification on; the notification has an id of its own, which `deliveries` gives once it is accepted.
 """
 type RulesRuleEvent implements Node
   @dataClass(class: ORDINARY) {
   id: ID!
   kind: RulesRuleEventKind!
   ruleId: ID!
+  """
+  The rule's title as it is now, whether or not the rule is deleted; not the title it had when the event was
+  written. Absent when the platform no longer holds the rule.
+  """
+  ruleTitle: String
+  "Whether the rule is deleted; its events stay in the history until the retention removes them."
+  isRuleDeleted: Boolean!
   "The asset whose alarm changed."
   assetId: ID!
   "The device whose message caused the transition."
@@ -391,16 +417,57 @@ type RulesRuleEvent implements Node
   "When the message's event happened; a buffered upload delivers events hours or months old."
   eventTime: DateTime! @dataClass(class: PERSONAL)
   """
-  Whether the message's delivery allowed a notification: a live message does, a buffered one only within the module's
-  notification window, a replay never. Only an activation notifies; a deactivation records the same decision.
+  Whether the message's delivery allowed a notification: a message received within the module's notification window
+  of its event time does, whether or not the device marked it as buffered; a later one and a replay do not. Only an
+  activation notifies; a deactivation records the same decision.
   """
   mayNotify: Boolean!
+  """
+  Where the activation's notification went, one entry per channel. Empty for a deactivation, for an activation that
+  may not notify, and for an activation whose hand-off ended before the platform recorded outcomes.
+  """
+  deliveries: [RulesRuleEventDelivery!]!
   "The values the equations were satisfied with, one per satisfied parameter equation."
   values: [RulesEvaluatedValue!]! @dataClass(class: PERSONAL)
   "The activation in the engine's own terms, carried by its notification as a reference. Absent on a deactivation."
   sourceEventId: String
   "How many times this rule's alarm has turned on for this asset, this activation included. Absent on a deactivation."
   activationCounter: Long
+}
+
+# @category: rules/history
+"The hand-off of an activation's notification to one channel."
+type RulesRuleEventDelivery
+  @dataClass(class: ORDINARY) {
+  channel: RulesDeliveryChannel!
+  status: RulesDeliveryStatus!
+  """
+  The notification's id, once the channel accepted it. `node(id:)` resolves it as `NotificationsEvent` for a user
+  who may read the notification, for as long as the notification service keeps it, which by default is shorter than
+  the history's retention.
+  """
+  notificationId: ID
+}
+
+# @category: rules/history
+"Where a rule's notification can go."
+enum RulesDeliveryChannel {
+  "The notification service, which delivers to the users of the workspace who may read the asset."
+  NOTIFICATIONS
+}
+
+# @category: rules/history
+"How the hand-off of a notification stands. It says nothing of who received the notification."
+enum RulesDeliveryStatus {
+  "Not yet accepted: the platform repeats the hand-off."
+  PENDING
+  "The channel took the notification."
+  ACCEPTED
+  """
+  No hand-off succeeded within the platform's bound, and the platform stopped repeating it. A hand-off under way at
+  that moment can still succeed, and the status is then `ACCEPTED`.
+  """
+  GIVEN_UP
 }
 
 # @category: rules/history

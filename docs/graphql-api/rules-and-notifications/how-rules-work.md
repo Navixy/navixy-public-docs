@@ -159,7 +159,7 @@ Every user of the workspace whose roles let them read the asset receives it. See
 
 ### Late messages
 
-A device can store messages while it has no connection and send them later. Navixy checks such a message and records the result like any other message. It sends a notification only when the message arrives within 15 minutes of its event time.
+A device can store messages while it has no connection and send them later. Navixy checks such a message and records the result like any other message. It sends a notification only when the message arrives within 15 minutes of its event time. The 15-minute limit applies to every message, including the messages that the device doesn't mark as stored. A message that Navixy processes a second time never sends a notification. Navixy sends no notifications for a device whose clock runs more than 15 minutes behind, because every message from it looks late.
 
 A late activation still activates the rule. When the next message meets the same equations, the rule is already active, so Navixy records nothing. Nobody is notified until the rule deactivates and activates again. The history marks such an activation with `mayNotify: false`. See [Late messages in the history](guides/reading-rule-history.md#late-messages-in-the-history).
 
@@ -187,7 +187,8 @@ These limits apply to every rule:
 | History kept | 90 days, by event time | Older events are deleted |
 | From turning on a rule to its first check | About 10 seconds | Messages in between aren't checked |
 | Latest values used for a missing parameter | 15 minutes before or after the message | The equation is false |
-| A late message still notifies | Within 15 minutes of its event time | The activation is recorded without a notification |
+| Delay after which a message doesn't notify | 15 minutes after its event time | The activation is recorded without a notification |
+| Navixy retries sending a notification | For 1 day | Navixy stops, and the activation's delivery has the status `GIVEN_UP` |
 
 See [Rule errors](rule-errors.md) to learn what each limit error means and how to fix it.
 

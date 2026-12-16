@@ -84,11 +84,17 @@ The rule is cleared when its equations are false for all of the asset's GPS devi
 
 Navixy triggers a rule for each asset separately. When the equations become true for two of an asset's GPS devices, the asset gets one notification. When the equations become true for two assets, each asset gets its own notification.
 
+Each time a rule is triggered for an asset, Navixy adds an event to the [History](notification-rules.md#history) tab and keeps the event for 90 days. **History** doesn't show when a rule is cleared.
+
 With the Notifications product, every user who can see the asset gets the notification on the screen that they have open. Some screens don't show notifications: see [Rules and Notifications products](README.md#rules-and-notifications-products) for the list. The notification contains the rule's name, the asset's name, and the rule's notification text. When the rule has no notification text, the notification shows the rule's name in its place.
 
 ## Data that arrives late
 
-A GPS device that loses its connection stores its data and sends the data when the device connects again. Navixy checks this data in the same way as data that arrives without delay. A rule also sends a notification for late data in the same way. As a result, a notification can describe an event from hours earlier.
+A GPS device that loses its connection stores its data and sends the data when the device connects again. Navixy checks this data in the same way as data that arrives without delay, so late data can trigger a rule. But Navixy sends a notification only for a message that arrives within 15 minutes of the time when the GPS device recorded it.
+
+A message is late when it arrives more than 15 minutes after the GPS device recorded it. When a late message triggers a rule, Navixy sends no notification. The rule stays triggered, so Navixy sends nothing for the next messages either, until the rule is cleared and triggered again. When Navixy processes a message a second time, it never sends a notification for it. Navixy sends no notifications for a GPS device whose clock is more than 15 minutes behind, because every message from it looks late.
+
+The [History](notification-rules.md#history) tab lists each event that a late message triggered, with no notification.
 
 ## When a change applies
 

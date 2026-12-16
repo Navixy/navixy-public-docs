@@ -47,6 +47,7 @@ A rule a workspace wrote over the telemetry of its assets.
 | `isEnabled` | `Boolean!` | Whether the engine evaluates this rule. A rule is created disabled. |
 | `createdAt` | [DateTime](../../../core-api-reference/common.md#datetime)! |  |
 | `updatedAt` | [DateTime](../../../core-api-reference/common.md#datetime)! |  |
+| `activationStats` | [RulesRuleActivationStats](history.md#rulesruleactivationstats)! | The rule's activations since `since`, about the assets the caller may read: what a rule card shows without a request of the history per rule. The numbers are those of `events` filtered by this rule, `ACTIVATION` and `occurredFrom`. |
 
 </details>
 
@@ -300,6 +301,7 @@ A rule a workspace wrote over the telemetry of its assets.
 | `isEnabled` | `Boolean!` | Whether the engine evaluates this rule. A rule is created disabled. |
 | `createdAt` | [DateTime](../../../core-api-reference/common.md#datetime)! |  |
 | `updatedAt` | [DateTime](../../../core-api-reference/common.md#datetime)! |  |
+| `activationStats` | [RulesRuleActivationStats](history.md#rulesruleactivationstats)! | The rule's activations since `since`, about the assets the caller may read: what a rule card shows without a request of the history per rule. The numbers are those of `events` filtered by this rule, `ACTIVATION` and `occurredFrom`. |
 
 </details>
 
@@ -435,6 +437,7 @@ A rule a workspace wrote over the telemetry of its assets.
 | `isEnabled` | `Boolean!` | Whether the engine evaluates this rule. A rule is created disabled. |
 | `createdAt` | [DateTime](../../../core-api-reference/common.md#datetime)! |  |
 | `updatedAt` | [DateTime](../../../core-api-reference/common.md#datetime)! |  |
+| `activationStats` | [RulesRuleActivationStats](history.md#rulesruleactivationstats)! | The rule's activations since `since`, about the assets the caller may read: what a rule card shows without a request of the history per rule. The numbers are those of `events` filtered by this rule, `ACTIVATION` and `occurredFrom`. |
 
 </details>
 
@@ -509,6 +512,13 @@ A rule a workspace wrote over the telemetry of its assets.
 | `isEnabled` | `Boolean!` | Whether the engine evaluates this rule. A rule is created disabled. |
 | `createdAt` | [DateTime](../../../core-api-reference/common.md#datetime)! |  |
 | `updatedAt` | [DateTime](../../../core-api-reference/common.md#datetime)! |  |
+| `activationStats` | [RulesRuleActivationStats](history.md#rulesruleactivationstats)! | The rule's activations since `since`, about the assets the caller may read: what a rule card shows without a request of the history per rule. The numbers are those of `events` filtered by this rule, `ACTIVATION` and `occurredFrom`. |
+
+**Arguments of `activationStats`**
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `since` | [DateTime](../../../core-api-reference/common.md#datetime)! | Only activations with an event time at or after this instant. |
 
 ---
 

@@ -92,13 +92,26 @@ A paginated list of RulesRuleEvent items.
 
 ## Objects
 
+<a id="rulesruleactivationstats"></a>
+
+### RulesRuleActivationStats
+
+How often a rule's alarm turned on within a period.
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `count` | [Long](../../../core-api-reference/common.md#long)! | Activations with an event time at or after `since`. |
+| `lastEventTime` | [DateTime](../../../core-api-reference/common.md#datetime) | The event time of the latest of them. Absent when there is none. |
+
+---
+
 <a id="rulesruleevent"></a>
 
 ### RulesRuleEvent
 
 One transition of a rule's alarm for an asset: the message that caused it and the values that
 satisfied the equations. An activation's id is the key the notification service deduplicates its
-notification on; the notification has an id of its own and does not carry this one.
+notification on; the notification has an id of its own, which `deliveries` gives once it is accepted.
 
 **Implements:** [Node](../../../core-api-reference/common.md#node)
 
@@ -107,14 +120,31 @@ notification on; the notification has an id of its own and does not carry this o
 | `id` | `ID!` | A globally unique identifier. This ID is opaque and should not be parsed by clients. |
 | `kind` | [RulesRuleEventKind](#rulesruleeventkind)! |  |
 | `ruleId` | `ID!` |  |
+| `ruleTitle` | `String` | The rule's title as it is now, whether or not the rule is deleted; not the title it had when the event was written. Absent when the platform no longer holds the rule. |
+| `isRuleDeleted` | `Boolean!` | Whether the rule is deleted; its events stay in the history until the retention removes them. |
 | `assetId` | `ID!` | The asset whose alarm changed. |
 | `deviceId` | `ID!` | The device whose message caused the transition. |
 | `messageId` | [UUID](../../../core-api-reference/common.md#uuid)! | The telemetry message's own id, as the platform's telemetry contract minted it. |
 | `eventTime` | [DateTime](../../../core-api-reference/common.md#datetime)! | When the message's event happened; a buffered upload delivers events hours or months old. |
-| `mayNotify` | `Boolean!` | Whether the message's delivery allowed a notification: a live message does, a buffered one only within the module's notification window, a replay never. Only an activation notifies; a deactivation records the same decision. |
+| `mayNotify` | `Boolean!` | Whether the message's delivery allowed a notification: a message received within the module's notification window of its event time does, whether or not the device marked it as buffered; a later one and a replay do not. Only an activation notifies; a deactivation records the same decision. |
+| `deliveries` | [[RulesRuleEventDelivery](#rulesruleeventdelivery)!]! | Where the activation's notification went, one entry per channel. Empty for a deactivation, for an activation that may not notify, and for an activation whose hand-off ended before the platform recorded outcomes. |
 | `values` | [[RulesEvaluatedValue](#rulesevaluatedvalue)!]! | The values the equations were satisfied with, one per satisfied parameter equation. |
 | `sourceEventId` | `String` | The activation in the engine's own terms, carried by its notification as a reference. Absent on a deactivation. |
 | `activationCounter` | [Long](../../../core-api-reference/common.md#long) | How many times this rule's alarm has turned on for this asset, this activation included. Absent on a deactivation. |
+
+---
+
+<a id="rulesruleeventdelivery"></a>
+
+### RulesRuleEventDelivery
+
+The hand-off of an activation's notification to one channel.
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `channel` | [RulesDeliveryChannel](#rulesdeliverychannel)! |  |
+| `status` | [RulesDeliveryStatus](#rulesdeliverystatus)! |  |
+| `notificationId` | `ID` | The notification's id, once the channel accepted it. `node(id:)` resolves it as `NotificationsEvent` for a user who may read the notification, for as long as the notification service keeps it, which by default is shorter than the history's retention. |
 
 ---
 
@@ -169,6 +199,32 @@ Ordering options for events.
 ---
 
 ## Enums
+
+<a id="rulesdeliverychannel"></a>
+
+### RulesDeliveryChannel
+
+Where a rule's notification can go.
+
+| Value | Description |
+| ----- | ----------- |
+| `NOTIFICATIONS` | The notification service, which delivers to the users of the workspace who may read the asset. |
+
+---
+
+<a id="rulesdeliverystatus"></a>
+
+### RulesDeliveryStatus
+
+How the hand-off of a notification stands. It says nothing of who received the notification.
+
+| Value | Description |
+| ----- | ----------- |
+| `PENDING` | Not yet accepted: the platform repeats the hand-off. |
+| `ACCEPTED` | The channel took the notification. |
+| `GIVEN_UP` | No hand-off succeeded within the platform's bound, and the platform stopped repeating it. A hand-off under way at that moment can still succeed, and the status is then `ACCEPTED`. |
+
+---
 
 <a id="rulesruleeventkind"></a>
 

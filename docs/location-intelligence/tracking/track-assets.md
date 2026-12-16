@@ -132,7 +132,7 @@ The map will draw their shapes with their names and move to show all of them. Cl
 
 ## Go to where a notification happened
 
-A notification from a [notification rule](../rules-and-notifications/README.md) appears on the **Tracking**, **Assets**, **Geo objects**, **Schedules**, **Device management**, **IoT Logic**, and **Notification rules** screens. On **Tracking**, a notification that has a position can also move the map to the place where the event happened.
+A notification from a [notification rule](../rules-and-notifications/README.md) appears on the **Tracking**, **Assets**, **Geo objects**, **Schedules**, **Devices**, **IoT Logic**, and **Events** screens. On **Tracking**, a notification that has a position can also move the map to the place where the event happened.
 
 1. Click **Tracking** on the sidebar.
 2. When a notification appears, click its text.
