@@ -20,7 +20,8 @@ To create a workspace, follow these steps:
 1. In the top navigation bar, select your organization from the left dropdown menu.
 2. On the sidebar, click **Organization**, then click **Create workspace**. The **Create workspace** page opens.
 3. Enter a **Workspace name** of up to 128 characters.
-4. Click **Launch workspace**.
+4. (Optional) If your organization has 2 or more invoice recipients, select an **Invoice recipient**. With one, Console selects it.
+5. Click **Launch workspace**.
 
 If you leave the page after you enter a name, Console asks whether to discard the workspace. To stay on the page, click **Keep editing**.
 

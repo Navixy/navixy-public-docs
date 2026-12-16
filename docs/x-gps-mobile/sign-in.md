@@ -11,7 +11,7 @@ tags:
 
 {% columns %}
 {% column width="60%" %}
-You sign in to X-GPS Mobile with your Navixy account on a page that opens in a browser window over the app. You don't have to choose the platform version. The page asks only when Navixy finds your email address in more than one place, for example, in both **Legacy (v3)** and **Modern (v4)**. These names stand for Navixy 3 and Navixy 4.
+You sign in to X-GPS Mobile with your Navixy account on a page that opens in a browser window over the app. You don't have to choose the platform version. The page asks only when Navixy finds your email address in more than one place, for example, in both **Legacy** and **Modern**. These names stand for Navixy 3 and Navixy 4.
 
 This page describes the sign-in page and the app's start screen. It also covers the cases that differ from a usual sign-in, such as a second sign-in step or your company's own server. For the steps of your first sign-in, see [Getting started](getting-started.md). If the sign-in fails, see [Troubleshooting](troubleshooting.md).
 {% endcolumn %}
@@ -27,14 +27,14 @@ Follow these steps to sign in:
 
 1. Tap **Sign in** on the app's start screen. The **Sign in to X-GPS** page opens in a browser window over the app.
 2. Enter your email address and tap **Continue**. You can also sign in with **Continue with Google** or **Continue with Microsoft**.
-3. If the page asks **Where is your account?**, select your region under **Modern (v4)** or **Legacy (v3)**.
+3. If the page asks **Where is your account?**, select your region under **Modern** or **Legacy**.
 4. On the next page, your email address is filled in. Enter your password.
 
 The browser window closes, and the app opens the interface of your platform.
 
 What the page does after you tap **Continue** depends on where Navixy finds your account:
 
-<table><thead><tr><th width="231">Navixy finds your account</th><th>What happens</th></tr></thead><tbody><tr><td>In one place</td><td>The page opens the sign-in page of that platform.</td></tr><tr><td>In more than one place</td><td>The page asks <strong>Where is your account?</strong> It lists the regions where Navixy found your account, such as Europe or United States: Navixy 4 regions under <strong>Modern (v4)</strong> and Navixy 3 regions under <strong>Legacy (v3)</strong>. Select the region that you need.</td></tr><tr><td>Nowhere</td><td>The page says that it couldn't find an account with this email address. Check the address, or enter another address.</td></tr><tr><td>Navixy can't complete the search</td><td>The page lists every region under <strong>Modern (v4)</strong> and <strong>Legacy (v3)</strong>. If the search failed, the page also says that something went wrong. Select the region that has your account.</td></tr></tbody></table>
+<table><thead><tr><th width="231">Navixy finds your account</th><th>What happens</th></tr></thead><tbody><tr><td>In one place</td><td>The page opens the sign-in page of that platform.</td></tr><tr><td>In more than one place</td><td>The page asks <strong>Where is your account?</strong> It lists the regions where Navixy found your account, such as Europe or United States: Navixy 4 regions under <strong>Modern</strong> and Navixy 3 regions under <strong>Legacy</strong>. Select the region that you need.</td></tr><tr><td>Nowhere</td><td>The page says that it couldn't find an account with this email address. Check the address, or enter another address.</td></tr><tr><td>Navixy can't complete the search</td><td>The page lists every region under <strong>Modern</strong> and <strong>Legacy</strong>. If the search failed, the page also says that something went wrong. Select the region that has your account.</td></tr></tbody></table>
 
 The page also lists every region in 2 other cases:
 

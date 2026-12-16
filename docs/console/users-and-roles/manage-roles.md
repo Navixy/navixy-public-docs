@@ -43,9 +43,9 @@ By default, a product in a role gives access to everything in the product. Narro
 To configure the access to a product, follow these steps:
 
 1. Open the role's page: click **Create role**, or click <picture><source srcset="../.gitbook/assets/icons/edit-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/edit.svg" alt="Edit" data-size="line"></picture> next to a role on the **Roles** tab.
-2. Under **Products**, click <picture><source srcset="../.gitbook/assets/icons/chevron_right-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/chevron_right.svg" alt="Set access by feature and resource" data-size="line"></picture> next to a selected product. Its features and resources appear.
+2. Under **Products**, click <picture><source srcset="../.gitbook/assets/icons/chevron_right-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/chevron_right.svg" alt="Set access by feature and data resource" data-size="line"></picture> next to a selected product. Its features and resources appear.
 3. If the product has **Features**, set them to **All** or **Specific**. With **Specific**, select the features that the role allows.
-4. Under **Resources**, find each type of data in the product. Set it to **All** or **Specific**. With **Specific**, select the records that the role gives access to. If the records belong to groups, you can group the list with **Group by** and select a whole group.
+4. Under **Data resources**, find each type of data in the product. Set it to **All** or **Specific**. With **Specific**, select the records that the role gives access to. If the records belong to groups, you can group the list with **Group by** and select a whole group.
 5. For each type, select the actions that the role allows, such as **View**, **Create**, **Edit**, and **Delete**. The **Console** product has its own actions, such as **Invite user** and **Enable product**.
 6. Click **Save role** or **Save changes**.
 
@@ -58,7 +58,7 @@ A copy saves time when a new role differs from an existing role in only a few se
 To copy a role, follow these steps:
 
 1. Go to **Users and roles** and open the **Roles** tab.
-2. Click <picture><source srcset="../.gitbook/assets/icons/content_copy-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/content_copy.svg" alt="Duplicate" data-size="line"></picture> next to the role. The **Create role** page opens with that role's settings and **Copy** added to its name.
+2. Click <picture><source srcset="../.gitbook/assets/icons/content_copy-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/content_copy.svg" alt="Duplicate" data-size="line"></picture> next to the role. The **Create role** page opens with that role's settings and "(copy)" added to its name.
 3. Change the name and the settings that you need.
 4. Click **Save role**.
 
@@ -81,12 +81,12 @@ Roles marked **System** are created by Navixy and can't be edited. Their row on 
 
 ## Delete a role
 
-Deleting a role removes the access that it gives from everyone who has it. It also deletes the API keys that have the role, and the **Delete role** window says how many. The apps that use these keys lose the role's access, usually within seconds, even in sessions that already started. See [When a key stops working](../api-keys/README.md#when-a-key-stops-working). To delete a role, you need the Owner role or a role that includes the **Console** and **IAM** products.
+Deleting a role removes the access that it gives from everyone who has it. It also deletes the API keys that have the role, and the confirmation window says how many. The apps that use these keys lose the role's access, usually within seconds, even in sessions that already started. See [When a key stops working](../api-keys/README.md#when-a-key-stops-working). To delete a role, you need the Owner role or a role that includes the **Console** and **IAM** products.
 
 To delete a role, follow these steps:
 
 1. Go to **Users and roles** and open the **Roles** tab.
 2. Click <picture><source srcset="../.gitbook/assets/icons/delete-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/delete.svg" alt="Delete" data-size="line"></picture> next to the role.
-3. In the **Delete role** window, click **Delete**.
+3. In the confirmation window, click **Delete**.
 
 Roles marked as **System** can't be deleted.

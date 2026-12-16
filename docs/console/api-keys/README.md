@@ -20,7 +20,7 @@ This document describes the **API keys** page, what a key can do, and when a key
 
 **API keys** lists the organization's keys with their attributes. To open it, click **API keys** on the sidebar. The page shows the keys of the organization that you selected in the top navigation bar.
 
-<figure><img src="../.gitbook/assets/api-keys-page.png" alt="The API keys page of Console. The top navigation bar has the organization and workspace dropdown menus and a search field. Below the title and its description is the Create API key button. The list has the search, filter, and hide columns icons, a checkbox in each row, and the columns Name, Role, Expiration, Created, Last sign-in, and Key. One key is listed. It never expires, and Created shows the date and who created the key. The key hasn&#x27;t signed in yet, so Last sign-in shows a dash. The row has a Delete action. Under the list are the number of selected keys and the page controls, and below them the Export to CSV and View API request icons."><figcaption><p>The API keys page</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/api-keys-page.png" alt="The API keys page of Console. The top navigation bar has the organization and workspace dropdown menus and a search field. Below the title and its description is the Create API key button. The list has the search, filter, and hide columns icons, a checkbox in each row, and the columns Name, Role, Expiration, Created, Last sign-in, and Key. Several keys are listed. Expiration shows Never or the date when a key expired, and Created shows the date and who created the key. Last sign-in shows when a key last signed in, or a dash if it never has. Each row has a Delete action. Under the list are the number of selected keys and the page controls, and below them the Export to CSV and View API request icons."><figcaption><p>The API keys page</p></figcaption></figure>
 
 Here's what you can do:
 
@@ -56,7 +56,7 @@ A key stops working in any of these cases:
 
 * The key expires.
 * Someone deletes the key.
-* The key's role is deleted. The **Delete role** window says how many keys the role has before you confirm.
+* The key's role is deleted. The confirmation window says how many keys the role has before you confirm.
 * Someone revokes the key's role through the IAM API, with `memberRoleRevoke`.
 * A role is assigned to the person who created the key or revoked from them.
 * One of the creator's role assignments expires or gets another expiration date.

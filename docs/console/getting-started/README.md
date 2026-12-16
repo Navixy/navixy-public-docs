@@ -41,7 +41,7 @@ The region applies to your organization and to every workspace in it. You can't 
 
 Enter your email address in **Email** and click **Sign up**.
 
-If your email address already has an account in another region, the page will display that message with a link to sign in there. To create a separate organization in the region that you selected, click **Sign up** again.
+If your email address already has an account in another region, the page says so. To sign in there, click **Sign in to** with that region's name, such as **Sign in to US**. To create a separate organization in the region that you selected, click **Create organization in** with its name.
 
 Instead of entering an email address, you can register with a Google, Microsoft, or GitHub account. Navixy will use that account's email. You don't need to set a password in this case.
 {% endstep %}
@@ -183,7 +183,7 @@ To create a role, follow these steps:
 
 Go to **Users and roles** and click **Create role**.
 
-To start from an existing role instead, such as Admin, open the **Roles** tab and click <picture><source srcset="../.gitbook/assets/icons/content_copy-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/content_copy.svg" alt="Duplicate" data-size="line"></picture> next to it. Console opens a copy with **Copy** added to its name.
+To start from an existing role instead, such as Admin, open the **Roles** tab and click <picture><source srcset="../.gitbook/assets/icons/content_copy-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/content_copy.svg" alt="Duplicate" data-size="line"></picture> next to it. Console opens a copy with "(copy)" added to its name.
 {% endstep %}
 
 {% step %}
@@ -209,7 +209,7 @@ Under **Products**, select each product that the role gives access to. A new rol
 {% step %}
 **Configure the access**
 
-Click <picture><source srcset="../.gitbook/assets/icons/chevron_right-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/chevron_right.svg" alt="Set access by feature and resource" data-size="line"></picture> next to a selected product. Under **Resources**, set each data type to **All**, **Specific**, or **None**. Then select the actions that the role allows, such as **View**, **Create**, **Edit**, and **Delete**.
+Click <picture><source srcset="../.gitbook/assets/icons/chevron_right-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/chevron_right.svg" alt="Set access by feature and data resource" data-size="line"></picture> next to a selected product. Under **Data resources**, set each data type to **All**, **Specific**, or **None**. Then select the actions that the role allows, such as **View**, **Create**, **Edit**, and **Delete**.
 
 Some products have **Features**. Set them to **All** or **Specific**. **All** means current and future items.
 {% endstep %}

@@ -52,7 +52,7 @@ A person invited for the first time appears on the **Users** tab only after they
 
 Devices, assets, asset groups, geo objects, and schedules belong to the workspace, not to the person who created them. When a member loses access, these records stay in the workspace, and nobody needs to move them.
 
-The organization's [audit log](../audit-log/README.md) shows who invited, renamed, or removed a member, and who created, changed, assigned, or revoked a role. A person stays the author of their changes after they lose access. Navixy also keeps a log for each workspace's business data, such as devices, assets, and geo objects, which developers read through the Navixy GraphQL API. See [Audit log](https://app.gitbook.com/s/eaPUYn5ATRhY1fALtOkq/audit-log) in the API documentation.
+The organization's [audit log](../audit-log/README.md) shows who invited, renamed, or removed a member, and who created, changed, assigned, or revoked a role. A person stays the author of their changes after they lose access. Navixy also keeps a log for each workspace's business data, such as devices, assets, and geo objects. The audit log shows it for the selected workspace, and developers read it through the Navixy GraphQL API. See [Audit log](https://app.gitbook.com/s/eaPUYn5ATRhY1fALtOkq/audit-log) in the API documentation.
 
 ## Role page
 
@@ -65,7 +65,7 @@ The organization's [audit log](../audit-log/README.md) shows who invited, rename
 | **Workspaces**            | **All** workspaces of the organization, including those created later, or **Specific** ones.                                                                                                                                                          |
 | **Products**              | **All** products, or **Specific** ones that you select. The list shows the products of the plan of the workspace selected in the top navigation bar. A selected product gives full access: every feature and every data resource, current and future. |
 | **Features**              | The features of a product that the role allows: **All** or **Specific**.                                                                                                                                                                              |
-| **Resources**             | The types of data in a product. Each type gives access to **All** records or **Specific** ones, with the actions that the role allows, such as **View**, **Create**, **Edit**, and **Delete**.                                                        |
+| **Data resources**        | The types of data in a product. Each type gives access to **All** records or **Specific** ones, with the actions that the role allows, such as **View**, **Create**, **Edit**, and **Delete**.                                                        |
 | **Assign to users**       | The organization's members. Selecting a person assigns the role, and clearing them revokes it when you save. The date next to a person sets when their assignment ends. **Assigned** lists only the people who have the role. You can select new people only while one of the role's workspaces is selected in the top navigation bar. |
 
 {% hint style="warning" %}

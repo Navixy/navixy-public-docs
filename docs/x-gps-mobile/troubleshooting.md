@@ -39,7 +39,7 @@ Check these causes in order:
 
 ## The sign-in page says that something went wrong
 
-You enter your email address on the **Sign in to X-GPS** page and tap **Continue**. The page shows "Something went wrong. Try again" and lists every region under **Modern (v4)** and **Legacy (v3)**.
+You enter your email address on the **Sign in to X-GPS** page and tap **Continue**. The page shows "Something went wrong. Try again" and lists every region under **Modern** and **Legacy**.
 
 Navixy couldn't complete the search for your account. You can still sign in: select the region that has your account.
 
@@ -66,7 +66,7 @@ The app opens the interface for the platform where Navixy found your account. If
 3. Enter your email address and tap **Continue**.
 4. When the page asks where your account is, select the other region.
 
-Navixy 4 regions are under **Modern (v4)**, and Navixy 3 regions are under **Legacy (v3)**.
+Navixy 4 regions are under **Modern**, and Navixy 3 regions are under **Legacy**.
 
 If the page doesn't ask, Navixy found your account in one place only. Ask your account administrator which platform your company uses.
 

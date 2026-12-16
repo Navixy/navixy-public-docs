@@ -50,7 +50,7 @@ The sign-in page opens in a browser window. To sign in, follow these steps:
 
 1. On the start screen, tap **Sign in** to open **Sign in to X-GPS**.
 2. Enter your email address and tap **Continue**. To sign in with a third-party provider, such as Google or Microsoft, tap the corresponding button.
-3. If the page asks where your account is, select your region under **Modern (v4)**.
+3. If the page asks where your account is, select your region under **Modern**.
 4. On the next page, enter your password and sign in.
 
 The browser window closes, and the app opens on the **Tracking** tab.

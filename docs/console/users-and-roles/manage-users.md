@@ -44,7 +44,7 @@ To revoke an invitation, follow these steps:
 
 1. Go to **Users and roles** and open the **Invitations** tab.
 2. Click **Revoke** next to the invitation.
-3. In the **Revoke invitation** window, confirm.
+3. In the confirmation window, click **Revoke**.
 
 The invitation's status changes to **Revoked**.
 
