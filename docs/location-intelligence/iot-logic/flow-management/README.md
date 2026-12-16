@@ -9,7 +9,7 @@ tags:
 
 The IoT Logic start page lists every flow in your workspace and is where you create, open, and remove them.
 
-<figure><img src="../../.gitbook/assets/iot-logic-start.png" alt="The IoT Logic start page: the Flow templates gallery at the top, then a toolbar with the Mapping table button on the left and the search field and the Upload flow and Create flow buttons on the right, and the flow list below. Each flow row shows its name, last update date, number of connected devices, and status switch, with the download icon and the menu at the end."><figcaption><p>The flow list</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/iot-logic-start.png" alt="The IoT Logic start page: the Flow templates gallery at the top, then a toolbar with the Assigned devices button on the left and the search field and the Upload flow and Create flow buttons on the right, and the flow list below. Each flow row shows its name, last update date, number of connected devices, and status switch, with the download icon and the menu at the end."><figcaption><p>The flow list</p></figcaption></figure>
 
 ## Flow list
 
@@ -30,7 +30,7 @@ A flow with the status **Disabled** isn't processing anything. Its devices still
 | --- | --- |
 | **Create flow** | Opens a form for the flow's name and description |
 | **Upload flow** | Opens a file that was downloaded from another flow. The file opens on the canvas as a new flow, which you then save. See [Downloading and uploading a flow](#downloading-and-uploading-a-flow) |
-| **Mapping table** | Opens **Device mapping**, a list of every device connected to a flow, with the flows that it enters. See [Device mapping](#device-mapping) |
+| **Assigned devices** | Opens a list of every device connected to a flow, with the flows that it enters. See [Assigned devices](#assigned-devices) |
 
 Click a row to open that flow on the canvas.
 
@@ -52,9 +52,9 @@ The same form appears when you create a flow and when you edit its settings.
 
 The **Flow templates** gallery above the flow list offers prepared flows for common cases. A template gives you a flow that you then connect to your own devices and adjust, which is faster than building the same flow by hand. See [Flow templates](templates.md).
 
-## Device mapping
+## Assigned devices
 
-**Mapping table** opens **Device mapping**, a list of every device that is selected in a flow of the workspace. It shows which flows a device is in without opening the **Data Source** node of every flow.
+**Assigned devices** opens a list of every device that is selected in a flow of the workspace. It shows which flows a device is in without opening the **Data Source** node of every flow.
 
 | Column | What it shows |
 | --- | --- |

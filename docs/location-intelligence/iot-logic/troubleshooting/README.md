@@ -34,7 +34,7 @@ Only a flow with the status **Enabled** processes data. Check the **Status** col
 {% step %}
 ### Confirm that the device is attached to this flow
 
-The fastest check is **Mapping table** on the IoT Logic start page. It lists every device that is selected in a flow, with the flows that it enters. If the device isn't in the list, no flow has it.
+The fastest check is **Assigned devices** on the IoT Logic start page. It lists every device that is selected in a flow, with the flows that it enters. If the device isn't in the list, no flow has it.
 
 Then open the flow's **Data Source** node and check the **Selected** tab. When you save the node, the node's whole device list is replaced. A device can be missing because a later edit replaced the list instead of adding the device to it.
 {% endstep %}
