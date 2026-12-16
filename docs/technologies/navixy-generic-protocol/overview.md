@@ -37,7 +37,7 @@ The NGP pages use the following terms:
 | IoT Logic | The Location Intelligence product that processes all device data. |
 | Flow | A set of connected processing steps in IoT Logic. |
 | NGP device | A device created in Location Intelligence with the vendor **Navixy** and the model **NGP device**. Navixy saves NGP data only for such devices. |
-| Device identifier | The text that identifies a device in NGP data, up to 64 characters. It's a different value from the device's name, which the **Devices** list shows. You enter it when you create the device, and every packet for the device has it in `device_id`. |
+| Device identifier | The text that identifies a device in NGP data, up to 64 characters. It's a different value from the device's name, which the **Device list** shows. You enter it when you create the device, and every packet for the device has it in `device_id`. |
 | Reading | One value that a device reports, such as a temperature or a speed. |
 | Packet | A device's data at one moment: the device identifier, a time, an optional position, an optional event, and attributes. The message type is `Navixy3Packet`. |
 | Attribute | A named reading in a packet, such as `battery_level` or `temperature_1`. Its value is a boolean, an integer, a decimal number, or text. |

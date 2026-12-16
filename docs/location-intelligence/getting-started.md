@@ -17,7 +17,7 @@ The guide is for the person who sets up Navixy for their fleet: a fleet manager,
 
 Before you start, make sure that you have the following:
 
-* Access to a workspace where you can open **Assets** and **Device management**
+* Access to a workspace where you can open **Assets** and **Devices**
 * A role that lets you view and create devices and assets in that workspace, as described in [Access and roles](access-and-roles.md)
 * A GPS device of a supported model, with a SIM card installed and the device powered on
 * The access point name (APN) of the mobile carrier of the SIM card, and the IMEI of the device
@@ -37,7 +37,7 @@ Automatic setup is coming soon. With it, Navixy sends the settings to the device
 
 To create the device, follow these steps:
 
-1. Go to **Device management**, point to **Create device**, and click **Manual setup**. The **Create device** page opens on the **Model** step.
+1. Go to **Devices**, point to **Create device**, and click **Manual setup**. The **Create device** page opens on the **Model** step.
 2. In the search field, enter the model name or the vendor name, for example, FMB920.
 3. Open the vendor group, select the model, and click **Next**. The **Details** step opens. It shows the **Server address** and the **Port** that the device must send its data to.
 4. (Optional) In **Name (optional)**, enter a name for the device. If you leave the field empty, Navixy names the device after its model and IMEI, for example, `FMB920 356938035643809`.
@@ -45,9 +45,9 @@ To create the device, follow these steps:
 6. Click **Create**. The device page opens and shows the device as **Awaiting connection**.
 7. Set the server address, the port, and the APN of the mobile carrier on the device, for example in Teltonika Configurator. The device page shows the server address and the port under **Manual setup**.
 
-If the workspace has no devices yet, the **Devices** list shows a **Create device** button with the same menu. If no model matches your search, check the model name on the device label or on its box. If a field is missing or has the wrong format, the form shows the error under the field and doesn't create the device. For details, see [Create a device](device-management/activate-device.md).
+If the workspace has no devices yet, the **Device list** shows a **Create device** button with the same menu. If no model matches your search, check the model name on the device label or on its box. If a field is missing or has the wrong format, the form shows the error under the field and doesn't create the device. For details, see [Create a device](device-management/activate-device.md).
 
-Now you have a device in the **Devices** list of Device management. The device page shows the connection progress. When the first data arrives, **Awaiting connection** disappears, and **Last activity** shows when the device sent its data. You can continue with the vehicle while the device connects.
+Now you have a device in the **Device list** of Device management. The device page shows the connection progress. When the first data arrives, **Awaiting connection** disappears, and **Last activity** shows when the device sent its data. You can continue with the vehicle while the device connects.
 
 {% hint style="warning" %}
 If Navixy refuses to create the device because the IMEI is already in use, the device is already on the Navixy platform. Check the IMEI.

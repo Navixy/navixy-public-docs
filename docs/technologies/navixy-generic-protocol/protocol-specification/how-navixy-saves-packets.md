@@ -96,7 +96,7 @@ For example, you send a packet without `time_ms` at 10:00:00.300 UTC, so Navixy 
 
 To check that Navixy saved data for a device, use one of the following ways:
 
-* **Last activity**: In Location Intelligence, go to **Device management** and click the device in the **Devices** list. **Last activity** shows the newest saved packet's time. If the **Devices** list was open while you sent data, reload the page: the list doesn't update **Last activity** by itself.
+* **Last activity**: In Location Intelligence, go to **Devices** and click the device in the **Device list**. **Last activity** shows the newest saved packet's time. If the **Device list** was open while you sent data, reload the page: the list doesn't update **Last activity** by itself.
 * **Data Stream Analyzer**: In an IoT Logic flow with the device, Data Stream Analyzer shows the saved packets' values. [See NGP data](../see-ngp-data.md) shows how to set up this flow.
 
 **Last activity** shows the time that Navixy used for the newest saved packet. After a packet with a future time, **Last activity** shows this future time. Until the current time reaches it, packets with a correct time are late: see [In which order Navixy saves packets](#in-which-order-navixy-saves-packets). Correct the sender's clock. For a test device, you can create a new device instead of waiting.

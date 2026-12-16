@@ -15,7 +15,7 @@ In this guide, you see the positions and readings that Navixy saved for a Navixy
 Before you start, make sure that you have the following:
 
 * An NGP device that sends data, for example, with the script from [Getting started](getting-started.md)
-* The device's name, as the **Devices** list in Device management shows it
+* The device's name, as the **Device list** in Device management shows it
 * Access to IoT Logic in Location Intelligence
 
 To see the data on the Tracking map, you also need an asset that you can assign the device to. To read the data through Navixy GraphQL API, you need an access token. The token gives the access rights of the role that your user or API key has. This role must include the Business Data Repository and Tracking products, and the **View** access right for the device. See [Roles and products](https://app.gitbook.com/s/eaPUYn5ATRhY1fALtOkq/authentication/roles-and-products).
@@ -204,7 +204,7 @@ The following table lists the problems that can occur in this guide, with each p
 
 | What happens | Cause | What to do |
 | --- | --- | --- |
-| **Search devices** doesn't find the device | You entered the identifier, but the search finds devices only by name. Or the device is in another workspace: another part of your organization, with its own devices. | Enter the device's name, as the **Devices** list in Device management shows it. Switch to the device's workspace: see [Manage workspaces](https://app.gitbook.com/s/9BfYVQ80Aby5RbZ9vQVj/organization/manage-workspaces). |
+| **Search devices** doesn't find the device | You entered the identifier, but the search finds devices only by name. Or the device is in another workspace: another part of your organization, with its own devices. | Enter the device's name, as the **Device list** in Device management shows it. Switch to the device's workspace: see [Manage workspaces](https://app.gitbook.com/s/9BfYVQ80Aby5RbZ9vQVj/organization/manage-workspaces). |
 | **Data Stream Analyzer** isn't available | The flow isn't saved, or it's turned off. | Click **Save flow**, and check that **Flow enabled** is on. |
 | The table shows no values for the device | No device is selected, or Navixy saved no packet for the device. | Select the device on the **Devices** tab. Send a packet with the current time, and check **Last activity**: see [How to check that Navixy saved data](protocol-specification/how-navixy-saves-packets.md#how-to-check-that-navixy-saved-data). |
 | A value that you sent doesn't appear | Navixy skipped the attribute or didn't save the packet. Or Navixy saved the attribute under another name. Or Data Stream Analyzer doesn't show this field. | Check the attribute against [Name rules](protocol-specification/message-structure-and-attributes.md#name-rules), and the packet against [Which packets Navixy doesn't save](protocol-specification/how-navixy-saves-packets.md#which-packets-navixy-doesnt-save). Look for the saved name in [Names that Navixy renames](protocol-specification/message-structure-and-attributes.md#names-that-navixy-renames). Check `event_id` [through Navixy GraphQL API](#through-navixy-graphql-api). |

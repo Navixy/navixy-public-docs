@@ -40,7 +40,7 @@ An NGP device needs only its device identifier and the role. It needs no SIM car
 
 Device management is part of Business Data Repository, so it's in the menu of every workspace that has Business Data Repository.
 
-1. Go to **Device management**.
+1. Go to **Devices**.
 2. Point to **Create device**, and then click the setup you want:
    * **Automatic setup** (coming soon): "The platform will configure the device by SMS"
    * **Manual setup**: "You set the server address and port on the device"
@@ -166,7 +166,7 @@ Check the IMEI, the device factory ID of a Suntech device, or the device identif
    Use the configuration tool or the SMS commands of the manufacturer, for example Teltonika Configurator. The device page shows the server address and the port under **Manual setup**.
    For an NGP device, set up your device or system as the [NGP 4.0 pages](https://app.gitbook.com/s/8Ti8OItwJGZAFzK8jsG6/navixy-generic-protocol/getting-started) describe.
 
-If you started from an asset, Navixy shows the same message and closes the panel. No device page opens, and the **Device** field of the asset shows the new device. If the field already had a device, the new device replaces it. Click **Save** to save the asset. To follow the connection, go to **Device management** and click the device.
+If you started from an asset, Navixy shows the same message and closes the panel. No device page opens, and the **Device** field of the asset shows the new device. If the field already had a device, the new device replaces it. Click **Save** to save the asset. To follow the connection, go to **Devices** and click the device.
 
 If a field is missing or has the wrong format, the form shows the error under the field and doesn't create the device. For example, an IMEI that doesn't have 15 digits shows "Use 15 digits". A device factory ID that doesn't have 6 to 10 digits shows "Use 6 to 10 digits". The **Device identifier** field accepts no more than 64 characters. A phone number that is too short or too long shows "Use 5 to 20 digits". If an APN field has an error, **GPRS settings** expands so you can see it.
 
@@ -267,7 +267,7 @@ Other settings on the device can also make it reject the configuration SMS. Navi
 
 To check the causes and try again, follow these steps:
 
-1. In **Device management**, click the device.
+1. In **Devices**, click the device.
 2. Expand each group and check its causes.
    For example, check that the device is powered on and that the SIM card plan includes SMS and mobile data. Also check that the SIM card doesn't ask for a PIN code.
 3. Fix the causes that apply.

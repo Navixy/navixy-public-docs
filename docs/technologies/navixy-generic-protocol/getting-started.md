@@ -151,13 +151,13 @@ Acknowledged batch 1
 
 To check the device, follow these steps:
 
-1. If the **Devices** list in Location Intelligence is already open, reload the page.
-2. In Location Intelligence, go to **Device management**.
-3. In the **Devices** list, click the NGP device.
+1. If the **Device list** in Location Intelligence is already open, reload the page.
+2. In Location Intelligence, go to **Devices**.
+3. In the **Device list**, click the NGP device.
 
 **Last activity** shows the newest saved packet's time.
 
-The script sends the current time. The device page shows how long ago that time was, such as a few seconds. The **Devices** list shows the time of day.
+The script sends the current time. The device page shows how long ago that time was, such as a few seconds. The **Device list** shows the time of day.
 
 Check **Last activity** after every successful run. The acknowledgment doesn't show whether your packet passed all checks. For example, Navixy also acknowledges a batch for an unknown device identifier.
 {% endstep %}

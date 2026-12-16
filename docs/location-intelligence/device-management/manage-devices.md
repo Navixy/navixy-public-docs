@@ -19,7 +19,7 @@ Each task on this page needs a role that allows it. For example, to rename a dev
 
 The **Device list** in Device management shows every device in your workspace. Search finds a device by its name, its device identifier, or the phone number of its SIM card. You can enter a phone number with spaces, brackets, dashes, or a plus sign.
 
-1. Go to **Device management**.
+1. Go to **Devices**.
 2. In the search field, enter the name of the device, its device identifier, such as the IMEI, or its phone number.
 3. Click the device.
    The device page opens.
@@ -30,7 +30,7 @@ Some devices are added without setup, for example through the Navixy GraphQL API
 
 ## Rename a device
 
-1. In **Device management**, click the device.
+1. In **Devices**, click the device.
 2. Click **Rename**.
 3. In **Name**, enter the new name.
 4. Click **Save**.
@@ -39,7 +39,7 @@ Some devices are added without setup, for example through the Navixy GraphQL API
 
 Tags are labels that help you sort devices, for example, Spare or Reefer. A device can have several tags. Tags belong to the workspace, not to one device. Assets and geo objects in Business Data Repository use the same tags, so a tag that you create here is available for them too.
 
-1. In **Device management**, click the device.
+1. In **Devices**, click the device.
 2. In **Tags**, click **Add tag**.
 3. Select the check box of each tag that you want. To find a tag, enter part of its name in the search field.
 4. To create a new tag, enter its name in the search field. Then click the option that creates it, for example **Create the "Reefer" tag**.
@@ -63,7 +63,7 @@ Delete a device when you stop using it, for example when you take it out of a ve
 
 **Device deletion** shows on the page of a device that was set up in Device management and has connected.
 
-1. In **Device management**, click the device.
+1. In **Devices**, click the device.
 2. In **Device deletion**, click **Delete device**.
 3. Select the **I understand that this action can't be undone** check box.
 4. Click **Delete device**.
