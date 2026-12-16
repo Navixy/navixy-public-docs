@@ -115,7 +115,7 @@ Someone else saved the same flow after you opened it, or you saved it in another
 
 ## Data Stream Analyzer is unavailable
 
-The **Data Stream Analyzer** tab can't be selected, and its tooltip reads "Save the flow and enable it to watch its data".
+The **Data Stream Analyzer** tab can't be selected, and its tooltip reads "Save the flow and enable it to watch its data."
 
 The tab is available only for a flow that has no unsaved changes and is switched on. Click **Save flow**, and check that the flow shows **Enabled** in the flow list. See [Flow monitoring](../monitoring.md).
 

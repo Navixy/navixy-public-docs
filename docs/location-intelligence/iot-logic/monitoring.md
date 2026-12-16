@@ -22,7 +22,7 @@ Data Stream Analyzer shows only the devices that your role lets you see. Opening
 
 ## How to open Data Stream Analyzer
 
-Data Stream Analyzer opens from the flow editor. Above the canvas, switch from **IoT Logic** to **Data Stream Analyzer**.
+Data Stream Analyzer opens from the flow editor. Above the canvas, switch from **Flow editor** to **Data Stream Analyzer**.
 
 The tab is available for a flow that is saved and enabled. While the flow has unsaved changes or is switched off, the tab is unavailable, and its tooltip asks you to save and enable the flow.
 

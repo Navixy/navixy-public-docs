@@ -11,7 +11,7 @@ tags:
 
 When you open a flow, it opens on the canvas, where you build the flow. This page describes the editor itself: what is on the screen and how to use it. See the [Nodes](../nodes/) pages to learn what each node type does.
 
-<figure><img src="../../.gitbook/assets/iot-logic-flow-editor.png" alt="The flow editor with the Nodes panel open, showing its four groups, and a Data Source node selected on the canvas with the Edit and Delete controls above it. The IoT Logic and Data Stream Analyzer tabs are above the canvas, and Save flow is in the toolbar."><figcaption>The flow editor, with a node selected</figcaption></figure>
+<figure><img src="../../.gitbook/assets/iot-logic-flow-editor.png" alt="The flow editor with the Nodes panel open, showing its four groups, and a Data Source node selected on the canvas with the Edit and Delete controls above it. The Flow editor and Data Stream Analyzer tabs are above the canvas, and Save flow is in the toolbar."><figcaption>The flow editor, with a node selected</figcaption></figure>
 
 {% hint style="info" %}
 **Access**
@@ -69,7 +69,7 @@ Open the node to see its settings. See the [Nodes](../nodes/) pages to learn wha
 {% endstep %}
 {% endstepper %}
 
-A node with a problem shows **Show error details** on the canvas after a failed save. Point at **Show error details** to read the problems with that node.
+A node with a problem shows **Show problem details** on the canvas after a failed save. Point at **Show problem details** to read the problems with that node.
 
 ## The node settings dialog
 
@@ -98,12 +98,12 @@ To remove a connection, select it and click **Unlink**. The nodes stay where the
 **Save flow** checks the whole flow and then saves it. The save has one of two results:
 
 * **Flow saved.** The flow is stored as you see it.
-* **The flow wasn't saved. Problems found:**, with the number of problems. Each node with a problem shows **Show error details**, and a problem that belongs to no single node is listed in the message.
+* **The flow wasn't saved. Problems found:**, with the number of problems. Each node with a problem shows **Show problem details**, and a problem that belongs to no single node is listed in the message.
 
 Nothing is saved when a check fails, so the flow on the server is still the last version that passed. A second save can find problems that the first one didn't report. See [Why flows won't save](../troubleshooting/flow-wont-save.md).
 
 {% hint style="warning" %}
-If you leave the editor with unsaved changes, the **Discard changes?** dialog opens. It warns that your changes to this flow aren't saved and that they're lost if you leave the page. **Discard** loses everything since the last successful save. **Keep editing** returns you to the canvas.
+If you leave the editor with unsaved changes, the **Discard changes?** dialog opens. It warns that your changes to this flow aren't saved and that they'll be lost if you leave the page. **Discard changes** loses everything since the last successful save. **Keep editing** returns you to the canvas.
 {% endhint %}
 
 ## Turning the flow on

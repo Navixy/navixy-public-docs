@@ -7,7 +7,7 @@ tags:
 
 # Why flows won't save
 
-When you save a flow, the flow is checked first. If any check fails, the flow isn't saved, and **The flow wasn't saved. Problems found:** gives the number of problems. Each node with a problem shows **Show error details**: point at it to read what is wrong with that node. A problem that belongs to no single node is listed in the message itself.
+When you save a flow, the flow is checked first. If any check fails, the flow isn't saved, and **The flow wasn't saved. Problems found:** gives the number of problems. Each node with a problem shows **Show problem details**: point at it to read what is wrong with that node. A problem that belongs to no single node is listed in the message itself.
 
 Fix every problem reported, then save again. A second save can report a problem that the first save didn't report, most often a clashing attribute name. The same checks run when you switch on a flow.
 
@@ -21,7 +21,7 @@ Fix every problem reported, then save again. A second save can report a problem 
 
 ## The connections are wrong
 
-**A Data Source node starts the flow, so no connection can lead into it.** Delete the connection pointing at the **Data Source** node.
+**A Data Source node starts the flow. No connection can lead into it.** Delete the connection pointing at the **Data Source** node.
 
 **The connections form a loop.** Data moves forward through a flow and never returns to a node that it already passed. Find the connection that leads backwards and remove it.
 
