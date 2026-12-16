@@ -42,7 +42,7 @@ Device management is part of Business Data Repository, so it's in the menu of ev
 
 1. Go to **Device management**.
 2. Point to **Create device**, and then click the setup you want:
-   * **Automatic setup** (coming soon): "The platform configures the device by SMS"
+   * **Automatic setup** (coming soon): "The platform will configure the device by SMS"
    * **Manual setup**: "You set the server address and port on the device"
 
    The **Create device** page opens on the **Model** step. The setup you chose shows next to the page title.
@@ -76,7 +76,7 @@ The list shows the models that Navixy supports, grouped by vendor. Each vendor s
 
 If you click **Next** without a model, the page shows "Select a device model".
 
-If the list of models doesn't load, the page shows "Failed to load devices." Click **Retry** to load it again.
+If the list of models doesn't load, the page shows "Failed to load device models." Click **Try again** to load it again.
 
 If no model matches your search, the list shows "No models match your search." Check the model name on the device label or on its box, and try the vendor name instead. If your model isn't in the list, Navixy doesn't decode its protocol yet. To connect the device in another way, see [Enter the details of an NGP device](#enter-the-details-of-an-ngp-device).
 
@@ -187,7 +187,7 @@ While the device waits for its first data, **Awaiting connection** shows next to
 
 The device page shows how the device gets its settings:
 
-- With automatic setup, **Automatic configuration by SMS** says that the configuration SMS is queued, and shows the time left until you can send the settings again. The SMS usually arrives in 1–2 minutes. It sets the APN in the device and the address that the device sends its data to.
+- With automatic setup, the **Automatic setup** section says that the configuration SMS is queued, and shows the time left until you can try again. The SMS usually arrives in 1–2 minutes. It sets the APN in the device and the address that the device sends its data to.
 - With manual setup, **Manual setup** shows the server address and the port to set on the device, and "Waiting for the device to connect…".
 
 Under it, **Connection progress** shows the three steps of the connection:
@@ -261,7 +261,7 @@ The page shows three groups of causes: **Device**, **SIM card**, and **Platform*
 - **Roaming:** The SIM card is roaming while data roaming is off.
 - **Carrier:** The carrier blocks connections to the platform server, or it shut down the network standard that the device uses, such as 2G or 3G, in this region.
 
-The **Platform** group lists the reasons why the configuration SMS might not reach the device. "Configuration SMS queued" doesn't confirm that the SMS was sent. Three of the reasons are settings of your installation of Navixy: the SMS gateway isn't configured, the daily SMS limit is reached or the SMS balance is too low, or the platform doesn't send default settings. Report them to your account administrator. The fourth reason is an SMS that was lost on the way: **Resend settings** sends the SMS again.
+The **Platform** group lists the reasons why the configuration SMS might not reach the device. "Configuration SMS queued" doesn't confirm that the SMS was sent. Three of the reasons are settings of your installation of Navixy: the SMS gateway isn't configured, the daily SMS limit is reached or the SMS balance is too low, or the platform doesn't send default settings. Report them to your account administrator. The fourth reason is an SMS that was lost on the way: **Try again** sends the SMS again.
 
 Other settings on the device can also make it reject the configuration SMS. Navixy sends the SMS with an empty SMS login and password, so a device that has its own SMS login rejects it. A device that accepts SMS only from authorized phone numbers rejects it too. For most Teltonika models, the SMS starts with two spaces: the empty login and the empty password. If a carrier or an SMS gateway between Navixy and the device removes these spaces, the device can reject the command.
 
@@ -271,7 +271,7 @@ To check the causes and try again, follow these steps:
 2. Expand each group and check its causes.
    For example, check that the device is powered on and that the SIM card plan includes SMS and mobile data. Also check that the SIM card doesn't ask for a PIN code.
 3. Fix the causes that apply.
-4. Click **Resend settings**.
+4. Click **Try again**.
    The **Create device** page opens on the **Details** step, with the details you entered before.
 5. Correct the phone number or the APN settings, if they were wrong.
 6. If the carrier uses an APN password, enter it again in **APN password (optional)**.
