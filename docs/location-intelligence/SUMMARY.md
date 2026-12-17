@@ -19,6 +19,8 @@
     * [Manage schedules](bdr/schedules/manage-schedules.md)
 * [Tracking](tracking/README.md)
   * [Track assets](tracking/track-assets.md)
+  * [Routes and places](tracking/routes-and-places.md)
+  * [Plan routes and find nearby assets](tracking/plan-routes.md)
 * [Device management](device-management/README.md)
   * [Create a device](device-management/activate-device.md)
   * [Manage devices](device-management/manage-devices.md)

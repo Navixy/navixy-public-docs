@@ -107,6 +107,19 @@ The map shows the tracks of all the period's trips when **Trip history** opens. 
 
 Click the selected trip again to go back to the whole period. To see where the asset stopped, click a stop in the list. The map clears when you change the period or the asset, and when you close the panel. To learn what the other colors and the **Display** menu do, see [Trip history](README.md#trip-history).
 
+## Check a trip for speeding
+
+The speeding check compares a trip's speeds with the speed limits of the roads that the asset took. For example, you can check whether a driver kept to the limits on a delivery run. It checks one trip at a time.
+
+1. Open **Trip history** for the asset, as described in [View trip history](#view-trip-history).
+2. Open the **Display** menu and make sure that **Split into trips** is checked.
+3. Click the trip in the list.
+4. Open the **Color** menu and select **Speeding**. The map colors the parts of the trip that were over the limit.
+5. Click the **Speeding** tab to see each stretch over the limit.
+6. Click a stretch to move the map to it.
+
+To check another trip, click it in the list. To learn what the colors mean, see [Speeding](README.md#speeding).
+
 ## View an asset's readings during a trip
 
 A chart shows how one of the asset's readings changed during a trip, such as its speed or its battery level. For example, you can check how fast a driver went through a town, or find the moment when the ignition was turned off. A chart is a trip widget: it shows in the trip replay, which moves the asset along the trip's track on the map.

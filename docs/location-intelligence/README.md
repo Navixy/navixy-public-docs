@@ -33,7 +33,7 @@ The device page shows the connection progress of each device until it connects. 
 
 Tracking shows your assets and GPS devices on the map at their current position. For each asset, you see whether it's moving, idling, stopped, or parked, or whether it's offline, and when it sent its last message. The asset's details also show its coordinates and the readings of its sensors.
 
-You can filter the assets by status, group them by asset group, and show your geo objects on the same map. **Trip history** shows the trips that an asset made over a period that you choose.
+You can filter the assets by status, group them by asset group, and show your geo objects on the same map. **Trip history** shows the trips that an asset made over a period that you choose. The map also finds addresses, plans routes through several stops, and shows which assets can get to a place first.
 
 ### IoT Logic
 
