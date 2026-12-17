@@ -26,6 +26,7 @@ assetTypes(
     before: String
     orderBy: CatalogItemOrder = { field: ORDER, direction: ASC }
   ): AssetTypeConnection!
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
 ```
 
 **Arguments**
@@ -94,6 +95,7 @@ Retrieves an asset by its ID.
 
 ```graphql
 asset(id: ID!): Asset
+    @requires(product: "bdr", resource: "bdr.asset", action: "read")
 ```
 
 **Arguments**
@@ -140,6 +142,7 @@ assets(
     before: String
     orderBy: AssetOrder = { field: TITLE, direction: ASC }
   ): AssetConnection!
+    @requires(product: "bdr", resource: "bdr.asset", action: "read")
 ```
 
 **Arguments**
@@ -277,7 +280,9 @@ Creates a new asset.
 ```graphql
 assetCreate(
     input: AssetCreateInput!
-  ): AssetPayload @effect(kinds: [NONE])
+  ): AssetPayload
+    @requires(product: "bdr", resource: "bdr.asset", action: "create")
+    @effect(kinds: [NONE])
 ```
 
 **Arguments**
@@ -461,7 +466,10 @@ Updates an existing asset.
 ```graphql
 assetUpdate(
     input: AssetUpdateInput!
-  ): AssetPayload @effect(kinds: [NONE])
+  ): AssetPayload
+    @requires(product: "bdr", resource: "bdr.asset", action: "read")
+    @requires(product: "bdr", resource: "bdr.asset", action: "update")
+    @effect(kinds: [NONE])
 ```
 
 **Arguments**
@@ -650,7 +658,10 @@ Deletes an asset.
 ```graphql
 assetDelete(
     input: AssetDeleteInput!
-  ): DeletePayload @effect(kinds: [DATA_LOSS])
+  ): DeletePayload
+    @requires(product: "bdr", resource: "bdr.asset", action: "delete")
+    @requires(product: "bdr", resource: "bdr.asset", action: "read")
+    @effect(kinds: [DATA_LOSS])
 ```
 
 **Arguments**
@@ -697,7 +708,9 @@ Creates a new asset type.
 ```graphql
 assetTypeCreate(
     input: AssetTypeCreateInput!
-  ): AssetTypePayload @effect(kinds: [NONE])
+  ): AssetTypePayload
+    @requires(product: "bdr", resource: "bdr.catalog", action: "create")
+    @effect(kinds: [NONE])
 ```
 
 **Arguments**
@@ -1103,7 +1116,10 @@ Updates an asset type.
 ```graphql
 assetTypeUpdate(
     input: AssetTypeUpdateInput!
-  ): AssetTypePayload @effect(kinds: [DATA_LOSS])
+  ): AssetTypePayload
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
+    @requires(product: "bdr", resource: "bdr.catalog", action: "update")
+    @effect(kinds: [DATA_LOSS])
 ```
 
 **Arguments**
@@ -1514,7 +1530,10 @@ Deletes an asset type.
 ```graphql
 assetTypeDelete(
     input: CatalogItemDeleteInput!
-  ): DeletePayload @effect(kinds: [DATA_LOSS])
+  ): DeletePayload
+    @requires(product: "bdr", resource: "bdr.catalog", action: "delete")
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
+    @effect(kinds: [DATA_LOSS])
 ```
 
 **Arguments**

@@ -19,6 +19,7 @@ Retrieves a schedule by its ID.
 
 ```graphql
 schedule(id: ID!): Schedule
+    @requires(product: "bdr", resource: "bdr.schedule", action: "read")
 ```
 
 **Arguments**
@@ -62,6 +63,7 @@ schedules(
     before: String
     orderBy: ScheduleOrder = { field: TITLE, direction: ASC }
   ): ScheduleConnection!
+    @requires(product: "bdr", resource: "bdr.schedule", action: "read")
 ```
 
 **Arguments**
@@ -132,7 +134,9 @@ Creates a new schedule.
 ```graphql
 scheduleCreate(
     input: ScheduleCreateInput!
-  ): SchedulePayload @effect(kinds: [NONE])
+  ): SchedulePayload
+    @requires(product: "bdr", resource: "bdr.schedule", action: "create")
+    @effect(kinds: [NONE])
 ```
 
 **Arguments**
@@ -197,7 +201,10 @@ Updates an existing schedule.
 ```graphql
 scheduleUpdate(
     input: ScheduleUpdateInput!
-  ): SchedulePayload @effect(kinds: [NONE])
+  ): SchedulePayload
+    @requires(product: "bdr", resource: "bdr.schedule", action: "read")
+    @requires(product: "bdr", resource: "bdr.schedule", action: "update")
+    @effect(kinds: [NONE])
 ```
 
 **Arguments**
@@ -268,7 +275,10 @@ Deletes a schedule.
 ```graphql
 scheduleDelete(
     input: ScheduleDeleteInput!
-  ): DeletePayload @effect(kinds: [DATA_LOSS])
+  ): DeletePayload
+    @requires(product: "bdr", resource: "bdr.schedule", action: "delete")
+    @requires(product: "bdr", resource: "bdr.schedule", action: "read")
+    @effect(kinds: [DATA_LOSS])
 ```
 
 **Arguments**

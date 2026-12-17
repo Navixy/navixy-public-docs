@@ -20,6 +20,7 @@ The caller's workspace — the one their token names.
 
 ```graphql
 workspace: Workspace!
+    @requires(product: "bdr")
 ```
 
 **Output types:**

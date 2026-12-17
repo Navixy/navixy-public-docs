@@ -1,4 +1,4 @@
-# Version: 0.17.46
+# Version: 0.17.55
 
 # @category: tracking/readings
 """
@@ -1316,6 +1316,11 @@ type TrackingTimeline
   """
   to: DateTime!
   segmentation: TrackingSegmentationApplied!
+  """
+  Whether the points of `tracks` were snapped to roads, as `TrackingTrackOptions.snapToRoad` asked. Null when the
+  request did not ask for it, or asked for no points.
+  """
+  snapToRoad: TrackingSnapToRoadStatus
   tracks: [TrackingTrack!]!
   stops: [TrackingStop!]!
   "Sum of `TrackingTrack.distance`, km."
@@ -1376,6 +1381,29 @@ type TrackingReadingSeries
 enum TrackingSeriesKind { BOOL INT UINT FLOAT STRING }
 
 # @category: tracking/trips
+"""
+How `TrackingTrackOptions.snapToRoad` applied to the points of a timeline. A value other than `APPLIED` says why some
+or all points were not looked up and stayed where the device reported them. None of them is an error of the answer.
+"""
+enum TrackingSnapToRoadStatus {
+  "Every point of fitness `GNSS` was looked up: each one placed on a road moved onto it, the others stayed as reported."
+  APPLIED
+  "The workspace's plan does not include Geo. No point was looked up."
+  PRODUCT_DISABLED
+  "The caller's roles do not grant Geo's road functions. No point was looked up."
+  PERMISSION_DENIED
+  """
+  The workspace has used its daily allowance of snapping to roads: the points it had no room for stayed as reported.
+  The allowance renews at 00:00 UTC.
+  """
+  DAILY_LIMIT_EXCEEDED
+  """
+  The road lookup could not answer for some or all points, which stayed as reported. A later request may snap them.
+  """
+  UNAVAILABLE
+}
+
+# @category: tracking/trips
 input TrackingTrackOptions {
   """
   Which points to include. Defaults to `[GNSS, NETWORK]`. Adding `LAST_KNOWN` puts the repeated
@@ -1400,6 +1428,18 @@ input TrackingTrackOptions {
   lever.
   """
   eventCodes: [Code!] = []
+  """
+  Move each point of fitness `GNSS` onto the road the vehicle drove on, as map matching over OpenStreetMap roads places
+  it. A point that map matching places on no road a car may use stays where the device reported it, and so does a
+  point of another fitness. Only a point's `point` changes: its time, speed, heading and other fields stay, and so do
+  the number of points, the trips' `startPoint`, `endPoint` and figures, the stops and the events.
+
+  Takes effect only with `includePoints`. `TrackingTimeline.snapToRoad` says whether it applied. Points the lookup
+  refused stay as reported, and that is never an error of the answer. Each point looked up counts toward the
+  workspace's daily allowance of snapping to roads, and the lookup makes the answer slower. A display of snapped points
+  credits "© OpenStreetMap contributors".
+  """
+  snapToRoad: Boolean = false
 }
 
 """
@@ -1410,6 +1450,8 @@ type TrackingQuery @dataClass(class: PERSONAL) {
   # @category: tracking/state
   "Tracking state of one asset. Null when the asset does not exist or is not visible."
   assetState("The asset." assetId: ID!): TrackingAssetState
+    @requires(product: "bdr", resource: "bdr.asset", action: "read")
+    @requires(product: "tracking")
 
   # @category: tracking/state
   """
@@ -1428,10 +1470,14 @@ type TrackingQuery @dataClass(class: PERSONAL) {
     last: Int
     before: String
   ): TrackingAssetStateConnection!
+    @requires(product: "bdr", resource: "bdr.asset", action: "read")
+    @requires(product: "tracking")
 
   # @category: tracking/state
   "Last known state of one device."
   deviceState("The device." deviceId: ID!): TrackingDeviceState
+    @requires(product: "bdr", resource: "bdr.device", action: "read")
+    @requires(product: "tracking")
 
   # @category: tracking/state
   """
@@ -1446,6 +1492,8 @@ type TrackingQuery @dataClass(class: PERSONAL) {
   stream twin into every message of a stream.
   """
   deviceAddress("The device." deviceId: ID!): String
+    @requires(product: "bdr", resource: "bdr.device", action: "read")
+    @requires(product: "tracking")
 
   # @category: tracking/state
   """
@@ -1460,6 +1508,8 @@ type TrackingQuery @dataClass(class: PERSONAL) {
     last: Int
     before: String
   ): TrackingDeviceStateConnection!
+    @requires(product: "bdr", resource: "bdr.device", action: "read")
+    @requires(product: "tracking")
 
   # @category: tracking/trips
   """
@@ -1480,6 +1530,8 @@ type TrackingQuery @dataClass(class: PERSONAL) {
     segmentation: TrackingSegmentationInput
     options: TrackingTrackOptions
   ): TrackingTimeline
+    @requires(product: "bdr", resource: "bdr.device", action: "read")
+    @requires(product: "tracking")
 
   # @category: tracking/trips
   """
@@ -1496,10 +1548,13 @@ type TrackingQuery @dataClass(class: PERSONAL) {
     segmentation: TrackingSegmentationInput
     options: TrackingTrackOptions
   ): [TrackingTimeline!]!
+    @requires(product: "bdr", resource: "bdr.asset", action: "read")
+    @requires(product: "tracking")
 
   # @category: tracking/state
   "Tracking settings of the caller's workspace. Read-only."
   workspaceSettings: TrackingWorkspaceSettings!
+    @requires(product: "tracking")
 
   # @category: tracking/readings
   """
@@ -1525,6 +1580,7 @@ type TrackingQuery @dataClass(class: PERSONAL) {
     "Include entries marked deprecated."
     includeDeprecated: Boolean = false
   ): [TrackingFieldDefinition!]!
+    @requires(product: "tracking")
 }
 
 # @category: tracking/state/streams

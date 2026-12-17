@@ -36,6 +36,7 @@ fieldDefinitions(
     codes: [Code!]
     includeDeprecated: Boolean = false
   ): [TrackingFieldDefinition!]!
+    @requires(product: "tracking")
 ```
 
 **Arguments**

@@ -20,6 +20,7 @@ Retrieves a catalog by its ID.
 
 ```graphql
 catalog(id: ID!): Catalog
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
 ```
 
 **Arguments**
@@ -68,6 +69,7 @@ catalogs(
     before: String
     orderBy: CatalogItemOrder = { field: ORDER, direction: ASC }
   ): CatalogConnection!
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
 ```
 
 **Arguments**
@@ -139,7 +141,9 @@ Creates a new user-defined catalog.
 ```graphql
 catalogCreate(
     input: CatalogCreateInput!
-  ): CatalogPayload @effect(kinds: [NONE])
+  ): CatalogPayload
+    @requires(product: "bdr", resource: "bdr.catalog", action: "create")
+    @effect(kinds: [NONE])
 ```
 
 **Arguments**
@@ -225,7 +229,10 @@ Updates a user-defined catalog.
 ```graphql
 catalogUpdate(
     input: CatalogUpdateInput!
-  ): CatalogPayload @effect(kinds: [NONE])
+  ): CatalogPayload
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
+    @requires(product: "bdr", resource: "bdr.catalog", action: "update")
+    @effect(kinds: [NONE])
 ```
 
 **Arguments**
@@ -315,7 +322,10 @@ Deletes a user-defined catalog.
 ```graphql
 catalogDelete(
     input: CatalogDeleteInput!
-  ): DeletePayload @effect(kinds: [DATA_LOSS])
+  ): DeletePayload
+    @requires(product: "bdr", resource: "bdr.catalog", action: "delete")
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
+    @effect(kinds: [DATA_LOSS])
 ```
 
 **Arguments**

@@ -26,6 +26,7 @@ geoObjectTypes(
     before: String
     orderBy: CatalogItemOrder = { field: ORDER, direction: ASC }
   ): GeoObjectTypeConnection!
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
 ```
 
 **Arguments**
@@ -94,6 +95,7 @@ Retrieves a geo object by its ID.
 
 ```graphql
 geoObject(id: ID!): GeoObject
+    @requires(product: "bdr", resource: "bdr.geo-object", action: "read")
 ```
 
 **Arguments**
@@ -140,6 +142,7 @@ geoObjects(
     before: String
     orderBy: GeoObjectOrder = { field: TITLE, direction: ASC }
   ): GeoObjectConnection!
+    @requires(product: "bdr", resource: "bdr.geo-object", action: "read")
 ```
 
 **Arguments**
@@ -291,7 +294,9 @@ Creates a new geo object.
 ```graphql
 geoObjectCreate(
     input: GeoObjectCreateInput!
-  ): GeoObjectPayload @effect(kinds: [NONE])
+  ): GeoObjectPayload
+    @requires(product: "bdr", resource: "bdr.geo-object", action: "create")
+    @effect(kinds: [NONE])
 ```
 
 **Arguments**
@@ -476,7 +481,10 @@ Updates an existing geo object.
 ```graphql
 geoObjectUpdate(
     input: GeoObjectUpdateInput!
-  ): GeoObjectPayload @effect(kinds: [NONE])
+  ): GeoObjectPayload
+    @requires(product: "bdr", resource: "bdr.geo-object", action: "read")
+    @requires(product: "bdr", resource: "bdr.geo-object", action: "update")
+    @effect(kinds: [NONE])
 ```
 
 **Arguments**
@@ -666,7 +674,10 @@ Deletes a geo object.
 ```graphql
 geoObjectDelete(
     input: GeoObjectDeleteInput!
-  ): DeletePayload @effect(kinds: [DATA_LOSS])
+  ): DeletePayload
+    @requires(product: "bdr", resource: "bdr.geo-object", action: "delete")
+    @requires(product: "bdr", resource: "bdr.geo-object", action: "read")
+    @effect(kinds: [DATA_LOSS])
 ```
 
 **Arguments**
@@ -713,7 +724,9 @@ Creates a new geo object type.
 ```graphql
 geoObjectTypeCreate(
     input: GeoObjectTypeCreateInput!
-  ): GeoObjectTypePayload @effect(kinds: [NONE])
+  ): GeoObjectTypePayload
+    @requires(product: "bdr", resource: "bdr.catalog", action: "create")
+    @effect(kinds: [NONE])
 ```
 
 **Arguments**
@@ -1119,7 +1132,10 @@ Updates a geo object type.
 ```graphql
 geoObjectTypeUpdate(
     input: GeoObjectTypeUpdateInput!
-  ): GeoObjectTypePayload @effect(kinds: [DATA_LOSS])
+  ): GeoObjectTypePayload
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
+    @requires(product: "bdr", resource: "bdr.catalog", action: "update")
+    @effect(kinds: [DATA_LOSS])
 ```
 
 **Arguments**
@@ -1530,7 +1546,10 @@ Deletes a geo object type.
 ```graphql
 geoObjectTypeDelete(
     input: CatalogItemDeleteInput!
-  ): DeletePayload @effect(kinds: [DATA_LOSS])
+  ): DeletePayload
+    @requires(product: "bdr", resource: "bdr.catalog", action: "delete")
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
+    @effect(kinds: [DATA_LOSS])
 ```
 
 **Arguments**

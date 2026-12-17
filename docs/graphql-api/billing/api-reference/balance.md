@@ -27,7 +27,7 @@ myBalance: BillingBalance!
 
 <summary>BillingBalance</summary>
 
-The prepaid balance a workspace holds. A workspace holds exactly one, in USD.
+The prepaid balance a workspace holds. A workspace holds exactly one, in its currency: USD unless set otherwise.
 
 `amount` is signed: negative means the workspace owes. It is a running total kept in step with the
 workspace's posting journal, and the journal — the balance's statement entries — stays the source of
@@ -141,7 +141,7 @@ A page of balance entries.
 
 ### BillingBalance
 
-The prepaid balance a workspace holds. A workspace holds exactly one, in USD.
+The prepaid balance a workspace holds. A workspace holds exactly one, in its currency: USD unless set otherwise.
 
 `amount` is signed: negative means the workspace owes. It is a running total kept in step with the
 workspace's posting journal, and the journal — the balance's statement entries — stays the source of

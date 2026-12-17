@@ -41,6 +41,8 @@ Full state of each followed asset, re-emitted whenever any of its devices report
 trackingAssetStates(
     input: TrackingAssetStateSubscriptionInput!
   ): TrackingAssetStateBatch!
+    @requires(product: "bdr", resource: "bdr.asset", action: "read")
+    @requires(product: "tracking")
 ```
 
 **Arguments**
@@ -114,6 +116,8 @@ Full state of each followed device, re-emitted whenever it reports. A device is 
 trackingDeviceStates(
     input: TrackingDeviceStateSubscriptionInput!
   ): TrackingDeviceStateBatch!
+    @requires(product: "bdr", resource: "bdr.device", action: "read")
+    @requires(product: "tracking")
 ```
 
 **Arguments**

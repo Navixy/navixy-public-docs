@@ -20,6 +20,8 @@ Tracking state of one asset. Null when the asset does not exist or is not visibl
 
 ```graphql
 assetState(assetId: ID!): TrackingAssetState
+    @requires(product: "bdr", resource: "bdr.asset", action: "read")
+    @requires(product: "tracking")
 ```
 
 **Arguments**
@@ -70,6 +72,8 @@ assetStates(
     last: Int
     before: String
   ): TrackingAssetStateConnection!
+    @requires(product: "bdr", resource: "bdr.asset", action: "read")
+    @requires(product: "tracking")
 ```
 
 **Arguments**
@@ -155,6 +159,8 @@ Last known state of one device.
 
 ```graphql
 deviceState(deviceId: ID!): TrackingDeviceState
+    @requires(product: "bdr", resource: "bdr.device", action: "read")
+    @requires(product: "tracking")
 ```
 
 **Arguments**
@@ -201,6 +207,8 @@ The address of the device's last known position, `deviceState`'s `position.point
 
 ```graphql
 deviceAddress(deviceId: ID!): String
+    @requires(product: "bdr", resource: "bdr.device", action: "read")
+    @requires(product: "tracking")
 ```
 
 **Arguments**
@@ -225,6 +233,8 @@ deviceStates(
     last: Int
     before: String
   ): TrackingDeviceStateConnection!
+    @requires(product: "bdr", resource: "bdr.device", action: "read")
+    @requires(product: "tracking")
 ```
 
 **Arguments**
@@ -299,6 +309,7 @@ Tracking settings of the caller's workspace. Read-only.
 
 ```graphql
 workspaceSettings: TrackingWorkspaceSettings!
+    @requires(product: "tracking")
 ```
 
 **Output types:**

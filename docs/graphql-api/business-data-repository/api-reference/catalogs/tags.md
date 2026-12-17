@@ -26,6 +26,7 @@ tags(
     before: String
     orderBy: CatalogItemOrder = { field: TITLE, direction: ASC }
   ): TagConnection!
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
 ```
 
 **Arguments**
@@ -96,7 +97,9 @@ Creates a new tag.
 ```graphql
 tagCreate(
     input: TagCreateInput!
-  ): TagPayload @effect(kinds: [NONE])
+  ): TagPayload
+    @requires(product: "bdr", resource: "bdr.catalog", action: "create")
+    @effect(kinds: [NONE])
 ```
 
 **Arguments**
@@ -181,7 +184,10 @@ Updates a tag.
 ```graphql
 tagUpdate(
     input: TagUpdateInput!
-  ): TagPayload @effect(kinds: [NONE])
+  ): TagPayload
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
+    @requires(product: "bdr", resource: "bdr.catalog", action: "update")
+    @effect(kinds: [NONE])
 ```
 
 **Arguments**
@@ -271,7 +277,10 @@ Deletes a tag.
 ```graphql
 tagDelete(
     input: CatalogItemDeleteInput!
-  ): DeletePayload @effect(kinds: [DATA_LOSS])
+  ): DeletePayload
+    @requires(product: "bdr", resource: "bdr.catalog", action: "delete")
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
+    @effect(kinds: [DATA_LOSS])
 ```
 
 **Arguments**

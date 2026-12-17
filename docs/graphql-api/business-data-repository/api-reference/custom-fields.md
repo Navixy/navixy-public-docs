@@ -25,6 +25,7 @@ Lists the custom-field types that may be defined on the given owner catalog item
 
 ```graphql
 customFieldTypes(ownerTypeId: ID!): [FieldTypeAvailability!]!
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
 ```
 
 **Arguments**

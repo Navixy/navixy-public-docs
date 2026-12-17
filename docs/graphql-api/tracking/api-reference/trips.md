@@ -34,6 +34,8 @@ deviceTimeline(
     segmentation: TrackingSegmentationInput
     options: TrackingTrackOptions
   ): TrackingTimeline
+    @requires(product: "bdr", resource: "bdr.device", action: "read")
+    @requires(product: "tracking")
 ```
 
 **Arguments**
@@ -96,6 +98,7 @@ Zero is accepted for `stopRadius` and `movingSpeedThreshold`.
 | `maxPoints` | `Int` | Thin each trip's polyline to at most this many points (Douglas–Peucker). Null disables thinning; zero or negative fails with `VALIDATION_ERROR`. |
 | `readingCodes` | [[Code](../../core-api-reference/common.md#code)!] | Include these readings on every point. |
 | `eventCodes` | [[Code](../../core-api-reference/common.md#code)!] | Include only these event codes on segments and points. Empty list — the default — includes none; null includes all, which is rarely what a caller wants: a level alarm re-fires in every message while it holds, so a day of a stuck input is thousands of identical objects. The service collapses a repeated level alarm into one event with `since` set; this argument is the second lever. |
+| `snapToRoad` | `Boolean` | Move each point of fitness `GNSS` onto the road the vehicle drove on, as map matching over OpenStreetMap roads places it. A point that map matching places on no road a car may use stays where the device reported it, and so does a point of another fitness. Only a point's `point` changes: its time, speed, heading and other fields stay, and so do the number of points, the trips' `startPoint`, `endPoint` and figures, the stops and the events. Takes effect only with `includePoints`. `TrackingTimeline.snapToRoad` says whether it applied. Points the lookup refused stay as reported, and that is never an error of the answer. Each point looked up counts toward the workspace's daily allowance of snapping to roads, and the lookup makes the answer slower. A display of snapped points credits "© OpenStreetMap contributors". |
 
 </details>
 
@@ -113,6 +116,7 @@ Trips and stops of one device over a window, plus the policy that produced them.
 | `from` | [DateTime](../../core-api-reference/common.md#datetime)! | Start of the requested window: the instant of the `from` argument, in UTC. |
 | `to` | [DateTime](../../core-api-reference/common.md#datetime)! | End of the requested window: the instant of the `to` argument, in UTC. The answer covers the window up to `continueFrom` when that is set, and otherwise up to the earlier of `to` and the current time. |
 | `segmentation` | [TrackingSegmentationApplied](#trackingsegmentationapplied)! |  |
+| `snapToRoad` | [TrackingSnapToRoadStatus](#trackingsnaptoroadstatus) | Whether the points of `tracks` were snapped to roads, as `TrackingTrackOptions.snapToRoad` asked. Null when the request did not ask for it, or asked for no points. |
 | `tracks` | [[TrackingTrack](#trackingtrack)!]! |  |
 | `stops` | [[TrackingStop](#trackingstop)!]! |  |
 | `totalDistance` | `Float!` | Sum of `TrackingTrack.distance`, km. |
@@ -141,6 +145,8 @@ assetTimeline(
     segmentation: TrackingSegmentationInput
     options: TrackingTrackOptions
   ): [TrackingTimeline!]!
+    @requires(product: "bdr", resource: "bdr.asset", action: "read")
+    @requires(product: "tracking")
 ```
 
 **Arguments**
@@ -203,6 +209,7 @@ Zero is accepted for `stopRadius` and `movingSpeedThreshold`.
 | `maxPoints` | `Int` | Thin each trip's polyline to at most this many points (Douglas–Peucker). Null disables thinning; zero or negative fails with `VALIDATION_ERROR`. |
 | `readingCodes` | [[Code](../../core-api-reference/common.md#code)!] | Include these readings on every point. |
 | `eventCodes` | [[Code](../../core-api-reference/common.md#code)!] | Include only these event codes on segments and points. Empty list — the default — includes none; null includes all, which is rarely what a caller wants: a level alarm re-fires in every message while it holds, so a day of a stuck input is thousands of identical objects. The service collapses a repeated level alarm into one event with `since` set; this argument is the second lever. |
+| `snapToRoad` | `Boolean` | Move each point of fitness `GNSS` onto the road the vehicle drove on, as map matching over OpenStreetMap roads places it. A point that map matching places on no road a car may use stays where the device reported it, and so does a point of another fitness. Only a point's `point` changes: its time, speed, heading and other fields stay, and so do the number of points, the trips' `startPoint`, `endPoint` and figures, the stops and the events. Takes effect only with `includePoints`. `TrackingTimeline.snapToRoad` says whether it applied. Points the lookup refused stay as reported, and that is never an error of the answer. Each point looked up counts toward the workspace's daily allowance of snapping to roads, and the lookup makes the answer slower. A display of snapped points credits "© OpenStreetMap contributors". |
 
 </details>
 
@@ -220,6 +227,7 @@ Trips and stops of one device over a window, plus the policy that produced them.
 | `from` | [DateTime](../../core-api-reference/common.md#datetime)! | Start of the requested window: the instant of the `from` argument, in UTC. |
 | `to` | [DateTime](../../core-api-reference/common.md#datetime)! | End of the requested window: the instant of the `to` argument, in UTC. The answer covers the window up to `continueFrom` when that is set, and otherwise up to the earlier of `to` and the current time. |
 | `segmentation` | [TrackingSegmentationApplied](#trackingsegmentationapplied)! |  |
+| `snapToRoad` | [TrackingSnapToRoadStatus](#trackingsnaptoroadstatus) | Whether the points of `tracks` were snapped to roads, as `TrackingTrackOptions.snapToRoad` asked. Null when the request did not ask for it, or asked for no points. |
 | `tracks` | [[TrackingTrack](#trackingtrack)!]! |  |
 | `stops` | [[TrackingStop](#trackingstop)!]! |  |
 | `totalDistance` | `Float!` | Sum of `TrackingTrack.distance`, km. |
@@ -365,6 +373,7 @@ Trips and stops of one device over a window, plus the policy that produced them.
 | `from` | [DateTime](../../core-api-reference/common.md#datetime)! | Start of the requested window: the instant of the `from` argument, in UTC. |
 | `to` | [DateTime](../../core-api-reference/common.md#datetime)! | End of the requested window: the instant of the `to` argument, in UTC. The answer covers the window up to `continueFrom` when that is set, and otherwise up to the earlier of `to` and the current time. |
 | `segmentation` | [TrackingSegmentationApplied](#trackingsegmentationapplied)! |  |
+| `snapToRoad` | [TrackingSnapToRoadStatus](#trackingsnaptoroadstatus) | Whether the points of `tracks` were snapped to roads, as `TrackingTrackOptions.snapToRoad` asked. Null when the request did not ask for it, or asked for no points. |
 | `tracks` | [[TrackingTrack](#trackingtrack)!]! |  |
 | `stops` | [[TrackingStop](#trackingstop)!]! |  |
 | `totalDistance` | `Float!` | Sum of `TrackingTrack.distance`, km. |
@@ -442,6 +451,7 @@ Zero is accepted for `stopRadius` and `movingSpeedThreshold`.
 | `maxPoints` | `Int` | Thin each trip's polyline to at most this many points (Douglas–Peucker). Null disables thinning; zero or negative fails with `VALIDATION_ERROR`. |
 | `readingCodes` | [[Code](../../core-api-reference/common.md#code)!] | Include these readings on every point. |
 | `eventCodes` | [[Code](../../core-api-reference/common.md#code)!] | Include only these event codes on segments and points. Empty list — the default — includes none; null includes all, which is rarely what a caller wants: a level alarm re-fires in every message while it holds, so a day of a stuck input is thousands of identical objects. The service collapses a repeated level alarm into one event with `since` set; this argument is the second lever. |
+| `snapToRoad` | `Boolean` | Move each point of fitness `GNSS` onto the road the vehicle drove on, as map matching over OpenStreetMap roads places it. A point that map matching places on no road a car may use stays where the device reported it, and so does a point of another fitness. Only a point's `point` changes: its time, speed, heading and other fields stay, and so do the number of points, the trips' `startPoint`, `endPoint` and figures, the stops and the events. Takes effect only with `includePoints`. `TrackingTimeline.snapToRoad` says whether it applied. Points the lookup refused stay as reported, and that is never an error of the answer. Each point looked up counts toward the workspace's daily allowance of snapping to roads, and the lookup makes the answer slower. A display of snapped points credits "© OpenStreetMap contributors". |
 
 ---
 
@@ -466,6 +476,23 @@ Zero is accepted for `stopRadius` and `movingSpeedThreshold`.
 The `TrackingValue` members a `TrackingReadingSeries` holds.
 
 **Values:** `BOOL`, `INT`, `UINT`, `FLOAT`, `STRING`
+
+---
+
+<a id="trackingsnaptoroadstatus"></a>
+
+### TrackingSnapToRoadStatus
+
+How `TrackingTrackOptions.snapToRoad` applied to the points of a timeline. A value other than `APPLIED` says why some
+or all points were not looked up and stayed where the device reported them. None of them is an error of the answer.
+
+| Value | Description |
+| ----- | ----------- |
+| `APPLIED` | Every point of fitness `GNSS` was looked up: each one placed on a road moved onto it, the others stayed as reported. |
+| `PRODUCT_DISABLED` | The workspace's plan does not include Geo. No point was looked up. |
+| `PERMISSION_DENIED` | The caller's roles do not grant Geo's road functions. No point was looked up. |
+| `DAILY_LIMIT_EXCEEDED` | The workspace has used its daily allowance of snapping to roads: the points it had no room for stayed as reported. The allowance renews at 00:00 UTC. |
+| `UNAVAILABLE` | The road lookup could not answer for some or all points, which stayed as reported. A later request may snap them. |
 
 ---
 

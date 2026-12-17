@@ -28,6 +28,7 @@ myAuditEvents(
     before: String
     orderBy: AuditEventOrder = { field: OCCURRED_AT, direction: DESC }
   ): AuditEventConnection!
+    @requires(product: "bdr", resource: "bdr.audit", action: "read")
 ```
 
 **Arguments**
@@ -122,6 +123,7 @@ myEntityHistory(
     before: String
     orderBy: AuditEventOrder = { field: OCCURRED_AT, direction: DESC }
   ): AuditEventConnection!
+    @requires(product: "bdr", resource: "bdr.audit", action: "read")
 ```
 
 **Arguments**

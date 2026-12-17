@@ -14,6 +14,64 @@ Devices are GPS trackers, sensors, and other hardware that collect and transmit 
 
 ## Queries
 
+### deviceEmulatorRoutes
+
+The routes available to the device activation wizard.
+
+```graphql
+deviceEmulatorRoutes: [DeviceEmulatorRoute!]!
+    @requires(product: "bdr", resource: "bdr.device", action: "read")
+```
+
+**Output types:**
+
+<details>
+
+<summary>DeviceEmulatorRoute</summary>
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `id` | [Code](../../../core-api-reference/common.md#code)! |  |
+| `title` | `String!` |  |
+
+</details>
+
+---
+
+### deviceEmulatorParameters
+
+The parameters and defaults for the selected emulator model.
+
+```graphql
+deviceEmulatorParameters(modelId: ID!): [DeviceEmulatorParameter!]!
+    @requires(product: "bdr", resource: "bdr.device", action: "read")
+```
+
+**Arguments**
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `modelId` | `ID!` |  |
+
+**Output types:**
+
+<details>
+
+<summary>DeviceEmulatorParameter</summary>
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `code` | [Code](../../../core-api-reference/common.md#code)! |  |
+| `channel` | `Int` |  |
+| `min` | `Float` |  |
+| `max` | `Float` |  |
+| `trueShare` | `Float` |  |
+| `initial` | `Float` |  |
+
+</details>
+
+---
+
 ### deviceTypes
 
 Lists device types in the caller's workspace.
@@ -27,6 +85,7 @@ deviceTypes(
     before: String
     orderBy: CatalogItemOrder = { field: ORDER, direction: ASC }
   ): DeviceTypeConnection!
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
 ```
 
 **Arguments**
@@ -102,6 +161,7 @@ deviceStatuses(
     before: String
     orderBy: CatalogItemOrder = { field: ORDER, direction: ASC }
   ): DeviceStatusConnection!
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
 ```
 
 **Arguments**
@@ -177,6 +237,7 @@ deviceModels(
     before: String
     orderBy: CatalogItemOrder = { field: TITLE, direction: ASC }
   ): DeviceModelConnection!
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
 ```
 
 **Arguments**
@@ -254,6 +315,7 @@ deviceVendors(
     before: String
     orderBy: CatalogItemOrder = { field: ORDER, direction: ASC }
   ): DeviceVendorConnection!
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
 ```
 
 **Arguments**
@@ -329,6 +391,7 @@ deviceRelationTypes(
     before: String
     orderBy: CatalogItemOrder = { field: ORDER, direction: ASC }
   ): DeviceRelationTypeConnection!
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
 ```
 
 **Arguments**
@@ -397,6 +460,7 @@ Retrieves a device by its ID.
 
 ```graphql
 device(id: ID!): Device
+    @requires(product: "bdr", resource: "bdr.device", action: "read")
 ```
 
 **Arguments**
@@ -451,6 +515,7 @@ devices(
     before: String
     orderBy: DeviceOrder = { field: TITLE, direction: ASC }
   ): DeviceConnection!
+    @requires(product: "bdr", resource: "bdr.device", action: "read")
 ```
 
 **Arguments**
@@ -532,6 +597,7 @@ The data gateway address a device of this model is pointed at: what the user ent
 deviceActivationServer(
     modelId: ID!
   ): ActivationServerAddress
+    @requires(product: "bdr", resource: "bdr.device", action: "create")
 ```
 
 **Arguments**
@@ -568,6 +634,8 @@ deviceActivationPhoneAvailable(
     phone: String! @trim
     identifier: String @trim
   ): Boolean!
+    @requires(product: "bdr", resource: "bdr.device", action: "create")
+    @requires(product: "bdr", resource: "bdr.device", action: "read")
 ```
 
 **Arguments**
@@ -581,6 +649,161 @@ deviceActivationPhoneAvailable(
 
 ## Mutations
 
+### deviceEmulatorCreate
+
+Creates a device which sends simulated telemetry on the selected route.
+
+```graphql
+deviceEmulatorCreate(input: DeviceEmulatorCreateInput!): DeviceActivatePayload
+    @requires(product: "bdr", resource: "bdr.device", action: "create")
+    @effect(kinds: [DEVICES])
+```
+
+**Arguments**
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `input` | `DeviceEmulatorCreateInput!` |  |
+
+**Input types:**
+
+<details>
+
+<summary>DeviceEmulatorCreateInput</summary>
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `modelId` | `ID!` |  |
+| `title` | `String` |  |
+| `route` | [Code](../../../core-api-reference/common.md#code)! |  |
+| `parameters` | [[DeviceEmulatorParameterInput](#deviceemulatorparameterinput)!] |  |
+
+</details>
+
+<details>
+
+<summary>DeviceEmulatorParameterInput</summary>
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `code` | [Code](../../../core-api-reference/common.md#code)! |  |
+| `channel` | `Int` |  |
+| `min` | `Float` |  |
+| `max` | `Float` |  |
+| `trueShare` | `Float` |  |
+| `initial` | `Float` |  |
+
+</details>
+
+**Output types:**
+
+<details>
+
+<summary>DeviceActivatePayload</summary>
+
+The result of `deviceActivate`.
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `device` | [Device](#device)! | The activated device. |
+| `activationSms` | [ActivationSmsOutcome](#activationsmsoutcome) | Whether the activation SMS was queued, for `AUTOMATIC` setup. Null for `MANUAL` setup, which sends no SMS. |
+
+</details>
+
+<details>
+
+<summary>Device (entity)</summary>
+
+A tracking device such as a GPS tracker, sensor, or beacon.
+
+**Implements:** [Node](../../../core-api-reference/common.md#node), [Titled](../../../core-api-reference/common.md#titled), [Versioned](../../../core-api-reference/common.md#versioned), [InventoryItem](inventory.md#inventoryitem)
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `id` | `ID!` | A globally unique identifier. This ID is opaque and should not be parsed by clients. |
+| `version` | `Int!` | The version number for optimistic locking. Incremented on each update. Can be provided in update/delete mutations to prevent lost updates. If omitted, the update proceeds without stale-read protection. |
+| `title` | `String!` | The human-readable display name. |
+| `workspace` | [Workspace](../workspaces.md#workspace)! | The workspace that owns this device. |
+| `type` | [DeviceType](#devicetype)! | The device type classification. |
+| `model` | [DeviceModel](#devicemodel)! | The specific device model. |
+| `status` | [DeviceStatus](#devicestatus)! | The current operational status. |
+| `createdAt` | [DateTime](../../../core-api-reference/common.md#datetime)! | When this device record was created. |
+| `tags` | [[Tag](../catalogs/tags.md#tag)!]! | The tags on this device, in the order they were set. Devices, assets, and geo objects use the same tags of the workspace: a tag created for assets can be set on a device, unless its `entityTypes` leaves out devices. A tag can't be deleted while a device has it. |
+| `activation` | [DeviceActivation](#deviceactivation) | SIM/APN activation data, present once the device has gone through `deviceActivate`. Null for a device created only via `deviceCreate`. Also null, with an `INTERNAL_ERROR` on this field alone, for a stored activation the server cannot read, such as one with a missing key; the device itself and the list it is in are served. |
+| `identifiers` | [[DeviceIdentifier](#deviceidentifier)!]! | The hardware identifiers for this device (IMEI, serial number, MAC address, etc.). |
+| `asset` | [Asset](../assets/README.md#asset) | The asset this device is currently linked to. |
+| `inventory` | [Inventory](inventory.md#inventory) | The inventory this device is currently assigned to. |
+| `relationsFrom` | [[DeviceRelation](#devicerelation)!]! | The outgoing relationships from this device to other devices. |
+| `relationsTo` | [[DeviceRelation](#devicerelation)!]! | The incoming relationships from other devices to this device. |
+| `inventoryHistory` | [DeviceInventoryRelationConnection](inventory.md#deviceinventoryrelationconnection)! | The history of inventory assignments for this device. |
+
+</details>
+
+---
+
+### deviceEmulatorUpdate
+
+Updates an emulator's route or reported parameters.
+
+```graphql
+deviceEmulatorUpdate(input: DeviceEmulatorUpdateInput!): DeviceEmulatorSettings
+    @requires(product: "bdr", resource: "bdr.device", action: "read")
+    @requires(product: "bdr", resource: "bdr.device", action: "update")
+    @effect(kinds: [DEVICES])
+```
+
+**Arguments**
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `input` | `DeviceEmulatorUpdateInput!` |  |
+
+**Input types:**
+
+<details>
+
+<summary>DeviceEmulatorUpdateInput</summary>
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `id` | `ID!` |  |
+| `version` | `Int` | The current settings version for optimistic locking. If omitted, uses the version read by the server. |
+| `route` | [Code](../../../core-api-reference/common.md#code) |  |
+| `parameters` | [[DeviceEmulatorParameterInput](#deviceemulatorparameterinput)!] |  |
+
+</details>
+
+<details>
+
+<summary>DeviceEmulatorParameterInput</summary>
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `code` | [Code](../../../core-api-reference/common.md#code)! |  |
+| `channel` | `Int` |  |
+| `min` | `Float` |  |
+| `max` | `Float` |  |
+| `trueShare` | `Float` |  |
+| `initial` | `Float` |  |
+
+</details>
+
+**Output types:**
+
+<details>
+
+<summary>DeviceEmulatorSettings</summary>
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `version` | `Int!` |  |
+| `route` | [DeviceEmulatorRoute](#deviceemulatorroute)! |  |
+| `parameters` | [[DeviceEmulatorParameter](#deviceemulatorparameter)!]! |  |
+
+</details>
+
+---
+
 ### deviceCreate
 
 Creates a new device.
@@ -588,7 +811,9 @@ Creates a new device.
 ```graphql
 deviceCreate(
     input: DeviceCreateInput!
-  ): DevicePayload @effect(kinds: [NONE])
+  ): DevicePayload
+    @requires(product: "bdr", resource: "bdr.device", action: "create")
+    @effect(kinds: [NONE])
 ```
 
 **Arguments**
@@ -682,7 +907,10 @@ Updates an existing device.
 ```graphql
 deviceUpdate(
     input: DeviceUpdateInput!
-  ): DevicePayload @effect(kinds: [NONE])
+  ): DevicePayload
+    @requires(product: "bdr", resource: "bdr.device", action: "read")
+    @requires(product: "bdr", resource: "bdr.device", action: "update")
+    @effect(kinds: [NONE])
 ```
 
 **Arguments**
@@ -773,7 +1001,10 @@ Deletes a device.
 ```graphql
 deviceDelete(
     input: DeviceDeleteInput!
-  ): DeletePayload @effect(kinds: [DATA_LOSS])
+  ): DeletePayload
+    @requires(product: "bdr", resource: "bdr.device", action: "delete")
+    @requires(product: "bdr", resource: "bdr.device", action: "read")
+    @effect(kinds: [DATA_LOSS])
 ```
 
 **Arguments**
@@ -825,7 +1056,10 @@ Adds an identifier to a device.
 ```graphql
 deviceIdentifierAdd(
     input: DeviceIdentifierAddInput!
-  ): DeviceIdentifierPayload @effect(kinds: [NONE])
+  ): DeviceIdentifierPayload
+    @requires(product: "bdr", resource: "bdr.device", action: "read")
+    @requires(product: "bdr", resource: "bdr.device", action: "update")
+    @effect(kinds: [NONE])
 ```
 
 **Arguments**
@@ -907,7 +1141,10 @@ Removes an identifier from a device.
 ```graphql
 deviceIdentifierRemove(
     input: DeviceIdentifierRemoveInput!
-  ): DeletePayload @effect(kinds: [DATA_LOSS])
+  ): DeletePayload
+    @requires(product: "bdr", resource: "bdr.device", action: "read")
+    @requires(product: "bdr", resource: "bdr.device", action: "update")
+    @effect(kinds: [DATA_LOSS])
 ```
 
 **Arguments**
@@ -961,7 +1198,9 @@ Activates a device: creates it with the given identifier, records SIM/APN data a
 ```graphql
 deviceActivate(
     input: DeviceActivateInput!
-  ): DeviceActivatePayload @effect(kinds: [DEVICES, PEOPLE])
+  ): DeviceActivatePayload
+    @requires(product: "bdr", resource: "bdr.device", action: "create")
+    @effect(kinds: [DEVICES, PEOPLE])
 ```
 
 **Arguments**
@@ -1061,7 +1300,10 @@ Creates a relationship between devices.
 ```graphql
 deviceRelationCreate(
     input: DeviceRelationCreateInput!
-  ): DeviceRelationPayload @effect(kinds: [NONE])
+  ): DeviceRelationPayload
+    @requires(product: "bdr", resource: "bdr.device", action: "read")
+    @requires(product: "bdr", resource: "bdr.device", action: "update")
+    @effect(kinds: [NONE])
 ```
 
 **Arguments**
@@ -1129,7 +1371,10 @@ Removes a device relationship.
 ```graphql
 deviceRelationRemove(
     input: DeviceRelationRemoveInput!
-  ): DeletePayload @effect(kinds: [NONE])
+  ): DeletePayload
+    @requires(product: "bdr", resource: "bdr.device", action: "read")
+    @requires(product: "bdr", resource: "bdr.device", action: "update")
+    @effect(kinds: [NONE])
 ```
 
 **Arguments**
@@ -1175,7 +1420,9 @@ Creates a new device type.
 ```graphql
 deviceTypeCreate(
     input: DeviceTypeCreateInput!
-  ): DeviceTypePayload @effect(kinds: [NONE])
+  ): DeviceTypePayload
+    @requires(product: "bdr", resource: "bdr.catalog", action: "create")
+    @effect(kinds: [NONE])
 ```
 
 **Arguments**
@@ -1258,7 +1505,10 @@ Updates a device type.
 ```graphql
 deviceTypeUpdate(
     input: DeviceTypeUpdateInput!
-  ): DeviceTypePayload @effect(kinds: [NONE])
+  ): DeviceTypePayload
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
+    @requires(product: "bdr", resource: "bdr.catalog", action: "update")
+    @effect(kinds: [NONE])
 ```
 
 **Arguments**
@@ -1346,7 +1596,10 @@ Deletes a device type.
 ```graphql
 deviceTypeDelete(
     input: CatalogItemDeleteInput!
-  ): DeletePayload @effect(kinds: [DATA_LOSS])
+  ): DeletePayload
+    @requires(product: "bdr", resource: "bdr.catalog", action: "delete")
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
+    @effect(kinds: [DATA_LOSS])
 ```
 
 **Arguments**
@@ -1393,7 +1646,9 @@ Creates a new device status.
 ```graphql
 deviceStatusCreate(
     input: DeviceStatusCreateInput!
-  ): DeviceStatusPayload @effect(kinds: [NONE])
+  ): DeviceStatusPayload
+    @requires(product: "bdr", resource: "bdr.catalog", action: "create")
+    @effect(kinds: [NONE])
 ```
 
 **Arguments**
@@ -1476,7 +1731,10 @@ Updates a device status.
 ```graphql
 deviceStatusUpdate(
     input: DeviceStatusUpdateInput!
-  ): DeviceStatusPayload @effect(kinds: [NONE])
+  ): DeviceStatusPayload
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
+    @requires(product: "bdr", resource: "bdr.catalog", action: "update")
+    @effect(kinds: [NONE])
 ```
 
 **Arguments**
@@ -1564,7 +1822,10 @@ Deletes a device status.
 ```graphql
 deviceStatusDelete(
     input: CatalogItemDeleteInput!
-  ): DeletePayload @effect(kinds: [DATA_LOSS])
+  ): DeletePayload
+    @requires(product: "bdr", resource: "bdr.catalog", action: "delete")
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
+    @effect(kinds: [DATA_LOSS])
 ```
 
 **Arguments**
@@ -1780,6 +2041,7 @@ first frame reaches the platform, `active` after.
 | `phone` | `String` | The SIM phone number, globally unique across the installation. The activation SMS is sent to it for `AUTOMATIC` setup. Null for `MANUAL` setup activated without one. |
 | `apn` | [ApnSettings](#apnsettings) | The APN settings, pushed to the device for `AUTOMATIC` setup. Null for `MANUAL` setup activated without them. |
 | `server` | [ActivationServerAddress](#activationserveraddress) | The data gateway address the device connects to, to be entered on the device for `MANUAL` setup. The port is that of the protocol of the device's model, and follows the model when it changes. Null while the installation publishes no address, and for a device whose model has no protocol the gateway knows. |
+| `emulator` | [DeviceEmulatorSettings](#deviceemulatorsettings) | The route, parameters and version of this emulator. |
 | `activatedAt` | [DateTime](../../../core-api-reference/common.md#datetime)! | When `deviceActivate` last recorded this activation. |
 
 ---
@@ -1842,6 +2104,44 @@ A relationship between two devices.
 | `first` | [Device](#device)! | The first device in the relationship. |
 | `second` | [Device](#device)! | The second device in the relationship. |
 | `type` | [DeviceRelationType](#devicerelationtype)! | The type of relationship. |
+
+---
+
+<a id="deviceemulatorroute"></a>
+
+### DeviceEmulatorRoute
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `id` | [Code](../../../core-api-reference/common.md#code)! |  |
+| `title` | `String!` |  |
+
+---
+
+<a id="deviceemulatorparameter"></a>
+
+### DeviceEmulatorParameter
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `code` | [Code](../../../core-api-reference/common.md#code)! |  |
+| `channel` | `Int` |  |
+| `min` | `Float` |  |
+| `max` | `Float` |  |
+| `trueShare` | `Float` |  |
+| `initial` | `Float` |  |
+
+---
+
+<a id="deviceemulatorsettings"></a>
+
+### DeviceEmulatorSettings
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `version` | `Int!` |  |
+| `route` | [DeviceEmulatorRoute](#deviceemulatorroute)! |  |
+| `parameters` | [[DeviceEmulatorParameter](#deviceemulatorparameter)!]! |  |
 
 ---
 
@@ -2174,6 +2474,47 @@ Input for updating a device status.
 
 ---
 
+<a id="deviceemulatorparameterinput"></a>
+
+### DeviceEmulatorParameterInput
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `code` | [Code](../../../core-api-reference/common.md#code)! |  |
+| `channel` | `Int` |  |
+| `min` | `Float` |  |
+| `max` | `Float` |  |
+| `trueShare` | `Float` |  |
+| `initial` | `Float` |  |
+
+---
+
+<a id="deviceemulatorcreateinput"></a>
+
+### DeviceEmulatorCreateInput
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `modelId` | `ID!` |  |
+| `title` | `String` |  |
+| `route` | [Code](../../../core-api-reference/common.md#code)! |  |
+| `parameters` | [[DeviceEmulatorParameterInput](#deviceemulatorparameterinput)!] |  |
+
+---
+
+<a id="deviceemulatorupdateinput"></a>
+
+### DeviceEmulatorUpdateInput
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `id` | `ID!` |  |
+| `version` | `Int` | The current settings version for optimistic locking. If omitted, uses the version read by the server. |
+| `route` | [Code](../../../core-api-reference/common.md#code) |  |
+| `parameters` | [[DeviceEmulatorParameterInput](#deviceemulatorparameterinput)!] |  |
+
+---
+
 ## Enums
 
 <a id="deviceidtype"></a>
@@ -2204,6 +2545,7 @@ How a device activated by `deviceActivate` receives its server settings.
 | ----- | ----------- |
 | `AUTOMATIC` | The platform queues an SMS that pushes the APN and server settings to the device. Needs `phone` and `apn`. |
 | `MANUAL` | The user enters the server settings on the device by hand, from `DeviceActivation.server`. No SMS is sent. |
+| `EMULATOR` | The platform simulates telemetry for this device. |
 
 ---
 

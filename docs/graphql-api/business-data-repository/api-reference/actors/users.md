@@ -50,7 +50,9 @@ Creates a new user catalog item.
 ```graphql
 userCatalogItemCreate(
     input: UserCatalogItemCreateInput!
-  ): UserCatalogItemPayload @effect(kinds: [NONE])
+  ): UserCatalogItemPayload
+    @requires(product: "bdr", resource: "bdr.catalog", action: "create")
+    @effect(kinds: [NONE])
 ```
 
 **Arguments**
@@ -137,7 +139,10 @@ Updates a user catalog item.
 ```graphql
 userCatalogItemUpdate(
     input: UserCatalogItemUpdateInput!
-  ): UserCatalogItemPayload @effect(kinds: [NONE])
+  ): UserCatalogItemPayload
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
+    @requires(product: "bdr", resource: "bdr.catalog", action: "update")
+    @effect(kinds: [NONE])
 ```
 
 **Arguments**
@@ -228,7 +233,10 @@ Deletes a user catalog item.
 ```graphql
 userCatalogItemDelete(
     input: CatalogItemDeleteInput!
-  ): DeletePayload @effect(kinds: [DATA_LOSS])
+  ): DeletePayload
+    @requires(product: "bdr", resource: "bdr.catalog", action: "delete")
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
+    @effect(kinds: [DATA_LOSS])
 ```
 
 **Arguments**

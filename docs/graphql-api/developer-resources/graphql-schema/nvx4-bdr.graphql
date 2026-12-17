@@ -1,4 +1,4 @@
-# Version: 0.17.50
+# Version: 0.17.56
 
 # @category: bdr/schedules
 """
@@ -94,6 +94,8 @@ enum DeviceSetup {
   AUTOMATIC
   "The user enters the server settings on the device by hand, from `DeviceActivation.server`. No SMS is sent."
   MANUAL
+  "The platform simulates telemetry for this device."
+  EMULATOR
 }
 
 # @category: bdr/devices
@@ -1344,6 +1346,8 @@ type DeviceActivation
   no address, and for a device whose model has no protocol the gateway knows.
   """
   server: ActivationServerAddress
+  "The route, parameters and version of this emulator."
+  emulator: DeviceEmulatorSettings
   "When `deviceActivate` last recorded this activation."
   activatedAt: DateTime!
 }
@@ -2638,12 +2642,69 @@ type Query @dataClass(class: ORDINARY) {
   rules: RulesQuery!
 }
 
+# @category: bdr/devices
+type DeviceEmulatorRoute @dataClass(class: ORDINARY) {
+  id: Code!
+  title: String!
+}
+
+# @category: bdr/devices
+type DeviceEmulatorParameter @dataClass(class: ORDINARY) {
+  code: Code!
+  channel: Int
+  min: Float
+  max: Float
+  trueShare: Float
+  initial: Float
+}
+
+# @category: bdr/devices
+type DeviceEmulatorSettings @dataClass(class: ORDINARY) {
+  version: Int!
+  route: DeviceEmulatorRoute!
+  parameters: [DeviceEmulatorParameter!]!
+}
+
+# @category: bdr/devices
+input DeviceEmulatorParameterInput {
+  code: Code!
+  channel: Int
+  min: Float
+  max: Float
+  trueShare: Float
+  initial: Float
+}
+
+# @category: bdr/devices
+input DeviceEmulatorCreateInput {
+  modelId: ID!
+  title: String @trim
+  route: Code!
+  parameters: [DeviceEmulatorParameterInput!]
+}
+
+# @category: bdr/devices
+input DeviceEmulatorUpdateInput {
+  id: ID!
+  "The current settings version for optimistic locking. If omitted, uses the version read by the server."
+  version: Int
+  route: Code
+  parameters: [DeviceEmulatorParameterInput!]
+}
+
 """
 BDR (Business Data Repository) module queries — the platform's own fleet/IoT domain: workspaces,
 users, devices, assets, geo objects, schedules and the catalogs behind them.
 Reached through `Query.bdr`.
 """
 type BdrQuery @dataClass(class: ORDINARY) {
+  "The routes available to the device activation wizard."
+  deviceEmulatorRoutes: [DeviceEmulatorRoute!]!
+    @requires(product: "bdr", resource: "bdr.device", action: "read")
+  "The parameters and defaults for the selected emulator model."
+  deviceEmulatorParameters(modelId: ID!): [DeviceEmulatorParameter!]!
+    @requires(product: "bdr", resource: "bdr.device", action: "read")
+
   # @category: bdr/custom-fields
   """
   Lists the custom-field types that may be defined on the given owner catalog item,
@@ -2655,10 +2716,12 @@ type BdrQuery @dataClass(class: ORDINARY) {
   and `GeoObjectType`.
   """
   customFieldTypes("The owner catalog item — the type the fields would be defined on." ownerTypeId: ID!): [FieldTypeAvailability!]!
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
 
   # @category: bdr/catalogs/catalog-items
   "Retrieves a catalog by its ID."
   catalog("The ID of the catalog to retrieve." id: ID!): Catalog
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
 
   # @category: bdr/catalogs/catalog-items
   "Lists catalogs in the caller's workspace."
@@ -2676,6 +2739,7 @@ type BdrQuery @dataClass(class: ORDINARY) {
     "The ordering options for the returned catalogs."
     orderBy: CatalogItemOrder = { field: ORDER, direction: ASC }
   ): CatalogConnection!
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
 
   # @category: bdr/devices
   "Lists device types in the caller's workspace."
@@ -2693,6 +2757,7 @@ type BdrQuery @dataClass(class: ORDINARY) {
     "The ordering options for the returned device types."
     orderBy: CatalogItemOrder = { field: ORDER, direction: ASC }
   ): DeviceTypeConnection!
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
 
   # @category: bdr/devices
   "Lists device statuses in the caller's workspace."
@@ -2710,6 +2775,7 @@ type BdrQuery @dataClass(class: ORDINARY) {
     "The ordering options for the returned device statuses."
     orderBy: CatalogItemOrder = { field: ORDER, direction: ASC }
   ): DeviceStatusConnection!
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
 
   # @category: bdr/devices
   "Lists device models with optional vendor filter."
@@ -2727,6 +2793,7 @@ type BdrQuery @dataClass(class: ORDINARY) {
     "The ordering options for the returned device models."
     orderBy: CatalogItemOrder = { field: TITLE, direction: ASC }
   ): DeviceModelConnection!
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
 
   # @category: bdr/devices
   "Lists device vendors in the caller's workspace."
@@ -2744,6 +2811,7 @@ type BdrQuery @dataClass(class: ORDINARY) {
     "The ordering options for the returned device vendors."
     orderBy: CatalogItemOrder = { field: ORDER, direction: ASC }
   ): DeviceVendorConnection!
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
 
   # @category: bdr/devices
   "Lists device relation types in the caller's workspace."
@@ -2761,6 +2829,7 @@ type BdrQuery @dataClass(class: ORDINARY) {
     "The ordering options for the returned device relation types."
     orderBy: CatalogItemOrder = { field: ORDER, direction: ASC }
   ): DeviceRelationTypeConnection!
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
 
   # @category: bdr/assets
   "Lists asset types in the caller's workspace."
@@ -2778,6 +2847,7 @@ type BdrQuery @dataClass(class: ORDINARY) {
     "The ordering options for the returned asset types."
     orderBy: CatalogItemOrder = { field: ORDER, direction: ASC }
   ): AssetTypeConnection!
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
 
   # @category: bdr/assets/groups
   "Lists asset group types in the caller's workspace."
@@ -2795,6 +2865,7 @@ type BdrQuery @dataClass(class: ORDINARY) {
     "The ordering options for the returned asset group types."
     orderBy: CatalogItemOrder = { field: ORDER, direction: ASC }
   ): AssetGroupTypeConnection!
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
 
   # @category: bdr/geo-objects
   "Lists geo object types in the caller's workspace."
@@ -2812,6 +2883,7 @@ type BdrQuery @dataClass(class: ORDINARY) {
     "The ordering options for the returned geo object types."
     orderBy: CatalogItemOrder = { field: ORDER, direction: ASC }
   ): GeoObjectTypeConnection!
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
 
   # @category: bdr/catalogs/tags
   "Lists tags in the caller's workspace."
@@ -2829,10 +2901,12 @@ type BdrQuery @dataClass(class: ORDINARY) {
     "The ordering options for the returned tags."
     orderBy: CatalogItemOrder = { field: TITLE, direction: ASC }
   ): TagConnection!
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
 
   # @category: bdr/workspaces
   "The caller's workspace — the one their token names."
   workspace: Workspace!
+    @requires(product: "bdr")
 
   # @category: bdr/actors/users
   "The caller, with the organizations and workspaces they can switch to."
@@ -2841,6 +2915,7 @@ type BdrQuery @dataClass(class: ORDINARY) {
   # @category: bdr/devices
   "Retrieves a device by its ID."
   device("The ID of the device to retrieve." id: ID!): Device
+    @requires(product: "bdr", resource: "bdr.device", action: "read")
 
   # @category: bdr/devices
   "Lists devices in the caller's workspace."
@@ -2858,6 +2933,7 @@ type BdrQuery @dataClass(class: ORDINARY) {
     "The ordering options for the returned devices."
     orderBy: DeviceOrder = { field: TITLE, direction: ASC }
   ): DeviceConnection!
+    @requires(product: "bdr", resource: "bdr.device", action: "read")
 
   # @category: bdr/devices
   """
@@ -2870,6 +2946,7 @@ type BdrQuery @dataClass(class: ORDINARY) {
     "The device model the device is activated with. Must be `supported`."
     modelId: ID!
   ): ActivationServerAddress
+    @requires(product: "bdr", resource: "bdr.device", action: "create")
 
   # @category: bdr/devices
   """
@@ -2883,10 +2960,13 @@ type BdrQuery @dataClass(class: ORDINARY) {
     "The identifier the form activates, as `DeviceActivateInput.identifier` takes it. The phone of the caller's device with this identifier counts as available, since re-running activation for that device keeps it."
     identifier: String @trim
   ): Boolean!
+    @requires(product: "bdr", resource: "bdr.device", action: "create")
+    @requires(product: "bdr", resource: "bdr.device", action: "read")
 
   # @category: bdr/assets
   "Retrieves an asset by its ID."
   asset("The ID of the asset to retrieve." id: ID!): Asset
+    @requires(product: "bdr", resource: "bdr.asset", action: "read")
 
   # @category: bdr/assets
   "Lists assets in the caller's workspace."
@@ -2904,10 +2984,12 @@ type BdrQuery @dataClass(class: ORDINARY) {
     "The ordering options for the returned assets."
     orderBy: AssetOrder = { field: TITLE, direction: ASC }
   ): AssetConnection!
+    @requires(product: "bdr", resource: "bdr.asset", action: "read")
 
   # @category: bdr/assets/groups
   "Retrieves an asset group by its ID."
   assetGroup("The ID of the asset group to retrieve." id: ID!): AssetGroup
+    @requires(product: "bdr", resource: "bdr.asset-group", action: "read")
 
   # @category: bdr/assets/groups
   "Lists asset groups in the caller's workspace."
@@ -2925,10 +3007,12 @@ type BdrQuery @dataClass(class: ORDINARY) {
     "The ordering options for the returned asset groups."
     orderBy: AssetGroupOrder = { field: TITLE, direction: ASC }
   ): AssetGroupConnection!
+    @requires(product: "bdr", resource: "bdr.asset-group", action: "read")
 
   # @category: bdr/devices/inventory
   "Retrieves an inventory by its ID."
   inventory("The ID of the inventory to retrieve." id: ID!): Inventory
+    @requires(product: "bdr", resource: "bdr.inventory", action: "read")
 
   # @category: bdr/devices/inventory
   "Lists inventories in the caller's workspace."
@@ -2946,10 +3030,12 @@ type BdrQuery @dataClass(class: ORDINARY) {
     "The ordering options for the returned inventories."
     orderBy: InventoryOrder = { field: TITLE, direction: ASC }
   ): InventoryConnection!
+    @requires(product: "bdr", resource: "bdr.inventory", action: "read")
 
   # @category: bdr/geo-objects
   "Retrieves a geo object by its ID."
   geoObject("The ID of the geo object to retrieve." id: ID!): GeoObject
+    @requires(product: "bdr", resource: "bdr.geo-object", action: "read")
 
   # @category: bdr/geo-objects
   "Lists geo objects in the caller's workspace."
@@ -2967,10 +3053,12 @@ type BdrQuery @dataClass(class: ORDINARY) {
     "The ordering options for the returned geo objects."
     orderBy: GeoObjectOrder = { field: TITLE, direction: ASC }
   ): GeoObjectConnection!
+    @requires(product: "bdr", resource: "bdr.geo-object", action: "read")
 
   # @category: bdr/schedules
   "Retrieves a schedule by its ID."
   schedule("The ID of the schedule to retrieve." id: ID!): Schedule
+    @requires(product: "bdr", resource: "bdr.schedule", action: "read")
 
   # @category: bdr/schedules
   "Lists schedules in the caller's workspace."
@@ -2988,6 +3076,7 @@ type BdrQuery @dataClass(class: ORDINARY) {
     "The ordering options for the returned schedules."
     orderBy: ScheduleOrder = { field: TITLE, direction: ASC }
   ): ScheduleConnection!
+    @requires(product: "bdr", resource: "bdr.schedule", action: "read")
 
   # @category: bdr/audit
   """
@@ -3009,6 +3098,7 @@ type BdrQuery @dataClass(class: ORDINARY) {
     "The ordering options for the returned audit events."
     orderBy: AuditEventOrder = { field: OCCURRED_AT, direction: DESC }
   ): AuditEventConnection!
+    @requires(product: "bdr", resource: "bdr.audit", action: "read")
 
   # @category: bdr/audit
   """
@@ -3031,6 +3121,7 @@ type BdrQuery @dataClass(class: ORDINARY) {
     "The ordering options for the returned audit events."
     orderBy: AuditEventOrder = { field: OCCURRED_AT, direction: DESC }
   ): AuditEventConnection!
+    @requires(product: "bdr", resource: "bdr.audit", action: "read")
 }
 
 # @category: common
@@ -3198,18 +3289,34 @@ domain. Reached through `Mutation.bdr`.
 """
 type BdrMutation {
   # @category: bdr/devices
+  "Creates a device which sends simulated telemetry on the selected route."
+  deviceEmulatorCreate(input: DeviceEmulatorCreateInput!): DeviceActivatePayload
+    @requires(product: "bdr", resource: "bdr.device", action: "create")
+    @effect(kinds: [DEVICES])
+  "Updates an emulator's route or reported parameters."
+  deviceEmulatorUpdate(input: DeviceEmulatorUpdateInput!): DeviceEmulatorSettings
+    @requires(product: "bdr", resource: "bdr.device", action: "read")
+    @requires(product: "bdr", resource: "bdr.device", action: "update")
+    @effect(kinds: [DEVICES])
+
+  # @category: bdr/devices
   "Creates a new device."
   deviceCreate(
     "The input fields for creating the device."
     input: DeviceCreateInput!
-  ): DevicePayload @effect(kinds: [NONE])
+  ): DevicePayload
+    @requires(product: "bdr", resource: "bdr.device", action: "create")
+    @effect(kinds: [NONE])
 
   # @category: bdr/devices
   "Updates an existing device."
   deviceUpdate(
     "The input fields for updating the device."
     input: DeviceUpdateInput!
-  ): DevicePayload @effect(kinds: [NONE])
+  ): DevicePayload
+    @requires(product: "bdr", resource: "bdr.device", action: "read")
+    @requires(product: "bdr", resource: "bdr.device", action: "update")
+    @effect(kinds: [NONE])
 
   # @category: bdr/devices
   """
@@ -3230,7 +3337,10 @@ type BdrMutation {
   deviceDelete(
     "The input fields for deleting the device."
     input: DeviceDeleteInput!
-  ): DeletePayload @effect(kinds: [DATA_LOSS])
+  ): DeletePayload
+    @requires(product: "bdr", resource: "bdr.device", action: "delete")
+    @requires(product: "bdr", resource: "bdr.device", action: "read")
+    @effect(kinds: [DATA_LOSS])
 
   # @category: bdr/devices
   """
@@ -3244,7 +3354,10 @@ type BdrMutation {
   deviceIdentifierAdd(
     "The input fields for adding the identifier."
     input: DeviceIdentifierAddInput!
-  ): DeviceIdentifierPayload @effect(kinds: [NONE])
+  ): DeviceIdentifierPayload
+    @requires(product: "bdr", resource: "bdr.device", action: "read")
+    @requires(product: "bdr", resource: "bdr.device", action: "update")
+    @effect(kinds: [NONE])
 
   # @category: bdr/devices
   """
@@ -3256,7 +3369,10 @@ type BdrMutation {
   deviceIdentifierRemove(
     "The input fields for removing the identifier."
     input: DeviceIdentifierRemoveInput!
-  ): DeletePayload @effect(kinds: [DATA_LOSS])
+  ): DeletePayload
+    @requires(product: "bdr", resource: "bdr.device", action: "read")
+    @requires(product: "bdr", resource: "bdr.device", action: "update")
+    @effect(kinds: [DATA_LOSS])
 
   # @category: bdr/devices
   """
@@ -3273,21 +3389,28 @@ type BdrMutation {
   deviceActivate(
     "The input fields for activating the device."
     input: DeviceActivateInput!
-  ): DeviceActivatePayload @effect(kinds: [DEVICES, PEOPLE])
+  ): DeviceActivatePayload
+    @requires(product: "bdr", resource: "bdr.device", action: "create")
+    @effect(kinds: [DEVICES, PEOPLE])
 
   # @category: bdr/assets
   "Creates a new asset."
   assetCreate(
     "The input fields for creating the asset."
     input: AssetCreateInput!
-  ): AssetPayload @effect(kinds: [NONE])
+  ): AssetPayload
+    @requires(product: "bdr", resource: "bdr.asset", action: "create")
+    @effect(kinds: [NONE])
 
   # @category: bdr/assets
   "Updates an existing asset."
   assetUpdate(
     "The input fields for updating the asset."
     input: AssetUpdateInput!
-  ): AssetPayload @effect(kinds: [NONE])
+  ): AssetPayload
+    @requires(product: "bdr", resource: "bdr.asset", action: "read")
+    @requires(product: "bdr", resource: "bdr.asset", action: "update")
+    @effect(kinds: [NONE])
 
   # @category: bdr/assets
   """
@@ -3300,21 +3423,29 @@ type BdrMutation {
   assetDelete(
     "The input fields for deleting the asset."
     input: AssetDeleteInput!
-  ): DeletePayload @effect(kinds: [DATA_LOSS])
+  ): DeletePayload
+    @requires(product: "bdr", resource: "bdr.asset", action: "delete")
+    @requires(product: "bdr", resource: "bdr.asset", action: "read")
+    @effect(kinds: [DATA_LOSS])
 
   # @category: bdr/assets/groups
   "Creates a new asset group."
   assetGroupCreate(
     "The input fields for creating the asset group."
     input: AssetGroupCreateInput!
-  ): AssetGroupPayload @effect(kinds: [NONE])
+  ): AssetGroupPayload
+    @requires(product: "bdr", resource: "bdr.asset-group", action: "create")
+    @effect(kinds: [NONE])
 
   # @category: bdr/assets/groups
   "Updates an existing asset group."
   assetGroupUpdate(
     "The input fields for updating the asset group."
     input: AssetGroupUpdateInput!
-  ): AssetGroupPayload @effect(kinds: [NONE])
+  ): AssetGroupPayload
+    @requires(product: "bdr", resource: "bdr.asset-group", action: "read")
+    @requires(product: "bdr", resource: "bdr.asset-group", action: "update")
+    @effect(kinds: [NONE])
 
   # @category: bdr/assets/groups
   """
@@ -3327,35 +3458,49 @@ type BdrMutation {
   assetGroupDelete(
     "The input fields for deleting the asset group."
     input: AssetGroupDeleteInput!
-  ): DeletePayload @effect(kinds: [DATA_LOSS])
+  ): DeletePayload
+    @requires(product: "bdr", resource: "bdr.asset-group", action: "delete")
+    @requires(product: "bdr", resource: "bdr.asset-group", action: "read")
+    @effect(kinds: [DATA_LOSS])
 
   # @category: bdr/assets/groups
   "Adds assets to a group."
   assetGroupItemsAdd(
     "The input fields for adding assets to the group."
     input: AssetGroupItemsAddInput!
-  ): AssetGroupPayload @effect(kinds: [NONE])
+  ): AssetGroupPayload
+    @requires(product: "bdr", resource: "bdr.asset-group", action: "read")
+    @requires(product: "bdr", resource: "bdr.asset-group", action: "update")
+    @effect(kinds: [NONE])
 
   # @category: bdr/assets/groups
   "Removes assets from a group."
   assetGroupItemsRemove(
     "The input fields for removing assets from the group."
     input: AssetGroupItemsRemoveInput!
-  ): AssetGroupPayload @effect(kinds: [NONE])
+  ): AssetGroupPayload
+    @requires(product: "bdr", resource: "bdr.asset-group", action: "read")
+    @requires(product: "bdr", resource: "bdr.asset-group", action: "update")
+    @effect(kinds: [NONE])
 
   # @category: bdr/geo-objects
   "Creates a new geo object."
   geoObjectCreate(
     "The input fields for creating the geo object."
     input: GeoObjectCreateInput!
-  ): GeoObjectPayload @effect(kinds: [NONE])
+  ): GeoObjectPayload
+    @requires(product: "bdr", resource: "bdr.geo-object", action: "create")
+    @effect(kinds: [NONE])
 
   # @category: bdr/geo-objects
   "Updates an existing geo object."
   geoObjectUpdate(
     "The input fields for updating the geo object."
     input: GeoObjectUpdateInput!
-  ): GeoObjectPayload @effect(kinds: [NONE])
+  ): GeoObjectPayload
+    @requires(product: "bdr", resource: "bdr.geo-object", action: "read")
+    @requires(product: "bdr", resource: "bdr.geo-object", action: "update")
+    @effect(kinds: [NONE])
 
   # @category: bdr/geo-objects
   """
@@ -3368,21 +3513,29 @@ type BdrMutation {
   geoObjectDelete(
     "The input fields for deleting the geo object."
     input: GeoObjectDeleteInput!
-  ): DeletePayload @effect(kinds: [DATA_LOSS])
+  ): DeletePayload
+    @requires(product: "bdr", resource: "bdr.geo-object", action: "delete")
+    @requires(product: "bdr", resource: "bdr.geo-object", action: "read")
+    @effect(kinds: [DATA_LOSS])
 
   # @category: bdr/schedules
   "Creates a new schedule."
   scheduleCreate(
     "The input fields for creating the schedule."
     input: ScheduleCreateInput!
-  ): SchedulePayload @effect(kinds: [NONE])
+  ): SchedulePayload
+    @requires(product: "bdr", resource: "bdr.schedule", action: "create")
+    @effect(kinds: [NONE])
 
   # @category: bdr/schedules
   "Updates an existing schedule."
   scheduleUpdate(
     "The input fields for updating the schedule."
     input: ScheduleUpdateInput!
-  ): SchedulePayload @effect(kinds: [NONE])
+  ): SchedulePayload
+    @requires(product: "bdr", resource: "bdr.schedule", action: "read")
+    @requires(product: "bdr", resource: "bdr.schedule", action: "update")
+    @effect(kinds: [NONE])
 
   # @category: bdr/schedules
   """
@@ -3395,21 +3548,29 @@ type BdrMutation {
   scheduleDelete(
     "The input fields for deleting the schedule."
     input: ScheduleDeleteInput!
-  ): DeletePayload @effect(kinds: [DATA_LOSS])
+  ): DeletePayload
+    @requires(product: "bdr", resource: "bdr.schedule", action: "delete")
+    @requires(product: "bdr", resource: "bdr.schedule", action: "read")
+    @effect(kinds: [DATA_LOSS])
 
   # @category: bdr/devices/inventory
   "Creates a new inventory."
   inventoryCreate(
     "The input fields for creating the inventory."
     input: InventoryCreateInput!
-  ): InventoryPayload @effect(kinds: [NONE])
+  ): InventoryPayload
+    @requires(product: "bdr", resource: "bdr.inventory", action: "create")
+    @effect(kinds: [NONE])
 
   # @category: bdr/devices/inventory
   "Updates an existing inventory."
   inventoryUpdate(
     "The input fields for updating the inventory."
     input: InventoryUpdateInput!
-  ): InventoryPayload @effect(kinds: [NONE])
+  ): InventoryPayload
+    @requires(product: "bdr", resource: "bdr.inventory", action: "read")
+    @requires(product: "bdr", resource: "bdr.inventory", action: "update")
+    @effect(kinds: [NONE])
 
   # @category: bdr/devices/inventory
   """
@@ -3422,7 +3583,10 @@ type BdrMutation {
   inventoryDelete(
     "The input fields for deleting the inventory."
     input: InventoryDeleteInput!
-  ): DeletePayload @effect(kinds: [DATA_LOSS])
+  ): DeletePayload
+    @requires(product: "bdr", resource: "bdr.inventory", action: "delete")
+    @requires(product: "bdr", resource: "bdr.inventory", action: "read")
+    @effect(kinds: [DATA_LOSS])
 
   # @category: bdr/devices/inventory
   """
@@ -3436,7 +3600,12 @@ type BdrMutation {
   deviceInventoryLink(
     "The input fields for linking the device."
     input: DeviceInventoryLinkInput!
-  ): DeviceInventoryRelationPayload @effect(kinds: [NONE])
+  ): DeviceInventoryRelationPayload
+    @requires(product: "bdr", resource: "bdr.device", action: "read")
+    @requires(product: "bdr", resource: "bdr.device", action: "update")
+    @requires(product: "bdr", resource: "bdr.inventory", action: "read")
+    @requires(product: "bdr", resource: "bdr.inventory", action: "update")
+    @effect(kinds: [NONE])
 
   # @category: bdr/devices/inventory
   """
@@ -3449,7 +3618,12 @@ type BdrMutation {
   deviceInventoryUnlink(
     "The input fields for unlinking the device."
     input: DeviceInventoryUnlinkInput!
-  ): DeletePayload @effect(kinds: [NONE])
+  ): DeletePayload
+    @requires(product: "bdr", resource: "bdr.device", action: "read")
+    @requires(product: "bdr", resource: "bdr.device", action: "update")
+    @requires(product: "bdr", resource: "bdr.inventory", action: "read")
+    @requires(product: "bdr", resource: "bdr.inventory", action: "update")
+    @effect(kinds: [NONE])
 
   # @category: bdr/devices
   """
@@ -3462,7 +3636,10 @@ type BdrMutation {
   deviceRelationCreate(
     "The input fields for creating the relationship."
     input: DeviceRelationCreateInput!
-  ): DeviceRelationPayload @effect(kinds: [NONE])
+  ): DeviceRelationPayload
+    @requires(product: "bdr", resource: "bdr.device", action: "read")
+    @requires(product: "bdr", resource: "bdr.device", action: "update")
+    @effect(kinds: [NONE])
 
   # @category: bdr/devices
   """
@@ -3474,21 +3651,29 @@ type BdrMutation {
   deviceRelationRemove(
     "The input fields for removing the relationship."
     input: DeviceRelationRemoveInput!
-  ): DeletePayload @effect(kinds: [NONE])
+  ): DeletePayload
+    @requires(product: "bdr", resource: "bdr.device", action: "read")
+    @requires(product: "bdr", resource: "bdr.device", action: "update")
+    @effect(kinds: [NONE])
 
   # @category: bdr/devices
   "Creates a new device type."
   deviceTypeCreate(
     "The input fields for creating the device type."
     input: DeviceTypeCreateInput!
-  ): DeviceTypePayload @effect(kinds: [NONE])
+  ): DeviceTypePayload
+    @requires(product: "bdr", resource: "bdr.catalog", action: "create")
+    @effect(kinds: [NONE])
 
   # @category: bdr/devices
   "Updates a device type."
   deviceTypeUpdate(
     "The input fields for updating the device type."
     input: DeviceTypeUpdateInput!
-  ): DeviceTypePayload @effect(kinds: [NONE])
+  ): DeviceTypePayload
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
+    @requires(product: "bdr", resource: "bdr.catalog", action: "update")
+    @effect(kinds: [NONE])
 
   # @category: bdr/devices
   """
@@ -3501,21 +3686,29 @@ type BdrMutation {
   deviceTypeDelete(
     "The input fields for deleting the device type."
     input: CatalogItemDeleteInput!
-  ): DeletePayload @effect(kinds: [DATA_LOSS])
+  ): DeletePayload
+    @requires(product: "bdr", resource: "bdr.catalog", action: "delete")
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
+    @effect(kinds: [DATA_LOSS])
 
   # @category: bdr/devices
   "Creates a new device status."
   deviceStatusCreate(
     "The input fields for creating the device status."
     input: DeviceStatusCreateInput!
-  ): DeviceStatusPayload @effect(kinds: [NONE])
+  ): DeviceStatusPayload
+    @requires(product: "bdr", resource: "bdr.catalog", action: "create")
+    @effect(kinds: [NONE])
 
   # @category: bdr/devices
   "Updates a device status."
   deviceStatusUpdate(
     "The input fields for updating the device status."
     input: DeviceStatusUpdateInput!
-  ): DeviceStatusPayload @effect(kinds: [NONE])
+  ): DeviceStatusPayload
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
+    @requires(product: "bdr", resource: "bdr.catalog", action: "update")
+    @effect(kinds: [NONE])
 
   # @category: bdr/devices
   """
@@ -3528,21 +3721,29 @@ type BdrMutation {
   deviceStatusDelete(
     "The input fields for deleting the device status."
     input: CatalogItemDeleteInput!
-  ): DeletePayload @effect(kinds: [DATA_LOSS])
+  ): DeletePayload
+    @requires(product: "bdr", resource: "bdr.catalog", action: "delete")
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
+    @effect(kinds: [DATA_LOSS])
 
   # @category: bdr/assets
   "Creates a new asset type."
   assetTypeCreate(
     "The input fields for creating the asset type."
     input: AssetTypeCreateInput!
-  ): AssetTypePayload @effect(kinds: [NONE])
+  ): AssetTypePayload
+    @requires(product: "bdr", resource: "bdr.catalog", action: "create")
+    @effect(kinds: [NONE])
 
   # @category: bdr/assets
   "Updates an asset type."
   assetTypeUpdate(
     "The input fields for updating the asset type."
     input: AssetTypeUpdateInput!
-  ): AssetTypePayload @effect(kinds: [DATA_LOSS])
+  ): AssetTypePayload
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
+    @requires(product: "bdr", resource: "bdr.catalog", action: "update")
+    @effect(kinds: [DATA_LOSS])
 
   # @category: bdr/assets
   """
@@ -3555,21 +3756,29 @@ type BdrMutation {
   assetTypeDelete(
     "The input fields for deleting the asset type."
     input: CatalogItemDeleteInput!
-  ): DeletePayload @effect(kinds: [DATA_LOSS])
+  ): DeletePayload
+    @requires(product: "bdr", resource: "bdr.catalog", action: "delete")
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
+    @effect(kinds: [DATA_LOSS])
 
   # @category: bdr/assets/groups
   "Creates a new asset group type."
   assetGroupTypeCreate(
     "The input fields for creating the asset group type."
     input: AssetGroupTypeCreateInput!
-  ): AssetGroupTypePayload @effect(kinds: [NONE])
+  ): AssetGroupTypePayload
+    @requires(product: "bdr", resource: "bdr.catalog", action: "create")
+    @effect(kinds: [NONE])
 
   # @category: bdr/assets/groups
   "Updates an asset group type."
   assetGroupTypeUpdate(
     "The input fields for updating the asset group type."
     input: AssetGroupTypeUpdateInput!
-  ): AssetGroupTypePayload @effect(kinds: [NONE])
+  ): AssetGroupTypePayload
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
+    @requires(product: "bdr", resource: "bdr.catalog", action: "update")
+    @effect(kinds: [NONE])
 
   # @category: bdr/assets/groups
   """
@@ -3582,21 +3791,29 @@ type BdrMutation {
   assetGroupTypeDelete(
     "The input fields for deleting the asset group type."
     input: CatalogItemDeleteInput!
-  ): DeletePayload @effect(kinds: [DATA_LOSS])
+  ): DeletePayload
+    @requires(product: "bdr", resource: "bdr.catalog", action: "delete")
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
+    @effect(kinds: [DATA_LOSS])
 
   # @category: bdr/geo-objects
   "Creates a new geo object type."
   geoObjectTypeCreate(
     "The input fields for creating the geo object type."
     input: GeoObjectTypeCreateInput!
-  ): GeoObjectTypePayload @effect(kinds: [NONE])
+  ): GeoObjectTypePayload
+    @requires(product: "bdr", resource: "bdr.catalog", action: "create")
+    @effect(kinds: [NONE])
 
   # @category: bdr/geo-objects
   "Updates a geo object type."
   geoObjectTypeUpdate(
     "The input fields for updating the geo object type."
     input: GeoObjectTypeUpdateInput!
-  ): GeoObjectTypePayload @effect(kinds: [DATA_LOSS])
+  ): GeoObjectTypePayload
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
+    @requires(product: "bdr", resource: "bdr.catalog", action: "update")
+    @effect(kinds: [DATA_LOSS])
 
   # @category: bdr/geo-objects
   """
@@ -3609,21 +3826,29 @@ type BdrMutation {
   geoObjectTypeDelete(
     "The input fields for deleting the geo object type."
     input: CatalogItemDeleteInput!
-  ): DeletePayload @effect(kinds: [DATA_LOSS])
+  ): DeletePayload
+    @requires(product: "bdr", resource: "bdr.catalog", action: "delete")
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
+    @effect(kinds: [DATA_LOSS])
 
   # @category: bdr/catalogs/tags
   "Creates a new tag."
   tagCreate(
     "The input fields for creating the tag."
     input: TagCreateInput!
-  ): TagPayload @effect(kinds: [NONE])
+  ): TagPayload
+    @requires(product: "bdr", resource: "bdr.catalog", action: "create")
+    @effect(kinds: [NONE])
 
   # @category: bdr/catalogs/tags
   "Updates a tag."
   tagUpdate(
     "The input fields for updating the tag."
     input: TagUpdateInput!
-  ): TagPayload @effect(kinds: [NONE])
+  ): TagPayload
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
+    @requires(product: "bdr", resource: "bdr.catalog", action: "update")
+    @effect(kinds: [NONE])
 
   # @category: bdr/catalogs/tags
   """
@@ -3636,21 +3861,29 @@ type BdrMutation {
   tagDelete(
     "The input fields for deleting the tag."
     input: CatalogItemDeleteInput!
-  ): DeletePayload @effect(kinds: [DATA_LOSS])
+  ): DeletePayload
+    @requires(product: "bdr", resource: "bdr.catalog", action: "delete")
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
+    @effect(kinds: [DATA_LOSS])
 
   # @category: bdr/catalogs/catalog-items
   "Creates a new user-defined catalog."
   catalogCreate(
     "The input fields for creating the catalog."
     input: CatalogCreateInput!
-  ): CatalogPayload @effect(kinds: [NONE])
+  ): CatalogPayload
+    @requires(product: "bdr", resource: "bdr.catalog", action: "create")
+    @effect(kinds: [NONE])
 
   # @category: bdr/catalogs/catalog-items
   "Updates a user-defined catalog."
   catalogUpdate(
     "The input fields for updating the catalog."
     input: CatalogUpdateInput!
-  ): CatalogPayload @effect(kinds: [NONE])
+  ): CatalogPayload
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
+    @requires(product: "bdr", resource: "bdr.catalog", action: "update")
+    @effect(kinds: [NONE])
 
   # @category: bdr/catalogs/catalog-items
   """
@@ -3663,21 +3896,29 @@ type BdrMutation {
   catalogDelete(
     "The input fields for deleting the catalog."
     input: CatalogDeleteInput!
-  ): DeletePayload @effect(kinds: [DATA_LOSS])
+  ): DeletePayload
+    @requires(product: "bdr", resource: "bdr.catalog", action: "delete")
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
+    @effect(kinds: [DATA_LOSS])
 
   # @category: bdr/actors/users
   "Creates a new user catalog item."
   userCatalogItemCreate(
     "The input fields for creating the item."
     input: UserCatalogItemCreateInput!
-  ): UserCatalogItemPayload @effect(kinds: [NONE])
+  ): UserCatalogItemPayload
+    @requires(product: "bdr", resource: "bdr.catalog", action: "create")
+    @effect(kinds: [NONE])
 
   # @category: bdr/actors/users
   "Updates a user catalog item."
   userCatalogItemUpdate(
     "The input fields for updating the item."
     input: UserCatalogItemUpdateInput!
-  ): UserCatalogItemPayload @effect(kinds: [NONE])
+  ): UserCatalogItemPayload
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
+    @requires(product: "bdr", resource: "bdr.catalog", action: "update")
+    @effect(kinds: [NONE])
 
   # @category: bdr/actors/users
   """
@@ -3690,7 +3931,10 @@ type BdrMutation {
   userCatalogItemDelete(
     "The input fields for deleting the item."
     input: CatalogItemDeleteInput!
-  ): DeletePayload @effect(kinds: [DATA_LOSS])
+  ): DeletePayload
+    @requires(product: "bdr", resource: "bdr.catalog", action: "delete")
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
+    @effect(kinds: [DATA_LOSS])
 }
 
 """
@@ -3725,6 +3969,8 @@ type Subscription {
     "What to follow, and how much of each state to deliver."
     input: TrackingAssetStateSubscriptionInput!
   ): TrackingAssetStateBatch!
+    @requires(product: "bdr", resource: "bdr.asset", action: "read")
+    @requires(product: "tracking")
 
   # @category: tracking/state/streams
   """
@@ -3754,6 +4000,8 @@ type Subscription {
     "What to follow, and how much of each state to deliver."
     input: TrackingDeviceStateSubscriptionInput!
   ): TrackingDeviceStateBatch!
+    @requires(product: "bdr", resource: "bdr.device", action: "read")
+    @requires(product: "tracking")
 
   # @category: notifications/stream
   """

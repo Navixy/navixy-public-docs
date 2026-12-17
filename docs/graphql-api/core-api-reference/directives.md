@@ -1,7 +1,7 @@
 ---
 description: >-
   GraphQL directives supported by Navixy GraphQL API: the standard
-  directives and the custom @trim, @dataClass, and @effect.
+  directives and the custom @trim, @dataClass, @effect, and @requires.
 tags:
   - reference
   - beta
@@ -173,4 +173,27 @@ The kinds are these:
 
 ```graphql
 deviceDelete(input: DeviceDeleteInput!): DeletePayload @effect(kinds: [DATA_LOSS])
+```
+
+### @requires
+
+Documents a right that a field's own check needs, in IAM codes. A field that needs several rights has several marks, and the caller needs all of them. The mark grants nothing. A check that depends on the input or on stored data isn't marked, and the fields of a result can check their own rights.
+
+Every field of `BdrQuery`, `BdrMutation`, and `TrackingQuery` has it, and so do the `trackingAssetStates` and `trackingDeviceStates` subscriptions. `BdrQuery.me` is the exception: it needs authentication only. Introspection returns the marks in `appliedDirectives`.
+
+**Locations:** `FIELD_DEFINITION`. A field can have more than one.
+
+**Arguments:**
+
+| Argument | Type | Description |
+| --- | --- | --- |
+| `product` | `String!` | The IAM product code, such as `bdr`. |
+| `feature` | `String` | The IAM feature code, for a right on a feature. |
+| `resource` | `String` | The IAM resource code, such as `bdr.device`. |
+| `action` | `String` | The IAM action on the resource, such as `read`. A product or a feature has none. |
+
+```graphql
+deviceState(deviceId: ID!): TrackingDeviceState
+  @requires(product: "bdr", resource: "bdr.device", action: "read")
+  @requires(product: "tracking")
 ```

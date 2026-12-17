@@ -20,6 +20,23 @@ directive @effect(
   kinds: [EffectKind!]!
 ) on FIELD_DEFINITION
 
+"""
+A right the field's own check needs, in IAM codes: the `product`, optionally a `feature`, or a `resource` and an
+`action` on it. Every mark of the field applies, so a caller needs all of them, and the fields of the result may check
+their own. A check that depends on the input or on stored data is not marked. The mark documents the check and grants
+nothing, and not every environment checks every right.
+"""
+directive @requires(
+  "The IAM product code, such as `bdr`."
+  product: String!
+  "The IAM feature code, for a right on a feature."
+  feature: String
+  "The IAM resource code, such as `bdr.device`."
+  resource: String
+  "The IAM action on the resource, such as `read`. A product or feature has none."
+  action: String
+) repeatable on FIELD_DEFINITION
+
 # @category: common
 "An ISO 8601 datetime string with timezone (RFC 3339). Example: `2024-01-15T10:30:00Z`."
 scalar DateTime

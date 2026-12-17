@@ -89,7 +89,7 @@ Trip history lists an asset's trips and stops for a period, with times, distance
 1. In the **Assets** panel, select the asset. The **Trip history** button will appear at the bottom of the panel.
 2. Click **Trip history**. The panel will list today's trips and show their tracks on the map.
 3. To see another period, click **Yesterday** or **Last 7 days**.
-4. To set a period of your own, click <picture><source srcset="../.gitbook/assets/icons/calendar_month-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/calendar_month.svg" alt="Choose a custom period" data-size="line"></picture>.
+4. To set a period of your own, click <picture><source srcset="../.gitbook/assets/icons/calendar_month-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/calendar_month.svg" alt="Select a custom period" data-size="line"></picture>.
 5. In the calendar, click the first day of the period, then the last day.
 6. Optional: To see part of a day, set the times next to **Start** and **End**.
 7. Click **Apply**.

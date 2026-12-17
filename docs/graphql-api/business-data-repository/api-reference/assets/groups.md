@@ -26,6 +26,7 @@ assetGroupTypes(
     before: String
     orderBy: CatalogItemOrder = { field: ORDER, direction: ASC }
   ): AssetGroupTypeConnection!
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
 ```
 
 **Arguments**
@@ -94,6 +95,7 @@ Retrieves an asset group by its ID.
 
 ```graphql
 assetGroup(id: ID!): AssetGroup
+    @requires(product: "bdr", resource: "bdr.asset-group", action: "read")
 ```
 
 **Arguments**
@@ -140,6 +142,7 @@ assetGroups(
     before: String
     orderBy: AssetGroupOrder = { field: TITLE, direction: ASC }
   ): AssetGroupConnection!
+    @requires(product: "bdr", resource: "bdr.asset-group", action: "read")
 ```
 
 **Arguments**
@@ -211,7 +214,9 @@ Creates a new asset group.
 ```graphql
 assetGroupCreate(
     input: AssetGroupCreateInput!
-  ): AssetGroupPayload @effect(kinds: [NONE])
+  ): AssetGroupPayload
+    @requires(product: "bdr", resource: "bdr.asset-group", action: "create")
+    @effect(kinds: [NONE])
 ```
 
 **Arguments**
@@ -281,7 +286,10 @@ Updates an existing asset group.
 ```graphql
 assetGroupUpdate(
     input: AssetGroupUpdateInput!
-  ): AssetGroupPayload @effect(kinds: [NONE])
+  ): AssetGroupPayload
+    @requires(product: "bdr", resource: "bdr.asset-group", action: "read")
+    @requires(product: "bdr", resource: "bdr.asset-group", action: "update")
+    @effect(kinds: [NONE])
 ```
 
 **Arguments**
@@ -356,7 +364,10 @@ Deletes an asset group.
 ```graphql
 assetGroupDelete(
     input: AssetGroupDeleteInput!
-  ): DeletePayload @effect(kinds: [DATA_LOSS])
+  ): DeletePayload
+    @requires(product: "bdr", resource: "bdr.asset-group", action: "delete")
+    @requires(product: "bdr", resource: "bdr.asset-group", action: "read")
+    @effect(kinds: [DATA_LOSS])
 ```
 
 **Arguments**
@@ -403,7 +414,10 @@ Adds assets to a group.
 ```graphql
 assetGroupItemsAdd(
     input: AssetGroupItemsAddInput!
-  ): AssetGroupPayload @effect(kinds: [NONE])
+  ): AssetGroupPayload
+    @requires(product: "bdr", resource: "bdr.asset-group", action: "read")
+    @requires(product: "bdr", resource: "bdr.asset-group", action: "update")
+    @effect(kinds: [NONE])
 ```
 
 **Arguments**
@@ -471,7 +485,10 @@ Removes assets from a group.
 ```graphql
 assetGroupItemsRemove(
     input: AssetGroupItemsRemoveInput!
-  ): AssetGroupPayload @effect(kinds: [NONE])
+  ): AssetGroupPayload
+    @requires(product: "bdr", resource: "bdr.asset-group", action: "read")
+    @requires(product: "bdr", resource: "bdr.asset-group", action: "update")
+    @effect(kinds: [NONE])
 ```
 
 **Arguments**
@@ -539,7 +556,9 @@ Creates a new asset group type.
 ```graphql
 assetGroupTypeCreate(
     input: AssetGroupTypeCreateInput!
-  ): AssetGroupTypePayload @effect(kinds: [NONE])
+  ): AssetGroupTypePayload
+    @requires(product: "bdr", resource: "bdr.catalog", action: "create")
+    @effect(kinds: [NONE])
 ```
 
 **Arguments**
@@ -637,7 +656,10 @@ Updates an asset group type.
 ```graphql
 assetGroupTypeUpdate(
     input: AssetGroupTypeUpdateInput!
-  ): AssetGroupTypePayload @effect(kinds: [NONE])
+  ): AssetGroupTypePayload
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
+    @requires(product: "bdr", resource: "bdr.catalog", action: "update")
+    @effect(kinds: [NONE])
 ```
 
 **Arguments**
@@ -740,7 +762,10 @@ Deletes an asset group type.
 ```graphql
 assetGroupTypeDelete(
     input: CatalogItemDeleteInput!
-  ): DeletePayload @effect(kinds: [DATA_LOSS])
+  ): DeletePayload
+    @requires(product: "bdr", resource: "bdr.catalog", action: "delete")
+    @requires(product: "bdr", resource: "bdr.catalog", action: "read")
+    @effect(kinds: [DATA_LOSS])
 ```
 
 **Arguments**

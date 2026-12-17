@@ -19,6 +19,7 @@ Retrieves an inventory by its ID.
 
 ```graphql
 inventory(id: ID!): Inventory
+    @requires(product: "bdr", resource: "bdr.inventory", action: "read")
 ```
 
 **Arguments**
@@ -62,6 +63,7 @@ inventories(
     before: String
     orderBy: InventoryOrder = { field: TITLE, direction: ASC }
   ): InventoryConnection!
+    @requires(product: "bdr", resource: "bdr.inventory", action: "read")
 ```
 
 **Arguments**
@@ -132,7 +134,9 @@ Creates a new inventory.
 ```graphql
 inventoryCreate(
     input: InventoryCreateInput!
-  ): InventoryPayload @effect(kinds: [NONE])
+  ): InventoryPayload
+    @requires(product: "bdr", resource: "bdr.inventory", action: "create")
+    @effect(kinds: [NONE])
 ```
 
 **Arguments**
@@ -196,7 +200,10 @@ Updates an existing inventory.
 ```graphql
 inventoryUpdate(
     input: InventoryUpdateInput!
-  ): InventoryPayload @effect(kinds: [NONE])
+  ): InventoryPayload
+    @requires(product: "bdr", resource: "bdr.inventory", action: "read")
+    @requires(product: "bdr", resource: "bdr.inventory", action: "update")
+    @effect(kinds: [NONE])
 ```
 
 **Arguments**
@@ -266,7 +273,10 @@ Deletes an inventory.
 ```graphql
 inventoryDelete(
     input: InventoryDeleteInput!
-  ): DeletePayload @effect(kinds: [DATA_LOSS])
+  ): DeletePayload
+    @requires(product: "bdr", resource: "bdr.inventory", action: "delete")
+    @requires(product: "bdr", resource: "bdr.inventory", action: "read")
+    @effect(kinds: [DATA_LOSS])
 ```
 
 **Arguments**
@@ -318,7 +328,12 @@ Links a device to an inventory.
 ```graphql
 deviceInventoryLink(
     input: DeviceInventoryLinkInput!
-  ): DeviceInventoryRelationPayload @effect(kinds: [NONE])
+  ): DeviceInventoryRelationPayload
+    @requires(product: "bdr", resource: "bdr.device", action: "read")
+    @requires(product: "bdr", resource: "bdr.device", action: "update")
+    @requires(product: "bdr", resource: "bdr.inventory", action: "read")
+    @requires(product: "bdr", resource: "bdr.inventory", action: "update")
+    @effect(kinds: [NONE])
 ```
 
 **Arguments**
@@ -388,7 +403,12 @@ Unlinks a device from an inventory.
 ```graphql
 deviceInventoryUnlink(
     input: DeviceInventoryUnlinkInput!
-  ): DeletePayload @effect(kinds: [NONE])
+  ): DeletePayload
+    @requires(product: "bdr", resource: "bdr.device", action: "read")
+    @requires(product: "bdr", resource: "bdr.device", action: "update")
+    @requires(product: "bdr", resource: "bdr.inventory", action: "read")
+    @requires(product: "bdr", resource: "bdr.inventory", action: "update")
+    @effect(kinds: [NONE])
 ```
 
 **Arguments**
