@@ -11,7 +11,7 @@ tags:
 
 ## Submit an application
 
-When you submit an application, Navixy reviews it, and the approved application appears in Marketplace, where people add it to their workspaces. To submit an application, you need a role that includes the **Marketplace** product. Your organization becomes the application's publisher.
+When you submit an application, Navixy reviews it, and the approved application appears in Marketplace, where people add it to their workspaces. To submit an application, you need the Owner role or a role that includes the **Console** and **Marketplace** products. Your organization becomes the application's publisher.
 
 Prepare these items first: an icon as a PNG file, the address where the application opens, and the address where it receives messages from Navixy. The addresses start with https:// and must be reachable from the internet.
 

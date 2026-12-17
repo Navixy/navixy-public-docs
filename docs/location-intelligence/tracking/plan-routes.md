@@ -14,7 +14,7 @@ Plan a route on the Tracking map, find the vehicle nearest to a customer by road
 {% hint style="info" %}
 **Access**
 
-The assets that you can see depend on your role.
+You see only the assets and geo objects that your role lets you see. To save a reachable area as a geo object, your role must also let you create geo objects. See [Access to Tracking](README.md#access-to-tracking).
 {% endhint %}
 
 ## Plan a route through several stops
