@@ -13,4 +13,8 @@
   * [Manage API keys](api-keys/manage-api-keys.md)
 * [Audit log](audit-log/README.md)
   * [Investigate changes](audit-log/investigate-changes.md)
+* [Marketplace](marketplace/README.md)
+  * [Manage applications](marketplace/manage-applications.md)
+  * [Submitted applications](marketplace/submitted-applications.md)
+  * [Publish applications](marketplace/publish-applications.md)
 * [Billing](billing/README.md)

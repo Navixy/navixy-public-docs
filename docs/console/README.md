@@ -70,4 +70,8 @@ Every product works inside a workspace, and every workspace belongs to one organ
   * [Manage API keys](api-keys/manage-api-keys.md): Create and delete API keys, and give an app a new key.
 * [Audit log](audit-log/): Learn which changes Console records and what each event shows.
   * [Investigate changes](audit-log/investigate-changes.md): Find who changed a workspace, a role, or an API key, and the other changes of the same request.
+* [Marketplace](marketplace/): Learn how applications from Marketplace work in a workspace and what they can access.
+  * [Manage applications](marketplace/manage-applications.md): Add an application to workspaces, enable it, give people access to it, update it, and remove it.
+  * [Submitted applications](marketplace/submitted-applications.md): Learn what a developer submits and how Navixy reviews it.
+  * [Publish applications](marketplace/publish-applications.md): Submit an application or a new version for review.
 * [Billing](billing/): Learn what the Billing page shows about a workspace's plans and balance.
