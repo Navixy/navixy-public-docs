@@ -94,7 +94,7 @@ info:
     on it.
   license:
     name: Proprietary
-    url: https://www.navixy.com/terms/
+    url: https://navixy.com/legal/terms-of-service/
 servers:
   - url: "{appGatewayUrl}"
     description: The installation's gateway. Use the `app_gateway_url` of your `installed` call.
