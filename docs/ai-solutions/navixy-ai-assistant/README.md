@@ -49,6 +49,6 @@ To ask about your reports and dashboards from Claude Code, Cursor, or another AI
 
 * [AI Assistant in Console](console.md): Learn what the assistant answers in Console and which changes it prepares for you.
 * [Ask AI in Reports](reports.md): Learn how to ask for a report in plain language.
-* [Ask AI in Dashboards](dashboards.md): Learn which questions the assistant answers about your dashboards.
+* [AI Assistant in Dashboards](dashboards.md): Learn which questions the assistant answers about your dashboards.
 * [AI Assistant in Tracking and Business Data Repository](tracking-and-bdr.md): Learn what the assistant answers about your assets and which drafts it prepares.
 * [Use Navixy documentation with AI](../use-navixy-documentation-with-ai.md): Give your AI client access to the Navixy documentation.

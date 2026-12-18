@@ -40,7 +40,7 @@ The AI client reads all the panels of one dashboard for one period at a time, as
 
 | Dashboard | What the client can answer | Periods |
 | --------- | -------------------------- | ------- |
-| [Live status](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/dashboards/live-status) | Connection and movement status of each asset, the assets that haven't reported the longest, speeds of the last 24 hours, and the last coordinates of the 50 assets that updated most recently | None: the current moment |
+| [Live status](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/dashboards/live-status) | Connection and asset status of each asset, the assets that haven't reported the longest, speeds of the last 24 hours, and the last coordinates of the 50 assets that updated most recently | None: the current moment |
 | [Trips](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/dashboards/trips) | Trips, distance, and driving time, and the top 10 assets by distance, trips, speed, idling time, and engine hours | 1, 6, 12, or 24 hours, or 7, 14, or 31 days |
 | [Conditions](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/dashboards/conditions) | GPS accuracy, battery and board voltage, mileage, RPM, speed, and the latest diagnostics of each asset | 1, 6, 12, or 24 hours, or 7, 14, or 31 days |
 
@@ -55,7 +55,7 @@ The client gets the figures as follows:
 * A time is in the time zone that the client sends.
 * From a table with one row for each asset, such as **Fleet details**, the client reads the first 50 rows. It also gets the number of the remaining rows.
 * From a chart that shows values over time, such as **Battery voltage trend for top 10 assets**, the client reads a summary of each line. The summary has the first, last, lowest, highest, and average value. It also reads up to 48 points of each line. For every period except 1 hour, each point is the average of a part of the period, such as 30 minutes over 24 hours. The time of a point is the start of its part. For example, over 14 days, a point at 10:00 is the average from 10:00 to 17:00.
-* A panel that Dashboards has no data for, such as **SOS events** on Conditions, returns a reason in place of a figure. So the client can tell you that the panel has no data, rather than 0. See [Panels without data](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/dashboards/conditions#panels-without-data).
+* A panel that Dashboards has no data for, such as **Fault code events** on Conditions, returns a reason in place of a figure. So the client can tell you that the panel has no data, rather than 0. See [Panels without data](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/dashboards/conditions#panels-without-data).
 
 The client reads the same data as the dashboard page, so the data is as current as on the page. For example, a trip appears only after it ends, and Navixy builds trips every 4 hours. See [How current the data is](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/dashboards#how-current-the-data-is).
 
@@ -74,8 +74,9 @@ The client can tell you what changed, where, and by how much. The dashboards rec
 The AI client reads the **Latitude** and **Longitude** columns of **Fleet details**. So it can give the last coordinates of the 50 assets that updated most recently. It leaves out this data:
 
 * The **Asset locations** map of Live status. Its positions are the coordinates in **Fleet details**.
-* The **Geofences** panel of Live status
-* The **Address** and **Current geofence** columns of **Fleet details**
+* The **Geo objects** panel of Live status
+* The **Address** and **Current geo object** columns of **Fleet details**
+* The **SOS events** and **Seatbelt events** panels of Conditions. The dashboard shows their counts, but the tools don't read them.
 * **Asset trip details** on the Trips dashboard, the list of single trips with their start and end positions
 
 To see an asset on the map, use [Tracking](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/tracking). To look up single trips, use [Asset trip details](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/dashboards/trips#asset-trip-details), or ask the client about trips. See [Reports in Analytics MCP](reports.md) to learn which trip questions the client answers.
@@ -86,10 +87,10 @@ The AI client can read dashboards 250 times in 24 hours with one key in one work
 
 One read takes about 1 second, and up to 50 seconds for a long period and a large fleet. When Dashboards is busy or a read takes too long, the client reports the error `tool_unavailable`. Ask again later, or with a shorter period. A read that took too long still counts toward the limit.
 
-These limits are separate from the limits of [Ask AI in Dashboards](../navixy-ai-assistant/dashboards.md). [Analytics MCP tools](tools.md#limits) lists all the limits.
+These limits are separate from the limits of [AI Assistant in Dashboards](../navixy-ai-assistant/dashboards.md). [Analytics MCP tools](tools.md#limits) lists all the limits.
 
 ## See also
 
 * [Analytics MCP tools](tools.md#dashboards-tools): Look up the parameters of the Dashboards tool and its errors.
-* [Ask AI in Dashboards](../navixy-ai-assistant/dashboards.md): Ask about the dashboards in a chat next to the dashboard page.
+* [AI Assistant in Dashboards](../navixy-ai-assistant/dashboards.md): Ask about the dashboards in a chat next to the dashboard page.
 * [Dashboards](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/dashboards): Learn what each dashboard shows and how current its data is.

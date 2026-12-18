@@ -27,7 +27,7 @@ After you connect your AI client, it can do these things:
 
 * Read Reports figures, such as distance, driving violations, fuel use, visits to geo objects, and sensor readings, for the period and the assets that you name.
 * Read single trips, violations, fuel events, and visits, the track of a trip, and sensor readings over time.
-* Read most of a dashboard's panels as the dashboard page shows them, and compare a period with the period before it. The map, the **Geofences** panel, and the trip details table aren't included.
+* Read most of a dashboard's panels as the dashboard page shows them, and compare a period with the period before it. The map, the **Geo objects** panel, the **SOS events** and **Seatbelt events** panels, and the trip details table aren't included.
 * Prepare a report and give you a link that opens it in Reports, with the report type, the period, and the assets already set.
 * Read every workspace that the API key's role covers, through one connection. When the key covers several workspaces, the client asks you which workspace to read.
 

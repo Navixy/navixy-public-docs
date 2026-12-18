@@ -11,7 +11,7 @@ tags:
 
 **Trips** shows how your fleet was used in a period that you choose, the last 14 days by default. It shows how many assets made trips, how far and how long they drove, and which assets drove the most. Use it to review vehicle use and to find assets that stand unused. It's the second dashboard in [Dashboards](./).
 
-<figure><img src="../.gitbook/assets/dashboards-trips.png" alt="The Trips dashboard over 14 days, the period shown in the menu next to the title. Numbers at the top show 29 assets, 28 of them with trips, 8,654 trips, 298.41 trips per asset, and 35.0 km per trip. A second row shows 303K km in total, 10.4K km per asset, 8.33K hours of driving, and 58 minutes per trip. Below, a donut chart splits the fleet into assets with and without trips, next to a bar chart of the top assets by distance."><figcaption>Trips over the default period of 14 days</figcaption></figure>
+<figure><img src="../.gitbook/assets/dashboards-trips.png" alt="The Trips dashboard over 14 days, the period shown in the menu next to the title. Numbers at the top show 29 assets, 27 of them with trips, 11.2K trips, 385.07 trips per asset, and 24.1 km per trip. A second row shows 269K km in total, 9,268 km per asset, 7.52K hours of driving, and 40 minutes per trip. Below, a donut chart splits the fleet into assets with and without trips, next to a bar chart of the top assets by distance."><figcaption>Trips over the default period of 14 days</figcaption></figure>
 
 Here's what you can do:
 
@@ -25,7 +25,7 @@ Navixy builds trips every 4 hours. So over a period of a few hours, the panels t
 
 ## How Navixy detects a trip
 
-A trip starts when an asset's speed goes above 3 km/h. It ends when the speed stays at 3 km/h or below for 5 minutes without a break. A shorter halt, such as at a traffic light, stays inside the trip. The time between two trips is a stop, and [Live status](live-status.md#movement-status) shows an asset in a stop as **Parked**.
+A trip starts when an asset's speed goes above 3 km/h. It ends when the speed stays at 3 km/h or below for 5 minutes without a break. A shorter halt, such as at a traffic light, stays inside the trip. The time between two trips is a stop, and [Live status](live-status.md#asset-status) shows an asset in a stop as **Parked**.
 
 Navixy also applies these rules:
 
@@ -45,7 +45,7 @@ The numbers at the top of the dashboard describe the whole fleet:
 | --- | --- |
 | **Total assets** | The assets that have a GPS device and that your roles let you see. |
 | **Assets with trips** | Assets with at least one trip. |
-| **Trips count** | The number of trips. |
+| **Total trips** | The number of trips. |
 | **Average trips per asset** | The number of trips divided by **Total assets**. |
 | **Average distance per trip** | The average length of a trip. |
 | **Total distance** | The distance of all trips. |
@@ -69,7 +69,7 @@ Five bar charts each show the 10 assets with the highest value:
 | **Top 10 assets by idling time** | The time when the ignition was on while the asset stood still, in hours. |
 | **Top 10 assets by engine hours** | The time when the ignition was on, in hours. |
 
-**Top 10 assets by idling time** and **Top 10 assets by engine hours** count the time from the GPS device's messages. Each message counts until the next message, for up to 6 minutes. So a gap between two messages adds at most 6 minutes. **Top 10 assets by idling time** uses the same rule as the **Idling** status on [Live status](live-status.md#movement-status).
+**Top 10 assets by idling time** and **Top 10 assets by engine hours** count the time from the GPS device's messages. Each message counts until the next message, for up to 6 minutes. So a gap between two messages adds at most 6 minutes. **Top 10 assets by idling time** uses the same rule as the **Idling** status on [Live status](live-status.md#asset-status).
 
 The rankings by distance, speed, idling time, and engine hours leave out assets with a value of 0.
 
@@ -79,11 +79,11 @@ The rankings by distance, speed, idling time, and engine hours leave out assets 
 
 | Column | What it shows |
 | --- | --- |
-| **Asset label** | The name of the asset. |
-| **Starting time**, **Ending time** | The time of the first position with a speed above 3 km/h and the time of the last position with a speed above 3 km/h before the asset stopped. So **Ending time** is when the asset stopped, not 5 minutes later when Navixy confirmed the stop. |
+| **Asset** | The name of the asset. |
+| **Start**, **End** | The time of the first position with a speed above 3 km/h and the time of the last position with a speed above 3 km/h before the asset stopped. So **End** is when the asset stopped, not 5 minutes later when Navixy confirmed the stop. |
 | **Distance**, **Duration** | How far the asset drove and how long the trip took. |
-| **Starting latitude**, **Starting longitude**, **Ending latitude**, **Ending longitude** | The positions where the trip started and ended. |
-| **GPS points count** | The number of positions that the GPS device sent during the trip. A low number for a long trip means that the device reported rarely. |
+| **Start latitude**, **Start longitude**, **End latitude**, **End longitude** | The positions where the trip started and ended. |
+| **GPS point count** | The number of positions that the GPS device sent during the trip. A low number for a long trip means that the device reported rarely. |
 
 To find a trip, sort the table by a column or use the search, as described in [Dashboard tools](dashboard-tools.md).
 
@@ -91,4 +91,4 @@ To find a trip, sort the table by a column or use the search, as described in [D
 
 * [Live status](live-status.md): Learn which assets move or stand right now.
 * [Conditions](conditions.md): Learn which devices report poor GPS accuracy. Poor accuracy affects a trip's distance when the device reports no odometer.
-* [Ask AI in Dashboards](https://app.gitbook.com/s/QZR0A6r78SoqVYXZIB0p/navixy-ai-assistant/dashboards): Learn how to compare a period with the one before it.
+* [AI Assistant in Dashboards](https://app.gitbook.com/s/QZR0A6r78SoqVYXZIB0p/navixy-ai-assistant/dashboards): Learn how to compare a period with the one before it.

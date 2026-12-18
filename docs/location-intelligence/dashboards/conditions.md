@@ -11,7 +11,7 @@ tags:
 
 **Conditions** shows the technical condition of your assets and their GPS devices in a period that you choose, the last 14 days by default. Use it to find devices that stopped reporting and positions with poor accuracy. It also shows batteries and power supplies whose voltage drops. It's the third dashboard in [Dashboards](./).
 
-<figure><img src="../.gitbook/assets/dashboards-conditions.png" alt="The GPS health monitor table on the Conditions dashboard. For each of three assets, it shows the rating Normal, the current and average HDOP and PDOP, and their deviations as signed numbers, such as +0.06."><figcaption>GPS health of three assets on the Conditions dashboard</figcaption></figure>
+<figure><img src="../.gitbook/assets/dashboards-conditions.png" alt="The GPS health monitor table on the Conditions dashboard. For each of three assets, it shows the rating Normal, the current and average HDOP and PDOP, and their differences as signed numbers, such as +0.06."><figcaption>GPS health of three assets on the Conditions dashboard</figcaption></figure>
 
 Here's what you can do:
 
@@ -28,7 +28,7 @@ Most panels on this dashboard show values that only some GPS devices report. The
 
 Choose the period in the period menu: 1, 6, 12, or 24 hours, or 7, 14, or 31 days. Every panel shows data for the period, except **Total assets**.
 
-Navixy summarizes sensor values in 5-minute intervals. A trend shows one point for every 5 minutes when you choose a period in hours, and one point for every hour when you choose a period in days. Navixy updates these values every 4 hours, so they can be several hours older than **Last update** in [Latest diagnostics](#latest-diagnostics).
+Navixy summarizes sensor values in 5-minute intervals. A trend shows one point for every 5 minutes when you choose a period in hours, and one point for every hour when you choose a period in days. Navixy updates these values every 4 hours, so they can be several hours older than **Last message** in [Latest diagnostics](#latest-diagnostics).
 
 ## Fleet summary
 
@@ -39,10 +39,12 @@ The numbers at the top of the dashboard describe the whole fleet over the period
 | **Total assets** | The assets that have a GPS device and that your roles let you see. |
 | **Active assets** | Assets that sent at least one message in the period. Sensor values alone don't make an asset active. |
 | **Inactive assets** | **Total assets** minus **Active assets**. |
-| **GPS degraded events** | Hours with poor GPS accuracy, as described in [GPS accuracy](#gps-accuracy). |
-| **SOS events** | No data. See [Panels without data](#panels-without-data). |
-| **Seatbelt events** | No data. See [Panels without data](#panels-without-data). |
-| **DTC events count** | No data. See [Panels without data](#panels-without-data). |
+| **Degraded GPS hours** | Hours with poor GPS accuracy, as described in [GPS accuracy](#gps-accuracy). |
+| **SOS events** | The number of times GPS devices reported SOS. Consecutive SOS readings from one device count once. |
+| **Seatbelt events** | The number of times GPS devices reported an unbuckled seatbelt. Consecutive readings of an unbuckled seatbelt from one device count once. |
+| **Fault code events** | No data. See [Panels without data](#panels-without-data). |
+
+**SOS events** and **Seatbelt events** count each event in the period in which its trip or stop started. Until Navixy has checked a trip or stop of the period for these events, the panel shows "Not calculated: no trip or stop was checked yet." instead of 0.
 
 An asset in **Inactive assets** sent no message in the period. The panel shows only the number. To find these assets, see **Top 10 longest unreported** on [Live status](live-status.md#assets-that-stopped-reporting), or [Latest diagnostics](#latest-diagnostics) on this dashboard. For each of these assets, check whether its GPS device has power and a connection.
 
@@ -52,10 +54,10 @@ Navixy rates GPS accuracy by the fix type and by HDOP (horizontal dilution of pr
 
 Two panels count the hours with poor accuracy:
 
-* **GPS degraded events:** The number of clock hours with poor accuracy, added up over all assets. For each asset, an hour counts once, however many of its positions had poor accuracy.
-* **Top 10 assets by GPS degraded events:** The 10 assets with the most such hours.
+* **Degraded GPS hours:** The number of clock hours with poor accuracy, added up over all assets. For each asset, an hour counts once, however many of its positions had poor accuracy.
+* **Top 10 assets by degraded GPS hours:** The 10 assets with the most such hours.
 
-**GPS health monitor** compares each asset's latest GPS reading with its average over the period. It shows three numbers: HDOP, PDOP (position dilution of precision), and the fewest satellites that the fix type needs. For each number, it shows the current value, the average, and the deviation. A deviation is a signed number, such as +0.42. Because a lower HDOP is better, a positive HDOP deviation means that accuracy got worse. The **Requires attention** column rates the latest reading:
+**GPS health monitor** compares each asset's latest GPS reading with its average over the period. It shows three numbers: HDOP, PDOP (position dilution of precision), and the fewest satellites that the fix type needs. For each number, it shows the current value, the average, and the difference. A difference is a signed number, such as +0.42. Because a lower HDOP is better, a positive HDOP difference means that accuracy got worse. The **GPS status** column rates the latest reading:
 
 | Rating | Latest GPS reading |
 | --- | --- |
@@ -82,7 +84,7 @@ A drop on a line can mean a failing power supply. A slow decline of the battery 
 
 Dashboards doesn't detect power cuts. The two voltage trends leave out every reading at 0 V or below. A cut that the GPS device reports as 0 V therefore appears as a gap in the line. **Latest diagnostics** shows the latest board voltage as the device reported it.
 
-**Battery power supply health monitor** and **Board power supply health monitor** compare each asset's current voltage with its own average over the period. They show the current and average voltage, the difference, and the change in %. The **Requires attention** column rates the change:
+**Battery power supply health monitor** and **Board power supply health monitor** compare each asset's current voltage with its own average over the period. They show the current and average voltage, the difference, and the **Relative voltage difference** in %. The **Severity** column rates the relative difference:
 
 | Rating | Current voltage compared with the average |
 | --- | --- |
@@ -98,16 +100,16 @@ Because the monitors compare each asset with its own average, they rate a car at
 
 These panels show odometer readings, engine RPM, and speed:
 
-* **Top 10 assets by mileage (total odometer):** The 10 assets with the highest odometer reading. **Message time** shows the time of that reading, accurate to 5 minutes.
-* **Mileage trend for top 10 assets (total odometer):** The odometer readings of the same 10 assets over the period.
-* **Top 10 events by RPM:** The 10 clock hours with the highest engine RPM in the fleet, with the asset and the hour. One asset can fill several rows.
+* **Top 10 assets by odometer:** The 10 assets with the highest odometer reading. **Reading time** shows the time of that reading, accurate to 5 minutes.
+* **Odometer trend for top 10 assets:** The odometer readings of the same 10 assets over the period.
+* **Top 10 hours by RPM:** The 10 clock hours with the highest engine RPM in the fleet, with the asset and the hour. One asset can fill several rows.
 * **Speed trend for top 10 assets:** The top speed of 10 assets. Among the assets that moved in their latest hour with a speed reading, these are the 10 with the lowest top speed in that hour. The line shows the top speed for every 5 minutes over a period in hours, and for every hour over a period in days.
 
 The dashboard shows mileage in kilometers, such as 1,250 km, and speed in km/h.
 
 ## Panels without data
 
-Four panels show no data: **SOS events**, **Seatbelt events**, **DTC events count**, and **Assets with active fault codes**. The data that Dashboards reads doesn't include these events. Each panel says so instead of showing a number. The **DTC codes**, **DTC events**, **SOS events**, and **Seatbelt events** columns in [Latest diagnostics](#latest-diagnostics) are for the same events, and they always show "—".
+Two panels show no data: **Fault code events** and **Assets with active fault codes**. The data that Dashboards reads doesn't include fault codes. Each panel says so instead of showing a number. The **Fault codes** and **Fault code events** columns in [Latest diagnostics](#latest-diagnostics) are for the same events, and they always show "—".
 
 A fault code, or DTC (diagnostic trouble code), is a code that the vehicle reports through its diagnostic interface when it detects a fault. For example, `P0301` means an engine misfire.
 
@@ -117,18 +119,18 @@ A fault code, or DTC (diagnostic trouble code), is a code that the vehicle repor
 
 | Column | What it shows |
 | --- | --- |
-| **Asset label**, **Last update** | The asset, and the time of its last message. |
+| **Asset**, **Last message** | The asset, and the time of its last message. |
 | **Battery level**, **Battery voltage** | The charge and the voltage of the GPS device's built-in battery. |
 | **Board voltage** | The voltage of the vehicle power supply. |
 | **GSM signal**, **Roaming** | The mobile signal level, on the scale of the device's protocol, and whether the SIM card is in its home network: **Home** or **Roaming**. |
-| **HDOP**, **PDOP**, **Min. satellites for fix type** | GPS accuracy of the latest GPS reading, as in [GPS health monitor](#gps-accuracy). |
-| **Mileage**, **RPM**, **Max speed** | The latest odometer reading, the highest engine RPM of the latest hour with an RPM reading, and the top speed of the latest hour with a speed reading. |
+| **HDOP**, **PDOP**, **Min satellites** | GPS accuracy of the latest GPS reading, as in [GPS health monitor](#gps-accuracy). |
+| **Odometer**, **RPM**, **Max speed** | The latest odometer reading, the highest engine RPM of the latest hour with an RPM reading, and the top speed of the latest hour with a speed reading. |
 
-The **DTC codes**, **DTC events**, **SOS events**, **Seatbelt events**, and **Max acceleration** columns always show "—". To choose which columns you see, use **Columns** in the panel header.
+The **Fault codes**, **Fault code events**, **SOS events**, **Seatbelt events**, and **Max acceleration** columns always show "—". To choose which columns you see, use **Columns** in the panel header.
 
 ## See also
 
 * [Live status](live-status.md): Learn which assets report right now and what the connection statuses mean.
 * [Trips](trips.md): Learn how the fleet was used in a period that you choose.
-* [Ask AI in Dashboards](https://app.gitbook.com/s/QZR0A6r78SoqVYXZIB0p/navixy-ai-assistant/dashboards): Learn how to ask about the assets that need attention.
+* [AI Assistant in Dashboards](https://app.gitbook.com/s/QZR0A6r78SoqVYXZIB0p/navixy-ai-assistant/dashboards): Learn how to ask about the assets that need attention.
 * [Dashboard tools](dashboard-tools.md): Learn how to choose columns and export a panel's data.

@@ -79,7 +79,7 @@ When Ask offers to forget a fact, the panel shows the fact under the reply, unde
 
 ## Limits
 
-By default, Ask answers up to 50 of your questions in a workspace in 24 hours. A workspace can have a different limit, which applies to each person in it. Reports counts your questions separately from [Ask AI in Dashboards](dashboards.md). The count includes every question that you sent in the last 24 hours. When you reach the limit, Ask tells you to try again later.
+By default, Ask answers up to 50 of your questions in a workspace in 24 hours. A workspace can have a different limit, which applies to each person in it. Reports counts your questions separately from [AI Assistant in Dashboards](dashboards.md). The count includes every question that you sent in the last 24 hours. When you reach the limit, Ask tells you to try again later.
 
 Ask answers one question at a time, and a question can be up to 2,000 characters long. One question can take up to 3 minutes. If Ask doesn't reply in that time, the panel says that Ask couldn't answer.
 
@@ -125,5 +125,5 @@ When dictation doesn't fill in the question, the panel shows one of the followin
 ## See also
 
 * [Manage reports](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/reports/manage-reports): Run a report, choose its period, and download its tables.
-* [Ask AI in Dashboards](dashboards.md): Learn which questions the assistant answers about your dashboards.
+* [AI Assistant in Dashboards](dashboards.md): Learn which questions the assistant answers about your dashboards.
 * [Navixy AI Assistant](README.md): Learn what the assistant answers in each Navixy product.

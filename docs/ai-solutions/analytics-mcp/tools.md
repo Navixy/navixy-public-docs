@@ -404,7 +404,7 @@ The response has the dashboard's code in `dashboard`, its `name`, `range`, and `
 
 A panel without data has `unavailable` in place of these fields, with the reason. For example, the tool doesn't read the panel, or Dashboards has no data source for it yet. A panel whose data is too large for one read also has no data. The other panels of the response still have their data.
 
-The **Asset locations**, **Geofences**, and **Asset trip details** panels always have `unavailable`. The **Address** and **Current geofence** columns of **Fleet details** aren't in the response. A distance is in km, a duration in decimal hours, a speed in km/h, and a voltage in V. Coordinates are in degrees, to 5 decimal places.
+The **Asset locations**, **Geo objects**, and **Asset trip details** panels always have `unavailable`, and so do the **SOS events** and **Seatbelt events** panels of Conditions. The **Address** and **Current geo object** columns of **Fleet details** aren't in the response. A distance is in km, a duration in decimal hours, a speed in km/h, and a voltage in V. Coordinates are in degrees, to 5 decimal places.
 
 Each `read_dashboard` call counts toward the limit of dashboard reads, also when a panel in it fails or the read takes too long. A call that Dashboards refuses before it reads, such as a call with a wrong `range`, doesn't count.
 
