@@ -47,7 +47,9 @@ Click the panel title to choose how the list is organized:
 
 Each list entry shows the asset's name, its status, and the custom fields you chose to show. The status is the one that the asset's marker has, with the speed while the asset is moving. By default, the fields are the asset's groups and its tags. To learn how to display another field, see [Track assets](track-assets.md#show-a-custom-field-in-the-asset-list).
 
-Click an entry to open the asset. The map will move to the asset, and a small window will open next to its marker with the asset's name, its status, and 2 buttons. **Show details** opens the details panel, and **Trip history** opens the asset's trip history. An asset without a position has no marker, so its window opens next to the list.
+Click an entry to open the asset. The map will move to the asset, and a small window will open next to its marker. The window shows the asset's name, its status, and 3 controls. **Show details** opens the details panel, and **Trip history** opens the asset's trip history. An asset without a position has no marker, so its window opens next to the list.
+
+<picture><source srcset="../.gitbook/assets/icons/radar-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/radar.svg" alt="Show reachable area" data-size="line"></picture> in the window shows how far the asset can travel in a set time. It's unavailable while the asset has no position. See [Reachable area](routes-and-places.md#reachable-area).
 
 Clicking an entry doesn't select the asset. To select assets, use their checkboxes. Selecting one asset also centers the map on it. While at least one asset is selected, a bar at the bottom of the panel shows their number and the **Trip history** button.
 
@@ -141,7 +143,7 @@ Each reading is listed under its title. A reading that has no title is listed un
 
 <picture><source srcset="../.gitbook/assets/icons/star-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/star.svg" alt="Show the field for this asset in the list" data-size="line"></picture> will show that field in the asset's list entry. Pinned fields are saved for each asset in this browser only: another person, or you on another computer, will see the default fields. You can pin every row except **Connection status**, **Motion status**, and the readings.
 
-<picture><source srcset="../.gitbook/assets/icons/edit-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/edit.svg" alt="Edit asset" data-size="line"></picture> in the panel header opens the asset editor, the same one as on the **Assets** page. You can't delete the asset from here, and its fields can't create new devices or records. To learn what its fields do, see [Assets](../bdr/assets/#asset-editor).
+<picture><source srcset="../.gitbook/assets/icons/edit-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/edit.svg" alt="Edit asset" data-size="line"></picture> in the panel header opens the asset editor, the same one as on the **Assets** page. You can't delete the asset from here, and its fields can't create new devices or records. To learn what its fields do, see [Assets](../bdr/assets/#asset-editor). <picture><source srcset="../.gitbook/assets/icons/radar-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/radar.svg" alt="Show reachable area" data-size="line"></picture> in the panel header shows how far the asset can travel in a set time. It's unavailable while the asset has no position. See [Reachable area](routes-and-places.md#reachable-area).
 
 ## Device details
 
@@ -255,7 +257,7 @@ To learn how to add a chart, see [View an asset's readings during a trip](track-
 
 The **Geo objects** panel lists the geo objects of your workspace, with one tab per geo object type and the **All** tab. You can search the list. <picture><source srcset="../.gitbook/assets/icons/tune-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/tune.svg" alt="Filter and sort" data-size="line"></picture> in the panel header sorts it by name. On the tab of a geo object type, it also filters the list by the type's custom fields.
 
-Selecting a geo object draws its shape and its name on the map and moves the map to show every selected geo object. While a geo object is selected, a bar at the bottom of the panel shows the number of selected geo objects. To learn how to create geo objects and their types, see [Geo objects](../bdr/geo-objects/).
+Selecting a geo object draws its shape and its name on the map and moves the map to show every selected geo object. While a geo object is selected, a bar at the bottom of the panel shows the number of selected geo objects. <picture><source srcset="../.gitbook/assets/icons/radar-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/radar.svg" alt="Show reachable area" data-size="line"></picture> in a geo object's entry shows how far one can travel from the geo object in a set time. It also lists the assets that can reach the geo object. See [Reachable area](routes-and-places.md#reachable-area). To learn how to create geo objects and their types, see [Geo objects](../bdr/geo-objects/).
 
 The details panel and the **Trip history** panel open in the place of this panel. The panel comes back with its tab, search, and selection when you close them.
 
