@@ -163,5 +163,6 @@
   * [Configuring COBAN Family Devices to Receive GPRS Commands](device-related-questions/configuring-coban-family-devices-to-receive-gprs-commands.md)
   * [Why a Teltonika Output Won’t Activate When Immobilizer Is Enabled](device-related-questions/why-a-teltonika-output-wont-activate-when-immobilizer-is-enabled.md)
   * [Teltonika device sends no data when TLS encryption is on](device-related-questions/teltonika-device-sends-no-data-when-tls-encryption-is-on.md)
+  * [Teltonika device shows Parked while moving](device-related-questions/teltonika-device-shows-parked-while-moving.md)
   * [Meitrack ASPC102 valid and invalid counts](device-related-questions/meitrack-aspc102-valid-and-invalid-counts.md)
   * [Meitrack T633L sends zero passenger counts](device-related-questions/meitrack-t633l-sends-zero-passenger-counts.md)
