@@ -20,13 +20,13 @@ The raw data layer stores the data as it arrives. The transformation layer conta
 | --- | --- | --- | --- |
 | [Raw data layer](raw-data-layer/) | `core_bdr` | Business data from Business Data Repository | Names, types, groups, and custom fields of your assets, devices, and geo objects |
 | [Raw data layer](raw-data-layer/) | `telemetry` | Positions and sensor values from your GPS devices | Every data point and the values that no calculated table has |
-| [Transformation layer](transformation-layer/) | `report`, `agg` | Trips and stops in `report`; sensor values in 5-minute periods, digital inputs per minute, and positions in geo objects, in `agg` | Common questions, such as distance per day or time in a geo object |
+| [Transformation layer](transformation-layer/) | `report`, `agg` | Trips and stops, and fuel use, refuels, and drains, in `report`; sensor values in 5-minute periods, digital inputs per minute, and positions in geo objects, in `agg` | Common questions, such as distance per day, fuel used per day, or time in a geo object |
 
 A typical query reads a table of the transformation layer and joins `core_bdr` to get the names of assets, devices, and geo objects.
 
 ## How long data is kept
 
-The tables of `telemetry`, `report`, and `agg` delete each row after a fixed period. `telemetry` keeps a message for 14 days. The transformation layer keeps a row for 1 to 6 months, depending on the table. `core_bdr` has no time limit. [Private Telematics Lakehouse](../#how-long-data-is-kept) lists the period of each table.
+The tables of `telemetry`, `report`, and `agg` delete each row after a fixed period. `telemetry` keeps a message for 14 days. The transformation layer keeps a row for 1 to 24 months, depending on the table. `core_bdr` has no time limit. [Private Telematics Lakehouse](../#how-long-data-is-kept) lists the period of each table.
 
 ## How tables join
 
@@ -46,7 +46,7 @@ To find the asset that a GPS device is installed on, join these business data ta
 
 The tables of the transformation layer already have `asset_id` and `workspace_id`. You need these two joins only when you start from `telemetry`, which has `device_id` alone.
 
-`core_bdr` stores IDs as the ClickHouse type `UUID`. The transformation layer stores `asset_id` and `workspace_id` as `String`. `device_id` is `String` in `report.trips_stops` and `UUID` in the `agg` tables, and `geo_object_id` is `UUID`. Convert a `String` side when you join, for example with `toUUID(t.asset_id)`.
+`core_bdr` stores IDs as the ClickHouse type `UUID`. The transformation layer stores `asset_id` and `workspace_id` as `String`. `device_id` is `String` in `report.trips_stops` and `UUID` in `report.fuel_events` and the `agg` tables, and `geo_object_id` is `UUID`. Convert a `String` side when you join, for example with `toUUID(t.asset_id)`.
 
 The following query lists the 10 longest trips of the last 7 days with the name of each asset. It doesn't filter out deleted assets, so it also lists the trips of an asset that was deleted since:
 
@@ -93,7 +93,7 @@ SELECT id, title
 FROM core_bdr.asset FINAL
 ```
 
-This rule applies to every `core_bdr` table, every `agg` table, and `telemetry.records` when you count messages. `report.trips_stops` doesn't need it. The page of each table says whether it needs `FINAL`.
+This rule applies to every `core_bdr` table, every `agg` table, and `telemetry.records` when you count messages. `report.trips_stops` doesn't need it. The fuel tables of `report` keep the rows of each calculation, and `FINAL` doesn't remove the earlier rows of `report.fuel_events`: read the rows of the latest `computed_at`, as [report database](transformation-layer/report.md#read-only-the-current-rows) shows. The page of each table says whether it needs `FINAL`.
 
 ### Leave out deleted business data
 
@@ -109,5 +109,5 @@ Every time column is in UTC, with millisecond precision. Convert a time to a loc
   * [core_bdr database](raw-data-layer/core-bdr.md): Find the tables of the workspaces, devices, assets, asset groups, geo objects, schedules, catalogs, and custom fields.
   * [telemetry database](raw-data-layer/telemetry.md): Find the columns that store positions and sensor values.
 * [Transformation layer](transformation-layer/): Learn which tables Navixy calculates and when to query them.
-  * [report database](transformation-layer/report.md): Find the columns of trips and stops.
+  * [report database](transformation-layer/report.md): Find the columns of trips, stops, and fuel data.
   * [agg database](transformation-layer/agg.md): Find the columns of sensor values, digital inputs and outputs, and positions in geo objects.

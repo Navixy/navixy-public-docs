@@ -148,6 +148,6 @@ The following table lists the most common errors when Grafana connects to IoT Qu
 
 ## See also
 
-* [report database](../data-schema/transformation-layer/report.md) and [agg database](../data-schema/transformation-layer/agg.md): Find the columns of trips and stops, sensor values, and positions in geo objects.
+* [report database](../data-schema/transformation-layer/report.md) and [agg database](../data-schema/transformation-layer/agg.md): Find the columns of trips and stops, fuel data, sensor values, and positions in geo objects.
 * [telemetry database](../data-schema/raw-data-layer/telemetry.md): Find the signal names that your GPS devices send.
 * [Use third-party BI tools](./): Compare Grafana with the other BI tools that connect to IoT Query Premium.
