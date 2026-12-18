@@ -148,7 +148,7 @@ A report that is too large doesn't run at all. Reports never shows only a part o
 
 ## Ask AI doesn't answer
 
-The **AI Assistant** panel can show a message in three places: instead of a reply, under a reply, or under the question box. To learn what each message means and what to do, see Messages in the AI Assistant panel in [AI Assistant in Reports](https://app.gitbook.com/s/QZR0A6r78SoqVYXZIB0p/navixy-ai-assistant/reports).
+The **AI Assistant** panel can show a message in three places: instead of a reply, under a reply, or under the question box. To learn what each message means and what to do, see [Messages in the AI Assistant panel](https://app.gitbook.com/s/QZR0A6r78SoqVYXZIB0p/navixy-ai-assistant/reports#messages-in-the-ai-assistant-panel) in AI Assistant in Reports.
 
 ## The chart, the map, or a download doesn't appear
 
