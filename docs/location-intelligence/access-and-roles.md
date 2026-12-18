@@ -65,4 +65,4 @@ A role gives access to a product as a whole or to parts of it. The table shows w
 
 ## When a change to your access applies
 
-A change to your roles or to your workspace's products applies within about 5 minutes. To apply it sooner, sign out and sign in again.
+A change to your roles or to your workspace's products can take up to 1 hour to apply. To apply it sooner, sign out and sign in again.
