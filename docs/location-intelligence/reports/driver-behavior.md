@@ -21,7 +21,7 @@ This page describes what the report shows and how it counts violations. To run t
 
 ## What the report shows
 
-<figure><img src="../.gitbook/assets/reports-driver-performance.png" alt="The Driver behavior report on the Summary tab, next to the Reports menu. At the top of the report are the assets button for 6 assets, the period button for last week, and the Run button. Under them are the time zone of the report and the line Data up to. The Violation types buttons are Speeding, Idling, High RPM, Trip duration, Zone exit, Harsh acceleration, Harsh braking, Harsh turn, Harsh lane change, Seatbelt unbuckled, and SOS. Three tiles show the totals: Violations, Distance, and Driving time. The Ask AI button is at the top of the page. The Violations tile shows No rule, and the Distance and Driving time tiles show the change since the previous period. The line under the tiles names the previous period. The Summary by asset table has a row for each asset, with its trips, distance, and driving time, and a column for each violation type. Every violation cell shows No rule. The table continues past the right edge of the image."><figcaption><p>Driver behavior on the Summary tab: the 11 violation types, the totals in the tiles, and a row for each asset. This workspace has no rule for any violation type, so every violation cell shows No rule.</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/reports-driver-performance.png" alt="The Driver behavior report on the Summary tab, next to the Reports menu. At the top of the report are the assets button for 6 assets, the period button for last week, and the Run button. Under them are the time zone of the report and the line Data up to. The Violation types buttons are Speeding, Excessive idling, High RPM, Trip duration, Geo object exit, Harsh acceleration, Harsh braking, Harsh turn, Harsh lane change, Seatbelt unbuckled, and SOS. Three tiles show the totals: Violations, Distance, and Driving time. The Ask AI button is at the top of the page. The Violations tile shows the number of violations, and the Distance and Driving time tiles show the change since the previous period. The line under the tiles names the previous period. The Violations by day chart has a bar for each day, and its first day shows No rule. The Summary by asset table has a row for each of the 6 assets, with its trips, distance, and driving time, and a column for each violation type with its number of violations. The table continues past the right edge of the image, and the legend is under it."><figcaption><p>Driver behavior on the Summary tab: the 11 violation types, the totals in the tiles, and a row for each asset. This workspace has no rules of its own, so Navixy's own rules count the violations.</p></figcaption></figure>
 
 Here's what you can do in the report:
 
@@ -42,10 +42,10 @@ The report counts 11 violation types. Navixy checks each type on trips, on stops
 | Type | When Navixy counts a violation | Checked on |
 | --- | --- | --- |
 | **Speeding** | The speed is above the limit. | Trips and stops |
-| **Idling** | The ignition is on while the asset stands still, for longer than the limit. | Stops |
+| **Excessive idling** | The ignition is on while the asset stands still, for longer than the limit. | Stops |
 | **High RPM** | The engine speed, in revolutions per minute (RPM), is above the limit. | Trips and stops |
 | **Trip duration** | The trip lasts longer than the limit. The violation starts at the moment when the trip reaches the limit. | Trips |
-| **Zone exit** | The asset leaves a [geo object](../bdr/geo-objects/), such as a depot or a delivery zone. | Trips and stops |
+| **Geo object exit** | The asset leaves a [geo object](../bdr/geo-objects/), such as a depot or a delivery zone. | Trips and stops |
 | **Harsh acceleration** | The GPS device reports a harsh acceleration, and its force is above the limit. | Trips |
 | **Harsh braking** | The GPS device reports harsh braking, and its force is above the limit. | Trips |
 | **Harsh turn** | The GPS device reports a harsh turn, and its force is above the limit. | Trips |
@@ -57,18 +57,18 @@ For example, a high engine RPM while the vehicle stands still is a violation of 
 
 Each type needs data from the GPS device:
 
-* **Speeding** and **Zone exit** use the positions and the speed that the GPS device sends.
-* **Idling** needs the ignition state.
+* **Speeding** and **Geo object exit** use the positions and the speed that the GPS device sends.
+* **Excessive idling** needs the ignition state.
 * **High RPM** needs the engine RPM, which the GPS device reads from the vehicle's CAN bus or OBD port.
 * The harsh driving types, **Seatbelt unbuckled**, and **SOS** need a GPS device that reports these events. Not every GPS device model reports them.
 
 A violation type that the report doesn't name appears under its code, after the others.
 
-When the GPS device doesn't send the ignition state, **Idling** shows **Not supported**. When the GPS device doesn't send the engine RPM, **High RPM** shows 0.
+When the GPS device doesn't send the ignition state, **Excessive idling** shows **Not supported**. When the GPS device doesn't send the engine RPM, **High RPM** shows 0.
 
 ## When a violation type shows a number
 
-A violation type shows a number of violations only when there is a rule for that type. For **Speeding**, **Idling**, **High RPM**, and **Trip duration**, the rule is a limit: the value above which Navixy counts a violation, such as a speed of 90 km/h. The limit of a harsh driving type is a force in m/s². **Zone exit**, **Harsh lane change**, **Seatbelt unbuckled**, and **SOS** have no limit, but they also need a rule. A rule belongs to your workspace or to one asset. An asset's own rule applies to that asset in place of the workspace rule. When there is no rule for a type, the report shows **No rule** for it.
+A violation type shows a number of violations only when there is a rule for that type. For **Speeding**, **Excessive idling**, **High RPM**, and **Trip duration**, the rule is a limit: the value above which Navixy counts a violation, such as a speed of 90 km/h. The limit of a harsh driving type is a force in m/s². **Geo object exit**, **Harsh lane change**, **Seatbelt unbuckled**, and **SOS** have no limit, but they also need a rule. A rule belongs to your workspace or to one asset. An asset's own rule applies to that asset in place of the workspace rule. When your workspace has no rules at all, Navixy uses its own rules: speeding above 110 km/h, idling longer than 5 minutes, engine RPM above 3,500, trips longer than 4 hours 30 minutes, harsh acceleration above 2.9 m/s², harsh braking above 3.9 m/s², and every geo object exit, harsh lane change, unbuckled seatbelt, and SOS alarm. Navixy has no rule of its own for harsh turns. When your workspace has at least one rule, Navixy's own rules don't apply, and a type without a rule shows **No rule**.
 
 Navixy calculates violations every 4 hours. The violations of a trip or a stop appear up to about 5 hours after the trip or stop ends. Until then, the trip or stop isn't calculated yet. Navixy calculates violations only for the trips and stops that it stored after it started to calculate violations. Older trips and stops show **Not calculated**.
 
@@ -80,8 +80,8 @@ A cell without a number shows one of these values:
 | --- | --- |
 | **Not calculated** | Navixy hasn't calculated any of the trips and stops in the cell yet. |
 | **No rule** | There was no rule for this violation type when Navixy calculated the trips and stops. |
-| **Not supported** | The GPS device doesn't send the ignition state that **Idling** needs. |
-| **No data for period** | The asset has no trip or stop that starts in the period. |
+| **Not supported** | The GPS device doesn't send the ignition state that **Excessive idling** needs. |
+| **No data for this period** | The asset has no trip or stop that starts in the period. |
 
 An asterisk (\*) next to a value means that some trips and stops in the cell aren't calculated yet. Point to the asterisk to see how many. A number with an asterisk counts only the trips and stops that Navixy has calculated so far. The legend under the **Summary by asset** table and under the **Trips** table explains these values.
 
@@ -124,7 +124,7 @@ The **Summary by asset** table has a row for each asset of the report, with the 
 | **Trips**, **Distance**, **Driving time** | The number of trips, their total distance, and their total driving time. |
 | A column for each violation type | The number of violations of that type. |
 | **Total** | The number of violations of all the types that you chose. |
-| **Δ total** | The change in **Total** since the previous period. |
+| **Total change** | The change in **Total** since the previous period. |
 
 To see the trips of one asset, click the asset. The **Trips** tab opens and shows only that asset's trips, and the **Violations** tab shows only its violations. The asset's name is above the table. To see every asset again, click the close icon next to the asset's name.
 
@@ -132,7 +132,7 @@ A trip or a stop counts in full in the period that it starts in. See [Which trip
 
 ### Trips
 
-The **Trips** table lists each trip of the period. It has the **Start**, **End**, **Asset**, **Duration**, and **Distance** of the trip, a column for each violation type that is checked on trips, and **Total**. **Idling** isn't in this table, because Navixy checks idling only on stops.
+The **Trips** table lists each trip of the period. It has the **Start**, **End**, **Asset**, **Duration**, and **Distance** of the trip, a column for each violation type that is checked on trips, and **Total**. **Excessive idling** isn't in this table, because Navixy checks idling only on stops.
 
 Click a trip to open its panel. See [Trip panel](#trip-panel).
 
@@ -143,7 +143,7 @@ The **Violations** table lists each violation, with its **Type** and **Asset**. 
 | Column | What it shows |
 | --- | --- |
 | **Time** | When the violation started. |
-| **Peak** | The highest value during the violation: the speed, the idling time, the engine RPM, the trip duration, or the force of a harsh acceleration, braking, or turn, in m/s². For a zone exit, the name of the geo object that the asset left. A harsh lane change, an unbuckled seatbelt, and an SOS have no peak. |
+| **Max** | The highest value during the violation: the speed, the idling time, the engine RPM, the trip duration, or the force of a harsh acceleration, braking, or turn, in m/s². For a geo object exit, the name of the geo object that the asset left. A harsh lane change, an unbuckled seatbelt, and an SOS have no peak. |
 | **Limit** | The limit that applied to the trip or stop. A zone exit, a harsh lane change, an unbuckled seatbelt, and an SOS have no limit. |
 | **Duration** | How long the violation lasted. A violation shorter than a minute shows in seconds. For a harsh lane change, an unbuckled seatbelt, or an SOS, the time from the first event to the last. A zone exit has no duration. |
 | **Trip or stop** | The trip or the stop of the violation, by its start time. |

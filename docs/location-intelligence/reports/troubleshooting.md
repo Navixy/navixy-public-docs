@@ -19,8 +19,8 @@ Reports shows one of the following messages:
 * In Trips and stops, the **Trip and stop log** shows "No trip or stop started in this period." When you select **Trips** or **Stops** for the log, it shows "No trip started in this period." or "No stop started in this period."
 * Sensor readings shows "No sensor reported a reading in this period."
 * Sensor readings shows "No sensor matches the filters."
-* Sensor readings shows "Choose the assets whose readings to show, then Run." when you open it.
-* A report shows **No data for this period** with "The data starts on … Choose a later period." or "Data is loaded up to … Run the report again later."
+* Sensor readings asks you to select the assets to show readings for when you open it.
+* A report shows **No data for this period** with "The data starts on … Select a later period." or "Data is loaded up to … Run the report again later."
 * A report shows **No data yet** with "This report will show your fleet's data once it is available for your workspace."
 
 Check the following, in this order:
@@ -33,7 +33,7 @@ Check the following, in this order:
 
 **No data yet** means that Navixy has no report data for your workspace yet. For example, no asset of the workspace has a GPS device. Assign a GPS device to an asset, and open the report again after about 30 minutes. **No data yet** also appears when your roles let you see no asset. In this case, ask [your account administrator](../who-manages-your-workspace.md) for access to the assets. If the message stays, contact Navixy support.
 
-When you open Sensor readings, it shows "Choose the assets whose readings to show, then Run." The report has no assets yet. Click the button that shows the assets, choose the assets or **All assets**, then click **Run**.
+When you open Sensor readings, it asks you to select the assets to show readings for, then click **Run**. The report has no assets yet. Click the button that shows the assets, choose the assets or **All assets**, then click **Run**.
 
 The report is working when the **Trips** tile in Trips and stops, or the **Samples** tile in Sensor readings, shows a number above 0.
 
@@ -119,7 +119,7 @@ Navixy can't change how a sensor is read. It has no sensor settings, such as a d
 * The configuration of the GPS device
 * For a fuel level sensor, the tilt of the tank
 
-Some fuel level sensors send a fixed value, such as 65454 or 65455, when the sensor is disconnected or has failed. Navixy shows such a value as a normal number, and it counts in **Average**, **Min**, and **Max**. Check the documentation of the sensor for the values that it uses to report a fault.
+Some fuel level sensors send a fixed value, such as 65454 or 65455, when the sensor is disconnected or has failed. Navixy shows such a value as a normal number, and it counts in **Avg**, **Min**, and **Max**. Check the documentation of the sensor for the values that it uses to report a fault.
 
 ## Driver behavior shows no number of violations
 
@@ -129,7 +129,7 @@ In **Driver behavior**, a violation cell shows **No rule**, **Not calculated**, 
 | --- | --- |
 | **No rule** | There was no rule for this violation type when Navixy calculated the trips and stops. A rule added later applies only to the trips and stops that Navixy calculates after that. |
 | **Not calculated** | Navixy hasn't calculated the trips and stops yet. Violations appear up to about 5 hours after a trip or stop ends, so run the report again later. Trips and stops from before Navixy started to calculate violations stay **Not calculated**. |
-| **Not supported** | The GPS device doesn't send the ignition state that **Idling** needs. Navixy can't count idling for the device. |
+| **Not supported** | The GPS device doesn't send the ignition state that **Excessive idling** needs. Navixy can't count idling for the device. |
 
 An asterisk (\*) next to a value means that some trips and stops aren't calculated yet. A number with an asterisk counts only the trips and stops that Navixy has calculated so far. To see the full count, run the report again after about 5 hours. For details, see [When a violation type shows a number](driver-behavior.md#when-a-violation-type-shows-a-number).
 
@@ -139,16 +139,16 @@ Reports shows one of the following messages instead of the report:
 
 | Message | What to do |
 | --- | --- |
-| **This report is too large**, "Choose a shorter period or fewer assets." | Choose a shorter period or fewer assets, then click **Run**. |
-| **This report is too large**, "Choose a shorter period, fewer assets or a longer interval." | This text appears in Sensor readings. Choose a shorter period, fewer assets, or a longer **Interval**, then click **Run**. |
-| **This report cannot be run as chosen**, "Choose a different period or other assets." | Choose a different period or other assets, then click **Run**. |
-| **Report data is unavailable**, "Report data cannot be read right now. Please try again later." | Wait a few minutes and click **Try again**. If the message appears again, contact Navixy support. |
+| **This report is too large**, "Select a shorter period or fewer assets." | Choose a shorter period or fewer assets, then click **Run**. |
+| **This report is too large**, "Select a shorter period, fewer assets, or a longer interval." | This text appears in Sensor readings. Choose a shorter period, fewer assets, or a longer **Interval**, then click **Run**. |
+| **This report can't be run as chosen**, "Select a different period or other assets." | Choose a different period or other assets, then click **Run**. |
+| **Report data is unavailable**, "Failed to read the report data. Try again later." | Wait a few minutes and click **Try again**. If the message appears again, contact Navixy support. |
 
 A report that is too large doesn't run at all. Reports never shows only a part of a report.
 
 ## Ask AI doesn't answer
 
-The **Ask** panel can show a message in three places: instead of a reply, under a reply, or under the question box. To learn what each message means and what to do, see [Messages in the Ask panel](https://app.gitbook.com/s/QZR0A6r78SoqVYXZIB0p/navixy-ai-assistant/reports#messages-in-the-ask-panel) in Ask AI in Reports.
+The **AI Assistant** panel can show a message in three places: instead of a reply, under a reply, or under the question box. To learn what each message means and what to do, see Messages in the AI Assistant panel in [AI Assistant in Reports](https://app.gitbook.com/s/QZR0A6r78SoqVYXZIB0p/navixy-ai-assistant/reports).
 
 ## The chart, the map, or a download doesn't appear
 
@@ -157,11 +157,11 @@ Reports shows one of the following messages:
 | Message | What to do |
 | --- | --- |
 | "The chart draws at most 8 sensors, and the filters leave N. Narrow them to see the chart." | In Sensor readings, N is the number of table rows that the filters leave. Use the **Sensors** and **Devices** filters to leave 8 rows or fewer. |
-| "The chart did not load. Reload the page to see it." | Reload the page. |
+| "Failed to load the chart. Reload the page to see it." | Reload the page. |
 | "There is no position to show on a map." | The trip panel or the stop panel has no coordinates to show. The GPS device sent no position for this trip or stop. |
-| "The map did not load. Reload the page to see it." | Reload the page. |
-| "This browser cannot draw the map, which needs WebGL2." | Update your browser, or open Reports in another browser. |
-| "The file could not be written. Try again, or reload the page." | Download the table again. If the message appears again, reload the page. |
+| "Failed to load the map. Reload the page to see it." | Reload the page. |
+| "This browser can't draw the map, which needs WebGL2." | Update your browser, or open Reports in another browser. |
+| "Failed to create the file. Try again, or reload the page." | Download the table again. If the message appears again, reload the page. |
 
 ## You can't open Reports or a report type
 
@@ -169,19 +169,19 @@ Reports shows one of the following messages:
 
 | Message | What to do |
 | --- | --- |
-| "The Reports product is not enabled." | Ask your account administrator to check that the workspace includes Reports and that your role includes it. |
-| "You do not have the rights for this — contact your administrator." | Ask your account administrator for a role that gives access to this report type. |
+| "The Reports product isn't enabled." | Ask your account administrator to check that the workspace includes Reports and that your role includes it. |
+| "You don't have permission for this. Contact your administrator." | Ask your account administrator for a role that gives access to this report type. |
 | "No reports are available to you in this workspace." | Your roles give access to no report type in this workspace. Ask your account administrator for a role that gives access to Reports. |
-| "This report is not available to you in this workspace." | Your role doesn't give access to this report type, for example when you open it from a link. Ask your account administrator for a role that gives access to it. |
+| "This report isn't available to you in this workspace." | Your role doesn't give access to this report type, for example when you open it from a link. Ask your account administrator for a role that gives access to it. |
 | "You can see this report but not run it. Running it takes a role with the run permission, which is granted in Console." | Ask your account administrator for a role that lets you run this report type. |
-| "Your permissions could not be read. Please contact support." | Contact Navixy support. Trying again doesn't fix this error. |
-| "Your session is incomplete. Please sign in again." | Click **Sign in again**. |
-| "Your session has ended. Sign in again." | Click **Sign in again**. |
-| "Your account has access to no organization or workspace." | Ask your account administrator to give you a role in the workspace. |
-| "This workspace asks you to sign in with a second factor, and the sign-in did not complete one." | Click **Sign out**, then sign in again and complete the second factor. |
-| "Signing in is temporarily unavailable. Try again shortly." | Wait a minute and click **Try again**. If the message appears again, contact Navixy support. |
-| "Something went wrong on our side. Please try again." | Wait a few minutes and click **Try again**. If the message appears again, contact Navixy support. |
-| "Something went wrong. Please try again." | Click **Try again**. If the message appears again, contact Navixy support. |
+| "Failed to read your permissions. Contact support." | Contact Navixy support. Trying again doesn't fix this error. |
+| "Your session is incomplete. Sign in again." | Click **Sign in again**. |
+| "Your session ended. Sign in again." | Click **Sign in again**. |
+| "You don't have access to any organization or workspace." | Ask your account administrator to give you a role in the workspace. |
+| "This workspace requires MFA. Your sign-in didn't include it." | Click **Sign out**, then sign in again and complete the multi-factor authentication (MFA) step. |
+| "Failed to sign in. Try again shortly." | Wait a minute and click **Try again**. If the message appears again, contact Navixy support. |
+| "Failed to process the request on the server. Try again." | Wait a few minutes and click **Try again**. If the message appears again, contact Navixy support. |
+| "Failed to complete the request. Try again." | Click **Try again**. If the message appears again, contact Navixy support. |
 
 A lock <picture><source srcset="../.gitbook/assets/icons/reports-lock-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/reports-lock.svg" alt="Locked" data-size="line"></picture> next to a report type in the Reports menu doesn't mean a problem with your role. Reports shows these report types to every user, whatever the role, because Navixy offers them as paid options. See [Report types with a lock](manage-reports.md#report-types-with-a-lock) to learn how to get them.
 

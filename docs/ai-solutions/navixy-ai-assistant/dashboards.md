@@ -72,7 +72,7 @@ To open the dashboard for a panel's period, click **Open**. When the dashboard i
 
 A dashboard panel in a reply shows current data, read with your access. After a reload or on a later day, it can show other figures than the reply's text.
 
-A reply can also propose a report in [Reports](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/reports), with the report type, the period, and the assets. Click **Open report** to open the report in Reports, in a new browser tab. To learn how AI Assistant works in Reports, see [Ask AI in Reports](reports.md).
+A reply can also propose a report in [Reports](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/reports), with the report type, the period, and the assets. Click **Open report** to open the report in Reports, in a new browser tab. To learn how AI Assistant works in Reports, see [AI Assistant in Reports](reports.md).
 
 ## Comparison with the previous period
 
@@ -101,7 +101,7 @@ To start over, click <picture><source srcset="../.gitbook/assets/icons/dashboard
 
 ## Limits
 
-By default, AI Assistant answers up to 50 of your questions in a workspace in 24 hours. A workspace can have a different limit, which applies to each person in it. Dashboards counts your questions separately from [Ask AI in Reports](reports.md). The count includes every question that you sent in the last 24 hours. When you reach the limit, AI Assistant tells you to try again later. You can ask again when the earliest of those questions is more than 24 hours old.
+By default, AI Assistant answers up to 50 of your questions in a workspace in 24 hours. A workspace can have a different limit, which applies to each person in it. Dashboards counts your questions separately from [AI Assistant in Reports](reports.md). The count includes every question that you sent in the last 24 hours. When you reach the limit, AI Assistant tells you to try again later. You can ask again when the earliest of those questions is more than 24 hours old.
 
 AI Assistant answers one question at a time, and a question can be up to 2,000 characters long. One question can take up to 3 minutes. If AI Assistant doesn't reply in that time, the panel says that it failed to get a response.
 
@@ -146,5 +146,5 @@ When dictation doesn't fill in the question, the panel shows one of the followin
 * [Live status](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/dashboards/live-status): Learn what the panels of the Live status dashboard show.
 * [Trips](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/dashboards/trips): Learn how Navixy detects trips and what the Trips dashboard shows.
 * [Conditions](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/dashboards/conditions): Learn what the panels of the Conditions dashboard show.
-* [Ask AI in Reports](reports.md): Learn how to ask for a report in plain language.
+* [AI Assistant in Reports](reports.md): Learn how to ask for a report in plain language.
 * [Navixy AI Assistant](README.md): Learn what the assistant answers in each Navixy product.

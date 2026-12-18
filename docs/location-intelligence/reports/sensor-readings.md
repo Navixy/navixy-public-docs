@@ -21,7 +21,7 @@ This page describes what the report shows and how its values are calculated. To 
 
 ## What the report shows
 
-<figure><img src="../.gitbook/assets/reports-sensor-readings.png" alt="The Sensor readings report for one day, filtered to two sensors with the Sensors filter. Under the period, the Interval options run from 5 min to 1 day. Four tiles show 1 asset, 1 device, 2 sensors, and the number of samples. A chart titled Readings with no unit shows one line for each sensor over the whole day. The table lists the two sensors under the keys that the device sends, with Average, Min, Max, First, Last, Change, Samples, and Coverage. The Ask AI button is at the top right."><figcaption><p>Sensor readings for two sensors: the interval options, the tiles, a chart of the readings, and the table of sensors</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/reports-sensor-readings.png" alt="The Sensor readings report for one day, filtered to two sensors with the Sensors filter. Under the period, the Interval options run from 5 min to 1 day. Four tiles show 1 asset, 1 device, 2 sensors, and the number of samples. A chart titled Readings with no unit shows one line for each sensor over the whole day. The table lists the two sensors under the keys that the device sends, with Avg, Min, Max, First, Last, Change, Samples, and Coverage. The Ask AI button is at the top right."><figcaption><p>Sensor readings for two sensors: the interval options, the tiles, a chart of the readings, and the table of sensors</p></figcaption></figure>
 
 The report opens with no assets chosen.
 
@@ -29,7 +29,7 @@ Here's what you can do in the report:
 
 * Choose the assets and the period, and click **Run**.
 * Read the counts in the **Assets**, **Devices**, **Sensors**, and **Samples** tiles.
-* Compare each sensor's figures for the period: **Average**, **Min**, **Max**, **First**, **Last**, **Change**, **Samples**, and **Coverage**.
+* Compare each sensor's figures for the period: **Avg**, **Min**, **Max**, **First**, **Last**, **Change**, **Samples**, and **Coverage**.
 * See a chart of the readings for each unit.
 * Narrow the table with the **Sensors** and **Devices** filters.
 * Click a row to open its reading panel and see when the readings paused.
@@ -95,7 +95,7 @@ The table shows one row for each sensor of each GPS device. The values of a row 
 
 | Column | How it's calculated |
 | --- | --- |
-| **Average** | The sum of all readings in the period divided by the number of readings, so each reading counts the same |
+| **Avg** | The sum of all readings in the period divided by the number of readings, so each reading counts the same |
 | **Min** | The lowest value in the period |
 | **Max** | The highest value in the period |
 | **First** | The first value in the period |
@@ -104,7 +104,7 @@ The table shows one row for each sensor of each GPS device. The values of a row 
 | **Samples** | The number of readings in the period |
 | **Coverage** | The share of the period's intervals that have at least one reading |
 
-For a value that is only 0 or 1, such as an on or off state, **Average** is the share of readings that were 1.
+For a value that is only 0 or 1, such as an on or off state, **Avg** is the share of readings that were 1.
 
 For a sensor that counts up, such as mileage, **Change** shows how much the counter grew over the period. When the counter was reset during the period, **Change** is smaller than the real growth.
 
@@ -114,7 +114,7 @@ Values are rounded to at most 2 decimals and are in the unit that the device rep
 
 ## Table columns
 
-The table has these columns, all shown by default: **Asset**, **Device**, **Sensor**, **Unit**, **Average**, **Min**, **Max**, **First**, **Last**, **Change**, **Samples**, and **Coverage**.
+The table has these columns, all shown by default: **Asset**, **Device**, **Sensor**, **Unit**, **Avg**, **Min**, **Max**, **First**, **Last**, **Change**, **Samples**, and **Coverage**.
 
 * **Device** appears when the sensors of an asset come from more than one GPS device.
 * **Sensor** always shows. You can hide every other column.
@@ -151,7 +151,7 @@ The color next to the sensor in the table row is the color of its line.
 Click a row to open its reading panel. The panel shows the following:
 
 * The sensor, the asset, the GPS device, and the unit
-* All eight figures of the row, from **Average** to **Coverage**
+* All eight figures of the row, from **Avg** to **Coverage**
 * A chart of the readings, with the pauses shaded
 * **Pauses**: The number of pauses and their total length, then each pause with its start, its end, and its length
 

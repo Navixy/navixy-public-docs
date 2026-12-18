@@ -113,10 +113,10 @@ The AI client can read Reports data 250 times in 24 hours with one key in one wo
 
 When a question needs more data than one read can return, the client gets the error `invalid_tool_call`, which says so. That read still counts toward the limit. Ask for a shorter period, fewer assets, or fewer geo objects. When Reports is busy, the client reports the error `tool_unavailable`. When Reports can't read the data, the client reports the error `report_source_unavailable`. Ask again later.
 
-These limits are separate from the limits of [Ask AI in Reports](../navixy-ai-assistant/reports.md). [Analytics MCP tools](tools.md#limits) lists all the limits.
+These limits are separate from the limits of [AI Assistant in Reports](../navixy-ai-assistant/reports.md). [Analytics MCP tools](tools.md#limits) lists all the limits.
 
 ## See also
 
 * [Analytics MCP tools](tools.md#reports-tools): Look up the parameters of the Reports tools, their responses, and their errors.
-* [Ask AI in Reports](../navixy-ai-assistant/reports.md): Ask for a report in a chat next to the report page.
+* [AI Assistant in Reports](../navixy-ai-assistant/reports.md): Ask for a report in a chat next to the report page.
 * [Reports](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/reports): Learn what each report type shows and who can run it.

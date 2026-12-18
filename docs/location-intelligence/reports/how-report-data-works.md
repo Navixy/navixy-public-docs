@@ -13,7 +13,7 @@ Reports doesn't read your GPS devices directly. Navixy prepares trips, stops, an
 
 ## When new data appears in a report
 
-A report shows trips, stops, and sensor readings up to the time that Navixy has loaded. The report names this time under the period, in the line "Data up to …". When your period goes past this time, the line ends with "Later data is not loaded yet." When your period starts before the earliest report data, the line starts with "No data before …". The report doesn't update by itself while it is open. To see newer data, [run the report again](manage-reports.md#run-a-report) later.
+A report shows trips, stops, and sensor readings up to the time that Navixy has loaded. The report names this time under the period, in the line "Data up to …". When your period goes past this time, the line ends with "Later data isn't loaded yet." When your period starts before the earliest report data, the line starts with "No data before …". The report doesn't update by itself while it is open. To see newer data, [run the report again](manage-reports.md#run-a-report) later.
 
 Navixy adds a trip to report data only after the trip ends. A trip ends when the asset stands still for at least 5 minutes. As a result, a trip that is in progress isn't in any report.
 
@@ -71,11 +71,11 @@ A trip that crosses midnight is one trip. It appears in full on the day when it 
 
 A report includes a trip when the trip starts inside the period. A trip that starts before the period and ends inside it isn't included. A trip that starts inside the period and ends after it is included in full, with its whole distance.
 
-Stops follow the same rule. Under the **By asset** table, Reports states it as "A trip or a stop counts in full in the period it starts in." Under the **By day** table, it says "A trip or a stop counts in full on the day it starts on."
+Stops follow the same rule. Under the **By asset** table, Reports states it as "A trip or a stop counts in full in the period that it starts in." Under the **By day** table, it says "A trip or a stop counts in full on the day that it starts on."
 
 ## Which units a report uses
 
-Reports shows distance in kilometers, speed in km/h, and engine speed in rpm. On screen, a duration shows as hours and minutes, such as "2 h 05 m". In a downloaded file, a duration is a decimal number of hours, such as 1.25 for 1 hour 15 minutes. Sensor values use the unit that the GPS device reports.
+Reports shows distance in kilometers, speed in km/h, and engine speed in rpm. On screen, a duration shows as hours and minutes, such as "2 h 05 min". In a downloaded file, a duration is a decimal number of hours, such as 1.25 for 1 hour 15 minutes. Sensor values use the unit that the GPS device reports.
 
 ## See also
 
