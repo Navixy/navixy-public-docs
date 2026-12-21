@@ -1,0 +1,894 @@
+# Version: 0.17.57
+
+# @category: geo/addresses
+"""
+Geo queries: addresses of points and places that match a text, routes, reachable areas, orders
+of stops, the roads nearest to points, the roads along a track with its speeding, and the time
+zones of points.
+"""
+type GisQuery @dataClass(class: ORDINARY) {
+  # @category: geo/addresses
+  """
+  The address of each point, in the order of `points`. At most 100 points; split a longer list
+  into several calls. Points very close to each other may share one answer, the address of a point
+  near both.
+  """
+  addresses(
+    "The points to look up."
+    points: [GisPointInput!]!
+    "The detail of the address: a house's address by default."
+    level: GisAddressLevel! = HOUSE
+    "The language of the names in the answer, such as `de` or `pt-BR`."
+    language: Locale!
+  ): [GisAddressResult!]!
+
+  # @category: geo/addresses
+  """
+  The places that match each search, in the order of `searches`. At most 20 searches; split a
+  longer list into several calls.
+  """
+  addressSearch(
+    "The searches to run."
+    searches: [GisAddressSearchInput!]!
+    "The language of the names in the answer, such as `de` or `pt-BR`."
+    language: Locale!
+  ): [GisAddressSearchResult!]!
+
+  # @category: geo/routes
+  """
+  The duration and distance along the roads from each source to each target. At most 2500
+  sources, 2500 targets and 2500 pairs; split a larger matrix into calls by sources. Points very
+  close to each other on one side may share one answer, the legs of a point near both.
+
+  The engine is asked about the pairs the service has no answer for yet, by default all in one
+  request. When it refuses a request for its points, such as a point with no road nearby, every
+  pair of that request is refused as INVALID_INPUT. A smaller call without the point that caused
+  the refusal may answer the other pairs.
+  """
+  routeMatrix(
+    "The points the legs start from, one row of the answer each."
+    sources: [GisPointInput!]!
+    "The points the legs end at, one leg of each row each."
+    targets: [GisPointInput!]!
+    "How the legs travel: by car by default."
+    profile: GisRouteProfile! = AUTO
+  ): GisRouteMatrix!
+
+  # @category: geo/routes
+  """
+  The route through the waypoints of each input, in the order of `routes`. At most 1 route;
+  send more routes in more calls.
+  """
+  routes(
+    "The routes to find."
+    routes: [GisRouteInput!]!
+  ): [GisRouteResult!]!
+
+  # @category: geo/routes
+  """
+  The area reachable from the origin of each input, in the order of `areas`. At most 1 area;
+  send more areas in more calls.
+  """
+  reachableAreas(
+    "The areas to find."
+    areas: [GisReachableAreaInput!]!
+  ): [GisReachableAreaResult!]!
+
+  # @category: geo/routes
+  """
+  The order in which to visit the stops of each input, with the route through them in that
+  order, in the order of `orders`. At most 1 order; send more orders in more calls.
+
+  Stops further apart than 25 km in a straight line are refused as INVALID_INPUT. For more than
+  four locations, a round trip's return to the first stop among them, the engine searches the
+  order from a random start, so two calls with the same stops can get different orders, and an
+  order is not always the shortest one.
+  """
+  stopOrders(
+    "The orders to find."
+    orders: [GisStopOrderInput!]!
+  ): [GisStopOrderResult!]!
+
+  # @category: geo/roads
+  """
+  The road a car may use that lies nearest to each point, in the order of `points`. At most 100
+  points; split a longer list into several calls. The road may lie far from the point:
+  `distance` says how far.
+  """
+  nearestRoads(
+    "The points to look up."
+    points: [GisPointInput!]!
+  ): [GisNearestRoadResult!]!
+
+  # @category: geo/roads
+  """
+  The road a car may use that the engine's map matching put each point of a track on: one result
+  per point after the context, in input order, and the runs of points over the limit when the
+  query selects `speeding`. A point's result depends on the points beside it, since the engine
+  matches them together. NOT_FOUND means the engine left the point unmatched or found no path a
+  car may use through the track.
+
+  A call takes one window of the engine: at most 500 points with the context, whose straight
+  steps, the great-circle distances between neighbouring points, add up to at most 100 km. A
+  point at zero latitude or longitude counts in no step, and two points more than 100 km apart
+  still make one window. A longer track fails the field with VALIDATION_ERROR naming
+  `track.points`, and the service is not asked. Split it, and pass the last points of each call,
+  up to five, as the next call's `context`, which are neither answered nor counted.
+  """
+  roadsAlongTrack(
+    "The track to match."
+    track: GisTrackInput!
+  ): GisRoadsAlongTrack! @dataClass(class: PERSONAL)
+
+  # @category: geo/time-zones
+  """
+  The time zone of each point, in the order of `points`. At most 100 points; split a longer list
+  into several calls. A point at sea is in the nautical zone of its longitude, and a point in a
+  country's waters in that country's zone. Where the boundaries overlap, in a few disputed areas,
+  the answer is the zone whose id sorts first, such as `Asia/Shanghai` rather than `Asia/Urumqi`.
+  NOT_FOUND means the point lies in no zone of the boundaries.
+  """
+  timeZones(
+    "The points to look up."
+    points: [GisPointInput!]!
+  ): [GisTimeZoneResult!]!
+}
+
+# @category: geo/addresses
+"A point of the map."
+input GisPointInput {
+  lat: Latitude!
+  lng: Longitude!
+}
+
+# @category: geo/addresses
+"A box of the map between its north-west and south-east corners."
+input GisBoundsInput {
+  "The north-west corner. Its latitude is not below the south-east corner's."
+  northWest: GisPointInput!
+  """
+  The south-east corner. Its longitude may be west of the north-west corner's: such a box crosses
+  the 180th meridian.
+  """
+  southEast: GisPointInput!
+}
+
+# @category: geo/addresses
+"One text to look up."
+input GisAddressSearchInput {
+  """
+  The text, such as a street and a city. Runs of whitespace count as one space; not blank, at
+  most 255 characters.
+  """
+  text: String! @trim
+  """
+  The box where matches are preferred. Matches outside it still count, ranked lower, unless
+  `withinBoundsOnly` is true. Absent: no box is preferred. A box that crosses the 180th meridian
+  ranks nothing, as if absent, since the engine cannot hold such a box.
+  """
+  preferredBounds: GisBoundsInput
+  """
+  True answers only the matches that lie in `preferredBounds`, and a search with none there is
+  NOT_FOUND. A place, an address or a point of interest lies in the box when its centre does; an
+  area such as a country or a postcode area when its bounding box reaches into the box, so
+  "Deutschland" held to a box around Berlin answers Germany. True needs `preferredBounds` whose
+  box does not cross the 180th meridian, since the engine would filter by the rest of the world;
+  otherwise the field fails with VALIDATION_ERROR naming `withinBoundsOnly`. False by default: the
+  box only ranks the matches.
+  """
+  withinBoundsOnly: Boolean! = false
+  "The most matches the search answers, from 1 to 10."
+  matchLimit: Int! = 10
+  "The countries the matches lie in; every country when empty."
+  countryCodes: [CountryCode!]! = []
+}
+
+# @category: geo/addresses
+"""
+The detail of the address of a point. The map is asked for the place at that detail, and the
+address holds that place's parts and the parts of the areas around it.
+"""
+enum GisAddressLevel {
+  "The country only."
+  COUNTRY
+  """
+  Answered as LOCALITY: down to the city, town or village, with the first-level division, such
+  as a state or a region, in `province`.
+  """
+  PROVINCE
+  "Down to the city, town or village."
+  LOCALITY
+  "Down to the house, where the map has one near the point."
+  HOUSE
+}
+
+# @category: geo/routes
+"How a route, a leg or a reachable area travels: the roads a vehicle or a person may use."
+enum GisRouteProfile {
+  "By car."
+  AUTO
+  "By truck, of the engine's default size and weight."
+  TRUCK
+  "On foot."
+  PEDESTRIAN
+  "By bicycle, of the engine's default type."
+  BICYCLE
+}
+
+# @category: geo/routes
+"One route to find."
+input GisRouteInput {
+  "The stops in order, from 2 to 20: a leg ends at each stop after the first, and the next begins."
+  waypoints: [GisPointInput!]!
+  "How the route travels: by car by default."
+  profile: GisRouteProfile! = AUTO
+  """
+  When the route departs. The answer then holds the arrival, the departure plus the duration.
+  The duration does not depend on the time of day. Absent: the answer holds no arrival.
+  """
+  departure: DateTime
+}
+
+# @category: geo/routes
+"One area to find."
+input GisReachableAreaInput {
+  "Where the area starts. The engine starts from the road nearest this point, which may lie far from it."
+  origin: GisPointInput!
+  "How the area is travelled: by car by default."
+  profile: GisRouteProfile! = AUTO
+  """
+  How far the area reaches: from 1 to 4 limits, no two equal, each answered with a contour in
+  this order. Time and distance limits may be mixed. The shape of each contour depends on the
+  largest limit, which sets the engine's grid.
+  """
+  limits: [GisReachLimitInput!]!
+}
+
+# @category: geo/routes
+"How far an area reaches: exactly one of `time` and `distance`."
+input GisReachLimitInput @oneOf {
+  "Within this time: whole seconds, from `PT1S` to `PT1H`."
+  time: Duration
+  "Within this distance along the roads, in metres: from 1 to 100000."
+  distance: Int
+}
+
+# @category: geo/routes
+"One order of stops to find."
+input GisStopOrderInput {
+  "The stops, from 3 to 20. The first is visited first."
+  stops: [GisPointInput!]!
+  "How the tour travels: by car by default."
+  profile: GisRouteProfile! = AUTO
+  "Where the tour ends: at the last stop by default."
+  end: GisTourEnd! = LAST_STOP
+  """
+  When the tour departs. The answer then holds the arrival, the departure plus the duration.
+  The duration does not depend on the time of day. Absent: the answer holds no arrival.
+  """
+  departure: DateTime
+}
+
+# @category: geo/routes
+"Where a tour of stops ends. The first stop is always visited first."
+enum GisTourEnd {
+  "The last stop of the input is visited last."
+  LAST_STOP
+  "The tour returns to the first stop after the others."
+  FIRST_STOP
+}
+
+# @category: geo/roads
+"A track to match to the roads."
+input GisTrackInput {
+  "The points in the order the vehicle passed them, the context first. One window: see the field."
+  points: [GisTrackPointInput!]!
+  """
+  How many of the first points only shape the match: sent, but neither answered nor counted.
+  From 0 to 5, and fewer than the points. A client that splits a track passes the last points of
+  its previous call here. A context point is not used when a straight step between it and the
+  first point answered is longer than 2 km.
+  """
+  context: Int! = 0
+  """
+  How far from a point the engine looks for its road, in whole metres: from 5 to 200. An engine
+  may refuse a radius over 100 m, and then every point is refused as INVALID_INPUT.
+  """
+  searchRadius: Int! = 50
+  "How far over a road's limit a speed may go before it counts as speeding. Absent: no tolerance."
+  tolerance: GisSpeedToleranceInput
+  """
+  The shortest interval `speeding` answers, unless it is open; zero or more. Absent: every
+  interval. A client that splits a track into calls leaves it out and applies its own minimum to
+  the joined intervals, since an interval at the start of a call may go on with the open one of
+  the call before.
+  """
+  minSpeedingDuration: Duration
+}
+
+# @category: geo/roads
+"A point of a track."
+input GisTrackPointInput {
+  lat: Latitude!
+  lng: Longitude!
+  """
+  When the vehicle was at the point. Every point has a time, or none has. A time earlier than
+  the time of the point before it fails the field; equal times are taken.
+  """
+  time: DateTime
+  """
+  The speed the device reported, in km/h, 0 or more. Absent: the point is not checked for
+  speeding. No speed is computed from times and distances.
+  """
+  speed: Float
+}
+
+# @category: geo/roads
+"The threshold of speeding is the limit plus `absolute` plus the limit times `relative`."
+input GisSpeedToleranceInput {
+  "In km/h, 0 or more."
+  absolute: Float! = 0.0
+  "A share of the limit, 0 or more: 0.1 is ten per cent."
+  relative: Float! = 0.0
+}
+
+# @category: geo/addresses
+"The address of one point."
+type GisAddressResult
+  @dataClass(class: ORDINARY) {
+  status: GisLookupStatus!
+  "The address. Set only when `status` is FOUND."
+  address: GisAddress
+  "Why the point was not looked up. Set only when `status` is REFUSED."
+  refusalReason: GisRefusalReason
+}
+
+# @category: geo/addresses
+"The places that match one search."
+type GisAddressSearchResult
+  @dataClass(class: ORDINARY) {
+  status: GisLookupStatus!
+  "The matches, one or more. Set only when `status` is FOUND."
+  matches: [GisAddressMatch!]
+  "Why the search was not run. Set only when `status` is REFUSED."
+  refusalReason: GisRefusalReason
+}
+
+# @category: geo/addresses
+"The outcome of one input."
+enum GisLookupStatus {
+  "The input has a result."
+  FOUND
+  "The input was looked up, and the map knows nothing for it."
+  NOT_FOUND
+  "The input was not looked up, or no answer came for it; `refusalReason` says why."
+  REFUSED
+}
+
+# @category: geo/addresses
+"""
+Why an input was refused. More values may come; a client treats one it does not know as a
+refusal worth a later try.
+"""
+enum GisRefusalReason {
+  """
+  The input cannot be looked up, such as a point at zero latitude or zero longitude, or the
+  engine refused it for its points: points further apart than the engine's limit, points that no
+  road connects, a point with no road nearby, or an area too large to answer. An order of stops
+  is refused too when two of its stops lie further apart than 25 km in a straight line. A point
+  of a track is refused too when the track has fewer than two points to send, or when the engine
+  refused the track's request, as for a search radius over its bound. A retry of the same input
+  gets the same answer. In a matrix the refusal can reach pairs whose own
+  points are fine: `routeMatrix` says when, and how a smaller call may answer them.
+
+  An order of stops is also refused when its route's line is too long to send. A retry may then
+  find another tour, as `stopOrders` describes, with a shorter line.
+  """
+  INVALID_INPUT
+  """
+  The engine is not configured, busy or failing, and a later try may be answered. Or the point
+  lies in a time zone the service cannot name yet, and it is answered only after an update of
+  the service.
+  """
+  PROVIDER_UNAVAILABLE
+  """
+  The workspace has used its daily allowance of lookups. The input was not looked up and is not
+  counted; the allowance renews at 00:00 UTC.
+  """
+  DAILY_LIMIT_EXCEEDED
+  """
+  The workspace has too many lookups running at the moment. The input was not looked up and is
+  not counted; a later try, with fewer lookups running, may be answered.
+  """
+  IN_FLIGHT_LIMIT_EXCEEDED
+  "The geo service could not be reached or did not answer in time. A later try may be answered."
+  SERVICE_UNAVAILABLE
+}
+
+# @category: geo/addresses
+"""
+An address with its parts. A part the map does not name is null. Show `attribution` wherever the
+address is shown.
+"""
+type GisAddress
+  @dataClass(class: ORDINARY) {
+  "The address on one line, in the order its country writes it. Null when no part reaches it."
+  text: String
+  """
+  The country's code: two uppercase letters, an ISO 3166-1 alpha-2 code or a user-assigned one
+  the map uses, such as `XK` for Kosovo.
+  """
+  countryCode: String
+  "The country's name in the language asked for."
+  country: String
+  "The first-level division, such as a state or a region."
+  province: String
+  "The city, town or village."
+  locality: String
+  street: String
+  "The house number or name."
+  house: String
+  postcode: String
+  "The box of the place the address names."
+  bounds: GisBounds
+  "The data the address comes from. More values may come."
+  source: GisSource!
+  "The credit a display of the address needs. More values may come."
+  attribution: GisAttribution!
+  "How long the caller may store the address. More values may come."
+  storage: GisStoragePolicy!
+}
+
+# @category: geo/addresses
+"One place that matches a search. Show `attribution` wherever the match is shown."
+type GisAddressMatch
+  @dataClass(class: ORDINARY) {
+  "The place's point."
+  point: GisPoint!
+  "The place's name as the map writes it, with the areas around it."
+  displayName: String!
+  "The place's address with its parts."
+  address: GisAddress!
+  "The credit a display of the match needs, the same as its address's. More values may come."
+  attribution: GisAttribution!
+}
+
+# @category: geo/addresses
+"A point of the map."
+type GisPoint
+  @dataClass(class: ORDINARY) {
+  lat: Latitude!
+  lng: Longitude!
+}
+
+# @category: geo/addresses
+"A box of the map between its north-west and south-east corners."
+type GisBounds
+  @dataClass(class: ORDINARY) {
+  northWest: GisPoint!
+  southEast: GisPoint!
+}
+
+# @category: geo/addresses
+"The data a result comes from: an address, a leg, a route, a reachable area, a road or a time zone."
+enum GisSource {
+  "OpenStreetMap or data derived from it, such as the boundaries of time zones, under the Open Database License."
+  OPEN_STREET_MAP
+}
+
+# @category: geo/addresses
+"The credit a display of a result needs."
+enum GisAttribution {
+  "Show \"© OpenStreetMap contributors\"."
+  OPEN_STREET_MAP
+}
+
+# @category: geo/addresses
+"How long a caller may store a result."
+enum GisStoragePolicy {
+  "The result may be cached and stored without a limit."
+  UNRESTRICTED
+}
+
+# @category: geo/routes
+"The legs of a matrix: a row per source, in the order of `sources`."
+type GisRouteMatrix
+  @dataClass(class: ORDINARY) {
+  rows: [GisRouteMatrixRow!]!
+}
+
+# @category: geo/routes
+"The legs from one source: one result per target, in the order of `targets`."
+type GisRouteMatrixRow
+  @dataClass(class: ORDINARY) {
+  legs: [GisRouteLegResult!]!
+}
+
+# @category: geo/routes
+"The leg between one source and one target of a matrix."
+type GisRouteLegResult
+  @dataClass(class: ORDINARY) {
+  status: GisLookupStatus!
+  "The leg. Set only when `status` is FOUND."
+  leg: GisRouteLeg
+  "Why the pair was not looked up. Set only when `status` is REFUSED."
+  refusalReason: GisRefusalReason
+}
+
+# @category: geo/routes
+"""
+The way from one point to the next that the engine found: from a source to a target of a matrix,
+or from one waypoint of a route to the next. Show `attribution` wherever the leg is shown.
+"""
+type GisRouteLeg
+  @dataClass(class: ORDINARY) {
+  duration: Duration!
+  "The distance along the roads, in whole metres."
+  distance: Int!
+  "The data the leg comes from. More values may come."
+  source: GisSource!
+  "The credit a display of the leg needs. More values may come."
+  attribution: GisAttribution!
+  "How long the caller may store the leg. More values may come."
+  storage: GisStoragePolicy!
+}
+
+# @category: geo/routes
+"The route of one input."
+type GisRouteResult
+  @dataClass(class: ORDINARY) {
+  status: GisLookupStatus!
+  "The route. Set only when `status` is FOUND."
+  route: GisRoute
+  "Why the route was not looked up. Set only when `status` is REFUSED."
+  refusalReason: GisRefusalReason
+}
+
+# @category: geo/routes
+"""
+A route through the waypoints of an input, or through the stops of an order in visiting order.
+Show `attribution` wherever the route is shown.
+"""
+type GisRoute
+  @dataClass(class: ORDINARY) {
+  "The whole distance along the roads, in whole metres, as the engine sums it."
+  distance: Int!
+  "The whole duration, as the engine sums it."
+  duration: Duration!
+  """
+  One leg per pair of consecutive waypoints, in their order. For an order of stops the legs
+  follow the visiting order, with one more back to the first stop on a round trip.
+  """
+  legs: [GisRouteLeg!]!
+  """
+  The route's line as an encoded polyline of precision 6: each point is its latitude and
+  longitude less those of the point before, in millionths of a degree. Decode it with precision
+  6, not the usual default of 5. Sent only when the query selects it; null otherwise.
+  """
+  line: String
+  "The departure plus the duration. Set only when the input names a departure."
+  arrival: DateTime
+  "The data the route comes from. More values may come."
+  source: GisSource!
+  "The credit a display of the route needs. More values may come."
+  attribution: GisAttribution!
+  "How long the caller may store the route. More values may come."
+  storage: GisStoragePolicy!
+}
+
+# @category: geo/routes
+"The reachable area of one input."
+type GisReachableAreaResult
+  @dataClass(class: ORDINARY) {
+  status: GisLookupStatus!
+  "The area. Set only when `status` is FOUND."
+  area: GisReachableArea
+  "Why the area was not looked up. Set only when `status` is REFUSED."
+  refusalReason: GisRefusalReason
+}
+
+# @category: geo/routes
+"An area reachable from an origin. Show `attribution` wherever the area is shown."
+type GisReachableArea
+  @dataClass(class: ORDINARY) {
+  "One contour per limit, in the order of the input's `limits`."
+  contours: [GisReachContour!]!
+  "The data the area comes from. More values may come."
+  source: GisSource!
+  "The credit a display of the area needs. More values may come."
+  attribution: GisAttribution!
+  "How long the caller may store the area. More values may come."
+  storage: GisStoragePolicy!
+}
+
+# @category: geo/routes
+"What is reachable within one limit."
+type GisReachContour
+  @dataClass(class: ORDINARY) {
+  "The polygons the engine found for the limit; none when the limit is below the engine's grid."
+  polygons: [GisAreaPolygon!]!
+  """
+  The geo objects of the caller's workspace that the contour reaches, among those the caller may
+  read, listed as `bdr.geoObjects` lists them. A point is reached when it lies within one of the
+  polygons or on its boundary, and not inside a hole; a line or an area when any part of it does.
+  Edges are straight lines in longitude/latitude, as for `GeoObject.containsPoint`. A geometry
+  collection, and a geometry that is not well formed, reach nothing. A contour without polygons
+  reaches none. Each contour lists every geo object it reaches, also those a smaller limit of the
+  same area reaches. A further page is a further call of `reachableAreas`, and its area counts
+  against the daily cap again. Null, with PERMISSION_DENIED, when the caller may not read geo
+  objects.
+  """
+  geoObjects(
+    "Filtering options for the returned geo objects."
+    filter: GeoObjectFilter
+    "The first `n` elements from the [paginated list](https://navixy.com/docs/navixy-graphql-api/pagination)."
+    first: Int
+    "The elements that come after the specified [cursor](https://navixy.com/docs/navixy-graphql-api/pagination)."
+    after: String
+    "The last `n` elements from the [paginated list](https://navixy.com/docs/navixy-graphql-api/pagination)."
+    last: Int
+    "The elements that come before the specified [cursor](https://navixy.com/docs/navixy-graphql-api/pagination)."
+    before: String
+    "The ordering options for the returned geo objects."
+    orderBy: GeoObjectOrder = { field: TITLE, direction: ASC }
+  ): GeoObjectConnection
+}
+
+# @category: geo/routes
+"""
+A part of a contour. Each ring is a closed encoded polyline of precision 6, in the format of
+`GisRoute.line`: at least four points, the last one equal to the first.
+"""
+type GisAreaPolygon
+  @dataClass(class: ORDINARY) {
+  "The outer ring."
+  outer: String!
+  "The holes in the polygon: the places within it that the limit does not reach."
+  holes: [String!]!
+}
+
+# @category: geo/routes
+"The order of stops of one input."
+type GisStopOrderResult
+  @dataClass(class: ORDINARY) {
+  status: GisLookupStatus!
+  "The order and its route. Set only when `status` is FOUND."
+  stopOrder: GisStopOrder
+  "Why the order was not looked up. Set only when `status` is REFUSED."
+  refusalReason: GisRefusalReason
+}
+
+# @category: geo/routes
+"""
+The order in which to visit the stops of an input, and the route through them in that order.
+Show `attribution` wherever the order is shown.
+"""
+type GisStopOrder
+  @dataClass(class: ORDINARY) {
+  """
+  The positions of the input's stops in visiting order, from 0: each once, 0 first, and with
+  LAST_STOP the last one last. A round trip's return to the first stop is not repeated.
+  """
+  visitOrder: [Int!]!
+  "The route through the stops in that order, with one more leg back to the first stop on a round trip."
+  route: GisRoute!
+  "The credit a display of the order needs, the same as its route's. More values may come."
+  attribution: GisAttribution!
+}
+
+# @category: geo/roads
+"The nearest road of one point."
+type GisNearestRoadResult
+  @dataClass(class: ORDINARY) {
+  status: GisLookupStatus!
+  "The road. Set only when `status` is FOUND."
+  road: GisNearestRoad
+  "Why the point was not looked up. Set only when `status` is REFUSED."
+  refusalReason: GisRefusalReason
+}
+
+# @category: geo/roads
+"""
+The road a car may use that lies nearest to a point, as the engine's map knows it. Show
+`attribution` wherever the road is shown.
+"""
+type GisNearestRoad
+  @dataClass(class: ORDINARY) {
+  "The id of the road's way in OpenStreetMap."
+  wayId: Long!
+  "The class of the road."
+  roadClass: GisRoadClass!
+  "The road's names as the map lists them, its route numbers among them."
+  names: [String!]!
+  "Null when no limit is known. The same in both directions: a sign for one direction only is not read."
+  speedLimit: GisSpeedLimit
+  "The point of the road nearest to the input."
+  point: GisPoint!
+  "The straight distance from the input to `point`, in whole metres."
+  distance: Int!
+  "The data the road comes from. More values may come."
+  source: GisSource!
+  "The credit a display of the road needs. More values may come."
+  attribution: GisAttribution!
+  "How long the caller may store the road. More values may come."
+  storage: GisStoragePolicy!
+}
+
+# @category: geo/roads
+"The class of a road, as the engine classes the ways of OpenStreetMap."
+enum GisRoadClass {
+  MOTORWAY
+  TRUNK
+  PRIMARY
+  SECONDARY
+  TERTIARY
+  UNCLASSIFIED
+  RESIDENTIAL
+  "Service roads, tracks, parking aisles, living streets and the like."
+  SERVICE
+}
+
+# @category: geo/roads
+"A road's speed limit and where it comes from."
+type GisSpeedLimit
+  @dataClass(class: ORDINARY) {
+  """
+  The limit in whole km/h; a sign over 140 reads as 140. Null when the road's sign sets no
+  limit, such as OpenStreetMap's `maxspeed=none`.
+  """
+  speed: Int
+  "Where the limit comes from. More values may come."
+  source: GisSpeedLimitSource!
+}
+
+# @category: geo/roads
+"Where a speed limit comes from."
+enum GisSpeedLimitSource {
+  """
+  A sign: the road's `maxspeed` in OpenStreetMap. A sign for one direction only is not read, so
+  a road with only such signs has no known limit.
+  """
+  POSTED
+}
+
+# @category: geo/roads
+"The roads along one track."
+type GisRoadsAlongTrack
+  @dataClass(class: PERSONAL) {
+  "One result per point after the context, in input order."
+  points: [GisTrackRoadResult!]!
+  """
+  The runs of points over the same limit, in track order, built from the points of this call
+  only. Needs a time at every point: selecting it for a track without times fails the field with
+  VALIDATION_ERROR naming `track.points`.
+  """
+  speeding: [GisSpeedingInterval!]!
+}
+
+# @category: geo/roads
+"The road of one point of a track."
+type GisTrackRoadResult
+  @dataClass(class: PERSONAL) {
+  status: GisLookupStatus!
+  "The road. Set only when `status` is FOUND."
+  road: GisTrackRoad
+  "Why the point was not looked up. Set only when `status` is REFUSED."
+  refusalReason: GisRefusalReason
+}
+
+# @category: geo/roads
+"""
+The road a car may use that the engine's map matching put a point of a track on, as the
+engine's map knows it. Show `attribution` wherever the road is shown.
+"""
+type GisTrackRoad
+  @dataClass(class: PERSONAL) {
+  "The id of the road's way in OpenStreetMap."
+  wayId: Long!
+  "The class of the road."
+  roadClass: GisRoadClass!
+  "The road's names as the map lists them, its route numbers among them."
+  names: [String!]!
+  "Null when no limit is known. The same in both directions: a sign for one direction only is not read."
+  speedLimit: GisSpeedLimit
+  "The point of the road the engine matched the input to, not always on the nearest road."
+  point: GisPoint!
+  "The straight distance from the input to `point`, in whole metres."
+  distance: Int!
+  "How the engine placed the point."
+  match: GisTrackMatch!
+  """
+  By how much the speed was over the limit plus the tolerance, in km/h. Null when it was not
+  over, when the point has no speed, or when the road has no limit in km/h. A limit holds in
+  both directions, so on a road whose signs differ by direction speeding can be missed, or
+  reported where the vehicle's own sign differs. On a road posted over 140 km/h, whose limit
+  reads 140, a speed between 140 and the sign counts as over.
+  """
+  excess: Float
+  "The data the road comes from. More values may come."
+  source: GisSource!
+  "The credit a display of the road needs. More values may come."
+  attribution: GisAttribution!
+  "How long the caller may store the road. More values may come."
+  storage: GisStoragePolicy!
+}
+
+# @category: geo/roads
+"How the engine placed a point of a track on its road."
+enum GisTrackMatch {
+  "The engine matched the point itself."
+  MATCHED
+  """
+  The engine left the point out of its matching, as it does for a point close to the one before
+  it, and placed it on the matched path between its neighbours.
+  """
+  INTERPOLATED
+}
+
+# @category: geo/roads
+"""
+A run of points of a track whose speed was over the same limit. Show `attribution` wherever the
+interval is shown.
+"""
+type GisSpeedingInterval
+  @dataClass(class: PERSONAL) {
+  "The position in `points` of the first point over the limit, from 0."
+  first: Int!
+  "The position in `points` of the last point over the limit, from 0."
+  last: Int!
+  "The time of the first point over."
+  start: DateTime!
+  "The time of the last point over; equal to `start` for an interval of one point."
+  end: DateTime!
+  "From `start` to `end`."
+  duration: Duration!
+  "The limit the speed was over. Its `speed` is always set."
+  limit: GisSpeedLimit!
+  "The largest excess of the interval's points over the limit plus the tolerance, in km/h."
+  largestExcess: Float!
+  "The largest distance of the interval's points from their road, in whole metres: a large one tells a poor match."
+  largestDistance: Int!
+  """
+  Whether the interval reaches the last point of the track. The vehicle was then still over the
+  limit at the end of what was sent, so `end` is the time of the last point, not the end of the
+  speeding. An open interval is answered whatever `minSpeedingDuration`. A client that splits a
+  track into calls leaves out `minSpeedingDuration`, joins an open interval with the next call's
+  interval whose `first` is 0, when both name the same limit and the straight step between their
+  points is at most 2 km, and applies its own minimum to the joined intervals.
+  """
+  open: Boolean!
+  "The credit a display of the interval needs, the same as its roads'. More values may come."
+  attribution: GisAttribution!
+}
+
+# @category: geo/time-zones
+"The time zone of one point."
+type GisTimeZoneResult
+  @dataClass(class: ORDINARY) {
+  status: GisLookupStatus!
+  "The time zone. Set only when `status` is FOUND."
+  timeZone: GisTimeZone
+  "Why the point was not looked up. Set only when `status` is REFUSED."
+  refusalReason: GisRefusalReason
+}
+
+# @category: geo/time-zones
+"""
+The time zone that holds a point. It holds no offset: read the offset at any instant from `zone`
+with a time zone database, such as `java.time` or the browser's `Intl`. Show `attribution`
+wherever the zone is shown.
+"""
+type GisTimeZone
+  @dataClass(class: ORDINARY) {
+  """
+  The zone's id in the IANA time zone database, such as `Europe/Berlin`. At sea it is a nautical
+  zone such as `Etc/GMT+3`, whose sign is POSIX's: `Etc/GMT+3` is three hours behind UTC.
+  """
+  zone: String!
+  "The data the zone comes from. More values may come."
+  source: GisSource!
+  "The credit a display of the zone needs. More values may come."
+  attribution: GisAttribution!
+  "How long the caller may store the zone. More values may come."
+  storage: GisStoragePolicy!
+}

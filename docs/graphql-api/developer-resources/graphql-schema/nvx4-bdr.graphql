@@ -2640,6 +2640,9 @@ type Query @dataClass(class: ORDINARY) {
 
   "Entry point for Rules queries — the rules a workspace writes over its assets' telemetry, and their history."
   rules: RulesQuery!
+
+  "Entry point for geo queries — the addresses of points and the places that match a text, routes between points, the areas reachable from a point, the order in which to visit stops, the roads nearest to points, the roads along a track with its speeding, and the time zones of points. The workspace needs Geo enabled in Console; otherwise the query is refused with PRODUCT_DISABLED."
+  geo: GisQuery!
 }
 
 # @category: bdr/devices

@@ -131,6 +131,15 @@ Exceeding any of the limits below returns a [validation error](error-handling.md
 | `deviceIds` in the IoT Logic `flowDebugValues` query | 1 to 10 IDs |
 | `assetIds` in `ruleCreate` and `ruleUpdate` | 25,000 IDs |
 | `ruleIds`, `assetIds`, and `deviceIds` in the filter of the rules `events` query | 100 IDs each |
+| `points` in the GIS Features queries `addresses`, `nearestRoads`, and `timeZones` | 100 points |
+| `searches` in the GIS Features query `addressSearch` | 20 searches |
+| `sources` and `targets` in the GIS Features query `routeMatrix` | 2,500 points each, and 2,500 pairs of a source and a target |
+| `routes`, `areas`, and `orders` in the GIS Features queries `routes`, `reachableAreas`, and `stopOrders` | 1 per request |
+| `track.points` in the GIS Features query `roadsAlongTrack` | 500 points, with straight distances between neighboring points that add up to at most 100 km |
+
+## Daily limits of GIS Features
+
+The [GIS Features](gis-features/README.md) queries have a daily limit for each workspace and each kind of search, such as addresses, routes, or reachable areas. The limits renew every day at 00:00 UTC. A query over a daily limit doesn't return an error. Each input over the limit gets the status `REFUSED` with the reason `DAILY_LIMIT_EXCEEDED`. See [Daily limits](gis-features/how-gis-search-works.md#daily-limits) for the default values and how Navixy counts the searches.
 
 ## What has no fixed limit
 
