@@ -15,6 +15,8 @@ A GPS device that you install in a vehicle sends nothing to your workspace until
 
 **Connect a device in one form, by SMS or by hand.** You choose the model and enter the identifier of the device. It's the IMEI, the device factory ID of a Suntech device, or the identifier that an NGP device sends. With automatic setup, you also enter the phone number of the SIM card and the APN of the mobile carrier. Navixy then sends the device an SMS with its settings. Automatic setup is coming soon. With manual setup, Navixy shows the server address and the port, and you set them on the device yourself, together with the APN.
 
+**Try Navixy without a GPS device.** Create an emulator: a virtual device of the model that you choose. Navixy sends data for it along a route in one of 14 cities, with the values that you set.
+
 **Follow each device until it connects.** The device page shows the connection progress, and the device list marks each device that is still awaiting connection. If the device doesn't connect, the page lists the possible causes. For a device with automatic setup, you can also send the configuration SMS again from the page.
 
 **See every device in one list.** For each device, the list shows the model, the device identifier, the phone number, the time when the device last sent data, and the tags. Search finds a device by its name, its device identifier, or the phone number of its SIM card.
@@ -34,7 +36,7 @@ A device is the hardware. The thing that the device is fitted to, such as a vehi
 * **Device:** a piece of tracking hardware, such as a GPS device, a sensor, or a beacon.
 * **Device model:** the product of one vendor, such as Teltonika FMB920. The model defines how Navixy reads the data of the device and which settings the configuration SMS sends.
 * **Device identifier:** the value that the device reports to Navixy. For most GPS devices, the identifier is the IMEI, a 15-digit number printed on the device label. For a Suntech device, it's the device factory ID, 6 to 10 digits. For an NGP device, which sends its data in the Navixy Generic Protocol, it's the identifier that you choose, up to 64 characters. Two devices can't have the same identifier, because Navixy uses it to recognize which device sent the data.
-* **Setup:** how a device gets its settings after you create it. With automatic setup, Navixy sends the settings in a configuration SMS. With manual setup, you set them on the device. You create and set up a device once.
+* **Setup:** how a device gets its settings after you create it. With automatic setup, Navixy sends the settings in a configuration SMS. With manual setup, you set them on the device. With an emulator, there is no GPS device to set up: Navixy generates the data of a virtual device. You create and set up a device once.
 
 ## How device data reaches Navixy
 
@@ -62,5 +64,5 @@ Start with [Create a device](activate-device.md). It takes you from a GPS device
 
 ## Section contents
 
-* [Create a device](activate-device.md): Choose automatic or manual setup, select the model, enter the device details, and wait for the device to connect.
+* [Create a device](activate-device.md): Choose automatic or manual setup, or an emulator, select the model, enter the device details, and wait for the device to connect.
 * [Manage devices](manage-devices.md): Find a device, rename it, tag it, change its phone number or APN, and delete it.

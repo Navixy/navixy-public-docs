@@ -1,5 +1,5 @@
 ---
-description: "Create a GPS device in Device management: choose automatic or manual setup, select the model, enter the details, and wait for the device to connect."
+description: "Create a GPS device in Device management: choose automatic or manual setup, or an emulator, select the model, enter the details, and wait for the device to connect."
 tags:
   - guide
   - beta
@@ -22,6 +22,8 @@ Automatic setup is coming soon. Until then, create devices with manual setup.
 
 Choose automatic setup when the SIM card can receive SMS. Choose manual setup when you configure devices before you install them, or when the SIM card can't receive SMS. For an NGP device, always choose manual setup.
 
+To try Navixy without a GPS device, create an emulator. An emulator is a virtual device: Navixy generates its data along a route in a city. See [Enter the details of an emulator](#enter-the-details-of-an-emulator).
+
 If Navixy doesn't decode the protocol of your device, you can still connect it with the Navixy Generic Protocol (NGP). NGP also connects your own system that sends on data from devices, such as your own server. See [Enter the details of an NGP device](#enter-the-details-of-an-ngp-device).
 
 **Before you start**, prepare the following:
@@ -34,7 +36,7 @@ If Navixy doesn't decode the protocol of your device, you can still connect it w
 - For manual setup: access to the configuration of the device
 - A role that lets you create devices in the workspace, as described in [Access to Device management](README.md#access-to-device-management)
 
-An NGP device needs only its device identifier and the role. It needs no SIM card, APN, or phone number.
+An NGP device needs only its device identifier and the role. It needs no SIM card, APN, or phone number. An emulator needs only the role.
 
 ## 1. Start creating the device
 
@@ -44,10 +46,11 @@ Device management is part of Business Data Repository, so it's in the menu of ev
 2. Point to **Create device**, and then click the setup you want:
    * **Automatic setup** (coming soon): "The platform will configure the device by SMS"
    * **Manual setup**: "You set the server address and port on the device"
+   * **Emulator**: "The platform will send generated data from a virtual device"
 
    The **Create device** page opens on the **Model** step. The setup you chose shows next to the page title.
 
-If the workspace has no devices yet, the **Device list** shows "No devices yet" and a **Create device** button with the same two setups.
+If the workspace has no devices yet, the **Device list** shows "No devices yet" and a **Create device** button with the same three setups.
 
 To stop at any step, click **Cancel**. Navixy returns you to the **Device list** and doesn't keep what you entered.
 
@@ -58,7 +61,7 @@ You can also start from the asset that the device will belong to, such as a vehi
 1. Go to **Assets**, open the tab of the asset type, and click <picture><source srcset="../.gitbook/assets/icons/edit-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/edit.svg" alt="Edit" data-size="line"></picture> in the asset's row.
 2. Next to the **Device** field, click <picture><source srcset="../.gitbook/assets/icons/add-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/add.svg" alt="Create" data-size="line"></picture>.
    The **Create device** panel opens on the **Setup** step.
-3. Select **Automatic setup** or **Manual setup**, and click **Next**.
+3. Select **Automatic setup**, **Manual setup**, or **Emulator**, and click **Next**.
    Until automatic setup is available, **Manual setup** is selected. The **Model** step opens. To change the setup, click **Back**.
 
 The **Device** field has the same icon when you create an asset.
@@ -67,7 +70,7 @@ After the **Setup** step, the panel has the same steps as the **Create device** 
 
 ## 2. Select the model
 
-The list shows the models that Navixy supports, grouped by vendor. Each vendor shows the number of its models.
+The list shows the models that Navixy supports, grouped by vendor. Each vendor shows the number of its models. With **Emulator**, each vendor shows "Emulator" in place of the number.
 
 1. In the search field, enter the model name, the model code, or the vendor name.
    Search ignores letter case, spaces, and the `-`, `_`, `.`, and `/` characters, so `fmb 920` finds **FMB920**.
@@ -154,6 +157,49 @@ After you create the device, set up your device or system to send the data. The 
 
 If your device or system sent data before you created the device, wait a minute before you send again. Navixy ignores data with an identifier that no device has. It keeps ignoring that identifier for up to 45 seconds, even if you create the device in that time.
 
+### Enter the details of an emulator
+
+An emulator is a virtual device of the model that you selected. Navixy sends data for it as if a GPS device of this model drove along a route in a city. The **Details** step of an emulator has no identifier, phone number, or APN fields: Navixy generates the identifier.
+
+1. Optional: in **Name (optional)**, change the name of the device, up to 255 characters.
+   The field starts with the name "Emulator", the vendor, and the model, for example `Emulator Teltonika FMB920`. If you clear the field, Navixy names the device after its model and the identifier that it generated.
+2. In **Route**, select the city where the emulator drives.
+   The routes are in Berlin, Chicago, Dubai, London, Los Angeles, Madrid, Mexico City, New York, Paris, São Paulo, Singapore, Sydney, Tokyo, and Toronto. If you don't select a route, the field shows "Select a route".
+3. Optional: under **Parameters**, change the values that the emulator sends.
+   Each parameter has the name that IoT Logic shows for it, such as `speed` or `din1`.
+
+<figure><img src="../.gitbook/assets/device-management-emulator-details.png" alt="The Details step of the Create device page with the Emulator setup, for the Teltonika FMB920 model. The Name (optional) field has the default name Emulator Teltonika FMB920, and the Route field has Berlin, Germany. Under Parameters, the Ranges group has a Min and a Max field for altitude, satellites, speed, battery_level, board_voltage, and gsm_signal_level. The Inputs and outputs group has a Time on, % field for din1, din2, dout1, and dout2. The Starting values group has a Value field for hw_mileage. All fields show their default values. Back and Create buttons are at the bottom."></figure>
+
+The parameters are in three groups:
+
+- **Ranges**: in **Min** and **Max**, enter the lowest and the highest value. Each message has a value between them, which changes gradually from message to message. The values have as many decimal places as the **Min** and **Max** values.
+- **Inputs and outputs**: in **Time on, %**, enter the share of time that the input or output is on, from 0 to 100. It turns on and off in cycles of a few minutes.
+- **Starting values**: in **Value**, enter the value that the parameter has when the emulator starts. The mileage then grows as the emulator drives.
+
+If you don't change a parameter, the emulator uses its default value:
+
+| Parameter | Group | Default |
+|---|---|---|
+| `speed`, km/h | **Ranges** | 0 to 60 |
+| `altitude` | **Ranges** | 0 to 150 |
+| `satellites` | **Ranges** | 6 to 14 |
+| `gsm_signal_level` | **Ranges** | -95 to -65 |
+| `board_voltage` | **Ranges** | 12 to 14.4 |
+| `battery_level`, % | **Ranges** | 20 to 100 |
+| `din1`, `din2`, `dout1`, `dout2` | **Inputs and outputs** | 50 |
+| `hw_mileage`, km | **Starting values** | 12,000 |
+
+The form checks each row when you leave it:
+
+- "Enter a value" or "Enter the minimum and the maximum": a field of the row is empty.
+- "Enter a number": a field has something other than a number.
+- "The minimum can't be greater than the maximum": the **Min** value is greater than the **Max** value.
+- "Enter a value between 0 and 100": the **Time on, %** value is out of range.
+
+Navixy checks the values again when you click **Create**. `satellites`, `gsm_signal_level`, and `battery_level` accept whole numbers only. `battery_level` accepts 0 to 100, `satellites` 0 to 255, and `gsm_signal_level` -128 to 127. `speed` accepts 0 to 6553.5. If a value is out of range, the form shows "The platform didn't accept the parameter values. Check them and try again." and marks the row.
+
+If the routes don't load, the form shows "Failed to load routes." If the parameters don't load, it shows "Failed to load emulator parameters." Click **Try again** to load them again. You can't create the emulator until both load. If the model has no parameters that you can change, the form shows "This model has no parameters that you can change. The emulator will use the default values."
+
 ### Check the IMEI
 
 Check the IMEI, the device factory ID of a Suntech device, or the device identifier of an NGP device before you click **Create**. To correct a wrong IMEI or identifier later, you delete the device and create it again: see [Delete a device that doesn't connect](#delete-a-device-that-doesnt-connect).
@@ -161,7 +207,7 @@ Check the IMEI, the device factory ID of a Suntech device, or the device identif
 ## 4. Create the device
 
 1. Click **Create**.
-   The device page opens, with **Awaiting connection** next to the name of the device. With automatic setup, Navixy shows "Device created. Configuration SMS queued." With manual setup, it shows "Device created. Waiting for the device to connect."
+   The device page opens, with **Awaiting connection** next to the name of the device. With automatic setup, Navixy shows "Device created. Configuration SMS queued." With manual setup, it shows "Device created. Waiting for the device to connect." With an emulator, it shows "Device created. The emulator will start sending data in a few seconds."
 2. With manual setup, set the server address, the port, and the APN of the mobile carrier on the device.
    Use the configuration tool or the SMS commands of the manufacturer, for example Teltonika Configurator. The device page shows the server address and the port under **Manual setup**.
    For an NGP device, set up your device or system as the [NGP 4.0 pages](https://app.gitbook.com/s/8Ti8OItwJGZAFzK8jsG6/navixy-generic-protocol/getting-started) describe.
@@ -189,18 +235,23 @@ The device page shows how the device gets its settings:
 
 - With automatic setup, the **Automatic setup** section says that the configuration SMS is queued, and shows the time left until you can try again. The SMS usually arrives in 1–2 minutes. It sets the APN in the device and the address that the device sends its data to.
 - With manual setup, **Manual setup** shows the server address and the port to set on the device, and "Waiting for the device to connect…".
+- With an emulator, the page has no setup section.
 
 Under it, **Connection progress** shows the three steps of the connection:
 
-| Step | Automatic setup | Manual setup |
-|---|---|---|
-| **Registered** | "Device added to the platform", with the time when you created the device | The same |
-| **Configured** | "Configuration SMS queued", with the APN you entered | "Server address and port set on the device manually", with the server address and the port |
-| **Connected** | "Waiting for the first data from the device" | The same |
+| Step | Automatic setup | Manual setup | Emulator |
+|---|---|---|---|
+| **Registered** | "Device added to the platform", with the time when you created the device | The same | The same |
+| **Configured** | "Configuration SMS queued", with the APN you entered | "Server address and port set on the device manually", with the server address and the port | "Emulator started in {route}", for example "Emulator started in Berlin, Germany" |
+| **Connected** | "Waiting for the first data from the device" | The same | The same |
 
 With manual setup, Navixy can't see the settings of the device, so it marks **Configured** as done as soon as you create the device. The device connects only after you set the server address, the port, and the APN on it.
 
 The device connects when it's powered on, within cellular coverage, and has its settings. When the first data arrives, **Awaiting connection** disappears, and **Last activity** shows when the device sent its data. If the device page is open at that moment, **Connected** changes to "Device connected", and the page shows **Device connected**: "The device is connected and sending data. It's ready to use." If you open the page later, it shows the device without the connection progress.
+
+An emulator sends its first data a few seconds after you create it, and then a message every 10 seconds. Navixy processes this data like the data of any other device. The emulator keeps sending data until you delete it.
+
+<figure><img src="../.gitbook/assets/device-management-emulator-connected.png" alt="The device page of the emulator Emulator Teltonika FMB920 after its first data arrived. The details show the model, the generated device identifier, no phone number, and Just now as the last activity. A green Device connected panel says that the device is connected and sending data. Connection progress shows three completed steps: Registered, Device added to the platform; Configured, Emulator started in Berlin, Germany; and Connected, Device connected. The Device deletion section with the Delete device button is at the bottom."></figure>
 
 ## If the device is already on the platform
 
@@ -218,7 +269,7 @@ The dialog opens only for an IMEI. A Suntech or an NGP device can't be updated t
 
 ## If the device doesn't connect
 
-If the device sends no data within 2 minutes after you create it, its page shows "Device not connected". Under it, the page lists possible causes in groups. Expand each group to see its causes.
+If a GPS device sends no data within 2 minutes after you create it, its page shows "Device not connected". Under it, the page lists possible causes in groups. Expand each group to see its causes.
 
 "Device not connected" doesn't mean that Navixy failed to create the device. The page keeps checking until the device connects. Until it does, the device stays **Awaiting connection**.
 
@@ -281,6 +332,10 @@ To check the causes and try again, follow these steps:
 If the model of the device is no longer supported, the **Create device** page stays on the **Model** step and shows "This model is no longer available."
 
 If the device can't receive the configuration SMS, set it up by hand instead. Point to **Create device**, click **Manual setup**, and create the device again with the same IMEI. See [If the device is already on the platform](#if-the-device-is-already-on-the-platform).
+
+### If an emulator doesn't send data
+
+If an emulator sends no data within 2 minutes after you create it, its page shows no causes and no **Try again**. It shows **Device deletion** with the **Delete device** button. Delete the emulator, and then create it again. If the new emulator doesn't send data either, ask [your account administrator](../who-manages-your-workspace.md).
 
 ### Delete a device that doesn't connect
 
