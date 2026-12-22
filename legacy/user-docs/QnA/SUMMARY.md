@@ -92,6 +92,7 @@
   * [Customize the Help page link](admin-panel/customize-the-help-page-link.md)
   * [Create a demo account login on the platform](admin-panel/create-a-demo-account-login-on-the-platform.md)
   * [Newly added tracker is blocked right after activation](admin-panel/newly-added-tracker-is-blocked-right-after-activation.md)
+  * [Device ID already in use during activation](admin-panel/device-id-already-in-use-during-activation.md)
   * [Change the default map location](admin-panel/change-the-default-map-location.md)
   * [Add custom links inside the platform (User Applications)](admin-panel/add-custom-links-inside-the-platform-user-applications.md)
   * [Allowed domain for User applications](admin-panel/allowed-domain-for-user-applications.md)
