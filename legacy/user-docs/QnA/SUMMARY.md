@@ -134,6 +134,8 @@
   * [Manage admin credentials (On-premise)](on-premise/manage-admin-credentials-on-premise.md)
   * [Technician admin accounts for On-Premise](on-premise/technician-admin-accounts-for-on-premise.md)
   * [Reseller functionality in On-Premise](on-premise/reseller-functionality-in-on-premise.md)
+  * [API rate limits per user on standalone](on-premise/api-rate-limits-per-user-on-standalone.md)
+  * [API rate limit configuration on standalone](on-premise/api-rate-limit-configuration-on-standalone.md)
 * [APIs](apis/README.md)
   * [WebSockets vs get\_states API for real-time tracking data](apis/websockets-vs-get_states-api-for-real-time-tracking-data.md)
   * [API error codes and HTTP statuses](apis/api-error-codes-and-http-statuses.md)
