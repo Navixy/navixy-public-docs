@@ -11,7 +11,7 @@ tags:
 
 **Live status** shows the current state of every asset in your workspace that has a GPS device. Use it during a shift to see which assets report, which of them move, and which stopped reporting. It's the first dashboard in [Dashboards](./).
 
-<figure><img src="../.gitbook/assets/dashboards-live-status.png" alt="The Live status dashboard for a fleet of 29 assets. The numbers at the top show 29 assets in total, 26 online, 3 offline, 0 with the status GPS not updated, and 0 with the status Other. Below them, a donut chart shows the same split, next to a table of the assets that haven't reported the longest, with the time of their last message."><figcaption>Live status for a fleet of 29 assets, 26 of them online</figcaption></figure>
+<figure><img src="../.gitbook/assets/dashboards-live-status.png" alt="The Live status dashboard for a fleet of 29 assets. The numbers at the top show 29 assets in total, 28 online, 0 offline, and 1 that has never reported. Below them, a donut chart shows the same split, next to a table of the assets that haven't reported the longest, with the time of their last message."><figcaption>Live status for a fleet of 29 assets, 28 of them online</figcaption></figure>
 
 Here's what you can do:
 
@@ -24,26 +24,25 @@ Here's what you can do:
 
 ## Connection status
 
-The connection status shows whether an asset's GPS device sends messages. When an asset has several GPS devices, its connection status comes from the device that sent a message last. Navixy sets the status from the time that has passed since the last message:
+The connection status shows whether an asset's GPS device sends messages. When an asset has several GPS devices, its connection status comes from the device that sent a message last. Navixy sets the status from the time when it received the last message:
 
 | Status on the dashboard | Meaning |
 | --- | --- |
-| **Online** | Navixy received a message in the last 5 minutes (the default). |
-| **GPS not updated** | The last message is more than 5 minutes (the default) and less than 6 minutes old. |
-| **Other** | The last message is 6 minutes to 2 days old. |
-| **Offline** | The last message is more than 2 days old, or the device has never sent a message. |
+| **Online** | Navixy received a message in the last 10 minutes. |
+| **Offline** | Navixy received the last message 10 minutes ago or earlier. |
+| **Never reported** | Navixy hasn't received any message from the asset's GPS devices yet. |
 
-The next message makes the asset **Online** again. Despite its name, **GPS not updated** doesn't depend on the position in the message.
+The next message makes the asset **Online** again. Navixy uses the time when it received the message, not the time on the device's clock, so a device whose clock is ahead doesn't stay **Online** longer.
 
-The map in [Tracking](../tracking/) uses its own rule and shows a device as offline after 10 minutes without a message. So an asset can be offline on the map and **Other** on this dashboard for up to 2 days.
+The map in [Tracking](../tracking/) uses the same rule and shows a device as offline after 10 minutes without a message.
 
 These panels show the connection status:
 
 * **Total assets:** The number of assets that have a GPS device and that your roles let you see.
-* **Online**, **Offline**, **GPS not updated**, and **Other:** The number of assets with each status.
-* **Connection:** The same four groups as a donut chart, with their shares of the fleet.
+* **Online**, **Offline**, and **Never reported:** The number of assets with each status.
+* **Connection:** The same three groups as a donut chart, with their shares of the fleet.
 
-Each asset has exactly one status, so the four numbers add up to **Total assets**. An asset without a GPS device isn't counted on this dashboard.
+Each asset has exactly one status, so the three numbers add up to **Total assets**. An asset without a GPS device isn't counted on this dashboard.
 
 ## Asset status
 
@@ -54,10 +53,10 @@ The asset status shows whether an asset is driving or standing. Navixy sets it f
 | **Moving** | The speed is at or above the device's moving threshold, 3 km/h by default. |
 | **Idling** | The ignition is on, but the asset is stopped or parked. |
 | **Stopped** | The asset has stood still for less than the device's parking time, for example at a traffic light. |
-| **Parked** | The asset has stood still for the device's parking time or longer, 5 minutes by default. An asset that has no position yet is also **Parked**. |
-| **Offline** | The last message is more than 2 days old, or the asset has sent no message. This is the same rule as **Offline** in [Connection status](#connection-status). |
+| **Parked** | The asset has stood still for the device's parking time or longer, 5 minutes by default. An asset that has no position yet is also **Parked**. So is an asset whose device with the newest position has sent no message for 10 minutes while another device of the asset still reports. |
+| **Offline** | Navixy received the last message 10 minutes ago or earlier, or the asset has sent no message yet. These are the assets that are **Offline** or **Never reported** in [Connection status](#connection-status). |
 
-A message without a position, such as a sensor reading, doesn't change the asset status. The asset status also doesn't change while no message arrives: an asset that stopped and then went silent stays **Stopped** and doesn't become **Parked**. After 2 days without a message, the asset status is **Offline**.
+A message without a position, such as a sensor reading, doesn't change the asset status. The asset status also doesn't change while no message arrives: an asset that stopped and then went silent stays **Stopped** and doesn't become **Parked**. After 10 minutes without a message, the asset status is **Offline**.
 
 **Parked** on this dashboard is what [Trips](trips.md) calls a stop between two trips. **Stopped** is a short halt inside a trip. **Idling** needs the ignition to be on, the same rule that **Top 10 assets by idling time** on Trips uses.
 
@@ -81,9 +80,9 @@ Two panels show speed over the last 24 hours:
 * **Average and maximum speed:** A line chart with one point per hour. One line is the fleet's average speed in that hour. The other line is the highest speed that any asset reached in that hour.
 * **Top 10 assets by speed:** The 10 assets with the highest speed in the last 24 hours. The panel leaves out assets that didn't move.
 
-**Top 10 assets by speed** shows the speed as the GPS device sent it, without removing implausible values. An implausibly high speed can come from a GPS error. To find the assets that have many positions with poor accuracy, see [GPS accuracy](conditions.md#gps-accuracy) on the Conditions dashboard.
+Both panels leave out speeds above 300 km/h, because such a speed comes from a GPS error. A lower speed that is still implausibly high can also come from a GPS error. To find the assets that have many positions with poor accuracy, see [GPS accuracy](conditions.md#gps-accuracy) on the Conditions dashboard.
 
-The average line in **Average and maximum speed** counts every message with a speed in that hour, including messages from assets that don't move. So a low average can mean that most of the fleet was parked, not that the fleet drove slowly.
+The average line in **Average and maximum speed** leaves out speeds below 3 km/h. So assets that stand don't lower the average, and an hour in which no asset drove has no average.
 
 ## Geo objects
 
@@ -100,12 +99,12 @@ The average line in **Average and maximum speed** counts every message with a sp
 | **Offline category** | How long ago **Last message** was: "24+ hours", "3+ days", "7+ days", "14+ days", or "30+ days". It shows "—" when **Last message** is less than 24 hours ago. |
 | **Last connection status** | The latest connection status of the asset, with the same values as in [Connection status](#connection-status). |
 | **Last motion status** | The last known asset status of the asset: **Moving**, **Idling**, **Stopped**, or **Parked**, as in [Asset status](#asset-status). An **Offline** asset keeps the asset status of its last position. An asset without a position shows **Unknown**. |
-| **Speed**, **Altitude**, **Heading** | The speed, the height above sea level, and the direction of travel from the latest position. The heading appears as a compass arrow and direction, such as "↗ NE". |
+| **Speed**, **Altitude**, **Heading** | The speed, the height above sea level, and the direction of travel from the latest position. The heading appears as a compass arrow and direction, such as "↗ NE". A speed above 300 km/h shows "—". |
 | **HDOP** | GPS accuracy of the latest position. HDOP (horizontal dilution of precision) is a number that the GPS device reports: the lower it is, the more accurate the position. |
 | **Latitude**, **Longitude** | The latest position. |
 | **Current geo object** | The geo objects that the asset is inside. |
 
-**Offline category** counts from the last message, so "24+ hours" appears 24 hours after the last message. An asset that has been silent for a few hours is **Other**, and its **Offline category** shows "—".
+**Offline category** counts from the last message, so "24+ hours" appears 24 hours after the last message. An asset that has been silent for a few hours is **Offline**, and its **Offline category** shows "—".
 
 The **Address** and **Satellites** columns always show "—". To choose which columns you see, use **Columns** in the panel header.
 

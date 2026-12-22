@@ -17,7 +17,7 @@ AI Assistant answers questions about your dashboards in plain language. For exam
 Anyone who can open Dashboards can use AI Assistant. It has no access settings of its own. It reads only the dashboards that your roles let you open, and only the assets and GPS devices that your roles let you see. To learn who can open Dashboards, see [Access to Dashboards](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/dashboards#access-to-dashboards).
 {% endhint %}
 
-<figure><img src="../.gitbook/assets/dashboards-ask-panel.png" alt="The Live status dashboard in Dashboards, with the AI Assistant panel open next to it. The dashboard shows tiles for total, online, offline, GPS not updated, and other assets, the Connection panel, and the Top 10 longest unreported panel. The AI Assistant panel offers two example questions: Which assets are offline, and Which values are unusual on this dashboard. The question box is at the bottom of the panel."><figcaption><p>The AI Assistant panel next to the Live status dashboard, with its example questions</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/dashboards-ask-panel.png" alt="The Live status dashboard in Dashboards, with the AI Assistant panel open next to it. The dashboard shows tiles for all assets and for the online, offline, and never reported ones, the Connection panel, and the Top 10 longest unreported panel. The AI Assistant panel offers two example questions: Which assets are offline, and Which values are unusual on this dashboard. The question box is at the bottom of the panel."><figcaption><p>The AI Assistant panel next to the Live status dashboard, with its example questions</p></figcaption></figure>
 
 Here's what you can do:
 

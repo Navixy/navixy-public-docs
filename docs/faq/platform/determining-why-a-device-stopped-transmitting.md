@@ -13,7 +13,7 @@ How can I determine why my GPS device stopped transmitting data?
 
 ## Answer
 
-Navixy can tell that a device stopped sending messages, but not why. [Tracking](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/tracking) shows a device as offline after 10 minutes without any message. The Live status dashboard uses its own periods, described in [Connection status](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/dashboards/live-status#connection-status).
+Navixy can tell that a device stopped sending messages, but not why. [Tracking](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/tracking) shows a device as offline after 10 minutes without any message. The Live status dashboard uses the same 10 minutes, as described in [Connection status](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/dashboards/live-status#connection-status).
 
 The usual causes are on the side of the device or the mobile network:
 

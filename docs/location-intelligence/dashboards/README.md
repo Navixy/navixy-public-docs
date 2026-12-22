@@ -11,7 +11,7 @@ tags:
 
 Dashboards answers the questions that a fleet team asks every day about the whole fleet. Which assets stopped reporting this morning, which vehicles drove the most in the last 14 days, and which GPS device batteries are losing charge? Its ready-to-use views show the whole fleet from the data that your GPS devices send, so you don't build or set up anything. They complement [Tracking](../tracking/), which shows where each asset is now.
 
-<figure><img src="../.gitbook/assets/dashboards-live-status.png" alt="The Live status dashboard for a fleet of 29 assets. The numbers at the top show 29 assets in total, 26 online, 3 offline, 0 with the status GPS not updated, and 0 with the status Other. Below them, a donut chart shows the same split, next to a table of the assets that haven't reported the longest, with the time of their last message."><figcaption>Live status, the first of the three dashboards</figcaption></figure>
+<figure><img src="../.gitbook/assets/dashboards-live-status.png" alt="The Live status dashboard for a fleet of 29 assets. The numbers at the top show 29 assets in total, 28 online, 0 offline, and 1 that has never reported. Below them, a donut chart shows the same split, next to a table of the assets that haven't reported the longest, with the time of their last message."><figcaption>Live status, the first of the three dashboards</figcaption></figure>
 
 {% hint style="info" %}
 **Ask about your dashboards**
@@ -57,7 +57,7 @@ To choose your own metrics and build your own dashboards, use [IoT Query Premium
 * **Asset**: The vehicle, person, or other thing that you track, as you describe it in [Business Data Repository](../bdr/). Most counts on a dashboard are counts of assets, and most table rows are assets. Some panels count trips or device events instead, or list geofences. An asset gets its data from the GPS devices assigned to it. A dashboard shows an asset by its name, or by its ID when the asset has no name. When two assets have the same name, each name gets a short code, such as "Van (20d35946)".
 * **Workspace**: A dashboard shows the assets of the workspace that you work in. You don't choose a workspace in Dashboards.
 * **Period**: Trips and Conditions show a period that ends now: 1, 6, 12, or 24 hours, or 7, 14, or 31 days. Both dashboards show the last 14 days when you open them, and you choose another period in the period menu. Live status shows the current moment and the last 24 hours and has no period menu. For a period that doesn't end now, use [Reports](../reports/).
-* **Message**: The data that a GPS device sends to Navixy, such as a position, a speed, or a sensor reading. An asset's connection status depends on when its device sent the last message.
+* **Message**: The data that a GPS device sends to Navixy, such as a position, a speed, or a sensor reading. An asset's connection status depends on when Navixy received the last message from its device.
 * **AI Assistant**: A chat next to the dashboard that answers questions about the dashboards from their panels. It's Navixy AI Assistant in Dashboards, and you open it with **Ask AI**. To learn how to use it, see [AI Assistant in Dashboards](https://app.gitbook.com/s/QZR0A6r78SoqVYXZIB0p/navixy-ai-assistant/dashboards).
 
 Each of the three dashboards answers its own question:
@@ -75,7 +75,7 @@ Dashboards shows text in English, distance in kilometers, and speed in km/h. Eac
 The Navixy platform updates each part of the data at a different rate:
 
 * **Connection status:** Navixy sets it from the time of the last message, each time the dashboard loads its data.
-* **Asset status:** Navixy updates it only when a message arrives. An asset whose device stopped sending keeps the asset status of its last message.
+* **Asset status:** Navixy updates it when a message arrives. An asset whose device stopped sending keeps the asset status of its last message for 10 minutes, and then its asset status is **Offline**.
 * **Geofences:** Navixy updates which assets are inside each geofence with each message. The dashboard shows the change when it reloads.
 * **Trips:** Navixy builds trips every 4 hours, and a trip appears only after it ends. A vehicle that is driving now has no trip for this drive yet, unless the drive has lasted more than 24 hours. For the details, see [How Navixy detects a trip](trips.md#how-navixy-detects-a-trip).
 * **Sensor values:** Navixy updates the battery, voltage, odometer, and RPM values every 4 hours. As a result, these values can be several hours older than the connection status.
