@@ -1,4 +1,4 @@
-# Version: 0.17.57
+# Version: 0.17.59
 
 # @category: geo/addresses
 """
@@ -33,6 +33,35 @@ type GisQuery @dataClass(class: ORDINARY) {
     "The language of the names in the answer, such as `de` or `pt-BR`."
     language: Locale!
   ): [GisAddressSearchResult!]!
+
+  # @category: geo/addresses
+  """
+  The places that match one search a person submitted, by Enter or a search button. Suggestions while a person types
+  go to `addressSearch`, as do searches a client runs on its own. A commercial source may answer this field where the
+  workspace's plan includes it; `source`, `attribution` and `storage` of each match's address then say so and what
+  they require.
+  """
+  userAddressSearch(
+    "The search the person submitted."
+    search: GisAddressSearchInput!
+    "The language of the names in the answer, such as `de` or `pt-BR`."
+    language: Locale!
+  ): GisAddressSearchResult!
+
+  # @category: geo/addresses
+  """
+  The address of one point a person clicked on the map. Lists of points, such as the positions of a track, go to
+  `addresses`. A commercial source may answer this field where the workspace's plan includes it; `source`,
+  `attribution` and `storage` of the address then say so and what they require.
+  """
+  userPointAddress(
+    "The point the person clicked."
+    point: GisPointInput!
+    "The detail of the address: a house's address by default."
+    level: GisAddressLevel! = HOUSE
+    "The language of the names in the answer, such as `de` or `pt-BR`."
+    language: Locale!
+  ): GisAddressResult!
 
   # @category: geo/routes
   """
@@ -474,6 +503,11 @@ type GisBounds
 enum GisSource {
   "OpenStreetMap or data derived from it, such as the boundaries of time zones, under the Open Database License."
   OPEN_STREET_MAP
+  """
+  Google Maps Platform, a commercial source under Google's terms. It answers only `userAddressSearch` and
+  `userPointAddress`; `storage` says how the result may be kept.
+  """
+  GOOGLE
 }
 
 # @category: geo/addresses
@@ -481,6 +515,8 @@ enum GisSource {
 enum GisAttribution {
   "Show \"© OpenStreetMap contributors\"."
   OPEN_STREET_MAP
+  "Show the attribution Google's terms ask of a display of Google's content wherever the result is shown."
+  GOOGLE
 }
 
 # @category: geo/addresses
@@ -488,6 +524,11 @@ enum GisAttribution {
 enum GisStoragePolicy {
   "The result may be cached and stored without a limit."
   UNRESTRICTED
+  """
+  The result may be stored only for the workspace that asked for it, to show it to that workspace. It must not take
+  the place of a later call, and must not be shown to or stored for another workspace.
+  """
+  WORKSPACE_ONLY
 }
 
 # @category: geo/routes

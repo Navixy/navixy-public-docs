@@ -42,7 +42,7 @@ To build the view, follow these steps:
 
 ### Search for the delivery address
 
-In `addressSearch`, send the text that the dispatcher entered. The query accepts up to 20 searches in one request, and this example sends one search.
+In `addressSearch`, send the text that the dispatcher entered. The query accepts up to 20 searches in one request, and this example sends one search. When the dispatcher submits the search with Enter or a search button, you can send it to `userAddressSearch` instead. It accepts one search with the same fields and returns one result. See [Which address query to use](../how-gis-search-works.md#which-address-query-to-use).
 
 ```graphql
 query FindDeliveryAddress {

@@ -9,7 +9,7 @@ tags:
 
 # How GIS search works
 
-A GIS Features query searches for addresses, routes, roads, or time zones for the points or the search texts that you send. This page explains how the 9 GIS Features queries return results and why an input gets no result. It also explains how the daily limits count your requests, and how to credit, store, and draw the results. It's for developers who add address search, routing, or speeding checks to an app. For the requests themselves, see [Finding addresses and places](guides/finding-addresses-and-places.md) and [Planning a delivery route](guides/planning-a-delivery-route.md).
+A GIS Features query searches for addresses, routes, roads, or time zones for the points or the search texts that you send. This page explains how the 11 GIS Features queries return results and why an input gets no result. It also explains how the daily limits count your requests, and how to credit, store, and draw the results. It's for developers who add address search, routing, or speeding checks to an app. For the requests themselves, see [Finding addresses and places](guides/finding-addresses-and-places.md) and [Planning a delivery route](guides/planning-a-delivery-route.md).
 
 ## What each query returns
 
@@ -19,6 +19,8 @@ All GIS Features queries are nested under the `geo` field of the `Query` type: `
 | --- | --- | --- |
 | [addresses](api-reference/addresses.md#addresses) | The address of each point | Up to 100 points |
 | [addressSearch](api-reference/addresses.md#addresssearch) | The places that match each search text | Up to 20 searches |
+| [userAddressSearch](api-reference/addresses.md#useraddresssearch) | The places that match one search text that a person submitted in your app | 1 search |
+| [userPointAddress](api-reference/addresses.md#userpointaddress) | The address of one point that a person clicked on the map | 1 point |
 | [routes](api-reference/routes.md#routes) | The route through a list of waypoints, with its distance, duration, and line | 1 route with 2 to 20 waypoints |
 | [routeMatrix](api-reference/routes.md#routematrix) | The travel time and the road distance from each source point to each target point | Up to 2,500 sources, 2,500 targets, and 2,500 pairs |
 | [reachableAreas](api-reference/routes.md#reachableareas) | The area that a vehicle or a person can reach from a point within a time or a distance | 1 area with 1 to 4 limits |
@@ -29,9 +31,18 @@ All GIS Features queries are nested under the `geo` field of the `Query` type: `
 
 On this page, a search is the work that Navixy does for one input, such as one point, one search text, or one route.
 
+## Which address query to use
+
+Use the 2 `user` queries for one action of a person in your app, and the list queries for everything else:
+
+* Send a search that a person submits, with Enter or a search button, to `userAddressSearch`. Send the suggestions while the person types, and the searches that your app sends by itself, to `addressSearch`.
+* Send a point that a person clicks on the map to `userPointAddress`. Send lists of points, such as the positions of a track, to `addresses`.
+
+Where the workspace's plan includes a commercial source, the `user` queries can return results from that source. The result then says so in its `source`, `attribution`, and `storage` fields. See [How to credit and store results](#how-to-credit-and-store-results). Without such a plan, the `user` queries return the same results as `addressSearch` and `addresses`.
+
 ## How results match inputs
 
-A query returns one result for each input, in the order of the inputs. An empty list returns an empty list. To find the result of an input, use the input's position in the list.
+A query returns one result for each input, in the order of the inputs. An empty list returns an empty list. To find the result of an input, use the input's position in the list. `userAddressSearch` and `userPointAddress` accept one input and return one result, not a list.
 
 Each result has 3 fields. The following table shows them for `addresses`:
 
@@ -102,13 +113,15 @@ The following table lists the default daily limits. Your workspace can have diff
 
 Navixy counts the searches as follows:
 
-* Each input of a list counts as one search. A list with the same input twice can count that input twice, so remove repeated inputs before you send a list.
+* Each input counts as one search. `userAddressSearch` counts toward the limit of `addressSearch`, and `userPointAddress` counts toward the limit of `addresses`.
+* In `addresses` and `addressSearch`, equal inputs of one request count once. Inputs are equal when all their values are equal, such as 2 points with the same latitude and longitude. 2 points that are close but not equal count twice.
+* In `nearestRoads` and `timeZones`, each input counts, also a repeated one. Remove repeated points before you send a list.
 * In `routeMatrix`, each pair of a source and a target counts as one search.
 * In `roadsAlongTrack`, each point after the context points counts as one search.
 * The geo objects that `reachableAreas` returns don't count. Each further page of geo objects is a new `reachableAreas` request, and its area counts again.
 * The address fields and the `snapToRoad` option of [Tracking](../tracking/README.md) use the same searches, and they also count toward the workspace's daily limits. See [Trips and stops](../tracking/api-reference/trips.md).
 
-When the limit has room for only a part of a list, the first inputs get results. The other inputs are refused with `DAILY_LIMIT_EXCEEDED`. In `routeMatrix`, the first sources get all their legs, and every pair of a later source is refused.
+When the limit has room for only a part of a list, the first inputs get results. The other inputs are refused with `DAILY_LIMIT_EXCEEDED`. In `addresses` and `addressSearch`, an input that equals an input with a result gets that result too. In `routeMatrix`, the first sources get all their legs, and every pair of a later source is refused.
 
 ## How to credit and store results
 
@@ -116,13 +129,13 @@ An address, a route, a leg, a reachable area, a road, and a time zone each have 
 
 | Field | What it says |
 | --- | --- |
-| `source` | The data that the result comes from. `OPEN_STREET_MAP` means OpenStreetMap or data built from it. |
-| `attribution` | The credit that you show wherever you show the result. For `OPEN_STREET_MAP`, show "© OpenStreetMap contributors" with the result. |
-| `storage` | How long you may store the result. `UNRESTRICTED` means that you may cache and store it without a time limit. |
+| `source` | The data that the result comes from. `OPEN_STREET_MAP` means OpenStreetMap or data built from it. `GOOGLE` means Google Maps Platform, under Google's terms. Only `userAddressSearch` and `userPointAddress` return `GOOGLE`. |
+| `attribution` | The credit that you show wherever you show the result. For `OPEN_STREET_MAP`, show "© OpenStreetMap contributors" with the result. For `GOOGLE`, show the attribution that Google's terms require. |
+| `storage` | How you may store the result. `UNRESTRICTED` means that you may cache and store it without a time limit. `WORKSPACE_ONLY` means that you may store the result only for the workspace that requested it, and show it only to that workspace. Don't use a stored `WORKSPACE_ONLY` result in place of a new request. |
 
 A search match, an order of stops, and a speeding interval have only `attribution`. Read `source` and `storage` from the address or the route inside them.
 
-At the moment, each field has one value. Navixy can add values later, so give your code a default branch for a value that it doesn't know. Check the [Addresses](api-reference/addresses.md#gisattribution) reference before you show or store a result with such a value.
+Navixy can add values later, so give your code a default branch for a value that it doesn't know. Check the [Addresses](api-reference/addresses.md#gisattribution) reference before you show or store a result with such a value.
 
 ## How to draw route lines and area borders
 
@@ -155,7 +168,7 @@ A GIS Features query needs a role that has the matching feature. Without the fea
 
 | Feature | Queries |
 | --- | --- |
-| `geo.read` | `addresses`, `addressSearch`, and `timeZones` |
+| `geo.read` | `addresses`, `addressSearch`, `userAddressSearch`, `userPointAddress`, and `timeZones` |
 | `geo.route` | `routes`, `routeMatrix`, `reachableAreas`, and `stopOrders` |
 | `geo.telematics` | `nearestRoads` and `roadsAlongTrack` |
 
@@ -171,6 +184,8 @@ These limits apply to the inputs of one request. A request over a limit returns 
 | --- | --- |
 | `addresses`, `nearestRoads`, `timeZones` | 100 points |
 | `addressSearch` | 20 searches. Each `text` has at most 255 characters, and `matchLimit` is from 1 to 10. |
+| `userAddressSearch` | 1 search, with the same rules as a search of `addressSearch` |
+| `userPointAddress` | 1 point |
 | `routes` | 1 route with 2 to 20 waypoints |
 | `routeMatrix` | 2,500 sources, 2,500 targets, and 2,500 pairs of a source and a target |
 | `reachableAreas` | 1 area with 1 to 4 different limits. A time limit is from 1 second to 1 hour, and a distance limit is from 1 to 100,000 meters. |

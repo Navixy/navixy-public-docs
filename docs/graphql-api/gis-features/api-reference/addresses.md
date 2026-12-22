@@ -146,6 +146,144 @@ The places that match one search.
 
 ---
 
+### userAddressSearch
+
+The places that match one search a person submitted, by Enter or a search button. Suggestions while a person types
+  go to `addressSearch`, as do searches a client runs on its own. A commercial source may answer this field where the
+  workspace's plan includes it; `source`, `attribution` and `storage` of each match's address then say so and what
+  they require.
+
+```graphql
+userAddressSearch(
+    search: GisAddressSearchInput!
+    language: Locale!
+  ): GisAddressSearchResult!
+```
+
+**Arguments**
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `search` | `GisAddressSearchInput!` | The search the person submitted. |
+| `language` | [Locale](../../core-api-reference/common.md#locale)! | The language of the names in the answer, such as `de` or `pt-BR`. |
+
+**Input types:**
+
+<details>
+
+<summary>GisAddressSearchInput</summary>
+
+One text to look up.
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `text` | `String!` | The text, such as a street and a city. Runs of whitespace count as one space; not blank, at most 255 characters. |
+| `preferredBounds` | [GisBoundsInput](#gisboundsinput) | The box where matches are preferred. Matches outside it still count, ranked lower, unless `withinBoundsOnly` is true. Absent: no box is preferred. A box that crosses the 180th meridian ranks nothing, as if absent, since the engine cannot hold such a box. |
+| `withinBoundsOnly` | `Boolean!` | True answers only the matches that lie in `preferredBounds`, and a search with none there is NOT_FOUND. A place, an address or a point of interest lies in the box when its centre does; an area such as a country or a postcode area when its bounding box reaches into the box, so "Deutschland" held to a box around Berlin answers Germany. True needs `preferredBounds` whose box does not cross the 180th meridian, since the engine would filter by the rest of the world; otherwise the field fails with VALIDATION_ERROR naming `withinBoundsOnly`. False by default: the box only ranks the matches. |
+| `matchLimit` | `Int!` | The most matches the search answers, from 1 to 10. |
+| `countryCodes` | [[CountryCode](../../core-api-reference/common.md#countrycode)!]! | The countries the matches lie in; every country when empty. |
+
+</details>
+
+<details>
+
+<summary>GisBoundsInput</summary>
+
+A box of the map between its north-west and south-east corners.
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `northWest` | [GisPointInput](#gispointinput)! | The north-west corner. Its latitude is not below the south-east corner's. |
+| `southEast` | [GisPointInput](#gispointinput)! | The south-east corner. Its longitude may be west of the north-west corner's: such a box crosses the 180th meridian. |
+
+</details>
+
+<details>
+
+<summary>GisPointInput</summary>
+
+A point of the map.
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `lat` | [Latitude](../../core-api-reference/common.md#latitude)! |  |
+| `lng` | [Longitude](../../core-api-reference/common.md#longitude)! |  |
+
+</details>
+
+**Output types:**
+
+<details>
+
+<summary>GisAddressSearchResult</summary>
+
+The places that match one search.
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `status` | [GisLookupStatus](#gislookupstatus)! |  |
+| `matches` | [[GisAddressMatch](#gisaddressmatch)!] | The matches, one or more. Set only when `status` is FOUND. |
+| `refusalReason` | [GisRefusalReason](#gisrefusalreason) | Why the search was not run. Set only when `status` is REFUSED. |
+
+</details>
+
+---
+
+### userPointAddress
+
+The address of one point a person clicked on the map. Lists of points, such as the positions of a track, go to
+  `addresses`. A commercial source may answer this field where the workspace's plan includes it; `source`,
+  `attribution` and `storage` of the address then say so and what they require.
+
+```graphql
+userPointAddress(
+    point: GisPointInput!
+    level: GisAddressLevel! = HOUSE
+    language: Locale!
+  ): GisAddressResult!
+```
+
+**Arguments**
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `point` | `GisPointInput!` | The point the person clicked. |
+| `level` | [GisAddressLevel](#gisaddresslevel)! | The detail of the address: a house's address by default. |
+| `language` | [Locale](../../core-api-reference/common.md#locale)! | The language of the names in the answer, such as `de` or `pt-BR`. |
+
+**Input types:**
+
+<details>
+
+<summary>GisPointInput</summary>
+
+A point of the map.
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `lat` | [Latitude](../../core-api-reference/common.md#latitude)! |  |
+| `lng` | [Longitude](../../core-api-reference/common.md#longitude)! |  |
+
+</details>
+
+**Output types:**
+
+<details>
+
+<summary>GisAddressResult</summary>
+
+The address of one point.
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `status` | [GisLookupStatus](#gislookupstatus)! |  |
+| `address` | [GisAddress](#gisaddress) | The address. Set only when `status` is FOUND. |
+| `refusalReason` | [GisRefusalReason](#gisrefusalreason) | Why the point was not looked up. Set only when `status` is REFUSED. |
+
+</details>
+
+---
+
 ## Objects
 
 <a id="gisaddressresult"></a>
@@ -343,6 +481,7 @@ The data a result comes from: an address, a leg, a route, a reachable area, a ro
 | Value | Description |
 | ----- | ----------- |
 | `OPEN_STREET_MAP` | OpenStreetMap or data derived from it, such as the boundaries of time zones, under the Open Database License. |
+| `GOOGLE` | Google Maps Platform, a commercial source under Google's terms. It answers only `userAddressSearch` and `userPointAddress`; `storage` says how the result may be kept. |
 
 ---
 
@@ -355,6 +494,7 @@ The credit a display of a result needs.
 | Value | Description |
 | ----- | ----------- |
 | `OPEN_STREET_MAP` | Show \"© OpenStreetMap contributors\". |
+| `GOOGLE` | Show the attribution Google's terms ask of a display of Google's content wherever the result is shown. |
 
 ---
 
@@ -367,6 +507,7 @@ How long a caller may store a result.
 | Value | Description |
 | ----- | ----------- |
 | `UNRESTRICTED` | The result may be cached and stored without a limit. |
+| `WORKSPACE_ONLY` | The result may be stored only for the workspace that asked for it, to show it to that workspace. It must not take the place of a later call, and must not be shown to or stored for another workspace. |
 
 ---
 

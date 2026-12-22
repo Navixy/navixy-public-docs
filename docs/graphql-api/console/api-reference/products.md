@@ -63,11 +63,13 @@ One product a workspace may or does have enabled, as Console reports it.
 
 ### productCatalog
 
-Console's own product catalog.
+Console's own product catalog: the billable products by default, or with `billableOnly: false` the
+  products a role may name.
 
 ```graphql
 productCatalog(
     activeOnly: Boolean! = true
+    billableOnly: Boolean! = true
   ): [ConsoleProductCatalogEntry!]!
 ```
 
@@ -76,6 +78,7 @@ productCatalog(
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `activeOnly` | `Boolean!` | Restrict to products Console currently offers. Defaults to true. |
+| `billableOnly` | `Boolean!` | Restrict to billable products, the ones a plan can sell. Defaults to true. With false, Console answers the catalog IAM checks a role against: every first-party product, billable or not, which adds non-billable products such as console, billing and iam, and the Marketplace applications that IAM can grant. An application IAM cannot grant is then left out. Console's own role form asks this way. |
 
 **Output types:**
 
