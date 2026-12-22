@@ -44,14 +44,14 @@ The AI client answers with the figures and their units. It can also add up, sort
 
 The AI client reads one topic at a time, for one period. It first reads the figures of the period, for example for each asset or each day. It reads single trips, violations, fuel events, and visits only when your question needs them, because each read counts toward the [limit](#limits).
 
-In a role, each kind of Reports data has a **Report template**. 3 templates are report types, with a report page in Reports. The **Fuel** and **Locations and visits** templates have no report page. They only give the role access to fuel data and to visits, so the client can't prepare a report link for them.
+In a role, each kind of Reports data has a **Report template**. 4 templates are report types, with a report page in Reports. The **Fuel** template has no report page. It only gives the role access to fuel data. The client can't prepare a report link for fuel data.
 
 | Topic | What the client can answer | Report template in the role |
 | ----- | -------------------------- | --------------------------- |
 | Trips | Trips and stops, distance, driving time, stop time, top speed, average speed, and stops per 100 km. Single trips and stops, with their times, distance, and speeds, the coordinates where each trip started and ended, and the coordinates of each stop. The track of one trip: its positions with times and speeds. | [Trips and stops](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/reports/trips-and-stops) |
 | Driving | For each vehicle: driving time, distance, speeding, the largest excess over the speed limit, the share of driving time spent speeding, harsh braking, harsh acceleration, and harsh cornering, each of the last 3 also per 100 km, and all 4 types together per 100 km. Also the other violation types, such as zone exits. Single violations, with their times, limit, peak value, coordinates, and the geo object that a zone violation names. | [Driver behavior](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/reports/driver-behavior) |
 | Fuel | Fuel used, refueled, drained, and used while idling, the last fuel level, liters per 100 km and per engine hour, and the number of days that the fuel lasts. Single refuels, drains, and anomalies, with the tank, the fuel levels before and after, and the volume. | **Fuel** |
-| Visits | Visits and passes through geo objects, the hours inside, and the average stay, also for a part of each day, such as 18:00 to 08:00. Single visits, with the entry and exit times and the stay. | **Locations and visits** |
+| Visits | Visits and passes through geo objects, the hours inside, and the average stay, also for a part of each day, such as 18:00 to 08:00. Single visits, with the entry and exit times and the stay. | [Locations and visits](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/reports/locations-and-visits) |
 | Sensors | For each sensor: the number of readings, the last, minimum, maximum, and average reading, the coverage, and the pauses. The readings over time: one point for each interval that has a reading. | [Sensor readings](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/reports/sensor-readings) |
 
 The client gets the figures for all assets together, or for each asset, for each day, or for each asset on each day. It gets visits also for each geo object, and violations also for each violation type. It reads only the assets, GPS devices, and geo objects that the role allows in Business Data Repository.
@@ -87,7 +87,7 @@ The client learns the names of geo objects from the visits that it reads. Then i
 
 ## Report links
 
-The AI client can prepare a report and give you a link that opens the report in Reports. Links work for **Trips and stops**, **Driver behavior**, and **Sensor readings**. The report opens with the period, the assets, and the view options that the client chose, such as the **Days** tab. Navixy checks the report before it returns the link, so the report opens as prepared. When the interval of **Sensor readings** is too short for the period, Navixy uses the shortest interval that the period allows. The client tells you about the change.
+The AI client can prepare a report and give you a link that opens the report in Reports. Links work for **Trips and stops**, **Locations and visits**, **Driver behavior**, and **Sensor readings**. The report opens with the period, the assets, and the view options that the client chose, such as the **Days** tab. Navixy checks the report before it returns the link, so the report opens as prepared. When the interval of **Sensor readings** is too short for the period, Navixy uses the shortest interval that the period allows. The client tells you about the change. **Locations and visits** opens for all geo objects, with a **Minimum visit** of 2 minutes.
 
 A report link covers a period of at most 31 days. Open the link in a browser where you are signed in to Navixy. The link opens the report in the workspace that the client read.
 

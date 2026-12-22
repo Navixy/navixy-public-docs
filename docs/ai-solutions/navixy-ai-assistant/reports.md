@@ -17,7 +17,7 @@ tags:
 Anyone who can open Reports can use **Ask AI**. AI Assistant has no access settings of its own. It proposes only the report types that you can run, and it uses only the assets that your roles let you see. To learn who can open Reports, see [Access to Reports](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/reports#access-to-reports).
 {% endhint %}
 
-<figure><img src="../.gitbook/assets/reports-ask-panel.png" alt="The Trips and stops report in Reports, with the AI Assistant panel open next to it. The report shows the totals for yesterday in six tiles and a table with one row for each asset. The Ask AI button is at the top of the report. The AI Assistant panel says to describe the report you need in plain words and offers four example questions: Trips of all my assets yesterday, Sensor readings for last week, Driving violations for last week, and Which reports can I run. The question box is at the bottom of the panel."><figcaption><p>The AI Assistant panel next to Trips and stops, with its example questions</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/reports-ask-panel.png" alt="The Trips and stops report in Reports for 6 assets and yesterday, with the AI Assistant panel open next to it. The report shows the totals in six tiles and a table with one row for each asset. The Ask AI button is at the top of the report. The AI Assistant panel says to describe the report you need in plain words and offers five example questions: Trips of all my assets yesterday, Visits to my geo objects yesterday, Sensor readings for last week, Driving violations for last week, and Which reports can I run. The question box is at the bottom of the panel."><figcaption><p>The AI Assistant panel next to Trips and stops, with its example questions</p></figcaption></figure>
 
 Here's what you can do:
 
@@ -56,6 +56,8 @@ You can name periods in everyday words. "Last week" and the other periods of the
 AI Assistant can answer with figures from **Trips and stops** and **Sensor readings**, such as the distance that each asset drove. The figures are totals for the period: for all the assets, for each asset, or for each sensor. AI Assistant doesn't list single trips, stops, or sensor readings. To see them, open the report.
 
 For **Driver behavior**, AI Assistant can describe the report and propose it, but answers no figures from it. Its proposal opens the report for all violation types.
+
+For **Locations and visits**, AI Assistant can also describe the report and propose it, but answers no figures from it. Its proposal opens the report for all geo objects, with a **Minimum visit** of 2 minutes. On the **Locations and visits** page, **Apply** changes only the period and the assets, and keeps the geo objects and the minimum visit that the page shows.
 
 ## Dictation
 

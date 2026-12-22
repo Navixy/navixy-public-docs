@@ -33,6 +33,7 @@
   * [Manage reports](reports/manage-reports.md)
   * [How report data is prepared](reports/how-report-data-works.md)
   * [Trips and stops](reports/trips-and-stops.md)
+  * [Locations and visits](reports/locations-and-visits.md)
   * [Sensor readings](reports/sensor-readings.md)
   * [Driver behavior](reports/driver-behavior.md)
   * [Troubleshooting reports](reports/troubleshooting.md)

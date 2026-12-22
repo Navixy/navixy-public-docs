@@ -30,7 +30,7 @@ To connect your AI client to Analytics MCP, follow these steps:
 
 The key's role decides which workspaces, products, and data the AI client can read. Use a role of your organization or create a role for AI clients. A system role, such as Owner, can't be given to an API key. Check that the role includes these products:
 
-* **Reports**, with the **Standard reporting** feature and the report templates of the data that the client may read. Each report template needs both **View** and **execute**. Besides the report types, the **Fuel** template gives access to fuel data, and the **Locations and visits** template gives access to visits to geo objects. These 2 templates have no report page.
+* **Reports**, with the **Standard reporting** feature and the report templates of the data that the client may read. Each report template needs both **View** and **execute**. The **Locations and visits** report type also gives access to visits to geo objects. Besides the report types, the **Fuel** template gives access to fuel data. It has no report page.
 * **Dashboards**, with the **Standard dashboards** feature and the dashboards that the client may read.
 * **Business Data Repository**, with the **View** action for assets and devices. To read visits to geo objects in Reports, the role also needs the **View** action for geo objects. To read fuel data, the **View** action must cover all devices.
 

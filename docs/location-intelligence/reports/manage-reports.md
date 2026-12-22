@@ -23,9 +23,9 @@ Reports shows one report type at a time. You choose it in the Reports menu.
 To open a report, follow these steps:
 
 1. Click **Reports** on the sidebar.
-2. In the Reports menu, click **Trips and stops**, **Sensor readings**, or **Driver behavior**.
+2. In the Reports menu, click **Trips and stops**, **Locations and visits**, **Sensor readings**, or **Driver behavior**.
 
-**Trips and stops** opens for **All assets** and **Yesterday** and runs immediately. **Driver behavior** opens for **All assets** and **Last week** and runs immediately. **Sensor readings** opens for **Yesterday** with no assets and asks you to choose them. Choose the assets, then click **Run**. See [Run a report](#run-a-report).
+**Trips and stops** opens for **All assets** and **Yesterday** and runs immediately. **Locations and visits** opens for **All assets**, **All geo objects**, and **Yesterday** and runs immediately. **Driver behavior** opens for **All assets** and **Last week** and runs immediately. **Sensor readings** opens for **Yesterday** with no assets and asks you to choose them. Choose the assets, then click **Run**. See [Run a report](#run-a-report).
 
 To make the Reports menu narrow, click **Collapse menu**. The menu then shows only icons. To show the names again, click **Expand menu**.
 
@@ -81,7 +81,7 @@ A report's dates and times are in your computer's time zone. The report names th
 
 ## Share a report by its link
 
-A report's page address keeps the assets, the dates, the open tabs, and the filters. It also keeps the interval of **Sensor readings** and the violation types of **Driver behavior**. It keeps the open panel too, such as a trip panel or a reading panel. A link to the page or a bookmark opens the same report.
+A report's page address keeps the assets, the dates, the open tabs, and the filters. It also keeps the interval of **Sensor readings**, the violation types of **Driver behavior**, and the geo objects and the minimum visit of **Locations and visits**. It keeps the open panel too, such as a trip panel, a reading panel, or a visit panel. A link to the page or a bookmark opens the same report.
 
 To share a report, follow these steps:
 
@@ -95,7 +95,7 @@ When another person opens the link, Reports uses that person's own access. To se
 
 ## Show and hide columns
 
-Each report table has its own columns menu. Some columns always show: **Asset** in the **By asset** table, **Day** in the **By day** table, and **Sensor** in **Sensor readings**. In **Driver behavior**, **Asset** and **Total** always show in the **Summary by asset** table. Its violation type columns follow the violation types that you choose in the report.
+Each report table has its own columns menu. Some columns always show: **Asset** in the **By asset** table, **Day** in the **By day** table, and **Sensor** in **Sensor readings**. In **Driver behavior**, **Asset** and **Total** always show in the **Summary by asset** table. Its violation type columns follow the violation types that you choose in the report. In the **Visit log** of **Locations and visits**, you can hide any column, but the last column that shows stays. If the log is sorted by a column that you hide, the latest entry comes first until the column shows again.
 
 To show or hide columns, follow these steps:
 
@@ -124,8 +124,9 @@ The file contains the table as it shows on screen. Hidden columns are left out. 
 * In **Driver behavior**, the file of the **Summary by asset** table ends with a column that counts the trips and stops not calculated yet.
 * In **Driver behavior**, the file of the **Violations** table adds the **Unit**, **Geo object**, and **Trip or stop start** columns. The file gives the duration of a violation in seconds.
 * In the files of **Driver behavior**, a cell without a number has the same words as on screen, such as **No rule**. A row with **No data for this period** has empty violation cells.
+* In **Locations and visits**, the file of the **Visit log** gives the duration in minutes, in the **Duration (min)** column, and Excel shows whole minutes. A visit that hasn't ended has **Inside** in the **Exit** column. When the log lists the visits of one asset, the file keeps the **Asset** column, also when you hide it. When it lists the visits to one geo object, the file keeps the **Geo object** column.
 
-The column headings name the unit and the time zone, for example **Distance (km)** and **Start (Europe/Berlin)**. Durations are in decimal hours: 1 hour 15 minutes is 1.25. Excel shows two decimals, and the CSV file has up to six, such as 2.083333 for 2 hours 5 minutes.
+The column headings name the unit and the time zone, for example **Distance (km)** and **Start (Europe/Berlin)**. Except in the **Visit log** file, durations are in decimal hours: 1 hour 15 minutes is 1.25. Excel shows two decimals, and the CSV file has up to six, such as 2.083333 for 2 hours 5 minutes.
 
 The file name has the table and the first and last day of the period, for example `trips-and-stops-log-2026-10-01-2026-10-07.xlsx`. For a period of one day, the name has one date.
 
@@ -137,7 +138,7 @@ If the file isn't saved, the menu shows "Failed to create the file. Try again, o
 
 ## Report types with a lock
 
-Besides **Trips and stops**, **Sensor readings**, and **Driver behavior**, the Reports menu shows other report types with <picture><source srcset="../.gitbook/assets/icons/reports-lock-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/reports-lock.svg" alt="Locked" data-size="line"></picture>. Click one of them to see what it reports.
+Besides **Trips and stops**, **Locations and visits**, **Sensor readings**, and **Driver behavior**, the Reports menu shows other report types with <picture><source srcset="../.gitbook/assets/icons/reports-lock-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/reports-lock.svg" alt="Locked" data-size="line"></picture>. Click one of them to see what it reports.
 
 These report types are offered as paid options. Contact Navixy to add them to your workspace.
 

@@ -19,6 +19,8 @@ Navixy adds a trip to report data only after the trip ends. A trip ends when the
 
 When the GPS device sends no data for more than 15 minutes, the trip ends at the last position before the gap. Navixy adds this trip when the GPS device sends data again, or about 32 hours after the trip started. To see where an asset is now, use [Tracking](../tracking/).
 
+Navixy adds visits to geo objects every hour. A visit appears in [Locations and visits](locations-and-visits.md) up to about 1 hour and 20 minutes after the GPS device enters the geo object.
+
 Driver behavior counts the violations of a trip or a stop only after Navixy calculates them. Navixy calculates violations every 4 hours, so they appear up to about 5 hours after the trip or stop ends. See [When a violation type shows a number](driver-behavior.md#when-a-violation-type-shows-a-number).
 
 ## How far back report data goes
@@ -30,6 +32,7 @@ Navixy keeps each kind of report data for a fixed time. Navixy keeps sensor read
 | Trips and stops | 6 months |
 | Sensor readings, in 5-minute to 30-minute steps | 3 months |
 | Sensor readings, in 1-hour steps | 12 months |
+| Visits to geo objects | 3 months after the visit ends |
 
 A report has no data for a period that is older than the time shown in the table. For sensor readings from 3 to 12 months ago, Navixy keeps only the 1-hour steps.
 

@@ -95,8 +95,9 @@ The report types in `templates`:
 | `trips_and_stops` | Trips and stops | `trips` | `tab`, `kind` |
 | `sensor_readings` | Sensor readings | `sensors` | `step` |
 | `driver_performance` | Driver behavior | `driver` | None |
+| `locations_and_visits` | Locations and visits | `places` | None |
 
-The **Fuel** and **Locations and visits** report templates are never in `templates`: they have no report page. They only give access to the `fuel` and `places` domains.
+The **Fuel** report template is never in `templates`: it has no report page. It only gives access to the `fuel` domain.
 
 When the role includes the **Standard reporting** feature but no report template, `templates` and `domains` are empty lists. The `context` call reads no data, so it doesn't count toward the limit of calls that read data.
 
@@ -339,7 +340,7 @@ Analytics MCP ignores a parameter that `propose_report` doesn't have, and Report
 
 The response has the checked report in `report`, `from`, `to`, `assets`, and `view`, and the link in `link`. When the `step` is too short for the period, Reports uses the shortest interval that the period allows. Then `adjusted` names the changed field and the reason. Reports refuses every other mistake with the error `invalid_tool_call`.
 
-The link opens the report in Reports, in the call's workspace. The link has no time zone: the report page uses the browser's time zone. When the period ends after today in the browser's time zone, the report opens with its default period.
+The link opens the report in Reports, in the call's workspace. A link to `locations_and_visits` opens the report for all geo objects, with a **Minimum visit** of 2 minutes. The link has no time zone: the report page uses the browser's time zone. When the period ends after today in the browser's time zone, the report opens with its default period.
 
 `propose_report` reads no data, so it doesn't count toward the limit of calls that read data.
 
