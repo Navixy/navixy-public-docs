@@ -39,7 +39,7 @@ A template has no devices connected, and its **Data Source** node shows **Show w
 
 A template with a **Webhook** node sends requests to an example address. The node shows **Show warning details**, which asks for credentials if the receiving service requires them. Open the node and enter the URL, headers, and body of your own system. See [Webhook](../nodes/webhook.md).
 
-A template with **Device Action** nodes has commands for the device models that the node titles name. Commands reach Teltonika devices only. Check the commands against the documentation of your devices. See [Device Action](../nodes/device-action.md).
+A template with **Device Action** nodes has commands for the device models that the node titles name. Check that your devices receive commands, and check the commands against the documentation of your devices. See [Device Action](../nodes/device-action.md).
 
 If the template has neither node, skip this step.
 {% endstep %}
@@ -93,7 +93,7 @@ The else branches of **The device is unhealthy** and **Reboot needed** lead to *
 
 Before you save the flow, check the following:
 
-* Commands reach Teltonika devices only, so **Jimi/Concox reboot** sends nothing. See [Device Action](../nodes/device-action.md#what-the-node-does).
+* Both reboot nodes send their command to the device that sent the message, whatever its vendor. If all your devices are of one vendor, delete the reboot node of the other vendor. See [Device Action](../nodes/device-action.md#what-the-node-does).
 * To change the satellite threshold, edit the condition of **The device is unhealthy**.
 * To change the interval between reboots, edit `86400000` in the condition of **Reboot needed**. The value is in milliseconds: 86,400,000 ms is 24 hours.
 
@@ -159,7 +159,7 @@ Before you save the flow, check the following:
 
 * In **Hardware key check**, replace `ALLOWED_HW_KEY_1`, `ALLOWED_HW_KEY_2`, and `ALLOWED_HW_KEY_3` with your key IDs. Add or remove IDs as needed.
 * In **Telegram alert**, replace `<YOUR_TOKEN>` in the URL with your bot's token, and `YOUR_CHAT_ID` in the body with your chat ID. To use another messenger, replace the URL, the headers, and the body. See [Webhook](../nodes/webhook.md).
-* The engine commands are for Teltonika devices, and commands reach Teltonika devices only. See [Device Action](../nodes/device-action.md#what-the-node-does).
+* The engine commands are for Teltonika devices. For devices of another vendor, replace them with the commands of your device model. See [Device Action](../nodes/device-action.md#what-the-node-does).
 
 ## Templates and uploaded flows
 

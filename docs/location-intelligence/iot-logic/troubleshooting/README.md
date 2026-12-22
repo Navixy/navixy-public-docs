@@ -131,7 +131,7 @@ If a dashboard stopped showing a value, the missing value is the calculated attr
 
 A **Device Action** node should have sent a command, and the device didn't act on it. The interface doesn't show the status of a command, so work through these checks:
 
-* **Check the device model.** Only Teltonika devices receive commands. For a device of any other model, or a device without an IMEI, the node sends nothing, and nothing on screen says so.
+* **Check the device model.** Only the devices of Teltonika, Suntech, Jimi IoT (Concox), Galileosky, TopFlyTech, Assistant Telematics, and HHD receive commands. For a device of another vendor, or a device without an identifier such as an IMEI, the node sends nothing, and nothing on screen says so. A **Switch output** action for an output that the model doesn't have can't switch anything either, so check the device's outputs.
 * **Check that the node is on a conditional branch.** If no **IF/THEN Logic** node comes before the **Device Action** node on its path, the node runs on every message. If it follows a condition that is never true, it never runs at all.
 * **Check the condition.** Look at the attributes in [Flow monitoring](../monitoring.md) and work out whether the condition was true for the message.
 * **Check the custom mappings.** On the **Advanced** tab, a custom mapping sends the commands for a source device to its target devices instead. The source device gets no command unless it is one of the targets too.

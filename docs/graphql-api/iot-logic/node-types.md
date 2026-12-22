@@ -216,7 +216,7 @@ For example, a mapping can send the commands of a trailer sensor to the tractor 
 * Navixy adds the commands to the command queue of the device. A `setOutput` command waits up to 3 days for an offline device, and a `rawCommand` waits up to 1 hour. At most 100 commands wait for one device, and Navixy refuses and loses a newer one. A command that is the same as one already waiting isn't added again.
 * The queue sends `setOutput` commands first, so a `setOutput` command can reach the device before an earlier `rawCommand` that is still waiting.
 * Delivery is at most once: Navixy doesn't send a lost command again. The API doesn't return the delivery status of a command.
-* Only Teltonika device models receive commands. Navixy sends `setOutput` as the Teltonika `setdigout` command, and `rawCommand` text over GPRS. For a device of any other model, or a device without an IMEI, Navixy sends nothing and reports no error.
+* Only the device models of seven vendors receive commands: Teltonika, Suntech, Jimi IoT (Concox), Galileosky, TopFlyTech, Assistant Telematics, and HHD. Navixy sends `setOutput` as the output command of the device model, such as the Teltonika `setdigout` command, and `rawCommand` text over GPRS. For a device of another vendor, or a device without an identifier such as an IMEI, Navixy sends nothing and reports no error. A `setOutput` for an output that the model doesn't have switches nothing: depending on the model, Navixy sends no command or a command that the device can't carry out, and reports no error.
 
 ### Rules
 

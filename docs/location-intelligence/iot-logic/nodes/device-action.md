@@ -31,7 +31,7 @@ By default, a command goes to the device that sent the message. On the **Advance
 The node sends its commands on every message that reaches it, not only when a value changes. While a condition stays true, a device that reports every 10 seconds gets a command every 10 seconds. A message that answers a command doesn't trigger the node.
 
 {% hint style="warning" %}
-**Commands reach Teltonika devices only.** Other device models, and devices without an IMEI, receive nothing, and nothing on screen says so. Check the device model before you build a flow around a command.
+**Commands reach the devices of seven vendors:** Teltonika, Suntech, Jimi IoT (Concox), Galileosky, TopFlyTech, Assistant Telematics, and HHD. Devices of other vendors, and devices without an identifier such as an IMEI, receive nothing, and nothing on screen says so. Not every model has the output that a **Switch output** action names. For such an output, the node sends nothing to some models and a command that the device can't carry out to others. Check the device model and its outputs before you build a flow around a command.
 {% endhint %}
 
 ## Where it sits in a flow
