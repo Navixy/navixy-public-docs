@@ -12,10 +12,15 @@ The following **inbound** ports must be opened on the server:
 
 * 80 TCP - HTTP communication
 * 443 TCP - HTTPS communication. If you don't plan to use HTTPS this is not necessary
-* 8383 TCP - Websocket, necessary for the GPRS air console
 * 4779, 6994, 7669, 7677, 7685, 7761 and ranges 46982-47000 and 47650-47780 TCP/UDP - for tracker communications
 
 List of network ports used for devices can be shortened to only allow [ports actually used by your devices](https://www.navixy.com/devices/).
+
+{% hint style="warning" %}
+Don't open port 8383 to the internet. It's an internal port for Air Console, and only Nginx connects to it. Your browser reaches Air Console through Nginx, which passes `/console` requests to port 8383. If Nginx runs on a separate server, open port 8383 on the Navixy server to the Nginx server only.
+
+Before build 2026.07, the Navixy Admin Panel could connect to port 8383 directly. If you use an earlier build, check that Air Console still works after you close the port.
+{% endhint %}
 
 Additionally, the following **outbound** ports needs to be open:
 

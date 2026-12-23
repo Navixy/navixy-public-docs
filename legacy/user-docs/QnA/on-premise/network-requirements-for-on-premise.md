@@ -1,6 +1,6 @@
 ---
 title: Network requirements for On-premise
-description: "Open ports: 80, 443 (HTTP/HTTPS), 8383 (WebSocket), 32233 (license), 123 (NTP), device ports. Allow outbound access to Navixy servers"
+description: "Inbound ports: 80, 443, and device ports. Outbound: 443 and 32233 for the license, 123 for NTP, 443 for push and geocoding"
 tags:
   - legacy
 ---
@@ -13,17 +13,22 @@ The main network requirements are server availability from client PCs, server av
 
 ## Which ports must be open?
 
-The following ports are used:
+Open these **inbound** ports on the server:
 
 * 80 and 443 - for HTTP/HTTPS connections, e.g. for client access or API operation
-* 8383 - for WebSockets operation in Air Console
-* 32233 - for checking the platform license
-* 123 - for public NTP server time synchronization (if applicable)
 * 4779, 6994, 7669, 7677, 7685, 7761 and ranges 46982-47000 and 47650-47780 - for tracking devices connection.
+
+Allow these **outbound** connections from the server. You don't need to open ports 32233 and 123 to incoming connections:
+
+* 443 and 32233 to `auth.navixy.com` and `httpauth.navixy.com` - for checking the platform license
+* 443 to `sms.navixy.com` and `geocoder.navixy.com` - for push notifications and geocoding (if applicable according to tariff)
+* 123 to a public or selected NTP server, for time synchronization
 
 {% hint style="info" %}
 You do not need to open the entire pool of ports to connect devices. You can reduce the list of ports to only the necessary ones - check which ports your devices use on our website: [https://www.navixy.com/devices/](https://www.navixy.com/devices/)
 {% endhint %}
+
+Don't open port 8383 to the internet. It's an internal port for Air Console, and your browser reaches Air Console through Nginx. If Nginx runs on a separate server, open port 8383 on the Navixy server to the Nginx server only.
 
 ## What external resources does the platform use?
 
