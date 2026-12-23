@@ -1,6 +1,6 @@
 ---
 description: >-
-  Find an address on the Tracking map, plan a route through several stops, and
+  Find an address on the Tracking map, plan a route through several points, and
   see which assets can get to a place first.
 tags:
   - reference
@@ -9,7 +9,7 @@ tags:
 
 # Routes and places
 
-The Tracking map can find an address, plan a route through several stops, and show which assets can get to a place first. For example, a dispatcher can find the vehicle nearest to a customer, plan a courier's route, or check which depots a truck can reach in 30 minutes.
+The Tracking map can find an address, plan a route through several points, and show which assets can get to a place first. For example, a dispatcher can find the vehicle nearest to a customer, plan a courier's route, or check which depots a truck can reach in 30 minutes.
 
 These tools work with places on the map: addresses, coordinates, and your geo objects. Each workspace has daily limits on them. See [Daily limits](#daily-limits).
 
@@ -56,7 +56,7 @@ Selecting a result moves the map to the place and opens its details. See [Place 
 
 ## Plan route
 
-The **Plan route** panel builds a route by road through the points that you add in the order you add them. It shows the route on the map with its distance, travel time, and arrival time. To open the panel, click <picture><source srcset="../.gitbook/assets/icons/directions-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/directions.svg" alt="Plan route" data-size="line"></picture> on the map toolbar. You can also open it from **Route from here** and **Route to here** in the place details or <picture><source srcset="../.gitbook/assets/icons/route-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/route.svg" alt="Plan route" data-size="line"></picture> in the **Nearest assets** panel. To learn how to plan a route, see [Plan a route through several stops](plan-routes.md#plan-a-route-through-several-stops).
+The **Plan route** panel builds a route by road through the points that you add in the order you add them. It shows the route on the map with its distance, travel time, and arrival time. To open the panel, click <picture><source srcset="../.gitbook/assets/icons/directions-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/directions.svg" alt="Plan route" data-size="line"></picture> on the map toolbar. You can also open it from **Route from here** and **Route to here** in the place details or <picture><source srcset="../.gitbook/assets/icons/route-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/route.svg" alt="Plan route" data-size="line"></picture> in the **Nearest assets** panel. To learn how to plan a route, see [Plan a route through several points](plan-routes.md#plan-a-route-through-several-points).
 
 ### Points
 
@@ -90,7 +90,7 @@ You can't save, print, or share a route.
 
 Optimization requires a built route with at least 3 points. With exactly 3 points, it needs **Return to the start**, because the first and the last points don't move. Every point must be within 25 km of every other point in a straight line. A point that is too far is marked in the list and on the map.
 
-The panel compares the **Current** and the **Optimized** distance and travel time, and the map shows the points in the new order. Nothing changes until you click **Apply**. The same points can get a different order each time you optimize them, and the order found isn't always the shortest. To learn how to optimize a route, see [Optimize the order of stops](plan-routes.md#optimize-the-order-of-stops).
+The panel compares the **Current** and the **Optimized** distance and travel time, and the map shows the points in the new order. Nothing changes until you click **Apply**. The same points can get a different order each time you optimize them, and the order found isn't always the shortest. To learn how to optimize a route, see [Optimize the order of points](plan-routes.md#optimize-the-order-of-points).
 
 ## Nearest assets
 
