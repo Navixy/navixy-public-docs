@@ -126,7 +126,7 @@ The **Details** step of manual setup has no phone number and no APN fields. Inst
 
 You set the server address and the port on the device in [4. Create the device](#id-4.-create-the-device). The device page shows them again after you create the device. The port depends on the model.
 
-If the server address doesn't load, the form shows "Failed to load the server address." You can still create the device. If the form shows "The server address isn't available yet.", your installation of Navixy doesn't publish a server address yet, and you can't set up the device by hand. Use automatic setup, or ask [your account administrator](../who-manages-your-workspace.md).
+If the server address doesn't load, the form shows "Failed to load the server address." You can still create the device. If the form shows "The server address isn't available yet.", your installation of Navixy doesn't publish a server address yet, and you can't set up the device by hand. Use automatic setup, or ask [your service provider or Navixy support](../who-manages-your-workspace.md).
 
 ### Enter the details of a Suntech device
 
@@ -312,7 +312,7 @@ The page shows three groups of causes: **Device**, **SIM card**, and **Platform*
 - **Roaming:** The SIM card is roaming while data roaming is off.
 - **Carrier:** The carrier blocks connections to the platform server, or it shut down the network standard that the device uses, such as 2G or 3G, in this region.
 
-The **Platform** group lists the reasons why the configuration SMS might not reach the device. "Configuration SMS queued" doesn't confirm that the SMS was sent. Three of the reasons are settings of your installation of Navixy: the SMS gateway isn't configured, the daily SMS limit is reached or the SMS balance is too low, or the platform doesn't send default settings. Report them to your account administrator. The fourth reason is an SMS that was lost on the way: **Try again** sends the SMS again.
+The **Platform** group lists the reasons why the configuration SMS might not reach the device. "Configuration SMS queued" doesn't confirm that the SMS was sent. Three of the reasons are settings of your installation of Navixy: the SMS gateway isn't configured, the daily SMS limit is reached or the SMS balance is too low, or the platform doesn't send default settings. Report them to your service provider or Navixy support. The fourth reason is an SMS that was lost on the way: **Try again** sends the SMS again.
 
 Other settings on the device can also make it reject the configuration SMS. Navixy sends the SMS with an empty SMS login and password, so a device that has its own SMS login rejects it. A device that accepts SMS only from authorized phone numbers rejects it too. For most Teltonika models, the SMS starts with two spaces: the empty login and the empty password. If a carrier or an SMS gateway between Navixy and the device removes these spaces, the device can reject the command.
 
@@ -335,7 +335,7 @@ If the device can't receive the configuration SMS, set it up by hand instead. Po
 
 ### If an emulator doesn't send data
 
-If an emulator sends no data within 2 minutes after you create it, its page shows no causes and no **Try again**. It shows **Device deletion** with the **Delete device** button. Delete the emulator, and then create it again. If the new emulator doesn't send data either, ask [your account administrator](../who-manages-your-workspace.md).
+If an emulator sends no data within 2 minutes after you create it, its page shows no causes and no **Try again**. It shows **Device deletion** with the **Delete device** button. Delete the emulator, and then create it again. If the new emulator doesn't send data either, ask [your service provider or Navixy support](../who-manages-your-workspace.md).
 
 ### Delete a device that doesn't connect
 

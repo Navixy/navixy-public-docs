@@ -74,7 +74,7 @@ A report shows data up to the time that it names under the period, in the line "
 
 Check the following before you run your first report:
 
-* **You have access to Reports.** Reports is on the sidebar when your workspace includes Reports and one of your roles includes it. If it isn't on the sidebar, ask [your account administrator](../who-manages-your-workspace.md). See [Access to Reports](./#access-to-reports).
+* **You have access to Reports.** Reports is on the sidebar when your workspace includes Reports and one of your roles includes it. If it isn't on the sidebar, ask [someone who manages roles](../who-manages-your-workspace.md) for access. If your workspace doesn't include Reports, ask someone who can enable products in Console. See [Access to Reports](./#access-to-reports).
 * **Your assets have GPS devices.** An asset without an assigned GPS device isn't included in any report. Assign the device before you need the data. Trips that a device recorded before it was assigned to the asset never appear in the reports of this asset. See [Manage assets](../bdr/assets/manage-assets.md).
 
 ## Access to Reports
@@ -100,7 +100,7 @@ A report includes only the assets that your roles let you see in **Assets**. For
 
 Anyone who can open Reports can use **Ask AI**. AI Assistant has no access settings of its own. It proposes only the report types that you can run, and it uses only the assets that your roles let you see.
 
-If you need a report type that isn't in your Reports menu, ask your account administrator. See [Access and roles](../access-and-roles.md) to learn how roles give access to the products.
+If you need a report type that isn't in your Reports menu, ask someone who manages roles. See [Access and roles](../access-and-roles.md) to learn how roles give access to the products.
 
 ## Where to start
 
