@@ -52,7 +52,7 @@ The list shows up to 5 addresses and up to 3 geo objects. Geo objects are listed
 
 Coordinates are latitude, then longitude in decimal degrees, for example, 50.0755, 14.4378. A decimal comma works too when a space separates the 2 numbers: 50,0755 14,4378. The search doesn't accept degrees and minutes or the letters N, S, E, and W.
 
-Selecting a result moves the map to the place and opens its details. See [Place details](#place-details). A geo object that you find this way isn't drawn on the map. Clicking its name in the place details draws it.
+Selecting a result moves the map to the place and opens its details. See [Place details](#place-details). A geo object that you find this way isn't drawn on the map. Clicking its name in the place details draws it. Pressing Enter or clicking <picture><source srcset="../.gitbook/assets/icons/arrow_forward-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/arrow_forward.svg" alt="Search addresses" data-size="line"></picture> opens the first address that matches your text, even if the list shows a geo object above it. To open a geo object, select it in the list.
 
 ## Plan route
 
