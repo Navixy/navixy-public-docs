@@ -49,7 +49,7 @@ After you switch:
 
 Some workspaces can't be selected in the panel:
 
-* A workspace marked **Not ready** is still being created, is stopped, or failed to start. If the workspace stays **Not ready**, contact your account administrator.
+* A workspace marked **Not ready** is still being created, is stopped, or failed to start. If the workspace stays **Not ready**, contact someone who manages workspaces in Console.
 * If the app can't open the selected workspace, the panel stays open and shows the reason.
 
 ## Settings

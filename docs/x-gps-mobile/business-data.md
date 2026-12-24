@@ -107,4 +107,4 @@ To learn how schedules and time slots work, see [Schedules](https://app.gitbook.
 
 ## Access to business data
 
-You can only see the assets, devices, geo objects, and schedules that you can access in the web interface. If your role doesn't give you access to something, you'll get a notice about that. To receive access, contact your [account administrator](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/access-and-roles/who-manages-your-workspace).
+You can only see the assets, devices, geo objects, and schedules that you can access in the web interface. If your role doesn't give you access to something, you'll get a notice about that. To get access, ask [someone who manages roles](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/access-and-roles/who-manages-your-workspace).

@@ -9,10 +9,10 @@ tags:
 
 # Access and roles
 
-What you can do in Location Intelligence depends on 2 things: the products that your workspace includes and the roles that you have. Your account administrator decides both. A workspace is a separate set of assets, devices, and other items that your team works with. This page explains what products and roles limit, what you see when something isn't allowed, and what a role can limit in each product. It's for everyone who works in Location Intelligence.
+What you can do in Location Intelligence depends on 2 things: the products that your workspace includes and the roles that you have. People in your company or at your service provider decide both. A workspace is a separate set of assets, devices, and other items that your team works with. This page explains what products and roles limit, what you see when something isn't allowed, and what a role can limit in each product. It's for everyone who works in Location Intelligence.
 
 {% hint style="info" %}
-Not sure who your account administrator is? It's someone in your company or at your service provider. See [Who manages your workspace](who-manages-your-workspace.md) to find out who it is and who to ask about devices and help.
+Not sure who manages roles? It's someone in your company or at your service provider. See [Who manages your workspace](who-manages-your-workspace.md) to find out who it is and who to ask about devices and help.
 {% endhint %}
 
 ## Workspace products and roles
@@ -45,9 +45,9 @@ Location Intelligence hides most of what you don't have access to. Some things s
 
 ## How to get more access rights
 
-If you need access that you don't have, ask your account administrator. Tell them the workspace, the product, and what you tried to do. They change your roles and your workspace's products.
+If you need access that you don't have, ask someone who manages roles. Tell them the workspace, the product, and what you tried to do. If your workspace doesn't include the product, ask someone who can enable products in Console.
 
-If you aren't sure who your account administrator is, see [Who manages your workspace](who-manages-your-workspace.md). It explains how to find out whether your account administrator works for your company or for your service provider.
+If you aren't sure who manages roles, see [Who manages your workspace](who-manages-your-workspace.md). It explains how to find this person in your company or at your service provider.
 
 ## What a role can limit in each product
 

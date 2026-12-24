@@ -164,4 +164,4 @@ At the moment, the list shows up to 500 geo objects. When your workspace has mor
 
 Tracking in the app follows the same access rights as the web interface. If your workspace doesn't include Tracking, or your role doesn't give you access to Tracking, the tab says so and shows no assets. If your role doesn't give you access to geo objects, the **Geo objects** tab says so.
 
-To learn what a role limits, see [Access to Tracking](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/tracking#access-to-tracking) in the Tracking documentation. To get access, contact your account administrator.
+To learn what a role limits, see [Access to Tracking](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/tracking#access-to-tracking) in the Tracking documentation. To get access, ask someone who manages roles.

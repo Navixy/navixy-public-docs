@@ -1,7 +1,7 @@
 ---
 description: >-
   Find out who to ask for access, a user account, GPS devices, a tariff plan, or
-  help: your account administrator, your service provider, or Navixy.
+  help: someone in your company, your service provider, or Navixy.
 tags:
   - fundamentals
   - beta
@@ -9,15 +9,15 @@ tags:
 
 # Who manages your workspace
 
-When you need access or a user account for a colleague, ask your account administrator. For GPS devices, a tariff plan, or help with Navixy, who to ask depends on who set up Navixy for your company. This page helps you find the right person in each case. It's for everyone who works in Location Intelligence.
+When you need access or a user account for a colleague, ask someone who manages roles. For GPS devices, a tariff plan, or help with Navixy, who to ask depends on who set up Navixy for your company. This page helps you find the right person in each case. It's for everyone who works in Location Intelligence.
 
 ## Ask for access or a user account
 
-Your account administrator is the person who manages Navixy for your company. They give you access, invite your colleagues, and decide what your roles allow. Your account administrator works either for your company or for your service provider.
+People who manage roles give you access, invite your colleagues, and decide what your roles allow. There can be several of them. They work for your company or for your service provider.
 
-To find out who your account administrator is, check the email with your invitation to Navixy. It names the person who invited you. This person can tell you who your account administrator is. If you can't reach them, ask the colleague who manages your fleet.
+To find someone who manages roles, check the email with your invitation to Navixy. It names the person who invited you. This person can usually change your roles or tell you who can. If you can't reach them, ask the colleague who manages your fleet.
 
-See [How to get more access rights](access-and-roles.md#how-to-get-more-access-rights) to learn what to tell your account administrator, and what a role can allow.
+See [How to get more access rights](access-and-roles.md#how-to-get-more-access-rights) to learn what to tell them and what a role can allow.
 
 ## Get GPS devices, a tariff plan, or help
 
@@ -32,7 +32,7 @@ To find out which case applies to you, check the email with your invitation to N
 | You need | Your company set up Navixy | A service provider set up Navixy |
 | --- | --- | --- |
 | GPS devices, their installation, and SIM cards | Your device supplier | The service provider |
-| A product that your workspace doesn't include, or another tariff plan | Your account administrator. A product outside your tariff plan needs another plan, which they arrange with Navixy | The service provider, who arranges tariff plans with Navixy |
+| A product that your workspace doesn't include, or another tariff plan | Someone who can enable products in Console. A product outside your tariff plan needs another plan, which your company arranges with Navixy | The service provider, who arranges tariff plans with Navixy |
 | Help with Navixy | [Contact Navixy](https://navixy.com/en/contact?utm_source=navixy-docs\&utm_campaign=account-administrator) | The service provider |
 
 ## If a service provider set up Navixy

@@ -51,7 +51,7 @@ Rules checks your assets and sends a notification when a rule's equations become
 
 To learn about an event, you need both products: a rule finds the event, and a notification tells you about it. So Location Intelligence shows the 2 products in one interface.
 
-[Your account administrator](../who-manages-your-workspace.md) enables each product separately [in Navixy Console](https://app.gitbook.com/s/9BfYVQ80Aby5RbZ9vQVj/organization/manage-workspaces#enable-or-disable-a-product), so a workspace can have one product without the other.
+Each product is enabled separately [in Navixy Console](https://app.gitbook.com/s/9BfYVQ80Aby5RbZ9vQVj/organization/manage-workspaces#enable-or-disable-a-product), so a workspace can have one product without the other.
 
 | Product | Rules | Notifications |
 | --- | --- | --- |
@@ -74,7 +74,7 @@ See [Access to Notification rules](#access-to-notification-rules) to learn what 
 
 Check the following before you create your first rule:
 
-* **Your workspace has the Rules and Notifications products.** If it doesn't, ask [your account administrator](../who-manages-your-workspace.md). See [Rules and Notifications products](#rules-and-notifications-products) to learn what each product does, and [Access to Notification rules](#access-to-notification-rules) to learn which permissions you also need.
+* **Your workspace has the Rules and Notifications products.** If it doesn't, ask [someone who can enable products in Console](../who-manages-your-workspace.md). See [Rules and Notifications products](#rules-and-notifications-products) to learn what each product does, and [Access to Notification rules](#access-to-notification-rules) to learn which permissions you also need.
 * **Your assets have GPS devices.** A rule checks only the GPS devices that are assigned to its assets. See [Manage assets](../bdr/assets/manage-assets.md#assign-a-device-to-an-asset) to learn how to assign a GPS device.
 * **You have the geo objects and schedules that your rules need.** A rule can use only a geo object that is one area. See [Create geo object](../bdr/geo-objects/create-geo-object.md) and [Set up schedule](../bdr/schedules/set-up-schedule.md) to learn how to create them.
 
@@ -101,7 +101,7 @@ The **History** tab of **Notification rules** and the rules' event counts show o
 
 A role has no separate permission for notifications. You get a notification about an asset only when your role lets you see that asset in **Assets**. A user whose role gives no access to assets gets no notifications.
 
-If you need more access rights, ask your account administrator. See [Access and roles](../access-and-roles.md) to learn how roles give access to the products.
+If you need more access rights, ask someone who manages roles. See [Access and roles](../access-and-roles.md) to learn how roles give access to the products.
 
 ## Where to start
 

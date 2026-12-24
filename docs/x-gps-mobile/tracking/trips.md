@@ -124,4 +124,4 @@ Distances are in kilometers, and speeds are in kilometers per hour. At the momen
 
 ## Access to trips
 
-Trips require Tracking in your workspace and a role that gives you access to Tracking. Without either, the trip list says what is missing. To get access, contact your account administrator.
+Trips require Tracking in your workspace and a role that gives you access to Tracking. Without either, the trip list says what is missing. If your workspace doesn't include Tracking, ask someone who can enable products in Console. If your role doesn't include it, ask someone who manages roles.

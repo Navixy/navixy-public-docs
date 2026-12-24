@@ -22,7 +22,7 @@ Before you start, make sure that you have the following:
 * A Navixy account with its email address and password
 * Access to a workspace that includes Tracking and assets with assigned GPS devices
 
-Your [account administrator](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/access-and-roles/who-manages-your-workspace) creates the workspace and gives you access to it.
+[Someone in your company or at your service provider](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/access-and-roles/who-manages-your-workspace) creates the workspace and gives you access to it.
 
 {% hint style="warning" %}
 
