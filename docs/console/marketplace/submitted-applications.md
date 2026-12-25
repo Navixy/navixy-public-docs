@@ -38,7 +38,7 @@ An application and each of its versions have one of these statuses:
 | **Approved** | Navixy approved the version. A first approved version isn't in Marketplace at once: the application's page says that Navixy is preparing it, and you don't need to do anything. An approved version that a newer version replaced also keeps this status. |
 | **In Marketplace** | People can find the application in Marketplace and add this version. |
 | **Rejected** | Navixy rejected the version. The reviewer's comment says why. |
-| **Code not accepted** | Navixy approved the version, but the application's code can't be used. Submit the application under another code. |
+| **Code unavailable** | Navixy approved the version, but the application's code can't be used. Submit the application under another code. |
 | **Withdrawn** | Navixy took the application out of Marketplace. The workspaces that have it keep it working. |
 | **Blocked** | Navixy blocked the application. It's out of Marketplace and stopped in every workspace. |
 
@@ -49,7 +49,7 @@ The **Application details** page of a submitted application shows its status, it
 The page consists of these parts:
 
 * The application's name, status, and description, with **Submit new version**. For an application whose code wasn't accepted, the button is **Use another code**. When the status needs an explanation, a notice under the name gives it. For a rejected version, the notice has the reviewer's comment.
-* **Versions**: Every version that you submitted, the newest first, with its submission date and status. The latest rejected version's comment is in the notice. **See comment** in the row of an earlier rejected version shows its comment under the row.
+* **Versions**: Every version that you submitted, the newest first, with its submission date and status. The latest rejected version's comment is in the notice. **View comment** in the row of an earlier rejected version shows its comment under the row.
 * **Installations**: The workspaces that have the application. See [Installations](#installations).
 * **Details**: The latest version, the code, and whether the application requires a role to open it.
 * **Addresses**: The addresses that you submitted. <picture><source srcset="../.gitbook/assets/icons/content_copy-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/content_copy.svg" alt="Copy" data-size="line"></picture> next to an address copies it.
@@ -86,7 +86,7 @@ You submit an application as a version. A version can't change after you submit 
 | **About (optional)** | Up to 8,000 characters. People read it on the application's page in Marketplace, without formatting. |
 | **Screenshots (optional)** | Up to 5 PNG or JPEG files, each up to 512 KB and 2,560 × 2,560 pixels. People see them on the application's page. A new version shows only the screenshots that you add to it. |
 | **Version** | 3 numbers, such as 1.0.0. Each version needs a number that you haven't submitted before. For a new version, the hint under the field shows the last version's number. |
-| **What's new (optional)** | Only for a new version. Up to 2,000 characters about what changed. Administrators read it on the application's page before they update the application. |
+| **What's new (optional)** | Only for a new version. Up to 2,000 characters about what changed. People read it on the application's page before they update the application. |
 
 ### Addresses
 
@@ -132,7 +132,7 @@ Navixy reviews every version of an application. A reviewer approves the version 
 
 After Navixy approves an application's first version, Navixy prepares the application for Marketplace. The application then gets the **In Marketplace** status, and people can add it. A version that Navixy approves later appears in Marketplace at once.
 
-Navixy can't accept a code that a Navixy product uses or that Navixy reserves for its products. The application then gets the **Code not accepted** status and can't appear in Marketplace. No workspace has it yet, so nothing stops working. Submit it under another code.
+Navixy can't accept a code that a Navixy product uses or that Navixy reserves for its products. The application then gets the **Code unavailable** status and can't appear in Marketplace. No workspace has it yet, so nothing stops working. Submit it under another code.
 
 ### Why Navixy rejects a version
 

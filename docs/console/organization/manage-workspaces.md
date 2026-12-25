@@ -46,7 +46,7 @@ To enable a product, follow these steps:
 
 1. In the top navigation bar, select the workspace from the right dropdown menu.
 2. On the sidebar, click **Console hub**.
-3. Under **My products**, click **Enable** next to the product.
+3. Under **Your products**, click **Enable** next to the product.
 4. If the product has a price, a confirmation window shows its period fee and usage prices. Click **Enable**.
 
 The product shows **Enabling** while Navixy sets it up, which takes a few minutes, and **Enabled** when it's ready.
@@ -55,7 +55,7 @@ To disable a product, follow these steps:
 
 1. In the top navigation bar, select the workspace from the right dropdown menu.
 2. On the sidebar, click **Console hub**.
-3. Under **My products**, click **Disable** next to the product.
+3. Under **Your products**, click **Disable** next to the product.
 4. In the confirmation window, click **Disable**.
 
 Users lose access to the product until you enable it again. Its data is kept.

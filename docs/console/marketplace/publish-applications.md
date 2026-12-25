@@ -41,7 +41,7 @@ Console creates the application's **Code** from its name. You can change the cod
 **Require a role to open it** under **Settings** is on by default. Turn it off to let every member of a workspace open the application. See [Submit application form](submitted-applications.md#submit-application-form) to learn what each field does and its limits.
 
 {% hint style="warning" %}
-If the form shows errors after you click **Submit for review**, the list next to the form marks the parts that have a problem. Fix the fields in those parts and submit again. Console can say that your role doesn't include some access rights. Remove those rights from the application, or ask your organization's administrator to add them to your role.
+If the form shows errors after you click **Submit for review**, the list next to the form marks the parts that have a problem. Fix the fields in those parts and submit again. Console can say that your role doesn't include some access rights. Remove those rights from the application, or ask someone who manages roles to add them to your role.
 {% endhint %}
 
 ## Submit a new version
@@ -56,7 +56,7 @@ To submit a new version, follow these steps:
 4. Click **Submit new version**. The form opens with the last version's values.
 5. Enter a **Version** number that you haven't submitted before.
 6. Change the fields that differ in this version.
-7. (Optional) In **What's new**, describe what changed. Administrators read it before they update the application.
+7. (Optional) In **What's new**, describe what changed. People read it before they update the application.
 8. Click **Submit for review**.
 
 The new version keeps the last version's icon. To change it, click **Replace** next to **Icon**. Screenshots work differently: the new version shows only the screenshots that you add to it.
@@ -65,7 +65,7 @@ Use a higher version number than the last version's. Marketplace offers the appr
 
 ## Submit an application under another code
 
-Navixy can approve an application and still not accept its code, for example, when a Navixy product uses the same code. The application then has the **Code not accepted** status and can't appear in Marketplace. An application keeps its code for good, so you submit it again as a new application with another code.
+Navixy can approve an application and still not accept its code, for example, when a Navixy product uses the same code. The application then has the **Code unavailable** status and can't appear in Marketplace. An application keeps its code for good, so you submit it again as a new application with another code.
 
 To submit the application under another code, follow these steps:
 
