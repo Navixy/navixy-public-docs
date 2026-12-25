@@ -99,6 +99,7 @@ Zero is accepted for `stopRadius` and `movingSpeedThreshold`.
 | `readingCodes` | [[Code](../../core-api-reference/common.md#code)!] | Include these readings on every point. |
 | `eventCodes` | [[Code](../../core-api-reference/common.md#code)!] | Include only these event codes on segments and points. Empty list — the default — includes none; null includes all, which is rarely what a caller wants: a level alarm re-fires in every message while it holds, so a day of a stuck input is thousands of identical objects. The service collapses a repeated level alarm into one event with `since` set; this argument is the second lever. |
 | `snapToRoad` | `Boolean` | Move each point of fitness `GNSS` onto the road the vehicle drove on, as map matching over OpenStreetMap roads places it. A point that map matching places on no road a car may use stays where the device reported it, and so does a point of another fitness. Only a point's `point` changes: its time, speed, heading and other fields stay, and so do the number of points, the trips' `startPoint`, `endPoint` and figures, the stops and the events. Takes effect only with `includePoints`. `TrackingTimeline.snapToRoad` says whether it applied. Points the lookup refused stay as reported, and that is never an error of the answer. Each point looked up counts toward the workspace's daily allowance of snapping to roads, and the lookup makes the answer slower. A display of snapped points credits "© OpenStreetMap contributors". |
+| `speeding` | `Boolean` | Check each trip for speeding: compare the speed each point of fitness `GNSS` reports with the speed limit of the road that map matching over OpenStreetMap roads places it on. `TrackingTrack.speeding` holds the runs over a limit. Any speed over the limit counts, for any length of time. Takes effect only with `includePoints`, and checks the points that `maxPoints` leaves, as the device reported them, also with `snapToRoad`. A refusal of the lookup is never an error of the answer: `TrackingTrackSpeeding.status` says it. Each point looked up counts toward the workspace's daily allowance of snapping to roads, on its own beside `snapToRoad`, and the lookup makes the answer slower. A display of the limits or the road names credits "© OpenStreetMap contributors". |
 
 </details>
 
@@ -210,6 +211,7 @@ Zero is accepted for `stopRadius` and `movingSpeedThreshold`.
 | `readingCodes` | [[Code](../../core-api-reference/common.md#code)!] | Include these readings on every point. |
 | `eventCodes` | [[Code](../../core-api-reference/common.md#code)!] | Include only these event codes on segments and points. Empty list — the default — includes none; null includes all, which is rarely what a caller wants: a level alarm re-fires in every message while it holds, so a day of a stuck input is thousands of identical objects. The service collapses a repeated level alarm into one event with `since` set; this argument is the second lever. |
 | `snapToRoad` | `Boolean` | Move each point of fitness `GNSS` onto the road the vehicle drove on, as map matching over OpenStreetMap roads places it. A point that map matching places on no road a car may use stays where the device reported it, and so does a point of another fitness. Only a point's `point` changes: its time, speed, heading and other fields stay, and so do the number of points, the trips' `startPoint`, `endPoint` and figures, the stops and the events. Takes effect only with `includePoints`. `TrackingTimeline.snapToRoad` says whether it applied. Points the lookup refused stay as reported, and that is never an error of the answer. Each point looked up counts toward the workspace's daily allowance of snapping to roads, and the lookup makes the answer slower. A display of snapped points credits "© OpenStreetMap contributors". |
+| `speeding` | `Boolean` | Check each trip for speeding: compare the speed each point of fitness `GNSS` reports with the speed limit of the road that map matching over OpenStreetMap roads places it on. `TrackingTrack.speeding` holds the runs over a limit. Any speed over the limit counts, for any length of time. Takes effect only with `includePoints`, and checks the points that `maxPoints` leaves, as the device reported them, also with `snapToRoad`. A refusal of the lookup is never an error of the answer: `TrackingTrackSpeeding.status` says it. Each point looked up counts toward the workspace's daily allowance of snapping to roads, on its own beside `snapToRoad`, and the lookup makes the answer slower. A display of the limits or the road names credits "© OpenStreetMap contributors". |
 
 </details>
 
@@ -319,6 +321,7 @@ layout, and a content hash does not fit in it without collisions inside a single
 | `points` | [[TrackingTrackPoint](#trackingtrackpoint)!]! | Points of the trip. Empty unless the query asked for them. |
 | `simplified` | `Boolean!` | True when `points` was thinned to fit `TrackingTrackOptions.maxPoints`. |
 | `events` | [[TrackingEvent](state/README.md#trackingevent)!]! | Events that occurred within the trip. |
+| `speeding` | [TrackingTrackSpeeding](#trackingtrackspeeding) | The trip checked for speeding, as `TrackingTrackOptions.speeding` asked. Null when the request did not ask for it, or asked for no points. |
 
 ---
 
@@ -401,6 +404,43 @@ unit or kind may lie between two pairs of a series, so consecutive pairs are not
 
 ---
 
+<a id="trackingtrackspeeding"></a>
+
+### TrackingTrackSpeeding
+
+A trip checked for speeding, as `TrackingTrackOptions.speeding` asked: the runs of its points over a road's speed limit,
+and how many of its points could be compared with a limit at all.
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `status` | [TrackingSpeedingStatus](#trackingspeedingstatus)! | Whether every point the check takes was looked up; otherwise why some or all were not. |
+| `gnssPointCount` | `Int!` | The points of fitness `GNSS` among the trip's `points`: the points the check takes. |
+| `comparedPointCount` | `Int!` | Of those points, the ones compared with a limit: looked up, placed on a road whose limit is known, a number or no limit, and with a speed the device reported. Only these can be over a limit, so on a trip where few of them are, `intervals` can miss speeding. |
+| `intervals` | [[TrackingSpeedingInterval](#trackingspeedinginterval)!]! | The runs of points over a limit, in time order. |
+
+---
+
+<a id="trackingspeedinginterval"></a>
+
+### TrackingSpeedingInterval
+
+A run of a trip's points, one after another, whose speeds were over the same speed limit. A point not over its limit,
+without a speed, over another limit, placed on no road or not looked up ends a run, and so does a straight step of more
+than 2 km between two points.
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `start` | [DateTime](../../core-api-reference/common.md#datetime)! | The time of the first point over the limit. |
+| `end` | [DateTime](../../core-api-reference/common.md#datetime)! | The time of the last point over the limit; equal to `start` for a run of one point. |
+| `duration` | [Duration](../../core-api-reference/common.md#duration)! | From `start` to `end`. |
+| `speedLimit` | `Int!` | The speed limit the points were over, in whole km/h. A sign over 140 reads as 140. |
+| `maxSpeed` | `Float!` | The highest speed the run's points report, km/h. |
+| `startPoint` | [GeoPoint](../../business-data-repository/api-reference/geo-objects.md#geopoint)! | The position the device reported at the first point over the limit. |
+| `endPoint` | [GeoPoint](../../business-data-repository/api-reference/geo-objects.md#geopoint)! | The position the device reported at the last point over the limit. |
+| `roadNames` | `[String!]!` | The names of the road that map matching placed the point of `maxSpeed` on, as the map lists them, its route numbers among them. Empty when the map names none. |
+
+---
+
 ## Inputs
 
 <a id="trackingsegmentationinput"></a>
@@ -452,6 +492,7 @@ Zero is accepted for `stopRadius` and `movingSpeedThreshold`.
 | `readingCodes` | [[Code](../../core-api-reference/common.md#code)!] | Include these readings on every point. |
 | `eventCodes` | [[Code](../../core-api-reference/common.md#code)!] | Include only these event codes on segments and points. Empty list — the default — includes none; null includes all, which is rarely what a caller wants: a level alarm re-fires in every message while it holds, so a day of a stuck input is thousands of identical objects. The service collapses a repeated level alarm into one event with `since` set; this argument is the second lever. |
 | `snapToRoad` | `Boolean` | Move each point of fitness `GNSS` onto the road the vehicle drove on, as map matching over OpenStreetMap roads places it. A point that map matching places on no road a car may use stays where the device reported it, and so does a point of another fitness. Only a point's `point` changes: its time, speed, heading and other fields stay, and so do the number of points, the trips' `startPoint`, `endPoint` and figures, the stops and the events. Takes effect only with `includePoints`. `TrackingTimeline.snapToRoad` says whether it applied. Points the lookup refused stay as reported, and that is never an error of the answer. Each point looked up counts toward the workspace's daily allowance of snapping to roads, and the lookup makes the answer slower. A display of snapped points credits "© OpenStreetMap contributors". |
+| `speeding` | `Boolean` | Check each trip for speeding: compare the speed each point of fitness `GNSS` reports with the speed limit of the road that map matching over OpenStreetMap roads places it on. `TrackingTrack.speeding` holds the runs over a limit. Any speed over the limit counts, for any length of time. Takes effect only with `includePoints`, and checks the points that `maxPoints` leaves, as the device reported them, also with `snapToRoad`. A refusal of the lookup is never an error of the answer: `TrackingTrackSpeeding.status` says it. Each point looked up counts toward the workspace's daily allowance of snapping to roads, on its own beside `snapToRoad`, and the lookup makes the answer slower. A display of the limits or the road names credits "© OpenStreetMap contributors". |
 
 ---
 
@@ -493,6 +534,24 @@ or all points were not looked up and stayed where the device reported them. None
 | `PERMISSION_DENIED` | The caller's roles do not grant Geo's road functions. No point was looked up. |
 | `DAILY_LIMIT_EXCEEDED` | The workspace has used its daily allowance of snapping to roads: the points it had no room for stayed as reported. The allowance renews at 00:00 UTC. |
 | `UNAVAILABLE` | The road lookup could not answer for some or all points, which stayed as reported. A later request may snap them. |
+
+---
+
+<a id="trackingspeedingstatus"></a>
+
+### TrackingSpeedingStatus
+
+How `TrackingTrackOptions.speeding` checked the points of a trip. A value other than `CHECKED` says why some or all of
+them were not looked up: `TrackingTrackSpeeding.intervals` holds the runs among the points that were. None of them is an
+error of the answer.
+
+| Value | Description |
+| ----- | ----------- |
+| `CHECKED` | Every point of fitness `GNSS` was looked up. |
+| `PRODUCT_DISABLED` | The workspace's plan does not include Geo. No point was looked up. |
+| `PERMISSION_DENIED` | The caller's roles do not grant Geo's road functions. No point was looked up. |
+| `DAILY_LIMIT_EXCEEDED` | The workspace has used its daily allowance of snapping to roads: the points it had no room for were not looked up. The allowance renews at 00:00 UTC. |
+| `UNAVAILABLE` | The road lookup could not answer for some or all points. A later request may check them. |
 
 ---
 

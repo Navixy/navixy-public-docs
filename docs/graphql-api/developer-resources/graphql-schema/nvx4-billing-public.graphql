@@ -1,4 +1,4 @@
-# Version: 0.26.0
+# Version: 0.29.0
 
 # @category: billing/plan
 "A billable product in the billing catalog."
@@ -83,6 +83,19 @@ type BillingUsagePricing {
 }
 
 # @category: billing/plan
+"Quota and warning percentages for one usage range."
+type BillingQuotaStep {
+  "Inclusive lower bound."
+  from: Float!
+  "Exclusive upper bound, absent for the final range."
+  to: Float
+  "Soft usage limit for this range."
+  quota: Float!
+  "Warning percentages for this range."
+  warningThresholds: [Int!]!
+}
+
+# @category: billing/plan
 "A tier in a plan's tiered or volume pricing."
 type BillingUsagePricingTier {
   "Lower bound of the tier (inclusive)."
@@ -149,6 +162,8 @@ type BillingAvailablePlanItem {
   quota: Float
   "Percentage thresholds for quota warnings."
   warningThresholds: [Int!]
+  "Quota and warnings by usage range. The flat fields describe the first step."
+  quotaSteps: [BillingQuotaStep!]
   "The pricing model."
   pricingModel: BillingPricingModel!
   "Usage pricing details (base or custom override)."

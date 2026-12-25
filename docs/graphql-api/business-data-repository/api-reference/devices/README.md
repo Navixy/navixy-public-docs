@@ -67,6 +67,7 @@ deviceEmulatorParameters(modelId: ID!): [DeviceEmulatorParameter!]!
 | `max` | `Float` |  |
 | `trueShare` | `Float` |  |
 | `initial` | `Float` |  |
+| `values` | `[String!]` |  |
 
 </details>
 
@@ -676,7 +677,7 @@ deviceEmulatorCreate(input: DeviceEmulatorCreateInput!): DeviceActivatePayload
 | `modelId` | `ID!` |  |
 | `title` | `String` |  |
 | `route` | [Code](../../../core-api-reference/common.md#code)! |  |
-| `parameters` | [[DeviceEmulatorParameterInput](#deviceemulatorparameterinput)!] |  |
+| `parameters` | [[DeviceEmulatorParameterInput](#deviceemulatorparameterinput)!] | Readings to report alongside the route. An omitted or empty list sends only the route. |
 
 </details>
 
@@ -692,6 +693,7 @@ deviceEmulatorCreate(input: DeviceEmulatorCreateInput!): DeviceActivatePayload
 | `max` | `Float` |  |
 | `trueShare` | `Float` |  |
 | `initial` | `Float` |  |
+| `values` | `[String!]` |  |
 
 </details>
 
@@ -769,7 +771,7 @@ deviceEmulatorUpdate(input: DeviceEmulatorUpdateInput!): DeviceEmulatorSettings
 | `id` | `ID!` |  |
 | `version` | `Int` | The current settings version for optimistic locking. If omitted, uses the version read by the server. |
 | `route` | [Code](../../../core-api-reference/common.md#code) |  |
-| `parameters` | [[DeviceEmulatorParameterInput](#deviceemulatorparameterinput)!] |  |
+| `parameters` | [[DeviceEmulatorParameterInput](#deviceemulatorparameterinput)!] | Replaces the reported readings. An omitted or empty list clears them and keeps the route. |
 
 </details>
 
@@ -785,6 +787,7 @@ deviceEmulatorUpdate(input: DeviceEmulatorUpdateInput!): DeviceEmulatorSettings
 | `max` | `Float` |  |
 | `trueShare` | `Float` |  |
 | `initial` | `Float` |  |
+| `values` | `[String!]` |  |
 
 </details>
 
@@ -1284,6 +1287,65 @@ A tracking device such as a GPS tracker, sensor, or beacon.
 | `relationsFrom` | [[DeviceRelation](#devicerelation)!]! | The outgoing relationships from this device to other devices. |
 | `relationsTo` | [[DeviceRelation](#devicerelation)!]! | The incoming relationships from other devices to this device. |
 | `inventoryHistory` | [DeviceInventoryRelationConnection](inventory.md#deviceinventoryrelationconnection)! | The history of inventory assignments for this device. |
+
+</details>
+
+---
+
+### deviceSetLock
+
+Locks or unlocks a device's electronic lock: queues the command and returns its id. Only an online device is
+  accepted.
+
+  The device's answer comes later as a `TrackingEvent` whose `commandId` equals the payload's `commandId`; its `text`
+  is the answer. Subscribe to `trackingDeviceStates` with `eventCodes: null` to receive it, since an answer may carry
+  no event code.
+
+  Refused with `NOT_FOUND` for a device the caller cannot see, `DEVICE_OFFLINE` when the device is not online,
+  `COMMAND_NOT_SUPPORTED` when its model has no lock command, `FAILED_PRECONDITION` when the command queue refuses the
+  command, and `SERVICE_UNAVAILABLE` when the command service or the device's tracking state cannot be read.
+
+```graphql
+deviceSetLock(
+    input: DeviceSetLockInput!
+  ): DeviceSetLockPayload
+    @requires(product: "bdr", resource: "bdr.device", action: "read")
+    @requires(product: "bdr", resource: "bdr.device", action: "update")
+    @effect(kinds: [DEVICES])
+```
+
+**Arguments**
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `input` | `DeviceSetLockInput!` | The input fields for locking or unlocking the device. |
+
+**Input types:**
+
+<details>
+
+<summary>DeviceSetLockInput</summary>
+
+Input for locking or unlocking a device's electronic lock.
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `deviceId` | `ID!` | The device ID. |
+| `locked` | `Boolean!` | `true` locks, `false` unlocks. |
+
+</details>
+
+**Output types:**
+
+<details>
+
+<summary>DeviceSetLockPayload</summary>
+
+The result of `deviceSetLock`.
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `commandId` | `ID!` | The ID of the queued command, which the `TrackingEvent` with the device's answer carries as `commandId`. |
 
 </details>
 
@@ -2130,6 +2192,7 @@ A relationship between two devices.
 | `max` | `Float` |  |
 | `trueShare` | `Float` |  |
 | `initial` | `Float` |  |
+| `values` | `[String!]` |  |
 
 ---
 
@@ -2167,6 +2230,18 @@ The result of `deviceActivate`.
 | ----- | ---- | ----------- |
 | `device` | [Device](#device)! | The activated device. |
 | `activationSms` | [ActivationSmsOutcome](#activationsmsoutcome) | Whether the activation SMS was queued, for `AUTOMATIC` setup. Null for `MANUAL` setup, which sends no SMS. |
+
+---
+
+<a id="devicesetlockpayload"></a>
+
+### DeviceSetLockPayload
+
+The result of `deviceSetLock`.
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `commandId` | `ID!` | The ID of the queued command, which the `TrackingEvent` with the device's answer carries as `commandId`. |
 
 ---
 
@@ -2386,6 +2461,19 @@ Input for activating a device: creates it with the given identifier, records SIM
 
 ---
 
+<a id="devicesetlockinput"></a>
+
+### DeviceSetLockInput
+
+Input for locking or unlocking a device's electronic lock.
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `deviceId` | `ID!` | The device ID. |
+| `locked` | `Boolean!` | `true` locks, `false` unlocks. |
+
+---
+
 <a id="devicerelationcreateinput"></a>
 
 ### DeviceRelationCreateInput
@@ -2486,6 +2574,7 @@ Input for updating a device status.
 | `max` | `Float` |  |
 | `trueShare` | `Float` |  |
 | `initial` | `Float` |  |
+| `values` | `[String!]` |  |
 
 ---
 
@@ -2498,7 +2587,7 @@ Input for updating a device status.
 | `modelId` | `ID!` |  |
 | `title` | `String` |  |
 | `route` | [Code](../../../core-api-reference/common.md#code)! |  |
-| `parameters` | [[DeviceEmulatorParameterInput](#deviceemulatorparameterinput)!] |  |
+| `parameters` | [[DeviceEmulatorParameterInput](#deviceemulatorparameterinput)!] | Readings to report alongside the route. An omitted or empty list sends only the route. |
 
 ---
 
@@ -2511,7 +2600,7 @@ Input for updating a device status.
 | `id` | `ID!` |  |
 | `version` | `Int` | The current settings version for optimistic locking. If omitted, uses the version read by the server. |
 | `route` | [Code](../../../core-api-reference/common.md#code) |  |
-| `parameters` | [[DeviceEmulatorParameterInput](#deviceemulatorparameterinput)!] |  |
+| `parameters` | [[DeviceEmulatorParameterInput](#deviceemulatorparameterinput)!] | Replaces the reported readings. An omitted or empty list clears them and keeps the route. |
 
 ---
 

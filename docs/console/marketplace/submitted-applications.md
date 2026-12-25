@@ -112,7 +112,7 @@ These rules apply:
 
 ### Required products
 
-Optional. The application can be added only to workspaces that have the products that you select here, up to 20.
+Optional. The application can be added only to workspaces that have the products that you select here. The products that you check under **Access rights** are always required, even if you don't select them here. An application can require up to 20 products in total.
 
 ### Personal information
 

@@ -42,6 +42,7 @@ Every tool except `list_workspaces` also requires `workspaceId`, the workspace t
 | `list_trips` | Lists the trips and stops of an asset or a device over a period, with distance, driving time, and stop time. | `from`, `to` (required), `assetId` or `deviceId` (one is required) | "How far did Volvo FH 4521 drive last week?" |
 | `get_timeline` | Returns the route of an asset or a device over a period, with up to 50 points for each trip. | `from`, `to` (required), `assetId` or `deviceId` (one is required) | "Show me the route of Volvo FH 4521 from yesterday." |
 | `list_safety_events` | Lists the harsh acceleration, harsh braking, harsh turns, and SOS alarms that the devices of an asset, or a device, reported over a period. | `from`, `to` (required), `assetId` or `deviceId` (one is required) | "Any harsh braking on Volvo FH 4521 this month?" |
+| `list_speeding` | Lists where an asset or a device drove over the speed limit of the road on each trip of a period, with the limit and the highest speed. | `from`, `to` (required), `assetId` or `deviceId` (one is required) | "Was Volvo FH 4521 speeding yesterday?" |
 | `get_sensor_history` | Returns the readings that the AI client names, such as the fuel level, a temperature, or the board voltage, over a period. For each reading with numbers, it also returns the minimum, maximum, and mean. | `from`, `to`, `codes` (required, up to 30), `assetId` or `deviceId` (one is required) | "How did the fuel level of Volvo FH 4521 change this week?" |
 
 ## Fleet checks
@@ -53,6 +54,16 @@ Every tool except `list_workspaces` also requires `workspaceId`, the workspace t
 | `list_inactive_assets` | Lists the assets that haven't moved since a given time, or lists their devices. | `before` (required), `groupIds`, `list` (optional) | "Which vehicles haven't moved for a week?" |
 
 The `list` parameter decides what the answer lists: `assets`, the default, or `devices`. With `devices`, the answer also has the devices that aren't linked to an asset, and the tool doesn't take `groupIds`.
+
+## Places and travel by road
+
+| Tool | What it does | Parameters | Example prompt |
+| ---- | ------------ | ---------- | -------------- |
+| `search_addresses` | Finds up to 10 places that match an address or a name. | `text` (required, up to 255 characters), `limit`, `countryCodes`, `language` (optional) | "Find Invalidenstraße 50 in Berlin." |
+| `list_assets_near` | Lists the assets that can get to a place by road, with the travel time and distance. The place is a geo object, another asset, or a point. | `place` (required), `assetIds` or `groupIds`, `limits`, `count`, `profile` (optional) | "Which 3 trucks can get to the Main depot first?" |
+| `get_reachable_area` | Returns the area that can be reached from an asset, a geo object, or a point within 1 to 4 limits of time or distance. | `origin`, `limits` (required), `profile`, `geoObjects` (optional) | "Which geo objects can Volvo FH 4521 reach in 15 minutes?" |
+
+Travel times don't include traffic.
 
 ## Data queries
 

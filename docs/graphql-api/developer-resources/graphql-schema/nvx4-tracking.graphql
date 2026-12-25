@@ -1,4 +1,4 @@
-# Version: 0.17.55
+# Version: 0.17.60
 
 # @category: tracking/readings
 """
@@ -1223,6 +1223,11 @@ type TrackingTrack
   simplified: Boolean!
   "Events that occurred within the trip."
   events: [TrackingEvent!]!
+  """
+  The trip checked for speeding, as `TrackingTrackOptions.speeding` asked. Null when the request did not ask for it, or
+  asked for no points.
+  """
+  speeding: TrackingTrackSpeeding
 }
 
 # @category: tracking/trips
@@ -1404,6 +1409,78 @@ enum TrackingSnapToRoadStatus {
 }
 
 # @category: tracking/trips
+"""
+A trip checked for speeding, as `TrackingTrackOptions.speeding` asked: the runs of its points over a road's speed limit,
+and how many of its points could be compared with a limit at all.
+"""
+type TrackingTrackSpeeding
+  @dataClass(class: PERSONAL) {
+  "Whether every point the check takes was looked up; otherwise why some or all were not."
+  status: TrackingSpeedingStatus!
+  "The points of fitness `GNSS` among the trip's `points`: the points the check takes."
+  gnssPointCount: Int!
+  """
+  Of those points, the ones compared with a limit: looked up, placed on a road whose limit is known, a number or no
+  limit, and with a speed the device reported. Only these can be over a limit, so on a trip where few of them are,
+  `intervals` can miss speeding.
+  """
+  comparedPointCount: Int!
+  "The runs of points over a limit, in time order."
+  intervals: [TrackingSpeedingInterval!]!
+}
+
+# @category: tracking/trips
+"""
+A run of a trip's points, one after another, whose speeds were over the same speed limit. A point not over its limit,
+without a speed, over another limit, placed on no road or not looked up ends a run, and so does a straight step of more
+than 2 km between two points.
+"""
+type TrackingSpeedingInterval
+  @dataClass(class: PERSONAL) {
+  "The time of the first point over the limit."
+  start: DateTime!
+  "The time of the last point over the limit; equal to `start` for a run of one point."
+  end: DateTime!
+  "From `start` to `end`."
+  duration: Duration!
+  "The speed limit the points were over, in whole km/h. A sign over 140 reads as 140."
+  speedLimit: Int!
+  "The highest speed the run's points report, km/h."
+  maxSpeed: Float!
+  "The position the device reported at the first point over the limit."
+  startPoint: GeoPoint!
+  "The position the device reported at the last point over the limit."
+  endPoint: GeoPoint!
+  """
+  The names of the road that map matching placed the point of `maxSpeed` on, as the map lists them, its route numbers
+  among them. Empty when the map names none.
+  """
+  roadNames: [String!]!
+}
+
+# @category: tracking/trips
+"""
+How `TrackingTrackOptions.speeding` checked the points of a trip. A value other than `CHECKED` says why some or all of
+them were not looked up: `TrackingTrackSpeeding.intervals` holds the runs among the points that were. None of them is an
+error of the answer.
+"""
+enum TrackingSpeedingStatus {
+  "Every point of fitness `GNSS` was looked up."
+  CHECKED
+  "The workspace's plan does not include Geo. No point was looked up."
+  PRODUCT_DISABLED
+  "The caller's roles do not grant Geo's road functions. No point was looked up."
+  PERMISSION_DENIED
+  """
+  The workspace has used its daily allowance of snapping to roads: the points it had no room for were not looked up.
+  The allowance renews at 00:00 UTC.
+  """
+  DAILY_LIMIT_EXCEEDED
+  "The road lookup could not answer for some or all points. A later request may check them."
+  UNAVAILABLE
+}
+
+# @category: tracking/trips
 input TrackingTrackOptions {
   """
   Which points to include. Defaults to `[GNSS, NETWORK]`. Adding `LAST_KNOWN` puts the repeated
@@ -1440,6 +1517,18 @@ input TrackingTrackOptions {
   credits "© OpenStreetMap contributors".
   """
   snapToRoad: Boolean = false
+  """
+  Check each trip for speeding: compare the speed each point of fitness `GNSS` reports with the speed limit of the road
+  that map matching over OpenStreetMap roads places it on. `TrackingTrack.speeding` holds the runs over a limit. Any
+  speed over the limit counts, for any length of time.
+
+  Takes effect only with `includePoints`, and checks the points that `maxPoints` leaves, as the device reported them,
+  also with `snapToRoad`. A refusal of the lookup is never an error of the answer: `TrackingTrackSpeeding.status` says
+  it. Each point looked up counts toward the workspace's daily allowance of snapping to roads, on its own beside
+  `snapToRoad`, and the lookup makes the answer slower. A display of the limits or the road names credits
+  "© OpenStreetMap contributors".
+  """
+  speeding: Boolean = false
 }
 
 """

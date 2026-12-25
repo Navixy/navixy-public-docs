@@ -41,10 +41,16 @@ Show me the route that Volvo FH 4521 took yesterday afternoon, with its stops.
 
 ### Check driving safety and sensor history
 
-The AI client lists the harsh acceleration, harsh braking, harsh turns, and SOS alarms that GPS devices reported. Not every device model reports these events. It also reads how any reading of a device changed over a period, such as the fuel level, a temperature, or the board voltage. For each reading, it gets the lowest, highest, and average value. Speeding isn't included. Sensor history comes from trips only, so a parked vehicle has no history for that time.
+The AI client lists the harsh acceleration, harsh braking, harsh turns, and SOS alarms that GPS devices reported. Not every device model reports these events. It also reads how any reading of a device changed over a period, such as the fuel level, a temperature, or the board voltage. For each reading, it gets the lowest, highest, and average value. Sensor history comes from trips only, so a parked vehicle has no history for that time.
+
+The AI client can also find where a vehicle drove over the speed limit. It can't check a road whose speed limit isn't on the map.
 
 ```
 Did Volvo FH 4521 have any harsh braking this month?
+```
+
+```
+Was Volvo FH 4521 speeding yesterday?
 ```
 
 ```
@@ -61,6 +67,14 @@ Which vehicles haven't reported since yesterday morning?
 
 ```
 Which vehicles are inside the Main depot geo object now?
+```
+
+### Find vehicles near a place
+
+The AI client finds an address and tells you which vehicles can get there first by road. It can also tell you how far a vehicle can travel in a set time and which geo objects it can reach. Travel times don't include traffic.
+
+```
+Which vehicles can get to the Main depot in 20 minutes?
 ```
 
 ### Look up other workspace data
@@ -117,6 +131,7 @@ Navixy sets these limits on its servers and can change them.
 | Requests | 100 per minute for each API key |
 | Changes | 50 per day for each API key and 300 per day for each workspace. The day starts at 00:00 UTC. |
 | Vehicles in one fleet check | Up to 1,000 checked, up to 100 listed |
+| Speeding checks, addresses, and travel by road | A daily limit for each workspace. It renews at 00:00 UTC. |
 | Answer size | A long period of trips or readings comes in parts. The AI client reads the parts one after another. |
 
 ## See also

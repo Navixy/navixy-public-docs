@@ -1,4 +1,4 @@
-# Version: 0.17.56
+# Version: 0.17.66
 
 # @category: bdr/schedules
 """
@@ -2075,6 +2075,15 @@ input DeviceActivateInput {
   apn: ApnSettingsInput
 }
 
+# @category: bdr/devices
+"Input for locking or unlocking a device's electronic lock."
+input DeviceSetLockInput {
+  "The device ID."
+  deviceId: ID!
+  "`true` locks, `false` unlocks."
+  locked: Boolean!
+}
+
 # @category: bdr/assets
 "Input for creating a new asset."
 input AssetCreateInput {
@@ -2659,6 +2668,7 @@ type DeviceEmulatorParameter @dataClass(class: ORDINARY) {
   max: Float
   trueShare: Float
   initial: Float
+  values: [String!]
 }
 
 # @category: bdr/devices
@@ -2676,6 +2686,7 @@ input DeviceEmulatorParameterInput {
   max: Float
   trueShare: Float
   initial: Float
+  values: [String!]
 }
 
 # @category: bdr/devices
@@ -2683,6 +2694,7 @@ input DeviceEmulatorCreateInput {
   modelId: ID!
   title: String @trim
   route: Code!
+  "Readings to report alongside the route. An omitted or empty list sends only the route."
   parameters: [DeviceEmulatorParameterInput!]
 }
 
@@ -2692,6 +2704,7 @@ input DeviceEmulatorUpdateInput {
   "The current settings version for optimistic locking. If omitted, uses the version read by the server."
   version: Int
   route: Code
+  "Replaces the reported readings. An omitted or empty list clears them and keeps the route."
   parameters: [DeviceEmulatorParameterInput!]
 }
 
@@ -3150,6 +3163,13 @@ type DeviceActivatePayload {
   activationSms: ActivationSmsOutcome
 }
 
+# @category: bdr/devices
+"The result of `deviceSetLock`."
+type DeviceSetLockPayload {
+  "The ID of the queued command, which the `TrackingEvent` with the device's answer carries as `commandId`."
+  commandId: ID!
+}
+
 # @category: bdr/assets
 "The result of an asset mutation."
 type AssetPayload {
@@ -3395,6 +3415,27 @@ type BdrMutation {
   ): DeviceActivatePayload
     @requires(product: "bdr", resource: "bdr.device", action: "create")
     @effect(kinds: [DEVICES, PEOPLE])
+
+  # @category: bdr/devices
+  """
+  Locks or unlocks a device's electronic lock: queues the command and returns its id. Only an online device is
+  accepted.
+
+  The device's answer comes later as a `TrackingEvent` whose `commandId` equals the payload's `commandId`; its `text`
+  is the answer. Subscribe to `trackingDeviceStates` with `eventCodes: null` to receive it, since an answer may carry
+  no event code.
+
+  Refused with `NOT_FOUND` for a device the caller cannot see, `DEVICE_OFFLINE` when the device is not online,
+  `COMMAND_NOT_SUPPORTED` when its model has no lock command, `FAILED_PRECONDITION` when the command queue refuses the
+  command, and `SERVICE_UNAVAILABLE` when the command service or the device's tracking state cannot be read.
+  """
+  deviceSetLock(
+    "The input fields for locking or unlocking the device."
+    input: DeviceSetLockInput!
+  ): DeviceSetLockPayload
+    @requires(product: "bdr", resource: "bdr.device", action: "read")
+    @requires(product: "bdr", resource: "bdr.device", action: "update")
+    @effect(kinds: [DEVICES])
 
   # @category: bdr/assets
   "Creates a new asset."

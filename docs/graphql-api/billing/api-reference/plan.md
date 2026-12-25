@@ -112,6 +112,21 @@ Final usage pricing for a plan item. Fields depend on the parent pricingModel.
 
 ---
 
+<a id="billingquotastep"></a>
+
+### BillingQuotaStep
+
+Quota and warning percentages for one usage range.
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `from` | `Float!` | Inclusive lower bound. |
+| `to` | `Float` | Exclusive upper bound, absent for the final range. |
+| `quota` | `Float!` | Soft usage limit for this range. |
+| `warningThresholds` | `[Int!]!` | Warning percentages for this range. |
+
+---
+
 <a id="billingusagepricingtier"></a>
 
 ### BillingUsagePricingTier
@@ -162,6 +177,7 @@ A pricing item in the available-plans list. branchItemId is null on a base plan 
 | `includedLimit` | `Float` | Free usage included in the period fee. |
 | `quota` | `Float` | Soft usage limit. |
 | `warningThresholds` | `[Int!]` | Percentage thresholds for quota warnings. |
+| `quotaSteps` | [[BillingQuotaStep](#billingquotastep)!] | Quota and warnings by usage range. The flat fields describe the first step. |
 | `pricingModel` | [BillingPricingModel](#billingpricingmodel)! | The pricing model. |
 | `usagePricing` | [BillingUsagePricing](#billingusagepricing)! | Usage pricing details (base or custom override). |
 

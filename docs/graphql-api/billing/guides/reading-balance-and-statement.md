@@ -52,13 +52,13 @@ An amount of zero is a valid response: it means that no entry has changed the ba
 
 This guide uses 2 concepts: the balance and its entries. [Balances](../api-reference/balance.md) document every field.
 
-A workspace has exactly one balance, in USD. Billing opens it at zero when Console reports the new workspace, so a read never returns null: if no earlier event opened the balance, the first read opens it. The balance is prepaid: its `amount` is the sum of all payments and corrections so far, less the invoices charged to it. The amount can be negative, and a negative amount means that the workspace owes money.
+A workspace has exactly one balance, in the workspace's currency. The currency is USD unless Navixy sets another one. Billing opens it at zero when Console reports the new workspace, so a read never returns null: if no earlier event opened the balance, the first read opens it. The balance is prepaid: its `amount` is the sum of all payments and corrections so far, less the invoices charged to it. The amount can be negative, and a negative amount means that the workspace owes money.
 
 An entry is one line of the statement: one payment, one correction, or one invoice charge, with the balance after it. A `TOP_UP` entry is money that you paid, and a `CORRECTION` entry is an adjustment by Navixy in either direction. An `INVOICE` entry is the total of one invoice, charged when Billing issues the invoice. See [Reading invoices](reading-invoices.md). Billing stores each entry as a posting and adds its text and the balance after it when you read the statement. No query fetches an entry by ID.
 
 `balanceAfter` isn't stored. Billing calculates it when you read the statement. When Navixy enters a payment whose value date is earlier than existing lines, the `balanceAfter` of every later line changes.
 
-`myBalance` and `myBalanceEntries` take no currency. Every amount they return is in USD, and `amount.currency` says so on each value.
+`myBalance` and `myBalanceEntries` take no currency. Every amount they return is in the workspace's currency, and `amount.currency` names it.
 
 ## Example scenario: An operator checks fleet balance
 

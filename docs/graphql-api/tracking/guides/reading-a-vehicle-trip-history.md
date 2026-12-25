@@ -480,6 +480,12 @@ Both timeline queries return data for one asset or one device. There is no fleet
 
 An event can have no coordinates, so not every event has a place on the route. A reading on a point comes from the message that produced that point, and a simplified route omits points, so the route isn't a complete sensor history. Tracking has no query for raw messages or positions: points arrive only with the trips of a timeline.
 
+### Speeding on trips
+
+To check each trip for speeding, set `options.speeding` to true together with `includePoints`. `speeding.intervals` on a trip then lists each part where the vehicle drove over the speed limit of the road, with the limit and the highest speed. Any speed over the limit counts.
+
+An empty list doesn't prove that there was no speeding. Read `speeding.status` first: a value other than `CHECKED` says why some or all points weren't checked. Then compare `comparedPointCount` with `gnssPointCount`, because a point on a road without a known limit isn't compared. The limits come from OpenStreetMap data, so an app that shows them must credit "© OpenStreetMap contributors."
+
 ## Error handling
 
 Several outcomes look alike if you read only the totals:
