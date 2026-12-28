@@ -25,6 +25,10 @@ IoT Query Premium is a product that you enable for each workspace in Navixy Cons
 * To enable it, click **Enable** next to **IoT Query** under **My products** in **Console hub**. See [Enable or disable a product](https://app.gitbook.com/s/9BfYVQ80Aby5RbZ9vQVj/organization/manage-workspaces#enable-or-disable-a-product). IoT Query shows **Enabling** longer than most products, because Navixy first creates the database of your workspace and copies your business data into it. When the database is ready, IoT Query shows **Enabled**.
 * If the plan doesn't cover IoT Query Premium, contact <sales@navixy.com> to change the plan. If a telematics service provider manages Navixy for you, ask them instead.
 
+{% hint style="warning" %}
+IoT Query Premium is a paid product with a free 2-day trial. When the trial ends, Navixy deletes the database of your workspace and all its data. To keep using IoT Query Premium after the trial, contact <sales@navixy.com> or your telematics service provider before the trial ends.
+{% endhint %}
+
 ## 2. Receive your connection details
 
 After IoT Query Premium is enabled, the administrator of your organization receives the connection details. Each workspace of your organization has its own set:
