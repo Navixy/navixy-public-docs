@@ -131,7 +131,7 @@ With automatic setup, `activationSms` in the response says whether the SMS was q
 
 With any value except `QUEUED`, the device is still created and `awaiting_connection`. Enter the server address, the port, and the APN on the device yourself, from `activation.server` when it isn't `null`. With manual setup, `activationSms` is `null`, because nothing is sent.
 
-The Device Management web app expects a device to connect within 2 minutes after `activatedAt`. The app measures the 2 minutes on the server clock, not on the clock of the browser. To do the same, read `serverTime` at the root of the query and compare it with `activatedAt`:
+The **Devices** screen in Location Intelligence expects a device to connect within 2 minutes after `activatedAt`. The screen measures the 2 minutes on the server clock, not on the clock of the browser. To do the same, read `serverTime` at the root of the query and compare it with `activatedAt`:
 
 ```graphql
 query ActivationAge {

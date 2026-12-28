@@ -338,7 +338,7 @@ Response after the device connects:
 
 The platform changes the status to `active` when it accepts the first message from the device, before any position data arrives. Nothing notifies you of the change, so read the device again until the status is `active`.
 
-The Device Management web app expects a device to connect within 2 minutes after `activatedAt`. To measure this time on the server clock rather than on your own, add `serverTime` at the root of the query, next to `bdr`. It returns the current time of the server.
+The **Devices** screen in Location Intelligence expects a device to connect within 2 minutes after `activatedAt`. To measure this time on the server clock rather than on your own, add `serverTime` at the root of the query, next to `bdr`. It returns the current time of the server.
 
 If the status stays `awaiting_connection`, the SMS didn't reach the device or the device couldn't connect. Check the SIM card, the phone number, and the APN settings. Then run `deviceActivate` again with the same IMEI and the corrected values. The second run replaces the stored SIM and APN data, cancels the first SMS if it's still waiting to be sent, and queues a new SMS.
 {% endstep %}

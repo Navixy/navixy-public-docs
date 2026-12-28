@@ -13,7 +13,7 @@ tags:
 
 All Business Data Repository queries are nested under the `bdr` field of the `Query` type and Business Data Repository mutations under the `bdr` field of the `Mutation` type. Authentication, pagination, and error handling work the same way for every product of Navixy GraphQL API, so see [Authentication](../authentication/README.md), [Pagination](../pagination.md), and [Error handling](../error-handling.md) to learn that. For the endpoint and request headers, see [Getting started](../getting-started.md).
 
-In Location Intelligence, the same data appears on the **Assets**, **Geo objects**, and **Schedules** screens, and devices appear in Device Management. The API keeps devices and inventories in Business Data Repository too, so one product serves all of them here.
+In Location Intelligence, the same data appears on the **Assets**, **Geo objects**, **Schedules**, and **Devices** screens. The API keeps devices and inventories in Business Data Repository too, so one product serves all of them here.
 
 ## Purpose and capabilities
 
