@@ -19,7 +19,7 @@ This page describes the **Submitted applications** page, the details of one subm
 
 **Submitted applications** lists every application that your organization submitted, grouped by who acts next. To open it, click **Marketplace** on the sidebar, then click **Submitted applications**.
 
-<figure><img src="../.gitbook/assets/submitted-applications-page.png" alt="The Submitted applications page of Console. The top navigation bar has the organization and workspace dropdown menus and a search field. Below the title, the Waiting for Navixy group lists one application with its icon, name, version, the date when it was submitted, and the In review status."><figcaption><p>The Submitted applications page</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/submitted-applications-page.png" alt="The Submitted applications page of Console. The top navigation bar has the organization and workspace dropdown menus and a search field. Below the title are the groups Needs your attention and Waiting for Navixy. Each application has its icon, name, version, the date when it was submitted, and its status."><figcaption><p>The Submitted applications page</p></figcaption></figure>
 
 Here's what you can do:
 
