@@ -13,9 +13,9 @@ Reports doesn't read your GPS devices directly. Navixy prepares trips, stops, an
 
 ## When new data appears in a report
 
-A report shows trips, stops, and sensor readings up to the time that Navixy has loaded. The report names this time under the period, in the line "Data up to …". When your period goes past this time, the line ends with "Later data isn't loaded yet." When your period starts before the earliest report data, the line starts with "No data before …". The report doesn't update by itself while it is open. To see newer data, [run the report again](manage-reports.md#run-a-report) later.
+A report shows trips, stops, and sensor readings up to the time that Navixy has loaded. The report names this time under the period, in the line "Data up to …". When your period goes past this time, the line also says "Later data isn't loaded yet." When your period starts before the earliest report data, the line starts with "No data before …". The report doesn't update by itself while it is open. To see newer data, [run the report again](manage-reports.md#run-a-report) later.
 
-Navixy adds a trip to report data only after the trip ends. A trip ends when the asset stands still for at least 5 minutes. As a result, a trip that is in progress isn't in any report.
+Navixy adds a trip to report data only after the trip ends. A trip ends when the asset stands still for at least 5 minutes. As a result, no report counts a trip that is in progress. Trips and stops says how many of these trips started in the period, for example "1 trip in progress isn't included." See [Tabs and tables](trips-and-stops.md#tabs-and-tables).
 
 When the GPS device sends no data for more than 15 minutes, the trip ends at the last position before the gap. Navixy adds this trip when the GPS device sends data again, or about 32 hours after the trip started. To see where an asset is now, use [Tracking](../tracking/).
 
@@ -38,19 +38,21 @@ A report has no data for a period that is older than the time shown in the table
 
 A report can cover a period of up to 31 days. The earliest report data is from the time when your workspace was created.
 
-## Late data is added to sensor readings, not to trips
+## Late data in sensor readings and trips
 
 Late data is data that reaches Navixy long after the GPS device recorded it. Late data is common after a GPS device was offline: the device sends its stored data when it connects again.
 
 Sensor readings includes late data. Navixy adds each late value to the 5-minute step of the time when the GPS device recorded it, so the readings for the period when the device was offline appear in the report.
 
-Trips and stops doesn't include late data, because Navixy doesn't change trips and stops that it already stored. A position that arrives after a newer position from the same GPS device is also left out of trips. As a result, for a period when a GPS device was offline, a report can miss a trip or show a shorter trip.
+Trips and stops also includes late data. When a GPS device sends stored positions after it was offline, Navixy adds the trips and stops from them in the next calculation, also those that ended long before.
+
+Navixy doesn't change trips and stops that it already stored. When Navixy ended a trip or a stop while the GPS device was offline, that trip or stop stays as it is. The stored positions after it become new trips and stops. As a result, a report can show a shorter trip, followed by the trips and stops from the stored positions. A position that arrives after a newer position from the same GPS device is left out of trips.
 
 ## A GPS device must be assigned to the asset first
 
 A report includes only the trips and readings that Navixy prepared while the GPS device was assigned to an asset. Data from before the assignment isn't added, even after you assign the device.
 
-When you move a GPS device to another asset, the earlier trips and readings stay with the old asset. New trips and readings go to the new asset. The change applies within about 30 minutes.
+When you move a GPS device to another asset, the earlier trips and readings stay with the old asset. New trips and readings go to the new asset. A trip or a stop belongs to the asset that the GPS device was assigned to when the trip or stop started, even when the device sends it after the move. Sensor readings go to the new asset within about 30 minutes.
 
 Every report type includes every GPS device of the asset. Trips and stops and Driver behavior include the trips and stops of each device, and Sensor readings shows the readings of each device. When two GPS devices of one asset record the same trip, [Trips and stops](trips-and-stops.md) shows the trip twice, once for each device.
 

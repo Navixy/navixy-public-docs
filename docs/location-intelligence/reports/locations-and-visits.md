@@ -46,7 +46,7 @@ The rules are the same for every workspace:
 
 * A stay must last at least 2 minutes to count as a visit. A shorter stay, such as driving through a geo object, isn't a visit.
 * When the asset leaves the geo object and comes back within 2 minutes, both stays count as one visit.
-* A geo object needs an area. A circle or a polygon gets visits, and a position inside a hole of a polygon is outside it. A point or a line without a radius gets no visits.
+* A circle or a polygon gets visits inside its area, and a position inside a hole of a polygon is outside it. A point or a line without a radius gets visits within 50 m of it. Visits from before this rule was added aren't calculated again.
 * When an asset is inside 2 geo objects that overlap, the report shows a visit to each of them.
 * Each GPS device of an asset records its own visits. When 2 GPS devices of one asset are in a geo object at the same time, the log shows a visit for each of them.
 

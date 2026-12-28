@@ -39,7 +39,7 @@ The report is working when the **Trips** tile in Trips and stops, or the **Sampl
 
 ## A trip from today is missing
 
-The trip is still in progress, or it ended after you ran the report. A trip appears in a report after it ends. A trip ends when the asset stands still for at least 5 minutes.
+The trip is still in progress, or it ended after you ran the report. A trip appears in a report after it ends. A trip ends when the asset stands still for at least 5 minutes. When a trip was still in progress at the time in "Data up to …", that line ends with "1 trip in progress isn't included."
 
 If the GPS device stopped sending data during the trip, the trip appears later. It appears when the device sends data again, or about 32 hours after the trip started. Check where the asset is now in [Tracking](../tracking/), and click **Run** to run the report again.
 
@@ -47,7 +47,7 @@ If the GPS device stopped sending data during the trip, the trip appears later. 
 
 Check the following:
 
-* **The GPS device was offline.** Data that reaches Navixy long after the GPS device recorded it, for example after the device was offline, isn't added to trips. The trip for that period is missing or shorter. See [Late data is added to sensor readings, not to trips](how-report-data-works.md#late-data-is-added-to-sensor-readings-not-to-trips).
+* **The GPS device was offline.** When the GPS device was offline, Navixy ended the trip that was in progress. The trip stays shorter, and the positions that the GPS device sends afterwards appear as separate trips and stops. See [Late data in sensor readings and trips](how-report-data-works.md#late-data-in-sensor-readings-and-trips).
 * **The distance was under 50 m.** A movement shorter than 50 m isn't a trip.
 * **The GPS device was assigned later.** Trips from before the GPS device was assigned to the asset never appear. If you moved the GPS device from another asset, the earlier trips stay with the other asset.
 * **The positions were unreliable.** Navixy doesn't use positions from a mobile network or Wi-Fi, or positions with poor satellite reception. A trip in an area with poor reception can be shorter or missing.
@@ -61,7 +61,7 @@ Check the following:
 * **Your roles don't let you see the asset.** A report includes only the assets that your roles let you see in **Assets**, and only the data of the GPS devices that your roles let you see. Ask someone who manages roles for access to the asset and its GPS devices. See [Access to Reports](./#access-to-reports).
 * **The asset isn't chosen.** Click the button that shows the chosen assets, such as **All assets**. In the list, choose the asset or **All assets**. Then click **Run**. The search in the list of assets finds an asset by its name or ID. You can choose at most 200 assets one by one. To include more, choose **All assets**.
 
-In Trips and stops, the **By asset** table has a row for every asset in the report, including an asset that made no trips. When the asset has a row with no trips, the asset is in the report but has no trips in the period. See [The report is empty](#the-report-is-empty).
+In Trips and stops, the **By asset** table has a row for every asset in the report, including an asset that made no trips. When the asset has a row with no trips, the asset is in the report but has no finished trips in the period. See [The report is empty](#the-report-is-empty).
 
 ## A trip appears twice
 

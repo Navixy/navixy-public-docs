@@ -110,6 +110,8 @@ As the note under the **By asset** table says, "A trip or a stop counts in full 
 
 Because of this, **Driving time** or **Stop time** in a row can be longer than the day or the period of the row. For example, a row can show 24 h 07 min of driving in one day. An asterisk (\*) then follows the value. Point to it to see why. The hint gives the time when the last trip or stop ends, or says that some of the trips or stops overlap in time. Trips overlap, for example, when 2 GPS devices of one asset record the same trip.
 
+The figures don't count a trip that is still in progress. When such a trip started in the period, the line "Data up to …" ends with "1 trip in progress isn't included." An asterisk (\*) also follows the number of trips in the **Trips** tile and in the row of the asset or the day. Point to it to see when the trip started and its distance so far.
+
 ## Trip and stop log
 
 The **Trip and stop log** lists each trip and each stop as a line, in the order that they started. The tab decides how the lines are grouped:
