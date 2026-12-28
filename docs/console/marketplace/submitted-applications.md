@@ -13,20 +13,20 @@ You might have a service that works with Navixy data, such as a fuel report or a
 
 Your organization will own the application as its publisher. Its name will be displayed on the application's page. If you rename the organization, Marketplace will show the new name after Navixy approves your next version. You don't need to register as a publisher: the only requirement is a role that includes the **Console** and **Marketplace** products. Without them, **Marketplace** doesn't appear on the sidebar.
 
-This page describes the **Submitted applications** page, the details of one submitted application, the submission form, and the review. To learn how to submit an application or a new version, see [Publish applications](publish-applications.md).
+This page describes the **Submitted applications** page, the details of one submitted application, the **Submit application** form, and the review. To learn how to submit an application or a new version, see [Publish applications](publish-applications.md).
 
 ## Submitted applications page
 
 **Submitted applications** lists every application that your organization submitted, grouped by who acts next. To open it, click **Marketplace** on the sidebar, then click **Submitted applications**.
 
-<figure><img src="../.gitbook/assets/submitted-applications-page.png" alt="The Submitted applications page of Console. The top navigation bar has the organization and workspace dropdown menus and a search field. Below the title, the Waiting for Navixy group lists one application with its icon, name, version, submission date, and the In review status."><figcaption><p>The Submitted applications page</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/submitted-applications-page.png" alt="The Submitted applications page of Console. The top navigation bar has the organization and workspace dropdown menus and a search field. Below the title, the Waiting for Navixy group lists one application with its icon, name, version, the date when it was submitted, and the In review status."><figcaption><p>The Submitted applications page</p></figcaption></figure>
 
 Here's what you can do:
 
 * See what needs your action: **Needs your attention** lists the applications whose latest version was rejected, whose code wasn't accepted, or that Navixy blocked.
 * Follow a review: **Waiting for Navixy** lists the applications with a version in review, and the approved applications that aren't in Marketplace yet.
 * See what is published: **In Marketplace** lists the applications that people can add, and **Withdrawn** lists the applications that Navixy took out of Marketplace.
-* Open an application: Each row shows the application's name, its latest version, the submission date, and the status. Click a row to open the application's page.
+* Open an application: Each row shows the application's name, its latest version, the date when you submitted it, and the status. Click a row to open the application's page.
 
 ## Statuses
 
@@ -49,7 +49,7 @@ The **Application details** page of a submitted application shows its status, it
 The page consists of these parts:
 
 * The application's name, status, and description, with **Submit new version**. For an application whose code wasn't accepted, the button is **Use another code**. When the status needs an explanation, a notice under the name gives it. For a rejected version, the notice has the reviewer's comment.
-* **Versions**: Every version that you submitted, the newest first, with its submission date and status. The latest rejected version's comment is in the notice. **View comment** in the row of an earlier rejected version shows its comment under the row.
+* **Versions**: Every version that you submitted, the newest first, with its status and the date when you submitted it. The latest rejected version's comment is in the notice. **View comment** in the row of an earlier rejected version shows its comment under the row.
 * **Installations**: The workspaces that have the application. See [Installations](#installations).
 * **Details**: The latest version, the code, and whether the application requires a role to open it.
 * **Addresses**: The addresses that you submitted. <picture><source srcset="../.gitbook/assets/icons/content_copy-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/content_copy.svg" alt="Copy" data-size="line"></picture> next to an address copies it.
@@ -123,7 +123,7 @@ Optional. Check **Name**, **Email**, or both. The application then gets this inf
 | Setting | Description |
 | --- | --- |
 | **Billable** | Shows **Free**. At the moment, every application is free, and you can't change this setting. |
-| **Require a role to open it** | On by default. When it's on, only people whose role includes the application can open it, and the application appears in the role's list of products. When it's off, every member of the workspace can open it. |
+| **Require a role to open it** | On by default. When it's on, only people whose role includes the application can open it, and the application appears in the role's list of products. When it's off, everyone with access to the workspace can open it. |
 | **Visibility** | Which organizations see the application in Marketplace. **Own organization**, the default, means only your organization. **Selected organizations** means your organization and up to 100 organizations that you select from the ones you belong to and the ones under them. An organization under a selected one sees the application only if you select it too. **Public** means every organization. To change the visibility, submit a new version. |
 
 ## How Navixy reviews a version

@@ -18,7 +18,7 @@ Prepare these items first: an icon as a PNG file, the address where the applicat
 To submit an application, follow these steps:
 
 1. On the sidebar, click **Marketplace**.
-2. Click **Submit application** to open the submission form.
+2. Click **Submit application** to open the form.
 3. Next to **Icon**, click **Upload** and select a PNG file. If a window opens, drag the image to place it in the square, and click **Save**.
 4. Enter a **Name** and a **Description**. People will see both on the application's Marketplace page.
 5. (Optional) In **About**, describe the application, and under **Screenshots**, click **Add screenshot** to add images. People see both on the application's page.
@@ -38,7 +38,7 @@ You can fill in the form from a file created in Navixy Forge or another tool. Be
 
 Console creates the application's **Code** from its name. You can change the code before you submit the application, but not after. If the name has no Latin letters or digits, enter the code yourself.
 
-**Require a role to open it** under **Settings** is on by default. Turn it off to let every member of a workspace open the application. See [Submit application form](submitted-applications.md#submit-application-form) to learn what each field does and its limits.
+**Require a role to open it** under **Settings** is on by default. Turn it off to let everyone with access to a workspace open the application. See [Submit application form](submitted-applications.md#submit-application-form) to learn what each field does and its limits.
 
 {% hint style="warning" %}
 If the form shows errors after you click **Submit for review**, the list next to the form marks the parts that have a problem. Fix the fields in those parts and submit again. Console can say that your role doesn't include some access rights. Remove those rights from the application, or ask someone who manages roles to add them to your role.

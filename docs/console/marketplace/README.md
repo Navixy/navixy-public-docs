@@ -43,7 +43,7 @@ An enabled application can work at any time, even when nobody has it open. For e
 
 {% endhint %}
 
-To open an enabled application, click **Open** next to it in the Console hub. By default, this requires a role that includes the application. The application's developer can allow every member of the workspace to open it.
+To open an enabled application, click **Open** next to it in the Console hub. By default, this requires a role that includes the application. The application's developer can allow everyone with access to the workspace to open it.
 
 To learn how to add, enable, and open applications, see [Manage applications](manage-applications.md).
 

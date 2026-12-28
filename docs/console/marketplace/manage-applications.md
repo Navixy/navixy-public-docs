@@ -65,7 +65,7 @@ To add an application to a role, follow these steps:
 3. Under **Products**, check the application.
 4. Click **Save changes**.
 
-Everyone who has the role can now open the application in the workspaces that the role covers. To open it, click **Open** in the Console hub. A person who isn't a member of the workspace can't open it. If the application's developer allows every member of the workspace to open it, you can skip this instruction.
+Everyone who has the role can now open the application in the workspaces that the role covers. To open it, click **Open** in the Console hub. A person without access to the workspace can't open it. If the application's developer allows everyone with access to the workspace to open it, you can skip this instruction.
 
 ## Update an application
 
