@@ -56,7 +56,7 @@ A role gives access to a product as a whole or to parts of it. The table shows w
 | Product | What a role can limit |
 | --- | --- |
 | [Business Data Repository](bdr/README.md#access-to-business-data-repository): **Assets**, **Geo objects**, **Schedules** | Which items you can see and what you can do with them, separately for each kind: assets, asset groups, geo objects, schedules, devices, inventories, and the types with their custom fields |
-| [Device management](device-management/README.md#access-to-device-management) | The devices and inventories that you can see and what you can do with them. Device management shows only the devices that you can see in Business Data Repository |
+| [Devices](device-management/README.md#access-to-devices) | The devices and inventories that you can see and what you can do with them. **Devices** shows only the devices that you can see in Business Data Repository |
 | [Tracking](tracking/README.md#access-to-tracking) | The assets and devices that you see on the map. Tracking shows only the assets and devices that you can see in Business Data Repository |
 | [IoT Logic](iot-logic/flow-management/README.md#access-to-flows) | What you can do with flows: view, create, edit, or delete them. Access applies to all the workspace's flows. You can add to a flow only the devices that you can see |
 | [Notification rules](rules-and-notifications/README.md#access-to-notification-rules): the Rules and Notifications products | In the Rules product, what you can do with rules: view, create, edit, or delete them. Access applies to all the workspace's rules. A role can't limit the Notifications product separately: you get notifications only about the assets that you can see |

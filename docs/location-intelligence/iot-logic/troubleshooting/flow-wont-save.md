@@ -27,11 +27,11 @@ Fix every problem reported, then save again. A second save can report a problem 
 
 **A connection leads to a node that isn't in the flow anymore.** A node was deleted while a connection to it remained. Delete the connection.
 
-**Two nodes share one node ID.** Delete one of the two marked nodes and add it again.
+**Two nodes have the same node ID.** Delete one of the two marked nodes and add it again.
 
-**Two live paths reach this node, so one path's work would be lost.** Two branches that are both [live](../how-flows-work.md#live-paths) for the same message meet at one node. Whichever arrives second would overwrite the first. Give each branch its own path to an **Output Endpoint** node.
+**Two live paths reach this node, and the results of one of them would be lost.** Two branches that are both [live](../how-flows-work.md#live-paths) for the same message meet at one node. Whichever arrives second would overwrite the first. Give each branch its own path to an **Output Endpoint** node.
 
-**A device enters the flow at two Data Source nodes whose paths meet.** The same device is selected in two **Data Source** nodes, and their paths join further on. Remove the device from one of them, or keep the two paths separate.
+**One device is selected in two Data Source nodes, and their paths meet at the same node.** Remove the device from one of them, or keep the two paths separate.
 
 ## An attribute name clashes
 
@@ -115,8 +115,8 @@ If saving shows an error message and no node shows a problem, your role may not 
 
 | Message | Limit |
 | --- | --- |
-| The flow holds too many nodes. | 64 nodes |
-| The flow holds too many connections. | 96 connections |
+| The flow has too many nodes. | 64 nodes |
+| The flow has too many connections. | 96 connections |
 | The node produces too many attributes. | 50 attributes in one node |
 | The flow produces too many attributes. | 200 attributes in one flow |
 | Too many devices are connected to the flow. | 25,000 device connections. A device in two **Data Source** nodes counts twice |
@@ -124,7 +124,7 @@ If saving shows an error message and no node shows a problem, your role may not 
 | The description is too long. | 4,000 characters |
 | The node name is too long. | 255 characters |
 
-The canvas doesn't let you add a node or a connection beyond the limit. It shows **A flow can hold no more than 64 nodes.** or **A flow can hold no more than 96 connections.** instead.
+The canvas doesn't let you add a node or a connection beyond the limit. It shows **A flow can have up to 64 nodes.** or **A flow can have up to 96 connections.** instead.
 
 A flow that reaches the node limit usually does the work of two flows. Two flows for two device groups are simpler to maintain than one flow with 64 nodes.
 

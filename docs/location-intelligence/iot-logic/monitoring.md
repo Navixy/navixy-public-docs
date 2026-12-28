@@ -45,7 +45,7 @@ The **Attributes** tab lists the attributes that the selected devices send, sort
 | Group | What it contains |
 | --- | --- |
 | **Basic attributes** | `device_id`, `version`, and `message_time` |
-| **Location information** | Coordinates, speed, heading, altitude, and satellite fix quality |
+| **Position information** | Coordinates, speed, heading, altitude, and satellite fix quality |
 | **Device event information** | The event the device reported |
 | **Mobile cells** and **Wi-Fi points** | The networks the device detected |
 | **Device motion and status** | Movement, mileage, and battery and board voltage |

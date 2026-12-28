@@ -7,9 +7,9 @@ tags:
   - beta
 ---
 
-# Device management
+# Devices
 
-A GPS device that you install in a vehicle sends nothing to your workspace until Navixy knows the device. Device management is where you connect devices to Navixy: you create each device once, and Navixy starts to accept its data.
+A GPS device that you install in a vehicle sends nothing to your workspace until Navixy knows the device. In **Devices**, you connect devices to Navixy: you create each device once, and Navixy starts to accept its data.
 
 ## What you can do here
 
@@ -27,7 +27,7 @@ A GPS device that you install in a vehicle sends nothing to your workspace until
 
 ## Who it is for
 
-Device management is for the people who install and maintain GPS devices: installers, fleet managers, and the support staff of a telematics service provider. It is part of [Business Data Repository](../bdr/README.md), so every workspace that has Business Data Repository has Device management. Create a device before you assign it to an asset in Business Data Repository, or create it from the asset itself. An asset shows on the map in [Tracking](../tracking/README.md) only when its primary device sends data.
+Devices is for the people who install and maintain GPS devices: installers, fleet managers, and the support staff of a telematics service provider. It is part of [Business Data Repository](../bdr/README.md), so every workspace that has Business Data Repository has **Devices**. Create a device before you assign it to an asset in Business Data Repository, or create it from the asset itself. An asset shows on the map in [Tracking](../tracking/README.md) only when its primary device sends data.
 
 ## Core concepts
 
@@ -35,7 +35,7 @@ A device is the hardware. The thing that the device is fitted to, such as a vehi
 
 * **Device:** a piece of tracking hardware, such as a GPS device, a sensor, or a beacon.
 * **Device model:** the product of one vendor, such as Teltonika FMB920. The model defines how Navixy reads the data of the device and which settings the configuration SMS sends.
-* **Device identifier:** the value that the device reports to Navixy. For most GPS devices, the identifier is the IMEI, a 15-digit number printed on the device label. For a Suntech device, it's the device factory ID, 6 to 10 digits. For an NGP device, which sends its data in the Navixy Generic Protocol, it's the identifier that you choose, up to 64 characters. Two devices can't have the same identifier, because Navixy uses it to recognize which device sent the data.
+* **Device identifier:** the value that the device reports to Navixy. For most GPS devices, the identifier is the IMEI, a 15-digit number printed on the device label. For a Suntech device, it's the device factory ID, 6 to 10 digits. Some other devices, such as SinoTrack devices and HHD locks, have [an ID from the vendor](activate-device.md#enter-the-details-of-a-device-with-a-vendor-id). For an NGP device, which sends its data in the Navixy Generic Protocol, it's the identifier that you choose, up to 64 characters. Two devices can't have the same identifier, because Navixy uses it to recognize which device sent the data.
 * **Setup:** how a device gets its settings after you create it. With automatic setup, Navixy sends the settings in a configuration SMS. With manual setup, you set them on the device. With an emulator, there is no GPS device to set up: Navixy generates the data of a virtual device. You create and set up a device once.
 
 ## How device data reaches Navixy
@@ -48,9 +48,9 @@ Navixy reads the time in a message as UTC and doesn't adjust it for each device.
 
 A device can keep data in its internal memory, for example while it has no coverage, and send it later. Navixy accepts this stored data, whatever its age. The device counts as connected when its first data arrives, even when that data is old.
 
-## Access to Device management
+## Access to Devices
 
-Device management follows your access to devices and inventories in [Business Data Repository](../bdr/README.md#access-to-business-data-repository). It has no access settings of its own.
+**Devices** follows your access to devices and inventories in [Business Data Repository](../bdr/README.md#access-to-business-data-repository). It has no access settings of its own.
 
 * The device list shows only the devices that your role lets you see.
 * To create a device, your role must let you create devices. If the device is already in your workspace and isn't connected yet, your role must also let you view and edit it.

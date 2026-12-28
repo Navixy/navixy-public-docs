@@ -12,12 +12,12 @@ tags:
 {% hint style="info" %}
 **Access**
 
-Each task on this page needs a role that allows it. For example, to rename a device, your role must let you view and edit devices. See [Access to Device management](README.md#access-to-device-management).
+Each task on this page needs a role that allows it. For example, to rename a device, your role must let you view and edit devices. See [Access to Devices](README.md#access-to-devices).
 {% endhint %}
 
 ## Find a device
 
-The **Device list** in Device management shows every device in your workspace. Search finds a device by its name, its device identifier, or the phone number of its SIM card. You can enter a phone number with spaces, brackets, dashes, or a plus sign.
+The **Device list** in **Devices** shows every device in your workspace. Search finds a device by its name, its device identifier, or the phone number of its SIM card. You can enter a phone number with spaces, brackets, dashes, or a plus sign.
 
 1. Go to **Devices**.
 2. In the search field, enter the name of the device, its device identifier, such as the IMEI, or its phone number.
@@ -26,7 +26,7 @@ The **Device list** in Device management shows every device in your workspace. S
 
 When you search, the list shows how many devices match next to the search field, for example "Found: 3". If nothing matches, the list shows "No devices match your search."
 
-Some devices are added without setup, for example through the Navixy GraphQL API. Such a device shows **Not set up** next to its name on the device page. It never went through automatic or manual setup in Device management, but it can still send data if someone configured it by hand. Its page offers only **Rename** and the **Tags** field. To set it up, create a device with its IMEI and click **Update device**: see [If the device is already on the platform](activate-device.md#if-the-device-is-already-on-the-platform).
+Some devices are added without setup, for example through the Navixy GraphQL API. Such a device shows **Not set up** next to its name on the device page. It never went through automatic or manual setup in **Devices**, but it can still send data if someone configured it by hand. Its page offers only **Rename** and the **Tags** field. To set it up, create a device with its IMEI and click **Update device**: see [If the device is already on the platform](activate-device.md#if-the-device-is-already-on-the-platform).
 
 ## Rename a device
 
@@ -61,7 +61,7 @@ After a device with automatic setup has connected, Navixy can't change its phone
 
 Delete a device when you stop using it, for example when you take it out of a vehicle permanently. Navixy deletes the device from the platform, and the device stops reporting. Its phone number and its IMEI, the device factory ID of a Suntech device, or the device identifier of an NGP device become available again. You can create the device again later, in this workspace or in any other.
 
-**Device deletion** shows on the page of a device that was set up in Device management and has connected.
+**Device deletion** shows on the page of a device that was set up in **Devices** and has connected.
 
 1. In **Devices**, click the device.
 2. In **Device deletion**, click **Delete device**.

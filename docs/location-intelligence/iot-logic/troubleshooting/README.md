@@ -34,7 +34,7 @@ Only a flow with the status **Enabled** processes data. Check the **Status** col
 {% step %}
 ### Confirm that the device is attached to this flow
 
-The fastest check is **Assigned devices** on the IoT Logic start page. It lists every device that is selected in a flow, with the flows that it enters. If the device isn't in the list, no flow has it.
+The fastest check is **Connected devices** on the IoT Logic start page. It lists every device that is selected in a flow, with the flows that it enters. If the device isn't in the list, no flow has it.
 
 Then open the flow's **Data Source** node and check the **Selected** tab. When you save the node, the node's whole device list is replaced. A device can be missing because a later edit replaced the list instead of adding the device to it.
 {% endstep %}
@@ -131,7 +131,7 @@ If a dashboard stopped showing a value, the missing value is the calculated attr
 
 A **Device Action** node should have sent a command, and the device didn't act on it. The interface doesn't show the status of a command, so work through these checks:
 
-* **Check the device model.** Only the devices of Teltonika, Suntech, Jimi IoT (Concox), Galileosky, TopFlyTech, Assistant Telematics, and HHD receive commands. For a device of another vendor, or a device without an identifier such as an IMEI, the node sends nothing, and nothing on screen says so. A **Switch output** action for an output that the model doesn't have can't switch anything either, so check the device's outputs.
+* **Check the device model.** Devices of every model that you can select when you [connect a device](../../device-management/activate-device.md) receive commands, except NGP devices. For an NGP device, a device of any other model, or a device without an identifier such as an IMEI, the node sends nothing, and nothing on screen says so. A **Switch output** action for an output that the model doesn't have can't switch anything either, so check the device's outputs.
 * **Check that the node is on a conditional branch.** If no **IF/THEN Logic** node comes before the **Device Action** node on its path, the node runs on every message. If it follows a condition that is never true, it never runs at all.
 * **Check the condition.** Look at the attributes in [Flow monitoring](../monitoring.md) and work out whether the condition was true for the message.
 * **Check the custom mappings.** On the **Advanced** tab, a custom mapping sends the commands for a source device to its target devices instead. The source device gets no command unless it is one of the targets too.

@@ -1,5 +1,5 @@
 ---
-description: "Create a GPS device in Device management: choose automatic or manual setup, or an emulator, select the model, enter the details, and wait for the device to connect."
+description: "Create a GPS device in Navixy: choose automatic or manual setup, or an emulator, select the model, enter the details, and wait for the device to connect."
 tags:
   - guide
   - beta
@@ -7,7 +7,7 @@ tags:
 
 # Create a device
 
-Creating a GPS device in Device management connects it to the Navixy platform. After you create it, the device appears in the **Device list**. It starts to send its data as soon as its settings tell it where to send them.
+Creating a GPS device in **Devices** connects it to the Navixy platform. After you create it, the device appears in the **Device list**. It starts to send its data as soon as its settings tell it where to send them.
 
 This page is for anyone who adds GPS devices to a workspace. Create each device once, when you install it.
 
@@ -29,18 +29,18 @@ If Navixy doesn't decode the protocol of your device, you can still connect it w
 **Before you start**, prepare the following:
 
 - A GPS device of a supported model, with its SIM card installed and the device powered on
-- The IMEI of the device, the device factory ID of a Suntech device, or the device identifier of an NGP device
+- The IMEI of the device, the device factory ID of a Suntech device, the ID of a [device with a vendor ID](#enter-the-details-of-a-device-with-a-vendor-id), or the device identifier of an NGP device
 - A SIM card with mobile data
 - The APN of the mobile carrier of the SIM card, with the APN username and password if the carrier uses them
 - For automatic setup: the phone number of the SIM card, which must be able to receive SMS
 - For manual setup: access to the configuration of the device
-- A role that lets you create devices in the workspace, as described in [Access to Device management](README.md#access-to-device-management)
+- A role that lets you create devices in the workspace, as described in [Access to Devices](README.md#access-to-devices)
 
 An NGP device needs only its device identifier and the role. It needs no SIM card, APN, or phone number. An emulator needs only the role.
 
 ## 1. Start creating the device
 
-Device management is part of Business Data Repository, so it's in the menu of every workspace that has Business Data Repository.
+**Devices** is part of Business Data Repository, so it's in the menu of every workspace that has Business Data Repository.
 
 1. Go to **Devices**.
 2. Point to **Create device**, and then click the setup you want:
@@ -135,6 +135,28 @@ A Suntech device reports its device factory ID instead of the IMEI. For a Suntec
 - In **Device factory ID**, enter the factory ID of the device: 6 to 10 digits, for example `205952162`. The device factory ID is printed on the device label.
 - If you leave **Name (optional)** empty, Navixy names the device after its model and device factory ID.
 
+### Enter the details of a device with a vendor ID
+
+Many devices identify themselves to Navixy with an ID that the vendor gave them, not with the IMEI. For the devices in the table, the **Details** step has a **Device identifier** field in place of **IMEI**, with both setups. The other fields are the same.
+
+- In **Device identifier**, enter the ID that the device sends. Enter digits only, and keep the leading zeros:
+
+  | Devices | What to enter |
+  |---|---|
+  | SinoTrack, Auto Leaders, LKGPS, GoTop, AMGPS, Toptracking, Ascend Group (i-Trac GPS), Angelstar, Maruti InfoTech, Autoseeker, and Shenzhen Dragon Technology | The 10-digit ID that the vendor gave the device |
+  | Cantrack, MRD Technology, MIKA, and Tramigo | The 15-digit IMEI |
+  | Carscop | CCTR-830: the 10-digit ID. CCTR-809: the 15-digit IMEI |
+  | JamTrack | JM04: the 10-digit ID. JM05 and JM10: the 15-digit IMEI |
+  | Esino and GPS-glaz | The 10-digit ID or the 15-digit IMEI, whichever the device sends |
+  | HHD locks | The 12-digit device ID. It's the last 12 digits of the IMEI, unless another ID is set on the lock |
+  | Jointech locks | JT701 and JT701D: a 10-digit ID. JT301A, JT301B, JT707A, and JT709A: a 12-digit ID. Other models: an ID of 10 or 12 digits |
+  | Seeworld W15 | The terminal number, without leading zeros |
+
+  If you don't know the ID, ask the vendor of the device.
+- If you leave **Name (optional)** empty, Navixy names the device after its model and identifier.
+
+If the ID has the wrong number of digits, the form shows "Use up to 64 characters" under the field when you click **Create**. Check the ID against the table. Navixy doesn't check the terminal number of a Seeworld W15: with a wrong number, the device is created but never connects.
+
 ### Enter the details of an NGP device
 
 NGP is an open protocol for sending device data to Navixy. Navixy receives data in NGP 4.0, a version of this protocol. Use the **NGP device** model of the vendor **Navixy** in the following cases:
@@ -166,25 +188,25 @@ An emulator is a virtual device of the model that you selected. Navixy sends dat
 2. In **Route**, select the city where the emulator drives.
    The routes are in Berlin, Chicago, Dubai, London, Los Angeles, Madrid, Mexico City, New York, Paris, São Paulo, Singapore, Sydney, Tokyo, and Toronto. If you don't select a route, the field shows "Select a route".
 3. Optional: under **Parameters**, change the values that the emulator sends.
-   Each parameter has the name that IoT Logic shows for it, such as `speed` or `din1`.
+   The parameters depend on the model. Each parameter has the name that IoT Logic shows for it, such as `speed` or `din1`.
 
-<figure><img src="../.gitbook/assets/device-management-emulator-details.png" alt="The Details step of the Create device page with the Emulator setup, for the Teltonika FMB920 model. The Name (optional) field has the default name Emulator Teltonika FMB920, and the Route field has Berlin, Germany. Under Parameters, the Ranges group has a Min and a Max field for altitude, satellites, speed, battery_level, board_voltage, and gsm_signal_level. The Inputs and outputs group has a Time on, % field for din1, din2, dout1, and dout2. The Starting values group has a Value field for hw_mileage. All fields show their default values. Back and Create buttons are at the bottom."></figure>
+<figure><img src="../.gitbook/assets/device-management-emulator-details.png" alt="The Details step of the Create device page with the Emulator setup, for the Teltonika FMB920 model. The Name (optional) field has the default name Emulator Teltonika FMB920, and the Route field has Berlin, Germany. Under Parameters, the Ranges group has a Min and a Max field for each parameter, with the default values. The first parameters are altitude, satellites, speed, battery_level, battery_voltage, board_voltage, analog1, and impulse_counter1. The list continues when you scroll. Back and Create buttons are at the bottom."></figure>
 
-The parameters are in three groups:
+The parameters are in up to three groups:
 
 - **Ranges**: in **Min** and **Max**, enter the lowest and the highest value. Each message has a value between them, which changes gradually from message to message. The values have as many decimal places as the **Min** and **Max** values.
-- **Inputs and outputs**: in **Time on, %**, enter the share of time that the input or output is on, from 0 to 100. It turns on and off in cycles of a few minutes.
+- **Inputs and outputs**: in **Time on, %**, enter the share of time that the parameter is on, from 0 to 100. It turns on and off in cycles of a few minutes. The group has the inputs and outputs of the device, and other parameters that are either on or off, such as `ignition`.
 - **Starting values**: in **Value**, enter the value that the parameter has when the emulator starts. The mileage then grows as the emulator drives.
 
-If you don't change a parameter, the emulator uses its default value:
+If you don't change a parameter, the emulator uses its default value. The table shows the usual default values of common parameters. The form shows only the parameters of the model that you selected, with their default values:
 
 | Parameter | Group | Default |
 |---|---|---|
 | `speed`, km/h | **Ranges** | 0 to 60 |
 | `altitude` | **Ranges** | 0 to 150 |
 | `satellites` | **Ranges** | 6 to 14 |
-| `gsm_signal_level` | **Ranges** | -95 to -65 |
-| `board_voltage` | **Ranges** | 12 to 14.4 |
+| `gsm_signal_level` | **Ranges** | -89 to -51 |
+| `board_voltage` | **Ranges** | 12 to 14.4, or 12,000 to 14,400 for Queclink models, which send millivolts |
 | `battery_level`, % | **Ranges** | 20 to 100 |
 | `din1`, `din2`, `dout1`, `dout2` | **Inputs and outputs** | 50 |
 | `hw_mileage`, km | **Starting values** | 12,000 |
@@ -196,7 +218,7 @@ The form checks each row when you leave it:
 - "The minimum can't be greater than the maximum": the **Min** value is greater than the **Max** value.
 - "Enter a value between 0 and 100": the **Time on, %** value is out of range.
 
-Navixy checks the values again when you click **Create**. `satellites`, `gsm_signal_level`, and `battery_level` accept whole numbers only. `battery_level` accepts 0 to 100, `satellites` 0 to 255, and `gsm_signal_level` -128 to 127. `speed` accepts 0 to 6553.5. If a value is out of range, the form shows "The platform didn't accept the parameter values. Check them and try again." and marks the row.
+Navixy checks the values again when you click **Create**. The accepted values depend on the parameter and on the model. For example, `satellites` accepts whole numbers from 0 to 255, `battery_level` accepts 0 to 100, and `speed` accepts 0 to 6553.5. If a value isn't accepted, the form shows "The platform didn't accept the parameter values. Check them and try again." and marks the row.
 
 If the routes don't load, the form shows "Failed to load routes." If the parameters don't load, it shows "Failed to load emulator parameters." Click **Try again** to load them again. You can't create the emulator until both load. If the model has no parameters that you can change, the form shows "This model has no parameters that you can change. The emulator will use the default values."
 
@@ -224,7 +246,7 @@ The following messages mean that the phone number or the device is already in us
 - "This phone number is already in use": a device already uses this SIM card, in this workspace or in any other. Check the phone number. If the SIM card moved from another device in your workspace, delete that device first. The form checks the number when you leave the **Phone number** or the **IMEI** field, so this message can show before you click **Create**.
 - "A device with this IMEI is already on the platform": the IMEI belongs to a device that is already connected, or to a device in another workspace. Check the IMEI on the device label.
 - "A device with this factory ID is already on the platform": the device factory ID of a Suntech device belongs to a device that is already on the platform, in any workspace and with any status, also one that is still awaiting connection. Check the device factory ID on the device label.
-- "A device with this identifier is already on the platform": another NGP device already has this identifier. That device can be in any workspace and have any status, also awaiting connection. Check the identifier against the `device_id` that your device or system sends.
+- "A device with this identifier is already on the platform": another device already has this identifier. That device can be in any workspace and have any status, also awaiting connection. Check the ID of the device. For an NGP device, check the identifier against the `device_id` that your device or system sends.
 {% endhint %}
 
 ## 5. Wait for the device to connect
@@ -249,7 +271,7 @@ With manual setup, Navixy can't see the settings of the device, so it marks **Co
 
 The device connects when it's powered on, within cellular coverage, and has its settings. When the first data arrives, **Awaiting connection** disappears, and **Last activity** shows when the device sent its data. If the device page is open at that moment, **Connected** changes to "Device connected", and the page shows **Device connected**: "The device is connected and sending data. It's ready to use." If you open the page later, it shows the device without the connection progress.
 
-An emulator sends its first data a few seconds after you create it, and then a message every 10 seconds. Navixy processes this data like the data of any other device. The emulator keeps sending data until you delete it.
+An emulator sends its first data a few seconds after you create it, and then a message every 10 seconds and at each turn of the route. Navixy processes this data like the data of any other device. The emulator keeps sending data until you delete it.
 
 <figure><img src="../.gitbook/assets/device-management-emulator-connected.png" alt="The device page of the emulator Emulator Teltonika FMB920 after its first data arrived. The details show the model, the generated device identifier, no phone number, and Just now as the last activity. A green Device connected panel says that the device is connected and sending data. Connection progress shows three completed steps: Registered, Device added to the platform; Configured, Emulator started in Berlin, Germany; and Connected, Device connected. The Device deletion section with the Delete device button is at the bottom."></figure>
 
@@ -265,7 +287,7 @@ The device takes the model you selected and the details you entered. It also tak
 
 If Navixy hasn't sent the earlier configuration SMS of the device yet, it cancels that SMS.
 
-The dialog opens only for an IMEI. A Suntech or an NGP device can't be updated this way. Instead, the form shows the message about the device factory ID or the identifier. To set up such a device again, for example with the other setup, [delete it](#delete-a-device-that-doesnt-connect) first, and then create it again.
+The dialog opens only for a model with the **IMEI** field. A Suntech device, a device with a vendor ID, or an NGP device can't be updated this way. Instead, the form shows the message about the device factory ID or the identifier. To set up such a device again, for example with the other setup, [delete it](#delete-a-device-that-doesnt-connect) first, and then create it again.
 
 ## If the device doesn't connect
 

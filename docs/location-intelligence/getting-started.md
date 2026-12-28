@@ -11,7 +11,7 @@ tags:
 
 This guide takes you from a GPS device in a box to a vehicle that you can follow on the map. When you complete it, your workspace will have one connected device, one vehicle, and a link between the two. The map will show the device's position as the vehicle's position.
 
-The guide is for the person who sets up Navixy for their fleet: a fleet manager, an installer, or an administrator. It follows the simplest path through Device management and Assets.
+The guide is for the person who sets up Navixy for their fleet: a fleet manager, an installer, or an administrator. It follows the simplest path through Devices and Assets.
 
 ## Prerequisites
 
@@ -29,7 +29,7 @@ The SIM card needs mobile data. If you don't know the APN, the mobile carrier pu
 
 ### 1. Create the GPS device
 
-Creating the device in Device management connects it to Navixy. You select the device model and enter the IMEI. Then you set the server address, the port, and the APN on the device yourself. Create each device once, when you install it.
+Creating the device in **Devices** connects it to Navixy. You select the device model and enter the IMEI. Then you set the server address, the port, and the APN on the device yourself. Create each device once, when you install it.
 
 {% hint style="info" %}
 Automatic setup is coming soon. With it, Navixy sends the settings to the device by SMS, and you don't configure the device by hand.
@@ -47,7 +47,7 @@ To create the device, follow these steps:
 
 If the workspace has no devices yet, the **Device list** shows a **Create device** button with the same menu. If no model matches your search, check the model name on the device label or on its box. If a field is missing or has the wrong format, the form shows the error under the field and doesn't create the device. For details, see [Create a device](device-management/activate-device.md).
 
-Now you have a device in the **Device list** of Device management. The device page shows the connection progress. When the first data arrives, **Awaiting connection** disappears, and **Last activity** shows when the device sent its data. You can continue with the vehicle while the device connects.
+Now you have a device in the **Device list**. The device page shows the connection progress. When the first data arrives, **Awaiting connection** disappears, and **Last activity** shows when the device sent its data. You can continue with the vehicle while the device connects.
 
 {% hint style="warning" %}
 If Navixy refuses to create the device because the IMEI is already in use, the device is already on the Navixy platform. Check the IMEI.
@@ -103,5 +103,5 @@ You created a GPS device and a vehicle, and assigned the device to the vehicle. 
 * [Track assets](tracking/track-assets.md#find-a-gps-device-on-the-map): Find a GPS device on the map, including a device that has no asset.
 * [Manage devices](device-management/manage-devices.md): Find a device, rename it, and delete it.
 * [Assets](bdr/assets/): Learn how assets, asset types, and custom fields work.
-* [Device management](device-management/): Learn how devices, models, and setup work.
+* [Devices](device-management/): Learn how devices, models, and setup work.
 * [Access and roles](access-and-roles.md): Learn what your role lets you do in each product, and what to do when something isn't available.

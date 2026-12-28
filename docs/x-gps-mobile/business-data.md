@@ -77,7 +77,7 @@ Tapping a device opens its details. The details consist of 3 sections:
 
 <table><thead><tr><th width="210">Section</th><th>Content</th></tr></thead><tbody><tr><td><strong>General</strong></td><td>The device's type, model, and status. The section also shows the inventory when the device belongs to an inventory.</td></tr><tr><td><strong>Identifiers</strong></td><td>The numbers that identify the device, such as its IMEI, serial number, or MAC address.</td></tr><tr><td><strong>Asset</strong></td><td>The asset that the device is assigned to. Tapping the asset opens its details.</td></tr></tbody></table>
 
-To learn how to activate and manage devices, see [Device management](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/device-management) in the Navixy platform documentation.
+To learn how to activate and manage devices, see [Devices](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/device-management) in the Navixy platform documentation.
 
 ## Geo objects
 

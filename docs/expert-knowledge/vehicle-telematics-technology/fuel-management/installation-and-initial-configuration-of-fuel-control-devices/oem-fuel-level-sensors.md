@@ -26,7 +26,7 @@ It should be noted that CAN-based GPS devices transmit more telemetry informatio
 1. Find the OBDII connector in your vehicle. It is usually located under the steering wheel or near the instrument panel.
 2. Connect the GPS device to the OBDII connector. Make sure that the GPS device contains a SIM card for telematics data transmission and that the pins are well connected and their positions match.
 3. Turn on the vehicle and check if the GPS device is working. Wait a while for the device to initialize the connection. It should start receiving data on fuel and other vehicle parameters and transmit them over the Internet.
-4. Check the data you receive from the GPS device in your Navixy account. (Remember to create the GPS device in Device management before use)
+4. Check the data you receive from the GPS device in your Navixy account. (Remember to create the GPS device in **Devices** before use)
 
 <figure><img src="../../../.gitbook/assets/image (1).png" alt=""><figcaption><p>OBD II connection</p></figcaption></figure>
 
