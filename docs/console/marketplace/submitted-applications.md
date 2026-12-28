@@ -128,7 +128,7 @@ Optional. Check **Name**, **Email**, or both. The application then gets this inf
 
 ## How Navixy reviews a version
 
-Navixy reviews every version of an application. A reviewer approves the version or rejects it with a comment. A rejected version stays rejected: fix what the comment describes, and submit the fix as a new version.
+Navixy reviews every version of an application. A reviewer approves the version or rejects it with a comment. The comment can start with the part of the application that it's about, such as **Addresses** or **Access rights**. A rejected version stays rejected: fix what the comment describes, and submit the fix as a new version.
 
 After Navixy approves an application's first version, Navixy prepares the application for Marketplace. The application then gets the **In Marketplace** status, and people can add it. A version that Navixy approves later appears in Marketplace at once.
 
