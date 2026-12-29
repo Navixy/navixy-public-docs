@@ -24,7 +24,7 @@ Console API enables you to:
 * View the product catalog of Navixy Console
 * Read the audit events of your organization: who changed it, its workspaces, members, and API keys, and when
 
-Your access token names one of your organizations and one of its workspaces. The organization and workspace lists cover every organization you belong to, and you can pass an organization ID to narrow them. The product operations and the member list act only in the organization named by your token, so to change products in another organization, you need a token issued for it.
+Your access token names one of your organizations and one of its workspaces. The organization and workspace lists cover every organization you belong to, and you can pass an organization ID to narrow them. The member list covers only the organization named by your token. The operations on a workspace's products cover only the workspace named by your token. To read or change the products of another workspace, even in the same organization, you need a token issued for that workspace.
 
 ## Key concepts
 

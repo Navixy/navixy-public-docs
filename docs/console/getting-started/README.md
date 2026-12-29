@@ -132,9 +132,9 @@ After **Launch**, Console opens on the Console hub. Creating the workspace usual
 When you open Console hub for the first time, you'll see a questionnaire called **Welcome to Navixy**. Take a minute to respond. Your answers help Navixy improve the platform. In the last step, you can select **Yes, let's connect** and write a message to a Navixy solution architect, such as the topics to discuss or your phone number.
 {% endhint %}
 
-Under **Your products**, each product shows its status. The product status is **Enabling** while Navixy sets it up, which takes a few minutes. When the product is ready, a green dot appears on its icon, and the **Open** button appears next to it. A product that isn't enabled has a red dot and an **Enable** button. The label next to **Your products** shows how many products are enabled, such as **6 of 9 enabled**.
+Under **Your products**, each product shows its status. The product status is **Enabling** while Navixy sets it up, which takes a few minutes. When the product is ready, a green dot appears on its icon, and the **Open** button appears. A product that isn't enabled has a red dot and an **Enable** button. The label next to **Your products** shows how many products are enabled, such as **6 of 9 enabled**.
 
-The products that your plan requires stay enabled. You can enable or disable the other products with **Enable** and **Disable**. Disabling a product removes user access to it, but its data is kept. To use a product not covered by your plan, contact [sales@navixy.com](mailto:sales@navixy.com).
+The products required by your plan stay enabled, and the **Disable** button for them shows a lock. Click the button to learn why you can't disable them. You can enable or disable the other products with **Enable** and **Disable**. Disabling a product removes user access to it, but its data is kept. To use a product not covered by your plan, contact [sales@navixy.com](mailto:sales@navixy.com).
 
 ## 3. Set up your product data
 
@@ -143,7 +143,7 @@ Your workspace is empty after registration. Add your business data in the produc
 To add your data, follow these steps:
 
 1. On the sidebar, click **Console hub**.
-2. Next to a product under **Your products**, click **Open**. The product opens in a new tab, in the same workspace.
+2. Under **Your products**, click **Open** for a product. The product opens in a new tab, in the same workspace.
 3. Add your data in the product. For example, [Business Data Repository](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/bdr) stores your GPS devices, vehicles, and the places that matter to your work.
 
 ## 4. Invite a user

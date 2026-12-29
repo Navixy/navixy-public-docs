@@ -8,7 +8,7 @@ tags:
 ---
 # Navixy Console
 
-<figure><img src=".gitbook/assets/image (1).png" alt="The Console hub for a workspace. The top navigation bar has the organization and workspace dropdown menus and a search field. Next to the title is the name of the workspace&#x27;s plan. Your products shows how many products are enabled and lists all products, each with a status dot and the buttons Disable and Open."><figcaption><p>The Console hub</p></figcaption></figure>
+<figure><img src=".gitbook/assets/image (1).png" alt="The Console hub for a workspace. The top navigation bar has the organization and workspace dropdown menus and a search field. Next to the title is the name of the workspace&#x27;s plan. Your products shows how many products are enabled and lists all products, each with a status dot and the buttons Open and Disable. Some buttons have a lock."><figcaption><p>The Console hub</p></figcaption></figure>
 
 A fleet business runs on several Navixy products at once: one stores the vehicles and people, one processes what the devices send, others turn it into reports and dashboards. Someone decides which teams get which products, who may see which data, and what it all costs. Navixy Console is where you make those decisions, for your own company and for every company you serve.
 

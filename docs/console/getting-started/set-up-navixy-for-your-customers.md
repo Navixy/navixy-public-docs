@@ -98,7 +98,7 @@ To set up the customer's workspace, follow these steps:
 1. In the top navigation bar, select the customer's organization from the left dropdown menu.
 2. On the sidebar, click **Console hub**.
 3. Check that the products that the customer needs are enabled: an enabled product has a green dot on its icon and an **Open** button.
-4. Next to a product, click **Open**.
+4. Click **Open** for a product.
 5. In the product, add the customer's data, such as the GPS devices and the vehicles that they track.
 6. Choose a role for the customer's administrator. The Admin role gives full access to the customer's organization. To give less access, create a role. For the steps, see [Create a role](../users-and-roles/manage-roles.md#create-a-role).
 7. Invite the customer's administrator with this role. For the steps, see [Invite a user](../users-and-roles/manage-users.md#invite-a-user).

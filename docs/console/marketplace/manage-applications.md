@@ -13,7 +13,7 @@ tags:
 
 An application from Marketplace adds a feature to a workspace, such as temperature alerts or a shift plan. You add it to one or more workspaces of the organization selected in the top navigation bar. To add an application, you need a role that includes the **Marketplace** and **IAM** products and covers the workspace. The Owner and Admin roles include both.
 
-Before you add the application, the window shows the access rights that it requires. They can't exceed your own rights in the workspace. A role that you have until an expiration date doesn't count toward these rights. If the application requires a product, the workspace must have that product first.
+Before you add the application, the window shows the access rights that it requires. They can't exceed your own rights in the workspace. A role that you have until an expiration date doesn't count toward these rights. If the application requires a product, the workspace must have that product first. The application's page shows which of your workspaces have that product.
 
 To add an application, follow these steps:
 
@@ -42,11 +42,11 @@ To enable an application, follow these steps:
 
 1. In the top navigation bar, select the workspace from the right dropdown menu.
 2. On the sidebar, click **Console hub**.
-3. Under **Applications**, click **Enable** next to the application.
+3. Under **Applications**, click **Enable** for the application.
 
-**Disable** and **Open** replace **Enable** next to the application. If the application is in several workspaces, enable it in each workspace.
+**Open** and **Disable** replace **Enable**. If the application is in several workspaces, enable it in each workspace.
 
-To disable an application, click **Disable** next to it and confirm it. People can't open the application until you enable it again. A disabled application can't get new access to the workspace. Access that it already received lasts up to 10 minutes.
+To disable an application, click **Disable** for the application and confirm it. People can't open the application until you enable it again. A disabled application can't get new access to the workspace. Access that it already received lasts up to 10 minutes.
 
 If Navixy blocks a workspace because its balance stayed negative, the workspace's applications won't be available either. They'll work again when Navixy unblocks the workspace.
 
@@ -113,6 +113,7 @@ To see the application's status in each workspace, click the application on the 
 | --- | --- |
 | **Enabled** | The workspace has the application, and the application is enabled. |
 | **Not enabled** | The workspace has the application, but the application isn't enabled in the workspace's Console hub. |
+| **Unknown** | The workspace has the application, but Console can't tell whether it's enabled. For example, your roles in that workspace don't include the **Console** product or the application. |
 | **Not added** | The workspace doesn't have the application, and you can add it. |
 | **Requires** with a product's name | The workspace doesn't have a product that the application requires. You can add the application after the workspace gets that product. |
 | **No access** | You can't open this workspace, so you can't change its applications. |
