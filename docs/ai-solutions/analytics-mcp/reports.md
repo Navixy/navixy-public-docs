@@ -52,7 +52,7 @@ In a role, each kind of Reports data has a **Report template**. 4 templates are 
 | Driving | For each vehicle: driving time, distance, speeding, the largest excess over the speed limit, the share of driving time spent speeding, harsh braking, harsh acceleration, and harsh cornering, each of the last 3 also per 100 km, and all 4 types together per 100 km. Also the other violation types, such as zone exits. Single violations, with their times, limit, peak value, coordinates, and the geo object that a zone violation names. | [Driver behavior](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/reports/driver-behavior) |
 | Fuel | Fuel used, refueled, drained, and used while idling, the last fuel level, liters per 100 km and per engine hour, and the number of days that the fuel lasts. Single refuels, drains, and anomalies, with the tank, the fuel levels before and after, and the volume. | **Fuel** |
 | Visits | Visits and passes through geo objects, the hours inside, and the average stay, also for a part of each day, such as 18:00 to 08:00. Single visits, with the entry and exit times and the stay. | [Locations and visits](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/reports/locations-and-visits) |
-| Sensors | For each sensor: the number of readings, the last, minimum, maximum, and average reading, the coverage, and the pauses. The readings over time: one point for each interval that has a reading. | [Sensor readings](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/reports/sensor-readings) |
+| Sensors | For each sensor: the number of readings, the last, minimum, maximum, and average reading, the coverage, and the gaps. The readings over time: one point for each interval that has a reading. | [Sensor readings](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/reports/sensor-readings) |
 
 The client gets the figures for all assets together, or for each asset, for each day, or for each asset on each day. It gets visits also for each geo object, and violations also for each violation type. It reads only the assets, GPS devices, and geo objects that the role allows in Business Data Repository.
 
@@ -63,7 +63,7 @@ The client gets the figures as follows:
 * A distance is in kilometers, a duration in hours or minutes, a speed in km/h, and fuel in liters. A sensor reading is in the unit that the GPS device sends.
 * A trip, a stop, and a violation count on the day when the trip or the stop starts. A trip that continues after midnight counts in full on its first day. A trip still in progress isn't included. See [How a trip is detected](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/reports/trips-and-stops#how-a-trip-is-detected).
 * A stay in a geo object of at least 2 minutes is a visit, and a stay of 20 seconds to 2 minutes is a pass. A shorter stay doesn't count. A visit counts on the day of its entry, and its hours count on the days that it covers.
-* An empty value means no data, not 0. For example, a violation type that has no rule, or trips that Navixy hasn't calculated yet, have empty values. A rate or an average is also empty when there is nothing to divide by, such as the average stay of a geo object with no visit.
+* An empty value means no data, not 0. For example, a violation type that has no rule, or trips that Navixy hasn't checked for violations yet, have empty values. A rate or an average is also empty when there is nothing to divide by, such as the average stay of a geo object with no visit.
 * For an average or a rate, such as liters per 100 km, the client also gets the 2 numbers that it's calculated from. So the client can add up several assets or days correctly.
 * With the figures, the client gets the time when the data starts. For trips, visits, and sensors, it also gets the time up to which the data is loaded. For a period with no data, such as a period before the data starts, it gets these times and no figures. So it tells you that the period has no data, rather than giving 0.
 * An answer has up to 50 rows. A row has the figures of one group, such as one asset or one asset on one day. The client also gets the number of rows that the answer leaves out. Then the client can ask for larger groups, for example, for each asset instead of for each asset on each day. Single trips, violations, fuel events, and visits come 50 at a time, and the client reads the next 50 when it needs them.
@@ -87,7 +87,7 @@ The client learns the names of geo objects from the visits that it reads. Then i
 
 ## Report links
 
-The AI client can prepare a report and give you a link that opens the report in Reports. Links work for **Trips and stops**, **Locations and visits**, **Driver behavior**, and **Sensor readings**. The report opens with the period, the assets, and the view options that the client chose, such as the **Days** tab. Navixy checks the report before it returns the link, so the report opens as prepared. When the interval of **Sensor readings** is too short for the period, Navixy uses the shortest interval that the period allows. The client tells you about the change. **Locations and visits** opens for all geo objects, with a **Minimum visit** of 2 minutes.
+The AI client can prepare a report and give you a link that opens the report in Reports. Links work for **Trips and stops**, **Locations and visits**, **Driver behavior**, and **Sensor readings**. The report opens with the period, the assets, and the view options that the client chose, such as the **Days** tab. Navixy checks the report before it returns the link, so the report opens as prepared. When the interval of **Sensor readings** is too short for the period, Navixy uses the shortest interval that the period allows. The client tells you about the change. **Locations and visits** opens for all geo objects, with a **Minimum visit duration** of 2 minutes.
 
 A report link covers a period of at most 31 days. Open the link in a browser where you are signed in to Navixy. The link opens the report in the workspace that the client read.
 
@@ -103,7 +103,7 @@ The AI client doesn't read this data, because Navixy doesn't store or calculate 
 * Drivers' names: the data is for each vehicle.
 * A risk score for each driver. The client can compare the rates of the violation types instead.
 * Sensor limits: hours above or below a limit, limit breaches, out-of-range readings, and the number of switches of an on/off sensor.
-* The start and end of each pause of a sensor, which the reading panel of the **Sensor readings** report shows.
+* The start and end of each gap of a sensor, which the reading panel of the **Sensor readings** report shows.
 
 To see the data that a report shows, ask the client for a link to the report and open it.
 

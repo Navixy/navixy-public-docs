@@ -1,7 +1,7 @@
 ---
 description: >-
   Sensor readings: which GPS device values the report includes, how they're
-  grouped into intervals, how each figure is calculated, and how pauses are found.
+  grouped into intervals, how each figure is calculated, and how gaps are found.
 tags:
   - reference
   - beta
@@ -21,19 +21,19 @@ This page describes what the report shows and how its values are calculated. To 
 
 ## What the report shows
 
-<figure><img src="../.gitbook/assets/reports-sensor-readings.png" alt="The Sensor readings report for one day, filtered to two sensors with the Sensors filter. Under the period, the Interval options run from 5 min to 1 day. Four tiles show 1 asset, 1 device, 2 sensors, and the number of samples. A chart titled Readings with no unit shows one line for each sensor over the whole day. The table lists the two sensors under the keys that the device sends, with Avg, Min, Max, First, Last, Change, Samples, and Coverage. The Ask AI button is at the top right."><figcaption><p>Sensor readings for two sensors: the interval options, the tiles, a chart of the readings, and the table of sensors</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/reports-sensor-readings.png" alt="The Sensor readings report for one day, filtered to two sensors with the Sensors filter. Under the period, the Interval options run from 5 min to 1 day. Four tiles show 1 asset, 1 device, 2 sensors, and the number of readings. A chart titled Readings with no unit shows one line for each sensor over the whole day. The table lists the two sensors under the keys that the device sends, with Avg, Min, Max, First, Last, Change, Readings, and Coverage. The Ask AI button is at the top right."><figcaption><p>Sensor readings for two sensors: the interval options, the tiles, a chart of the readings, and the table of sensors</p></figcaption></figure>
 
 The report opens with no assets chosen.
 
 Here's what you can do in the report:
 
 * Choose the assets and the period, and click **Run**.
-* Read the counts in the **Assets**, **Devices**, **Sensors**, and **Samples** tiles.
-* Compare each sensor's figures for the period: **Avg**, **Min**, **Max**, **First**, **Last**, **Change**, **Samples**, and **Coverage**.
+* Read the counts in the **Assets**, **Devices**, **Sensors**, and **Readings** tiles.
+* Compare each sensor's figures for the period: **Avg**, **Min**, **Max**, **First**, **Last**, **Change**, **Readings**, and **Coverage**.
 * See a chart of the readings for each unit.
 * Narrow the table with the **Sensors** and **Devices** filters.
-* Click a row to open its reading panel and see when the readings paused.
-* Change the **Interval** that the chart and the pauses use.
+* Click a row to open its reading panel and see the gaps in the readings.
+* Change the **Interval** that the chart and the gaps use.
 * Hide columns and download the table. See [Show and hide columns](manage-reports.md#show-and-hide-columns) and [Download a table](manage-reports.md#download-a-table).
 
 The download menu of this report offers two tables, each as **CSV** or **Excel (XLSX)**. **By sensor** is the table as it's shown. **Readings by interval** has one row for each interval of each sensor.
@@ -72,7 +72,7 @@ The report then combines these steps into the [interval](#interval) that you cho
 
 ## Interval
 
-**Interval** sets the length of the time intervals that the chart, the pauses, the **Coverage** column, and the **Readings by interval** table use. The options are 5 min, 10 min, 30 min, 1 hr, 4 hr, and 1 day.
+**Interval** sets the length of the time intervals that the chart, the gaps, the **Coverage** column, and the **Readings by interval** table use. The options are 5 min, 10 min, 30 min, 1 hr, 4 hr, and 1 day.
 
 The report offers only the intervals that split the period into at most 2,016 intervals. For example, the report offers 5 min for a period of up to 7 days and 10 min for a period of up to 14 days. For a longer period, the shortest interval is 30 min.
 
@@ -101,7 +101,7 @@ The table shows one row for each sensor of each GPS device. The values of a row 
 | **First** | The first value in the period |
 | **Last** | The last value in the period |
 | **Change** | **Last** minus **First**, with its sign |
-| **Samples** | The number of readings in the period |
+| **Readings** | The number of readings in the period |
 | **Coverage** | The share of the period's intervals that have at least one reading |
 
 For a value that is only 0 or 1, such as an on or off state, **Avg** is the share of readings that were 1.
@@ -114,7 +114,7 @@ Values are rounded to at most 2 decimals and are in the unit that the device rep
 
 ## Table columns
 
-The table has these columns, all shown by default: **Asset**, **Device**, **Sensor**, **Unit**, **Avg**, **Min**, **Max**, **First**, **Last**, **Change**, **Samples**, and **Coverage**.
+The table has these columns, all shown by default: **Asset**, **Device**, **Sensor**, **Unit**, **Avg**, **Min**, **Max**, **First**, **Last**, **Change**, **Readings**, and **Coverage**.
 
 * **Device** appears when the sensors of an asset come from more than one GPS device.
 * **Sensor** always shows. You can hide every other column.
@@ -152,12 +152,12 @@ Click a row to open its reading panel. The panel shows the following:
 
 * The sensor, the asset, the GPS device, and the unit
 * All eight figures of the row, from **Avg** to **Coverage**
-* A chart of the readings, with the pauses shaded
-* **Pauses**: The number of pauses and their total length, then each pause with its start, its end, and its length
+* A chart of the readings, with the gaps shaded
+* **Gaps**: The number of gaps and their total duration, then each gap with its start, its end, and its length
 
-A pause is a gap in the readings that is more than 2.5 times as long as the sensor's usual gap. The usual gap depends on how often the device sends this value. For example, a sensor with a reading in every interval pauses when two intervals in a row have no reading. A sensor that sends a reading every third interval doesn't pause between its readings.
+A gap is a break in the readings that lasts more than 2.5 times as long as the sensor's usual break between readings. The usual break depends on how often the device sends this value. For example, a sensor with a reading in every interval has a gap when two intervals in a row have no reading. A sensor that sends a reading every third interval has no gap between its readings.
 
-The report measures pauses in whole intervals of the **Interval** that you chose. A gap at the start or the end of the period counts too. For example, a device stops sending on the second day of the period. The panel then shows one pause, from that time to the end of the period or to the time that you ran the report.
+The report measures gaps in whole intervals of the **Interval** that you chose. A break at the start or the end of the period counts too. For example, a device stops sending on the second day of the period. The panel then shows one gap, from that time to the end of the period or to the time that you ran the report.
 
 ## See also
 

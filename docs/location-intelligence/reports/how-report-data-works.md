@@ -21,7 +21,7 @@ When the GPS device sends no data for more than 15 minutes, the trip ends at the
 
 Navixy adds visits to geo objects every hour. A visit appears in [Locations and visits](locations-and-visits.md) up to about 1 hour and 20 minutes after the GPS device enters the geo object.
 
-Driver behavior counts the violations of a trip or a stop only after Navixy calculates them. Navixy calculates violations every 4 hours, so they appear up to about 5 hours after the trip or stop ends. See [When a violation type shows a number](driver-behavior.md#when-a-violation-type-shows-a-number).
+Driver behavior counts the violations of a trip or a stop only after Navixy checks it. Navixy checks trips and stops for violations every 4 hours, so they appear up to about 5 hours after the trip or stop ends. See [When a violation type shows a number](driver-behavior.md#when-a-violation-type-shows-a-number).
 
 ## How far back report data goes
 

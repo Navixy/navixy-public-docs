@@ -23,13 +23,13 @@ This page describes what the report shows and which stays count as visits. To ru
 
 ## What the report shows
 
-<figure><img src="../.gitbook/assets/reports-locations-and-visits.png" alt="The Locations and visits report next to the Reports menu, where Locations and visits has no lock. At the top of the report are the buttons All assets, All geo objects, the period button for yesterday, Minimum visit: 2 minutes, and Run. Under them are the time zone of the report and the line Data up to. Four tiles show the totals: Total visits, Geo objects visited, Assets with visits, and Average duration. Who's inside now has Expand all and Collapse all, the line with the time of the latest data, and an expanded group for the Belgrade city geo object, with 8 assets and how long each has been inside. Under it, Geo objects not visited is collapsed, with 6/7 next to the heading. The Visit log lists visits to the Central depot geo object with the asset, the entry, the exit, and the duration. The Ask AI button is at the top of the page."><figcaption><p>Locations and visits: the totals in the tiles, the assets inside a geo object now, and the visit log</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/reports-locations-and-visits.png" alt="The Locations and visits report next to the Reports menu, where Locations and visits has no lock. At the top of the report are the buttons All assets, All geo objects, the period button for yesterday, Minimum visit duration: 2 minutes, and Run. Under them are the time zone of the report and the line Data up to. Four tiles show the totals: Total visits, Geo objects visited, Assets with visits, and Average duration. Assets within geo objects now has Expand all and Collapse all, the line with the time of the latest data, and an expanded group for the Belgrade city geo object, with 8 assets and how long each has been inside. Under it, Geo objects not visited is collapsed, with 7/8 next to the heading. The Visit log lists visits to the Central depot geo object with the asset, the entry, the exit, and the duration. The Ask AI button is at the top of the page."><figcaption><p>Locations and visits: the totals in the tiles, the assets inside a geo object now, and the visit log</p></figcaption></figure>
 
 Here's what you can do in the report:
 
 * Choose the assets, the geo objects, the minimum visit, and the period at the top of the report, and click **Run**.
 * Read the totals for the period in the four tiles: **Total visits**, **Geo objects visited**, **Assets with visits**, and **Average duration**.
-* See which assets are inside each geo object now, and where the other assets were last, in **Who's inside now**.
+* See which assets are inside each geo object now, and where the other assets were last, in **Assets within geo objects now**.
 * Find the geo objects that no asset visited in the period, in **Geo objects not visited**.
 * See every visit in the **Visit log**, with its entry, exit, and duration.
 * Sort the **Visit log** by any column.
@@ -57,7 +57,7 @@ A visit that hasn't ended is open: the last position that Navixy has from the GP
 Besides the assets and the period, the report has two more buttons at the top:
 
 * **Geo objects**: Choose **All geo objects**, or choose up to 100 geo objects one by one. To find a geo object, search by its name or ID. When you choose none, the button shows **Select geo objects**, and the report doesn't run.
-* **Minimum visit**: Choose 2, 5, 10, 15, or 30 minutes. The report leaves out the completed visits that are shorter than this. A visit that hasn't ended always counts. The default, 2 minutes, keeps every visit.
+* **Minimum visit duration**: Choose 2, 5, 10, 15, or 30 minutes. The report leaves out the completed visits that are shorter than this. A visit that hasn't ended always counts. The default, 2 minutes, keeps every visit.
 
 As with the assets and the period, your choice applies when you click **Run**. **Reset** takes it back, and the page address keeps it, so a link opens the same report.
 
@@ -70,13 +70,13 @@ The tiles show the totals for the period:
 | **Total visits** | The number of visits, with how many are completed and how many are still inside. |
 | **Geo objects visited** | How many of the chosen geo objects have at least one visit, out of all the chosen geo objects. |
 | **Assets with visits** | How many of the chosen assets have at least one visit, out of all the chosen assets. |
-| **Average duration** | The average duration of the completed visits. When no visit has ended, the tile says "No visit has ended." |
+| **Average duration** | The average duration of the completed visits. When no visit has ended, the tile says "No completed visits". |
 
 The tiles count a visit in the period that it starts in. A visit that crosses midnight counts once, on the day that it starts. **Average duration** uses the whole duration of each completed visit, also when the visit ends after the period. It leaves out the visits that haven't ended, because their duration grows until they end.
 
-## Who's inside now
+## Assets within geo objects now
 
-**Who's inside now** shows which assets are inside each chosen geo object at the time of the latest data. The line under the heading names this time, for example "As of Oct 7, 10:00 AM, the latest data."
+**Assets within geo objects now** shows which assets are inside each chosen geo object at the time of the latest data. The line under the heading names this time, for example "Based on the latest data, from Oct 7, 10:00 AM."
 
 The section doesn't depend on the period. A report for last month also shows who is inside now. So the section can show a visit that the **Visit log** of the period doesn't list. Every visit that the log shows as **Inside** is also in this section.
 
@@ -90,7 +90,7 @@ The last group lists the assets that aren't inside any of the chosen geo objects
 
 When the section has no asset to list, it says "No asset is in a geo object." The section scrolls when its rows don't fit. A row of this section doesn't open. To see a visit on a map, open it from the **Visit log**.
 
-When none of the period's data is loaded yet, for example for today before the first data arrives, a notice replaces the tiles, **Geo objects not visited**, and the **Visit log**. **Who's inside now** still shows under the notice.
+When none of the period's data is loaded yet, for example for today before the first data arrives, a notice replaces the tiles, **Geo objects not visited**, and the **Visit log**. **Assets within geo objects now** still shows under the notice.
 
 ## Geo objects not visited
 
@@ -113,7 +113,7 @@ The log has these columns:
 | **Exit** | The time when the visit ended, with the date when it ended on a later day. A visit that hasn't ended shows **Inside**. |
 | **Duration** | How long the visit lasted. |
 
-The log can list more visits than **Total visits** shows. The log includes a visit that started before the period, with its real entry time. An asterisk (\*) after the entry then says "This visit began before the period." The tiles don't count this visit. For a visit that hasn't ended, an asterisk after the duration says "This visit hasn't ended. Its duration runs to the latest data."
+The log can list more visits than **Total visits** shows. The log includes a visit that started before the period, with its real entry time. An asterisk (\*) after the entry then says "This visit started before this period." The tiles don't count this visit. For a visit that hasn't ended, an asterisk after the duration says "This visit didn't end yet. Its duration is counted up to the latest data."
 
 To hide columns of the log, click <picture><source srcset="../.gitbook/assets/icons/reports-view_column-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/reports-view_column.svg" alt="Columns" data-size="line"></picture> next to it. To download the log as a CSV file or an Excel file, click <picture><source srcset="../.gitbook/assets/icons/reports-download-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/reports-download.svg" alt="Download" data-size="line"></picture>. The file gives durations in minutes. See [Download a table](manage-reports.md#download-a-table).
 

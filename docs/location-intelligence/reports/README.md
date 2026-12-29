@@ -27,7 +27,7 @@ Click **Ask AI** on any page in Reports and describe the report that you need, f
 
 **See which places your assets visited.** The [Locations and visits](locations-and-visits.md) report shows when each asset entered and left your geo objects, such as depots and customer sites, and how long it stayed. The tiles show the number of visits, how many geo objects and assets have visits, and the average duration of a visit. The **Visit log** lists every visit, with the assets still inside.
 
-**Check what the sensors reported.** When a load arrives too warm or a tank runs low, open the [Sensor readings](sensor-readings.md) report. It shows the readings of every sensor on your assets' GPS devices over a period. Sensors measure values such as fuel level, temperature, or battery voltage. For each sensor, the report shows the average, the lowest and the highest reading, how much the value changed, and how much of the period has readings. A chart for each unit of measure shows how the readings changed. Click a sensor to open its reading panel, which also lists the pauses: the gaps when the sensor sent no readings for longer than usual.
+**Check what the sensors reported.** When a load arrives too warm or a tank runs low, open the [Sensor readings](sensor-readings.md) report. It shows the readings of every sensor on your assets' GPS devices over a period. Sensors measure values such as fuel level, temperature, or battery voltage. For each sensor, the report shows the average, the lowest and the highest reading, how much the value changed, and how much of the period has readings. A chart for each unit of measure shows how the readings changed. Click a sensor to open its reading panel, which also lists the gaps: the times when the sensor sent no readings for longer than usual.
 
 **Find the assets with the most driving violations.** The [Driver behavior](driver-behavior.md) report counts speeding, idling, high engine RPM, trips that last too long, exits from zones, harsh driving, an unbuckled seatbelt, and SOS alarms for each asset. It compares the totals with the previous period, so you see whether the violations rise or fall. From an asset, open its trips. From a trip, open a panel with the track, the speed, and where each violation happened.
 
@@ -88,7 +88,7 @@ A role gives access to each report type separately. It can give you one or both 
 | See the report type | The report type is in the Reports menu, and you can open it |
 | Run the report | You can run a report of this type |
 
-To run a report, you need both permissions. A report type that you can't see isn't in the Reports menu, so you can't run it either. If you can see a report type but not run it, its page shows this message instead of the report: "You can see this report but not run it. Running it takes a role with the run permission, which is granted in Console."
+To run a report, you need both permissions. A report type that you can't see isn't in the Reports menu, so you can't run it either. If you can see a report type but not run it, its page shows this message instead of the report: "You can view this report but can't run it. Ask someone who manages roles for access."
 
 In Console, a role gives access to Reports when it includes the **Reports** product with the **Standard reporting** feature. Each report type is a **Report template**: **View** lets you see it, and **execute** lets you run it.
 

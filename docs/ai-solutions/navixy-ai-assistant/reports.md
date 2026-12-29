@@ -17,12 +17,12 @@ tags:
 Anyone who can open Reports can use **Ask AI**. AI Assistant has no access settings of its own. It proposes only the report types that you can run, and it uses only the assets that your roles let you see. To learn who can open Reports, see [Access to Reports](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/reports#access-to-reports).
 {% endhint %}
 
-<figure><img src="../.gitbook/assets/reports-ask-panel.png" alt="The Trips and stops report in Reports for 6 assets and yesterday, with the AI Assistant panel open next to it. The report shows the totals in six tiles and a table with one row for each asset. The Ask AI button is at the top of the report. The AI Assistant panel says to describe the report you need in plain words and offers five example questions: Trips of all my assets yesterday, Visits to my geo objects yesterday, Sensor readings for last week, Driving violations for last week, and Which reports can I run. The question box is at the bottom of the panel."><figcaption><p>The AI Assistant panel next to Trips and stops, with its example questions</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/reports-ask-panel.png" alt="The Trips and stops report in Reports for 6 assets and yesterday, with the AI Assistant panel open next to it. The report shows the totals in six tiles and a table with one row for each asset. The Ask AI button is at the top of the report. The AI Assistant panel says to describe the report that you need in plain language and offers five example questions: Trips of all my assets yesterday, Visits to my geo objects yesterday, Sensor readings for last week, Driving violations for last week, and Which reports can I run. The question box is at the bottom of the panel."><figcaption><p>The AI Assistant panel next to Trips and stops, with its example questions</p></figcaption></figure>
 
 Here's what you can do:
 
 * Ask for a report and open it, in [Report proposals](#report-proposals).
-* Dictate a question instead of typing it, in [Dictation](#dictation).
+* Speak a question instead of typing it, in [Voice input](#voice-input).
 * Continue or start a conversation, in [Conversations](#conversations).
 * Have AI Assistant remember a fact, or forget it, in [Memory](#memory).
 * Check how many questions you can ask, in [Limits](#limits).
@@ -30,7 +30,7 @@ Here's what you can do:
 
 To open AI Assistant, click **Ask AI** on any page in Reports. The **AI Assistant** panel opens next to the report. To close it, click **Ask AI** again or press Esc. To make the panel wider or narrower, drag the edge of the panel that is next to the report. The browser remembers the width.
 
-The first time that you open the panel, it shows the notice **Ask AI and your data**. The notice says that Ask AI sends your questions and the account data that it needs to answer them. The notice links to the Privacy Policy. Click **I understand** to start asking. **Decline** closes the panel, and the notice shows again the next time that you open it. After you click **I understand**, the notice doesn't show again in Reports or Dashboards, in any workspace, until Navixy changes the notice.
+The first time that you open the panel, it shows the notice **Ask AI and your data**. The notice says that Ask AI sends your questions and the account data that it needs to answer them. The notice links to the privacy policy. Click **Continue** to start asking. **Decline** closes the panel, and the notice shows again the next time that you open it. After you click **Continue**, the notice doesn't show again in Reports or Dashboards, in any workspace, until Navixy changes the notice.
 
 ## Report proposals
 
@@ -40,7 +40,7 @@ To ask for a report, follow these steps:
 
 1. In the question box at the bottom of the **AI Assistant** panel, describe the report that you need, for example "Trips of all my assets yesterday". In a new conversation, you can also click one of the examples in the panel. The example appears in the box, where you can change it.
 2. Press Enter to send the question. To start a new line instead, press Shift+Enter.
-3. Wait while the panel shows **Thinking…**. The reply appears under your question. Above its text, the panel names who answered, for example **Report builder**.
+3. Wait while the panel shows **Preparing a response…**. The reply appears under your question. Above its text, the panel names who answered, for example **Report builder**.
 4. If the reply proposes a report, check the report type, the period, and the assets in the proposal, then click **Open report**. If the proposal is for the report that the page shows, the button is **Apply**.
 
 The report opens and runs for the proposal's period and assets. **Apply** changes the report on the page in the same way. On a narrow screen, the panel closes so that the report shows.
@@ -57,15 +57,15 @@ AI Assistant can answer with figures from **Trips and stops** and **Sensor readi
 
 For **Driver behavior**, AI Assistant can describe the report and propose it, but answers no figures from it. Its proposal opens the report for all violation types.
 
-For **Locations and visits**, AI Assistant can also describe the report and propose it, but answers no figures from it. Its proposal opens the report for all geo objects, with a **Minimum visit** of 2 minutes. On the **Locations and visits** page, **Apply** changes only the period and the assets, and keeps the geo objects and the minimum visit that the page shows.
+For **Locations and visits**, AI Assistant can also describe the report and propose it, but answers no figures from it. Its proposal opens the report for all geo objects, with a **Minimum visit duration** of 2 minutes. On the **Locations and visits** page, **Apply** changes only the period and the assets, and keeps the geo objects and the minimum visit duration that the page shows.
 
-## Dictation
+## Voice input
 
-You can speak your question instead of typing it. To dictate, you need a microphone, and your browser needs permission to use it.
+You can speak your question instead of typing it. For voice input, you need a microphone, and your browser needs permission to use it.
 
-To dictate, click <picture><source srcset="../.gitbook/assets/icons/reports-mic-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/reports-mic.svg" alt="Dictate" data-size="line"></picture>, speak, and click <picture><source srcset="../.gitbook/assets/icons/reports-stop-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/reports-stop.svg" alt="Stop and transcribe" data-size="line"></picture>. A clock shows how long you have spoken. After 30 seconds, the recording stops by itself. To cancel the recording, press Esc. The panel shows **Transcribing…**, and the text appears in the question box, after anything that you typed. Check the text, change it if needed, and send the question.
+To speak a question, click <picture><source srcset="../.gitbook/assets/icons/reports-mic-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/reports-mic.svg" alt="Speak a question" data-size="line"></picture>, speak, and click <picture><source srcset="../.gitbook/assets/icons/reports-stop-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/reports-stop.svg" alt="Stop recording" data-size="line"></picture>. A clock shows how long you have spoken. After 30 seconds, the recording stops by itself. To cancel the recording, press Esc. The panel shows **Recognizing…**, and the text appears in the question box, after anything that you typed. Check the text, change it if needed, and send the question.
 
-You can dictate in English, Russian, or Spanish. The language mark in the question box, for example **EN**, shows the language to speak. To change the language, click the mark and choose a language. The browser remembers your choice. Speech in another language becomes wrong text. If the text doesn't appear, see the dictation messages in [Messages in the AI Assistant panel](#messages-in-the-ai-assistant-panel).
+You can speak in English, Russian, or Spanish. The language mark in the question box, for example **EN**, shows the language to speak. To change the language, click the mark and choose a language. The browser remembers your choice. Speech in another language becomes wrong text. If the text doesn't appear, see the voice input messages in [Messages in the AI Assistant panel](#messages-in-the-ai-assistant-panel).
 
 ## Conversations
 
@@ -85,7 +85,7 @@ By default, AI Assistant answers up to 50 of your questions in a workspace in 24
 
 AI Assistant answers one question at a time, and a question can be up to 2,000 characters long. One question can take up to 3 minutes. If AI Assistant doesn't reply in that time, the panel shows "Failed to get a response."
 
-A phrase is one recording. You can dictate up to 100 phrases in a workspace in 24 hours.
+A phrase is one recording. You can record up to 100 phrases in a workspace in 24 hours.
 
 ## Messages in the AI Assistant panel
 
@@ -93,15 +93,15 @@ When AI Assistant can't reply, or can't show or save its notice, the **AI Assist
 
 | Message | What to do |
 | --- | --- |
-| "Failed to get a response." | Click **Ask again**. If the message appears again, change the question, for example name the report type, the period, and the assets. |
+| "Failed to get a response." | Click **Try again**. If the message appears again, change the question, for example name the report type, the period, and the assets. |
 | "AI Assistant is busy. Try again in a minute." | Wait a minute and send the question again. |
 | "AI Assistant is still answering your last question." | Wait for the reply to your last question, then send the next question. |
 | "You asked N questions in the last 24 hours, the most that AI Assistant allows. Try again later." | N is your workspace's limit, which is 50 questions in 24 hours by default. Wait until the earliest of those questions is more than 24 hours old. |
 | "AI Assistant can't accept this question." | Reload the page and send the question again. If the message appears again, contact Navixy support. |
-| "This conversation is gone. Start a new one." | Click <picture><source srcset="../.gitbook/assets/icons/reports-add-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/reports-add.svg" alt="New conversation" data-size="line"></picture> to start a new conversation. |
-| "This conversation is gone. AI Assistant keeps a conversation for 30 days after its last question." | Click **New conversation**. |
+| "Conversation not found. Start a new conversation." | Click <picture><source srcset="../.gitbook/assets/icons/reports-add-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/reports-add.svg" alt="New conversation" data-size="line"></picture> to start a new conversation. |
+| "Conversation not found. AI Assistant deletes a conversation 30 days after its last question." | Click **New conversation**. |
 | "Failed to load this conversation." | Click **Try again**. If the message appears again, start a new conversation with <picture><source srcset="../.gitbook/assets/icons/reports-add-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/reports-add.svg" alt="New conversation" data-size="line"></picture>. |
-| "Failed to save your acknowledgment. Try again in a minute." | Navixy didn't save your click on **I understand**. Wait a minute and click **I understand** again. |
+| "Failed to save your acknowledgment. Try again in a minute." | Navixy didn't save your click on **Continue**. Wait a minute and click **Continue** again. |
 | "Failed to check whether you acknowledged the notice." | Click **Try again**. If the message appears again, contact Navixy support. |
 
 When a fact under a reply, under **AI Assistant remembers**, can't be shown or forgotten, it shows one of the following messages:
@@ -113,16 +113,16 @@ When a fact under a reply, under **AI Assistant remembers**, can't be shown or f
 | "Failed to forget this memory item." | AI Assistant can't forget this fact for you. Contact Navixy support. |
 | "AI Assistant no longer remembers this." | AI Assistant has already forgotten this fact: you clicked **Forget** on another copy of it, or 20 newer facts replaced it. You don't need to do anything. |
 
-When dictation doesn't fill in the question, the panel shows one of the following messages under the question box:
+When voice input doesn't fill in the question, the panel shows one of the following messages under the question box:
 
 | Message | What to do |
 | --- | --- |
-| "The browser doesn't let this page use the microphone. Allow it in the site settings, then try again." | Allow the microphone for Reports in your browser's site settings, then click <picture><source srcset="../.gitbook/assets/icons/reports-mic-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/reports-mic.svg" alt="Dictate" data-size="line"></picture> again. |
-| "No microphone is available. Connect one, or close the app using it, then try again." | Connect a microphone. If a microphone is connected, close the other app that uses it. |
-| "Nothing was heard. Speak closer to the microphone, then try again." | Speak closer to the microphone, and check that the microphone isn't muted. |
-| "The text doesn't fit in the question, which takes 2000 characters. Shorten the question, then dictate again." | Delete part of the text in the question box, then dictate again. |
-| "You dictated N phrases in the last 24 hours, the most that AI Assistant allows. Type the question instead." | You can dictate up to 100 phrases in a workspace in 24 hours. Type the question instead. |
-| "Voice input is unavailable right now. Try again later, or type the question." | Try again later, or type the question. |
+| "The browser doesn't let this page use the microphone. Allow it in the site settings, then try again." | Allow the microphone for Reports in your browser's site settings, then click <picture><source srcset="../.gitbook/assets/icons/reports-mic-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/reports-mic.svg" alt="Speak a question" data-size="line"></picture> again. |
+| "Microphone not found. Connect a microphone or close the app that uses it. Then try again." | Connect a microphone. If a microphone is connected, close the other app that uses it. |
+| "No speech was detected. Speak closer to the microphone and try again." | Speak closer to the microphone, and check that the microphone isn't muted. |
+| "A question can have up to 2000 characters. Shorten the question and speak again." | Delete part of the text in the question box, then speak again. |
+| "You used voice input N times in the last 24 hours, the most that AI Assistant allows. Enter the question instead." | You can record up to 100 phrases in a workspace in 24 hours. Type the question instead. |
+| "Voice input is unavailable right now. Try again later or enter the question." | Try again later, or type the question. |
 
 ## See also
 

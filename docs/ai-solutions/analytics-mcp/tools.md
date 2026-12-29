@@ -298,13 +298,13 @@ The tools identify a sensor by its `sensor` code, its `unit`, and its `type`, an
 | `sensor_min_value`, `sensor_max_value` | The lowest and the highest reading |
 | `sensor_avg_value` | Ratio: the sum of the readings over their number. For an on/off sensor, the share of readings that are on. |
 | `sensor_coverage_pct` | Ratio: the percentage of the intervals with a reading, counted in hours. The value is rounded down to 0.1, so it's 100 only when every interval has a reading. |
-| `sensor_pause_count` | The number of pauses. A pause is a gap between readings longer than 2.5 times the sensor's usual gap. It counts on the day when it starts. |
-| `sensor_offline_h` | The hours of the pauses |
+| `sensor_pause_count` | The number of gaps. A gap is a break in the readings that lasts more than 2.5 times as long as the sensor's usual break between readings. It counts on the day when it starts. |
+| `sensor_offline_h` | The hours of the gaps |
 | `sensor_hours_above`, `sensor_hours_below`, `sensor_hours_critical`, `sensor_breach_count`, `sensor_compliance_pct` | Always `null`: Navixy has no sensor limits. |
 | `sensor_anomaly_count` | Always `null`: Navixy has no valid range of a sensor. |
 | `sensor_discrete_count`, `sensor_discrete_h` | Always `null`: Navixy doesn't count the switches of an on/off sensor. |
 
-The coverage and the pauses are counted in intervals, as the **Sensor readings** report counts them. The response gives the interval in `coverage_step_seconds`. A longer period has a longer interval, so the coverage of the same day can differ between a week and a quarter. When reading the period at this interval needs more data or more time than one call has, `sensor_coverage_pct`, `sensor_pause_count`, `sensor_offline_h`, and `coverage_step_seconds` are `null`. Every metric of a day with no reading is `null` too, and `note` says why. Name fewer assets or sensors, or a shorter period, or call again.
+The coverage and the gaps are counted in intervals, as the **Sensor readings** report counts them. The response gives the interval in `coverage_step_seconds`. A longer period has a longer interval, so the coverage of the same day can differ between a week and a quarter. When reading the period at this interval needs more data or more time than one call has, `sensor_coverage_pct`, `sensor_pause_count`, `sensor_offline_h`, and `coverage_step_seconds` are `null`. Every metric of a day with no reading is `null` too, and `note` says why. Name fewer assets or sensors, or a shorter period, or call again.
 
 `get_sensor_series` returns the readings over time. Besides the parameters of the domain tools and `sensors`, it has this parameter:
 
@@ -340,7 +340,7 @@ Analytics MCP ignores a parameter that `propose_report` doesn't have, and Report
 
 The response has the checked report in `report`, `from`, `to`, `assets`, and `view`, and the link in `link`. When the `step` is too short for the period, Reports uses the shortest interval that the period allows. Then `adjusted` names the changed field and the reason. Reports refuses every other mistake with the error `invalid_tool_call`.
 
-The link opens the report in Reports, in the call's workspace. A link to `locations_and_visits` opens the report for all geo objects, with a **Minimum visit** of 2 minutes. The link has no time zone: the report page uses the browser's time zone. When the period ends after today in the browser's time zone, the report opens with its default period.
+The link opens the report in Reports, in the call's workspace. A link to `locations_and_visits` opens the report for all geo objects, with a **Minimum visit duration** of 2 minutes. The link has no time zone: the report page uses the browser's time zone. When the period ends after today in the browser's time zone, the report opens with its default period.
 
 `propose_report` reads no data, so it doesn't count toward the limit of calls that read data.
 

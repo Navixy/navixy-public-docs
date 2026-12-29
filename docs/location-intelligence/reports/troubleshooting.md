@@ -35,7 +35,7 @@ Check the following, in this order:
 
 When you open Sensor readings, it asks you to select the assets to show readings for, then click **Run**. The report has no assets yet. Click the button that shows the assets, choose the assets or **All assets**, then click **Run**.
 
-The report is working when the **Trips** tile in Trips and stops, or the **Samples** tile in Sensor readings, shows a number above 0.
+The report is working when the **Trips** tile in Trips and stops, or the **Readings** tile in Sensor readings, shows a number above 0.
 
 ## A trip from today is missing
 
@@ -97,11 +97,11 @@ Sensor readings includes a sensor only when its GPS device sent numeric values f
 * **The device configuration.** Reading CAN or OBD data isn't enabled in the configuration of the GPS device.
 * **The sensor.** The sensor has no power or is wired wrongly.
 
-## A sensor has gaps or pauses
+## A sensor has gaps
 
-A gap in the chart means that this sensor had no readings for that time. The line of the chart breaks where an interval has no reading, and **Coverage** is below 100%. A gap doesn't always mean that the GPS device was off: a device can keep sending messages without this value. Navixy doesn't fill a gap with the last known value.
+The line of the chart breaks where an interval has no reading, and **Coverage** is below 100%. A break doesn't always mean that the GPS device was off: a device can keep sending messages without this value. Navixy doesn't fill a break with the last known value.
 
-The [reading panel](sensor-readings.md#reading-panel) lists the long gaps as pauses, with the length of each pause. A pause is a gap more than 2.5 times as long as this sensor's usual gap between readings. To open the reading panel, click the sensor's row in the table.
+The [reading panel](sensor-readings.md#reading-panel) lists the long breaks as gaps, with the length of each gap. A gap is a break that lasts more than 2.5 times as long as this sensor's usual break between readings. To open the reading panel, click the sensor's row in the table.
 
 The usual causes are in the configuration of the GPS device:
 
@@ -123,15 +123,15 @@ Some fuel level sensors send a fixed value, such as 65454 or 65455, when the sen
 
 ## Driver behavior shows no number of violations
 
-In **Driver behavior**, a violation cell shows **No rule**, **Not calculated**, or **Not supported** instead of a number. The value says why:
+In **Driver behavior**, a violation cell shows **No rule**, **Not checked yet**, or **Not supported** instead of a number. The value says why:
 
 | Value | What it means |
 | --- | --- |
-| **No rule** | There was no rule for this violation type when Navixy calculated the trips and stops. A rule added later applies only to the trips and stops that Navixy calculates after that. |
-| **Not calculated** | Navixy hasn't calculated the trips and stops yet. Violations appear up to about 5 hours after a trip or stop ends, so run the report again later. Trips and stops from before Navixy started to calculate violations stay **Not calculated**. |
+| **No rule** | There was no rule for this violation type when Navixy checked the trips and stops. A rule added later applies only to the trips and stops that Navixy checks after that. |
+| **Not checked yet** | Navixy hasn't checked the trips and stops yet. Violations appear up to about 5 hours after a trip or stop ends, so run the report again later. Trips and stops from before Navixy started to check for violations stay **Not checked yet**. |
 | **Not supported** | The GPS device doesn't send the ignition state that **Excessive idling** needs. Navixy can't count idling for the device. |
 
-An asterisk (\*) next to a value means that some trips and stops aren't calculated yet. A number with an asterisk counts only the trips and stops that Navixy has calculated so far. To see the full count, run the report again after about 5 hours. For details, see [When a violation type shows a number](driver-behavior.md#when-a-violation-type-shows-a-number).
+An asterisk (\*) next to a value means that some trips and stops aren't checked yet. A number with an asterisk counts only the trips and stops that Navixy has checked so far. To see the full count, run the report again after about 5 hours. For details, see [When a violation type shows a number](driver-behavior.md#when-a-violation-type-shows-a-number).
 
 ## A report doesn't run
 
@@ -141,8 +141,8 @@ Reports shows one of the following messages instead of the report:
 | --- | --- |
 | **This report is too large**, "Select a shorter period or fewer assets." | Choose a shorter period or fewer assets, then click **Run**. |
 | **This report is too large**, "Select a shorter period, fewer assets, or a longer interval." | This text appears in Sensor readings. Choose a shorter period, fewer assets, or a longer **Interval**, then click **Run**. |
-| **This report can't be run as chosen**, "Select a different period or other assets." | Choose a different period or other assets, then click **Run**. |
-| **Report data is unavailable**, "Failed to read the report data. Try again later." | Wait a few minutes and click **Try again**. If the message appears again, contact Navixy support. |
+| **The report can't run with this selection**, "Select a different period or other assets." | Choose a different period or other assets, then click **Run**. |
+| **Report data is unavailable**, "Failed to load the report data. Try again later." | Wait a few minutes and click **Try again**. If the message appears again, contact Navixy support. |
 
 A report that is too large doesn't run at all. Reports never shows only a part of a report.
 
@@ -156,12 +156,12 @@ Reports shows one of the following messages:
 
 | Message | What to do |
 | --- | --- |
-| "The chart draws at most 8 sensors, and the filters leave N. Narrow them to see the chart." | In Sensor readings, N is the number of table rows that the filters leave. Use the **Sensors** and **Devices** filters to leave 8 rows or fewer. |
+| "The chart can show up to 8 sensors. The filters match N. Select fewer sensors to see the chart." | In Sensor readings, N is the number of table rows that the filters leave. Use the **Sensors** and **Devices** filters to leave 8 rows or fewer. |
 | "Failed to load the chart. Reload the page to see it." | Reload the page. |
 | "There is no position to show on a map." | The trip panel or the stop panel has no coordinates to show. The GPS device sent no position for this trip or stop. |
 | "Failed to load the map. Reload the page to see it." | Reload the page. |
-| "This browser can't draw the map, which needs WebGL2." | Update your browser, or open Reports in another browser. |
-| "Failed to create the file. Try again, or reload the page." | Download the table again. If the message appears again, reload the page. |
+| "The map requires WebGL2. Enable hardware acceleration in your browser." | Turn on hardware acceleration in the settings of your browser. If the message appears again, update your browser, or open Reports in another browser. |
+| "Failed to create the file. Try again." | Download the table again. If the message appears again, reload the page. |
 
 ## You can't open Reports or a report type
 
@@ -169,19 +169,18 @@ Reports shows one of the following messages:
 
 | Message | What to do |
 | --- | --- |
-| "The Reports product isn't enabled." | Ask someone who can enable products in Console to enable Reports. You also need a role that includes it. |
-| "You don't have permission for this. Contact your administrator." | Ask someone who manages roles for a role that gives access to this report type. |
+| "No access to Reports in this workspace. Ask someone who manages this workspace for access." | Ask someone who can enable products in Console to enable Reports. You also need a role that includes it. |
+| "No permission for this action. Ask someone who manages roles for access." | Ask someone who manages roles for a role that gives access to this report type. |
 | "No reports are available to you in this workspace." | Your roles give access to no report type in this workspace. Ask someone who manages roles for a role that gives access to Reports. |
 | "This report isn't available to you in this workspace." | Your role doesn't give access to this report type, for example when you open it from a link. Ask someone who manages roles for a role that gives access to it. |
-| "You can see this report but not run it. Running it takes a role with the run permission, which is granted in Console." | Ask someone who manages roles for a role that lets you run this report type. |
+| "You can view this report but can't run it. Ask someone who manages roles for access." | Ask someone who manages roles for a role that lets you run this report type. |
 | "Failed to read your permissions. Contact support." | Contact Navixy support. Trying again doesn't fix this error. |
 | "Your session is incomplete. Sign in again." | Click **Sign in again**. |
 | "Your session ended. Sign in again." | Click **Sign in again**. |
 | "You don't have access to any organization or workspace." | Ask someone who manages roles to give you a role in the workspace. |
-| "This workspace requires MFA. Your sign-in didn't include it." | Click **Sign out**, then sign in again and complete the multi-factor authentication (MFA) step. |
-| "Failed to sign in. Try again shortly." | Wait a minute and click **Try again**. If the message appears again, contact Navixy support. |
-| "Failed to process the request on the server. Try again." | Wait a few minutes and click **Try again**. If the message appears again, contact Navixy support. |
-| "Failed to complete the request. Try again." | Click **Try again**. If the message appears again, contact Navixy support. |
+| "MFA is required. Sign in again with MFA." | Click **Sign out**, then sign in again and complete the multi-factor authentication (MFA) step. |
+| "Failed to sign in. Try again later." | Wait a minute and click **Try again**. If the message appears again, contact Navixy support. |
+| "Failed to load the data. Try again." | Wait a few minutes and click **Try again**. If the message appears again, contact Navixy support. |
 
 A lock <picture><source srcset="../.gitbook/assets/icons/reports-lock-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/reports-lock.svg" alt="Locked" data-size="line"></picture> next to a report type in the Reports menu doesn't mean a problem with your role. Reports shows these report types to every user, whatever the role, because Navixy offers them as paid options. See [Report types with a lock](manage-reports.md#report-types-with-a-lock) to learn how to get them.
 

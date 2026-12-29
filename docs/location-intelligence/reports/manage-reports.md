@@ -121,7 +121,7 @@ The file contains the table as it shows on screen. Hidden columns are left out. 
 
 * The file of the **Trip and stop log** starts with **Asset** and **Day**. In place of **Position**, it has **Start latitude**, **Start longitude**, **End latitude**, and **End longitude**.
 * On the tab of an asset, the file of the **By day** table starts with **Asset**.
-* In **Driver behavior**, the file of the **Summary by asset** table ends with a column that counts the trips and stops not calculated yet.
+* In **Driver behavior**, the file of the **Summary by asset** table ends with a column that counts the trips and stops not checked yet.
 * In **Driver behavior**, the file of the **Violations** table adds the **Unit**, **Geo object**, and **Trip or stop start** columns. The file gives the duration of a violation in seconds.
 * In the files of **Driver behavior**, a cell without a number has the same words as on screen, such as **No rule**. A row with **No data for this period** has empty violation cells.
 * In **Locations and visits**, the file of the **Visit log** gives the duration in minutes, in the **Duration (min)** column, and Excel shows whole minutes. A visit that hasn't ended has **Inside** in the **Exit** column. When the log lists the visits of one asset, the file keeps the **Asset** column, also when you hide it. When it lists the visits to one geo object, the file keeps the **Geo object** column.
@@ -130,11 +130,11 @@ The column headings name the unit and the time zone, for example **Distance (km)
 
 The file name has the table and the first and last day of the period, for example `trips-and-stops-log-2026-10-01-2026-10-07.xlsx`. For a period of one day, the name has one date.
 
-If the file isn't saved, the menu shows "Failed to create the file. Try again, or reload the page."
+If the file isn't saved, the menu shows "Failed to create the file. Try again."
 
 ## Ask for a report in plain language
 
-**Ask AI** opens AI Assistant, which builds a report from a request in plain language. Describe the report that you need, for example "Trips of all my assets yesterday", and AI Assistant proposes the report type, the period, and the assets. To learn how to ask for a report, dictate a question, and continue a conversation, see [AI Assistant in Reports](https://app.gitbook.com/s/QZR0A6r78SoqVYXZIB0p/navixy-ai-assistant/reports) in the AI solutions section.
+**Ask AI** opens AI Assistant, which builds a report from a request in plain language. Describe the report that you need, for example "Trips of all my assets yesterday", and AI Assistant proposes the report type, the period, and the assets. To learn how to ask for a report, speak a question, and continue a conversation, see [AI Assistant in Reports](https://app.gitbook.com/s/QZR0A6r78SoqVYXZIB0p/navixy-ai-assistant/reports) in the AI solutions section.
 
 ## Report types with a lock
 
