@@ -75,7 +75,7 @@ The flow doesn't show whether the lock followed the command. The **locked** read
 
 ## Lock and unlock from your own app
 
-A developer can add lock and unlock buttons to your own web or mobile app. Navixy GraphQL API has one operation that locks and unlocks, whatever the vendor's command is. [Supported electronic locks](supported-locks.md) says which models it works with. It refuses the command when the lock is offline. The lock's answer arrives separately. See [deviceSetLock](https://app.gitbook.com/s/eaPUYn5ATRhY1fALtOkq/products/business-data-repository/api-reference/devices#devicesetlock) in the API reference.
+A developer can add lock and unlock buttons to your own web or mobile app. Navixy GraphQL API has one operation that locks and unlocks, whatever the vendor's command is. [Supported electronic locks](supported-locks.md) says which models it works with. It refuses the command when the lock is offline. The lock's answer arrives separately. See [Locking and unlocking a device](https://app.gitbook.com/s/eaPUYn5ATRhY1fALtOkq/products/business-data-repository/guides/locking-and-unlocking-a-device).
 
 ## Next steps
 

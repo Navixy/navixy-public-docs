@@ -19,9 +19,9 @@ You need the following:
 
 * An access token for the workspace, with a role that reads and updates devices. The workspace also needs Tracking. See [Authentication](../../authentication/README.md) for how to get a token.
 * An electronic lock that is activated and sends data. See [Activating a device](activating-a-device.md).
-* A lock model that has a lock command: any HHD lock, TopFlyTech SolarGuardX 100 or 200, or Meitrack K211L.
+* A lock model that has a lock command. See the **GraphQL API** column in [Supported electronic locks](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/device-management/electronic-locks/supported-locks).
 
-More models can get a lock command later, so don't store a list of models in your app. Send the command, and handle `COMMAND_NOT_SUPPORTED`, which `deviceSetLock` returns for any other model that is online. Such a lock can still report its state in the `locked` reading. To send it a command, use a flow in IoT Logic: see [Device Action](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/iot-logic/nodes/device-action).
+More models can get a lock command later, so don't store a list of models in your app. Send the command, and handle `COMMAND_NOT_SUPPORTED`, which `deviceSetLock` returns for any other model that is online. Such a lock can still report its state in the `locked` reading. To send it a command, use a flow in IoT Logic: see [Electronic locks](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/device-management/electronic-locks).
 
 ## How locking works
 
