@@ -44,7 +44,7 @@ math:round(battery_mv / 100.0) / 10.0
 **Over the speed limit**, in an **IF/THEN Logic** node:
 
 ```
-speed > 90
+position_speed > 90
 ```
 
 **Both conditions at once:**
@@ -140,7 +140,7 @@ engine_hours > 0 ? fuel_used * 1.0 / engine_hours : 0
 `util:clear()` produces an empty value, so a formula can remove an attribute rather than give it a number:
 
 ```
-speed > 200 ? util:clear() : speed
+position_speed > 200 ? util:clear() : position_speed
 ```
 
 The formula treats a reading above 200 as a sensor fault and clears that reading. The formula passes every other reading through. Name the result something like `speed_checked`: a flow can't produce an attribute the devices themselves report.

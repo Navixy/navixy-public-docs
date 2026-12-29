@@ -40,7 +40,7 @@ Keep the index of these functions within 0 to 11 too. `inGeofence` and `geofence
 
 ## Index 0 is the current message
 
-`value('speed', 0)` and the short form `speed` mean the same thing: the value in the message being processed right now.
+`value('position_speed', 0)` and the short form `position_speed` mean the same thing: the value in the message being processed right now.
 
 {% hint style="warning" %}
 **Index 0 doesn't fall back to an earlier value.** When this message doesn't contain the attribute, both forms return nothing, so the attribute isn't produced and the condition isn't true.

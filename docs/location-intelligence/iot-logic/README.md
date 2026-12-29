@@ -38,7 +38,7 @@ That work usually needs a developer and a service that sits between the devices 
 
 ## How a flow is built
 
-A device sends its data as a **message**: a set of named values, such as `speed` or `temperature`. Each named value is an **attribute**. A value that a flow adds to the message is a calculated attribute.
+A device sends its data as a **message**: a set of named values, such as `ignition` or `temperature`. Each named value is an **attribute**. A value that a flow adds to the message is a calculated attribute.
 
 A **flow** is a drawing on a canvas. Each step of a flow is a **node**. You drag in the nodes that you want and join them with lines. The data follows the lines.
 
@@ -54,7 +54,7 @@ Start from an empty canvas, from a [template](flow-management/templates.md), or 
 
 ### Formulas
 
-Wherever a flow works something out or asks a question, you write it as a formula in a field, and it runs on every message. The same short language covers both: `temp_c * 1.8 + 32` to produce a value, `speed > 90` to ask a question.
+Wherever a flow works something out or asks a question, you write it as a formula in a field, and it runs on every message. The same short language covers both: `temp_c * 1.8 + 32` to produce a value, `position_speed > 90` to ask a question.
 
 See [Expressions](expressions/) to learn how to write formulas and how to read the earlier readings of a device.
 

@@ -65,9 +65,9 @@ Some operators treat a missing value as a value and return a result as usual. Th
 The last three rows differ by how you write the value, not by what the value is. The starts-with and ends-with operators return one result for a bare attribute name and a different result for `value()`. Write the bare name for these four operators, so that a missing value stops the formula instead of returning a result.
 
 {% hint style="danger" %}
-**`!=` returns true when the value is missing.** `speed != 60` is true for a device that reports no speed at all, so every message from that device takes the then branch. `!~` behaves the same way, and so do `!^` and `!$` in the `value()` form, such as `value('x', 0) !^ 'AB'`.
+**`!=` returns true when the value is missing.** `position_speed != 60` is true for a message that has no position, so every such message takes the then branch. `!~` behaves the same way, and so do `!^` and `!$` in the `value()` form, such as `value('x', 0) !^ 'AB'`.
 
-Put a **Device Action** or **Webhook** node on that branch, and it sends a command or a request on every message from every device that is missing the attribute. Nothing on screen says why.
+Put a **Device Action** or **Webhook** node on that branch, and it sends a command or a request on every message that is missing the attribute. Nothing on screen says why.
 {% endhint %}
 
 ## How to test a yes/no value
@@ -103,10 +103,10 @@ Index 0 is the current message, and it never falls back to an earlier value. `fu
 Put `??` on the attribute name, then calculate:
 
 ```
-(speed ?? 0) * 1.1
+(position_speed ?? 0) * 1.1
 ```
 
-When `speed` is missing, the formula uses `0` and still produces a value.
+When `position_speed` is missing, the formula uses `0` and still produces a value.
 
 `??` replaces only a missing value. `?:` also replaces `false`, `0`, and empty text, so `ignition ?: true` gives `true` when the ignition is off. Use `??` for numbers and for yes/no values.
 
@@ -115,7 +115,7 @@ When `speed` is missing, the formula uses `0` and still produces a value.
 `util:clear()` gives an attribute an empty value, which reads back as nothing:
 
 ```
-speed > 200 ? util:clear() : speed
+position_speed > 200 ? util:clear() : position_speed
 ```
 
 The formula treats a reading above 200 as a sensor fault and clears that reading. The formula passes every other reading through.

@@ -66,3 +66,4 @@ Start with [Create a device](activate-device.md). It takes you from a GPS device
 
 * [Create a device](activate-device.md): Choose automatic or manual setup, or an emulator, select the model, enter the device details, and wait for the device to connect.
 * [Manage devices](manage-devices.md): Find a device, rename it, tag it, change its phone number or APN, and delete it.
+* [Electronic locks](electronic-locks/README.md): Connect an electronic lock, see whether it's locked, and lock or unlock it remotely.

@@ -57,7 +57,7 @@ Direct attribute references provide the simplest way to access current device da
 | Expression                  | Purpose            |
 | --------------------------- | ------------------ |
 | `temperature * 1.8 + 32`    | Unit conversion    |
-| `speed > 80`                | Threshold check    |
+| `position_speed > 80`                | Threshold check    |
 | `fuel_level + reserve_tank` | Combine attributes |
 
 ### Full syntax (historical and advanced)
@@ -76,7 +76,7 @@ The explicit `value()` function unlocks historical data access and precise contr
 | `index`          | 0-12                 | 0=current, 1=previous, 12=oldest            |
 | `validation`     | `'all'` \| `'valid'` | `'all'`=count every message, `'valid'`=count only the messages that have the attribute (from index 1) |
 
-`index` and `validation` are optional. `value('speed')` is the same as `value('speed', 0, 'all')`, and `value('speed', 1)` is the same as `value('speed', 1, 'all')`. `value('speed', 'valid')` is the same as `value('speed', 0, 'valid')`.
+`index` and `validation` are optional. `value('position_speed')` is the same as `value('position_speed', 0, 'all')`, and `value('position_speed', 1)` is the same as `value('position_speed', 1, 'all')`. `value('position_speed', 'valid')` is the same as `value('position_speed', 0, 'valid')`.
 
 #### **Parameter behavior explained:**
 
@@ -96,7 +96,7 @@ Given history: `[25.5, null, 24.8, null, 23.2]` (index 0 to 4)
 Note that the examples in the table below showcase also a mix of short and full syntaxes used in the same formulas.
 {% endhint %}
 
-<table><thead><tr><th width="134.45458984375">Use case</th><th width="327.72723388671875">Formula</th><th>Calculation</th></tr></thead><tbody><tr><td>Detect temperature change</td><td><code>temperature - value('temperature', 1, 'all')</code></td><td>Difference between current and previous reading. No value if the previous message doesn't have the attribute</td></tr><tr><td>Speed change</td><td><code>speed - value('speed', 1, 'valid')</code></td><td>Difference between current and last valid reading, ignoring gaps</td></tr><tr><td>Detect gradual trends</td><td><code>(temp - value('temp', 2, 'valid')) / 2.0</code></td><td>Average change per reading over last 2 valid readings</td></tr><tr><td>Sustained speeding alert</td><td><code>speed > 80 &#x26;&#x26; value('speed', 1, 'valid') > 80</code></td><td>True if current AND previous valid reading both exceed 80</td></tr><tr><td>Smooth sensor fluctuations</td><td><code>(value('pressure', 0, 'valid') + value('pressure', 1, 'valid') + value('pressure', 2, 'valid')) / 3.0</code></td><td>Average of the current reading and the 2 previous valid readings. No value if the current message doesn't have <code>pressure</code></td></tr></tbody></table>
+<table><thead><tr><th width="134.45458984375">Use case</th><th width="327.72723388671875">Formula</th><th>Calculation</th></tr></thead><tbody><tr><td>Detect temperature change</td><td><code>temperature - value('temperature', 1, 'all')</code></td><td>Difference between current and previous reading. No value if the previous message doesn't have the attribute</td></tr><tr><td>Speed change</td><td><code>position_speed - value('position_speed', 1, 'valid')</code></td><td>Difference between current and last valid reading, ignoring gaps</td></tr><tr><td>Detect gradual trends</td><td><code>(temp - value('temp', 2, 'valid')) / 2.0</code></td><td>Average change per reading over last 2 valid readings</td></tr><tr><td>Sustained speeding alert</td><td><code>position_speed > 80 &#x26;&#x26; value('position_speed', 1, 'valid') > 80</code></td><td>True if current AND previous valid reading both exceed 80</td></tr><tr><td>Smooth sensor fluctuations</td><td><code>(value('pressure', 0, 'valid') + value('pressure', 1, 'valid') + value('pressure', 2, 'valid')) / 3.0</code></td><td>Average of the current reading and the 2 previous valid readings. No value if the current message doesn't have <code>pressure</code></td></tr></tbody></table>
 
 ## Operators
 
@@ -116,18 +116,18 @@ Note that the examples in the table below showcase also a mix of short and full 
 
 | Operator | Comparison            | Example            |
 | -------- | --------------------- | ------------------ |
-| `==`     | Equal                 | `speed == 80`      |
+| `==`     | Equal                 | `position_speed == 80`      |
 | `!=`     | Not equal             | `status != 0`      |
 | `<`      | Less than             | `temperature < 0`  |
 | `<=`     | Less than or equal    | `fuel_level <= 10` |
-| `>`      | Greater than          | `speed > 80`       |
+| `>`      | Greater than          | `position_speed > 80`       |
 | `>=`     | Greater than or equal | `voltage >= 12.0`  |
 
 ### Logical operators
 
 | Operator | Alternative | Operation   | Example                      |
 | -------- | ----------- | ----------- | ---------------------------- |
-| `&&`     | `and`       | Logical AND | `speed > 80 && engine_on`    |
+| `&&`     | `and`       | Logical AND | `position_speed > 80 && engine_on`    |
 | `\|\|`   | `or`        | Logical OR  | `temp < 0 \|\| pressure_low` |
 | `!`      | `not`       | Logical NOT | `!door_closed`               |
 
@@ -153,14 +153,14 @@ The word forms `eq`, `ne`, `lt`, `gt`, `le`, and `ge` aren't supported. Use `==`
 
 **Syntax:** `condition ? value_if_true : value_if_false`
 
-**Example:** `speed > 80 ? "Speeding" : "Normal"`
+**Example:** `position_speed > 80 ? "Speeding" : "Normal"`
 
 ### Fallback values
 
-| Operator | Returns the right operand when the left operand is | Example | Result when speed is missing |
+| Operator | Returns the right operand when the left operand is | Example | Result when the value is missing |
 | --- | --- | --- | --- |
-| `??` | `null` | `speed ?? 0` | `0` |
-| `?:` | `null`, `false`, `0`, empty text, or the text `'false'` | `speed ?: 0` | `0` |
+| `??` | `null` | `position_speed ?? 0` | `0` |
+| `?:` | `null`, `false`, `0`, empty text, or the text `'false'` | `position_speed ?: 0` | `0` |
 
 With `?:`, a real `0` or `false` is replaced too: `0 ?: 7` returns `7`. Use `??` when `0` and `false` are valid values.
 
@@ -291,7 +291,7 @@ A function call around the conversion saves, because a `util:` function accepts 
 
 | Function | Result | Description |
 | --- | --- | --- |
-| `util:clear()` | Empty value | Gives the attribute an empty value instead of a number or text, such as `speed > 200 ? util:clear() : speed` |
+| `util:clear()` | Empty value | Gives the attribute an empty value instead of a number or text, such as `position_speed > 200 ? util:clear() : position_speed` |
 | `empty(x)` | Boolean | `true` for `null`, empty text, or `0`. It doesn't stop the formula on a missing value, but it can't tell a missing value from a real `0` |
 | `size(x)` | Integer | The length of a text value: `size('abc')` is `3`. `0` for `null` |
 
@@ -444,7 +444,7 @@ An attribute name that doesn't match the name that the device sends returns `nul
 
 ## Expression patterns
 
-<table><thead><tr><th width="159">Pattern type</th><th>Expression</th><th>Use case</th></tr></thead><tbody><tr><td><strong>Unit conversion</strong></td><td><code>temperature * 1.8 + 32</code></td><td>Celsius to Fahrenheit</td></tr><tr><td></td><td><code>distance / 1.609</code></td><td>Kilometers to miles</td></tr><tr><td></td><td><code>volume * 0.264172</code></td><td>Liters to gallons</td></tr><tr><td><strong>Change detection</strong></td><td><code>temperature - value('temperature', 1, 'all')</code></td><td>Temperature change</td></tr><tr><td></td><td><code>value('fuel_level', 1, 'valid') - fuel_level</code></td><td>Fuel consumption</td></tr><tr><td></td><td><code>speed - value('speed', 1, 'valid')</code></td><td>Speed change</td></tr><tr><td><strong>Binary parsing</strong></td><td><code>util:signed(util:hexToLong(hex_data, 0, 1), 2)</code></td><td>Signed value from HEX. To scale it, divide in a second attribute: see <a href="#calculating-with-a-hex-conversion">Calculating with a HEX conversion</a></td></tr><tr><td></td><td><code>util:checkBit(status_flags, 0)</code></td><td>Check status flag</td></tr><tr><td></td><td><code>util:bits(status_word, 4, 7)</code></td><td>Extract sensor value</td></tr><tr><td><strong>Time calculations</strong></td><td><code>genTime('temperature', 0, 'all') - genTime('temperature', 1, 'valid')</code></td><td>Time since the previous reading</td></tr><tr><td></td><td><code>srvTime('temp', 0, 'all') - genTime('temp', 0, 'all')</code></td><td>Transmission delay</td></tr><tr><td></td><td><code>genTime('temperature', 0, 'valid') + 120000</code></td><td>Time offset (2 min)</td></tr></tbody></table>
+<table><thead><tr><th width="159">Pattern type</th><th>Expression</th><th>Use case</th></tr></thead><tbody><tr><td><strong>Unit conversion</strong></td><td><code>temperature * 1.8 + 32</code></td><td>Celsius to Fahrenheit</td></tr><tr><td></td><td><code>distance / 1.609</code></td><td>Kilometers to miles</td></tr><tr><td></td><td><code>volume * 0.264172</code></td><td>Liters to gallons</td></tr><tr><td><strong>Change detection</strong></td><td><code>temperature - value('temperature', 1, 'all')</code></td><td>Temperature change</td></tr><tr><td></td><td><code>value('fuel_level', 1, 'valid') - fuel_level</code></td><td>Fuel consumption</td></tr><tr><td></td><td><code>position_speed - value('position_speed', 1, 'valid')</code></td><td>Speed change</td></tr><tr><td><strong>Binary parsing</strong></td><td><code>util:signed(util:hexToLong(hex_data, 0, 1), 2)</code></td><td>Signed value from HEX. To scale it, divide in a second attribute: see <a href="#calculating-with-a-hex-conversion">Calculating with a HEX conversion</a></td></tr><tr><td></td><td><code>util:checkBit(status_flags, 0)</code></td><td>Check status flag</td></tr><tr><td></td><td><code>util:bits(status_word, 4, 7)</code></td><td>Extract sensor value</td></tr><tr><td><strong>Time calculations</strong></td><td><code>genTime('temperature', 0, 'all') - genTime('temperature', 1, 'valid')</code></td><td>Time since the previous reading</td></tr><tr><td></td><td><code>srvTime('temp', 0, 'all') - genTime('temp', 0, 'all')</code></td><td>Transmission delay</td></tr><tr><td></td><td><code>genTime('temperature', 0, 'valid') + 120000</code></td><td>Time offset (2 min)</td></tr></tbody></table>
 
 ## Quick reference tables
 

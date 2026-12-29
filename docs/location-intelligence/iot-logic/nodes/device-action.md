@@ -92,6 +92,8 @@ Sends a text command to the device over GPRS, exactly as you write it.
 
 <figure><img src="../../.gitbook/assets/iot-logic-device-action-gprs.png" alt="Action 2 of a Device Action node: the Send GPRS command type, with the command string getgps."><figcaption>Send a command string</figcaption></figure>
 
+To lock or unlock an electronic lock, use the commands in [Supported electronic locks](../../device-management/electronic-locks/supported-locks.md).
+
 The command text depends on the device model. Check the manufacturer's documentation for the exact string, and test it on one device before you use it for a fleet. Use only characters from a standard English keyboard: other characters don't arrive as typed. A command can't include values from the message: the text is sent as written.
 
 ### Advanced tab

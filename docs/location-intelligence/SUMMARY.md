@@ -24,6 +24,8 @@
 * [Devices](device-management/README.md)
   * [Create a device](device-management/activate-device.md)
   * [Manage devices](device-management/manage-devices.md)
+  * [Electronic locks](device-management/electronic-locks/README.md)
+    * [Supported electronic locks](device-management/electronic-locks/supported-locks.md)
 * [Dashboards](dashboards/README.md)
   * [Live status](dashboards/live-status.md)
   * [Trips](dashboards/trips.md)

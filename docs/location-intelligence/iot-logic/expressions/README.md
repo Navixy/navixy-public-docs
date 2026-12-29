@@ -18,7 +18,7 @@ Both nodes use the same language, and this section covers that language. The int
 Write the name of an attribute to get the value that the device just sent:
 
 ```
-speed
+position_speed
 ```
 
 ```
@@ -28,7 +28,7 @@ temperature * 1.8 + 32
 The attribute name alone is the short form, and it covers most formulas. The long form does the same and takes arguments:
 
 ```
-value('speed')
+value('position_speed')
 ```
 
 The long form is what you need to read a value from an earlier message. See [Earlier values](history.md). The two forms differ only for a value that is missing from the message, and only with a few operators. See [Missing values](missing-values.md).
@@ -51,7 +51,7 @@ Twelve more names contain the position of the device, when the message has a pos
 
 `position_latitude`, `position_longitude`, `position_altitude`, `position_speed`, `position_heading`, `position_satellites`, `position_hdop`, `position_pdop`, `position_vdop`, `position_fix_type`, `position_accuracy`, `position_source`
 
-`position_speed` is the speed from the position fix. It isn't always the same value that the vehicle's own bus reports as `speed`.
+To read how fast a device moves, use `position_speed`, in km/h. GPS devices don't usually report an attribute named `speed`, so a condition such as `speed > 90` is never true for them. Nothing on screen says why. The speed that a vehicle's own electronics report is a separate attribute, such as `can_speed` or `obd_speed`.
 
 {% hint style="info" %}
 These 12 names are reserved. A flow can't produce an attribute with one of these names. If a node tries, the flow doesn't save.

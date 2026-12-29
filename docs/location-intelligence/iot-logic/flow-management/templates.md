@@ -93,6 +93,13 @@ The else branches of **The device is unhealthy** and **Reboot needed** lead to *
 
 Before you save the flow, check the following:
 
+* In the condition of **The device is unhealthy**, replace `satellites` with `position_satellites`. GPS devices report the number of satellites under that name, so without this change the flow sends no command.
+* Replace the condition of **Reboot needed** with the following one. It reads `rebooted` from an earlier message. Without this change, the flow sends the command on every message while the signal is weak:
+
+  ```
+  value('device_unhealthy', 0) == true && value('device_unhealthy', 1) == true && value('device_unhealthy', 2) == true && (value('rebooted', 1, 'valid') == null || srvTime('position_satellites', 0, 'all') - srvTime('rebooted', 1, 'valid') >= 86400000)
+  ```
+
 * Both reboot nodes send their command to the device that sent the message, whatever its vendor. If all your devices are of one vendor, delete the reboot node of the other vendor. See [Device Action](../nodes/device-action.md#what-the-node-does).
 * To change the satellite threshold, edit the condition of **The device is unhealthy**.
 * To change the interval between reboots, edit `86400000` in the condition of **Reboot needed**. The value is in milliseconds: 86,400,000 ms is 24 hours.
@@ -111,7 +118,9 @@ Both nodes read `temperature`, `speed`, and `fuel_level`. The nodes are connecte
 Before you save the flow, check the following:
 
 * Keep the node that matches your devices' units: **Imperial values** if they report metric units, **Metric values** if they report imperial units. Delete the other node, then connect the two nodes on either side of it.
-* Check that your devices report `temperature`, `speed`, and `fuel_level` under these names. To convert another value, add an attribute with the same kind of formula.
+* If you keep **Imperial values**, replace `speed` with `position_speed` in the formula of `speed_mph`. GPS devices report their speed under that name, so without this change the flow adds no speed value.
+* If you keep **Metric values**, delete `speed_kmh`. Navixy always stores `position_speed` in km/h, so it needs no conversion.
+* Check that your devices report `temperature` and `fuel_level` under these names. To convert another value, add an attribute with the same kind of formula.
 
 ### Perform an action in external system
 
@@ -126,6 +135,7 @@ The flow sends a request for every message with a speed above 120 km/h, not once
 
 Before you save the flow, check the following:
 
+* In the condition of **Speed is more than 120** and in the body of **Webhook to your system**, replace `speed` with `position_speed`. GPS devices report their speed under that name, so without this change the flow sends no request.
 * In **Webhook to your system**, replace the URL with your system's address. Replace the headers and the body with the headers and the body that your system expects. See [Webhook](../nodes/webhook.md).
 * Replace the condition of **Speed is more than 120** with your own, such as `temperature > 80`.
 
@@ -136,6 +146,13 @@ This template sets the `alert` attribute to `1` on the messages of a vehicle tha
 The **Idle condition** node checks that the ignition is on and the speed is 2 or less. The flow stores the time when idling started in `idle_start_time`. The **Idle for 10 min** node checks whether more than 600,000 ms (10 minutes) have passed since then. The **Alert** node sets `alert` to `1`.
 
 Before you save the flow, check the following:
+
+* In the condition of **Idle condition** and the formula of **Idle start time**, replace `speed` with `position_speed`. GPS devices report their speed under that name.
+* Replace the condition of **Idle for 10 min** with the following one. It reads `idle_start_time` from an earlier message. Without these changes, `alert` is always `0`:
+
+  ```
+  srvTime('position_speed', 0, 'valid') - value('idle_start_time', 1, 'valid') > 600000
+  ```
 
 * To change the idling time, edit `600000` in the condition of **Idle for 10 min**. The value is in milliseconds.
 * To watch another condition for its duration, such as a door that stays open, replace the condition of **Idle condition** with your own.

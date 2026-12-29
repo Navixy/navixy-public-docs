@@ -152,7 +152,7 @@ Many devices identify themselves to Navixy with an ID that the vendor gave them,
   | Jointech locks | JT701 and JT701D: a 10-digit ID. JT301A, JT301B, JT707A, and JT709A: a 12-digit ID. Other models: an ID of 10 or 12 digits |
   | Seeworld W15 | The terminal number, without leading zeros |
 
-  If you don't know the ID, ask the vendor of the device.
+  If you don't know the ID, ask the vendor of the device. To see the state of an electronic lock and to lock it remotely, see [Electronic locks](electronic-locks/README.md).
 - If you leave **Name (optional)** empty, Navixy names the device after its model and identifier.
 
 If the ID has the wrong number of digits, the form shows "Use up to 64 characters" under the field when you click **Create**. Check the ID against the table. Navixy doesn't check the terminal number of a Seeworld W15: with a wrong number, the device is created but never connects.

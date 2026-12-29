@@ -25,6 +25,7 @@
 * [Business Data Repository overview](business-data-repository/README.md "Business Data Repository")
   * [Guides](business-data-repository/guides/README.md)
     * [Activating a device](business-data-repository/guides/activating-a-device.md)
+    * [Locking and unlocking a device](business-data-repository/guides/locking-and-unlocking-a-device.md)
     * [Managing device records and identifiers](business-data-repository/guides/managing-device-records-and-identifiers.md)
     * [Managing device inventory](business-data-repository/guides/managing-device-inventory.md)
     * [Creating assets and assigning devices](business-data-repository/guides/creating-assets-and-assigning-devices.md)

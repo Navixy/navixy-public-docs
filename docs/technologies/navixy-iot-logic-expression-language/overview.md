@@ -41,7 +41,7 @@ Evaluate boolean conditions to determine data flow paths. The `condition` field 
 Example condition that creates a conditional branch for high-speed, low-fuel scenarios:
 
 ```javascript
-speed > 80 && fuel_level < 20
+position_speed > 80 && fuel_level < 20
 ```
 
 For comprehensive details on node configuration and flow architecture, see the [Node documentation](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/iot-logic/nodes).
@@ -204,7 +204,7 @@ The expression language is based on [JEXL ](https://commons.apache.org/proper/co
 Example combining operators:
 
 ```javascript
-(speed > 80 && fuel_level < 20) || maintenance_due
+(position_speed > 80 && fuel_level < 20) || maintenance_due
 ```
 
 Function calls can be nested, so that one function reads the result of another:
@@ -228,7 +228,7 @@ temperature * 1.8 + 32
 Threshold detection:
 
 ```javascript
-speed > 80 && fuel_level < 20
+position_speed > 80 && fuel_level < 20
 ```
 
 Trend analysis:

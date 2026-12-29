@@ -69,7 +69,7 @@ The node has one condition. The optional **Expression name** is the name of its 
 A condition returns true or false. It can contain one test or several tests joined together. Parentheses group the tests:
 
 ```
-!driver_identified && (vibration_active || speed > 3)
+!driver_identified && (vibration_active || position_speed > 3)
 ```
 
 ### Logical operators
@@ -87,7 +87,7 @@ A condition returns true or false. It can contain one test or several tests join
 | `==` | True when the two sides are equal | `door_state_2 == 0` |
 | `!=` | True when they aren't equal | `avl_io_221 != null` |
 | `<`, `<=` | True when the left side is smaller, or smaller or equal | `humidity <= 80` |
-| `>`, `>=` | True when the left side is larger, or larger or equal | `speed > 60` |
+| `>`, `>=` | True when the left side is larger, or larger or equal | `position_speed > 60` |
 | `=~` | True when the left side is one of the values on the right. With text on both sides, the right side is a regular expression | `lock_state =~ ['locked', 'unlocked']` |
 | `!~` | True when the left side is none of the values on the right | `driver_name !~ ['John', 'Steve']` |
 | `=^` | True when the text starts with the text on the right | `driver_id =^ 'cc6f8216'` |
@@ -116,7 +116,7 @@ enterGeofence('01a24c5e-1f20-8000-8001-47454f420001' /*Depot*/)
 The geo object button in the **Condition expression** field lists the geo objects of your workspace and enters the function with the ID for you. See [Geo object functions](../expressions/geo-object-functions.md).
 
 {% hint style="warning" %}
-**A missing value doesn't always send the message down the else branch.** It depends on the operator: `>` and `<` produce nothing, so the message goes to the else branch and the node stores no result, but `!=` and `!~` give a real answer of true, so the message goes to the then branch. A condition like `speed != 60` fires on every message from a device that reports no speed at all.
+**A missing value doesn't always send the message down the else branch.** It depends on the operator. `>` and `<` produce nothing, so the message goes to the else branch and the node stores no result. `!=` and `!~` return true, so the message goes to the then branch. A condition like `position_speed != 60` is true for every message that has no position.
 
 Before you write a condition that could read a missing value, see [Missing values](../expressions/missing-values.md).
 {% endhint %}

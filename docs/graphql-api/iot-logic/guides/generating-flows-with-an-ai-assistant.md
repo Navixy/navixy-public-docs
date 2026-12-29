@@ -176,7 +176,7 @@ Navixy checks the syntax of a condition, and of an attribute expression of at mo
 A message doesn't always have every attribute. A missing value resolves to `null`, and Navixy reports no error for it. See [Null propagation](https://app.gitbook.com/s/8Ti8OItwJGZAFzK8jsG6/navixy-iot-logic-expression-language/expression-syntax-reference#null-propagation):
 
 * In a condition, only `==`, `!=`, `=~`, and `!~` give a real result. Every other operator, such as `>`, `<`, `!`, or arithmetic, stops the condition, and a stopped condition sends the message to the `ELSE` outcome.
-* So `temperature > 8` sends a message without `temperature` to `ELSE`, and `speed != 60` sends a message without `speed` to `THEN`. Nodes on either outcome, a Device Action or Webhook node included, fire for messages that don't have the value.
+* So `temperature > 8` sends a message without `temperature` to `ELSE`, and `position_speed != 60` sends a message without `position_speed` to `THEN`. Nodes on either outcome, a Device Action or Webhook node included, fire for messages that don't have the value.
 * In an Initiate Attribute node, an expression that reads a missing value produces no attribute for that message. The other attributes of the node are still calculated.
 
 When the user's answer to "what happens without the value" is "nothing", the assistant puts a presence check first in the condition, before the comparison: `temperature != null && temperature > 8`. `&&` stops at the first false, so a message without `temperature` never reaches the comparison. A separate logic node with `temperature != null` before the other nodes does the same for a whole branch. Its `ELSE` outcome then leads only to an Output Endpoint, or nowhere: a message that reaches no Output Endpoint still reaches the Navixy platform with the values that the device sent.
@@ -191,7 +191,7 @@ Every text field accepts printable ASCII only, except the `body` of a Webhook no
 
 The body of a Webhook node is a JSON template inside a JSON string, so every quotation mark of the template is escaped as `\"`. Navixy replaces each placeholder with a value of the message when it sends the request, and checks neither the names nor the JSON when you save the flow. So the assistant follows these rules:
 
-* The placeholders are `{{device_id}}`, `{{device_label}}` for the device title, `{{device_imei}}`, and `{{<attribute name>}}` for an attribute that the device reports or that the path calculated before the Webhook node. A name in braces uses the rule of attribute names, with no spaces inside the braces: `{{ speed }}` is sent as it is written.
+* The placeholders are `{{device_id}}`, `{{device_label}}` for the device title, `{{device_imei}}`, and `{{<attribute name>}}` for an attribute that the device reports or that the path calculated before the Webhook node. A name in braces uses the rule of attribute names, with no spaces inside the braces: `{{ temperature }}` is sent as it is written.
 * A text value goes in quotation marks: `\"name\": \"{{device_label}}\"`. Navixy inserts the value without them.
 * A number or a `true` or `false` value can go without quotation marks, `\"temperature\": {{temperature}}`, only when the condition before the node checks that attribute. A message without the value otherwise gives a body that isn't valid JSON.
 * Every attribute name in the body is one that the user confirmed, as for expressions. A misspelled name gives empty text in every request, and the write reports no error.

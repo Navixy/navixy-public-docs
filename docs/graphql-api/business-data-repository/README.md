@@ -60,11 +60,12 @@ When a device is deleted, the custom fields that don't require a device lose it.
 
 ## Navigation
 
-The Business Data Repository documentation has eight guides and an API reference with one page per topic.
+The Business Data Repository documentation has ten guides and an API reference with one page per topic.
 
 The guides cover the tasks that you can do with the Business Data Repository API for your workspace:
 
 * [Activating a device](guides/activating-a-device.md): Activate a batch of GPS devices, correct a wrong SIM number, resend a lost SMS, and see which devices are still waiting to connect.
+* [Locking and unlocking a device](guides/locking-and-unlocking-a-device.md): Send a command to an electronic lock, receive its answer, and check its state.
 * [Managing device records and identifiers](guides/managing-device-records-and-identifiers.md): Register a device, manage its hardware identifiers, and tag it.
 * [Managing device inventory](guides/managing-device-inventory.md): Create inventories, move devices between them, and read the history of each move.
 * [Creating assets and assigning devices](guides/creating-assets-and-assigning-devices.md): Create an asset and assign a device to it.
