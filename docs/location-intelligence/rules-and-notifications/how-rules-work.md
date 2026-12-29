@@ -47,7 +47,9 @@ When the speed equation is last and joined with **or**, the rule is true in eith
 
 ## Attribute equations
 
-An attribute equation compares a value in the message with the value that you enter. For a number, Navixy compares the value in the units that the GPS device reports and doesn't convert units. For example, speed is in kilometers per hour, so a speed value of 90 means 90 km/h. For a duration, Navixy compares lengths of time, so 2 hours and 120 minutes are the same value.
+An attribute equation compares a value in the message with the value that you enter. For a number, Navixy compares the value in the units that the GPS device reports and doesn't convert units. For example, speed is in kilometers per hour, so a speed value of 90 means 90 km/h. For a duration, Navixy compares lengths of time, so 2 hours and 120 minutes are the same value. For bytes, Navixy compares the whole value, so a rule can't check only a part of it.
+
+A [raw Teltonika element](notification-rules.md#raw-teltonika-elements), such as `avl_io_66`, can have another unit than the named attribute for the same data. An equation with a raw element is true only for Teltonika devices.
 
 When a message doesn't contain the attribute, Navixy uses the latest value that any of the asset's GPS devices reported for that attribute. Navixy uses this value only when the device recorded the value at most 15 minutes before or after the message. Otherwise, the equation is false. A missing value makes every operator false, including **≠** and **out of range**.
 

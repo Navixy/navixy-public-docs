@@ -131,8 +131,34 @@ Each attribute type has its own operators and its own way to enter the value:
 | Duration | The same operators as for a number | A number, and a unit in **Unit** |
 | Yes or no | **=**, **≠** | **true** or **false**, from a list |
 | Text | **=**, **≠** | Text that has to match exactly |
+| Bytes | **=**, **≠** | Hexadecimal digits that have to match the whole value, such as `0102ab`. See [Bytes](#bytes). |
 
 To learn how Navixy compares values and what happens when a message doesn't contain the attribute, see [Attribute equations](how-rules-work.md#attribute-equations).
+
+#### Bytes
+
+Some GPS devices send a value as bytes and not as a number or text. To compare such a value, enter its bytes as hexadecimal digits: 0 to 9 and A to F, in uppercase or lowercase. Each byte is 2 digits. For example, enter the 3 bytes 01, 02, and AB as `0102ab`.
+
+Don't enter spaces, separators, or `0x`. If the value has another format, Navixy doesn't save the rule, and an error under **Value** describes the correct format. The **Rules** tab adds `0x` to the value, such as `avl_io_10999 = 0x0102ab`.
+
+#### Raw Teltonika elements
+
+Teltonika devices send their data as numbered elements. Navixy converts many elements to attributes with a name, such as `board_voltage`, which is in volts. The attribute list also has each reported element as the device sends it: `avl_io` with the element's number, such as `avl_io_66`. With such a raw element, a rule can check data that has no named attribute.
+
+Navixy compares a raw element without conversion, and the list shows no unit for it. For example, `avl_io_66` and `board_voltage` are the same voltage in different units:
+
+| Attribute | Unit | Value to enter for 12 V |
+|---|---|---|
+| `board_voltage` | Volts | `12` |
+| `avl_io_66` | Millivolts | `12000` |
+
+If you enter `12` for `avl_io_66`, Navixy compares the voltage with 12 millivolts. The equation `avl_io_66 > 12` is then true for almost every message. When an element has a named attribute, use the named attribute.
+
+Before you use a raw element, check these points in the Teltonika documentation for your device model:
+
+* What the element's number means. The same number can mean different things on different models, so select **Covered assets** with this in mind.
+* Which unit the element uses.
+* Which codes the element sends when a sensor has no reading. Navixy compares such a code like any other value.
 
 ### Geo object equations
 

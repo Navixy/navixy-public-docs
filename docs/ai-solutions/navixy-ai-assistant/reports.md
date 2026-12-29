@@ -59,6 +59,10 @@ For **Driver behavior**, AI Assistant can describe the report and propose it, bu
 
 For **Locations and visits**, AI Assistant can also describe the report and propose it, but answers no figures from it. Its proposal opens the report for all geo objects, with a **Minimum visit duration** of 2 minutes. On the **Locations and visits** page, **Apply** changes only the period and the assets, and keeps the geo objects and the minimum visit duration that the page shows.
 
+AI Assistant can also give the latest coordinates of your assets, for example when you ask "Please show last latitude longitude of assets". The reports have no such data, so AI Assistant reads it from [Fleet details](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/dashboards/live-status#fleet-details) in Dashboards, which has the last position that each asset sent. AI Assistant reads up to 50 assets from this table and counts the remaining assets. It doesn't give addresses or the names of geo objects.
+
+In the same way, AI Assistant can use your dashboards for other figures that no report has, such as how many assets are online. It reads only the dashboards that your roles let you open. Without [access to Dashboards](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/dashboards#access-to-dashboards), AI Assistant answers only from the reports.
+
 ## Voice input
 
 You can speak your question instead of typing it. For voice input, you need a microphone, and your browser needs permission to use it.
