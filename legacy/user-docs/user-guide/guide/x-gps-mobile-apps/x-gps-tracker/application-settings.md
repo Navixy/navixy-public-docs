@@ -45,7 +45,7 @@ In **Special**, tap **Advanced tracking** to access advanced settings.
 {% column %}
 **Tracking precision.** You can select a geolocation source - GPS, LBS, or both. Please note that corresponding sources should also be enabled in the phone settings.
 
-\*\*Recording distance.\*\*Specify the distance after which a new point will be recorded.
+**Recording distance.** Specify the distance after which a new point will be recorded.
 
 **Recording time.** Specify the time after which a new point will be recorded.
 

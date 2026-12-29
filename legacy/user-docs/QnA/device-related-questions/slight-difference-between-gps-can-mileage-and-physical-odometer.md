@@ -9,7 +9,7 @@ tags:
 
 ## Question
 
-Why is there a slight difference between the GPS CAN mileage value and the physical odometer?**
+Why is there a slight difference between the GPS CAN mileage value and the physical odometer?
 
 ## Answer
 
