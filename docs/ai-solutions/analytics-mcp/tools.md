@@ -214,7 +214,7 @@ New visits appear as data arrives, so a later page can skip a visit added after 
 
 The driver tools read the violations of the trips and stops that start in the period. A violation counts on the day when its trip or stop starts. The data doesn't name drivers, so the figures are for each vehicle. A rule is the limit at which Navixy counts a violation, such as a speed.
 
-Navixy checks the rules of the workspace. When the workspace has no rule that Navixy can check, Navixy uses its built-in rules, which don't check harsh cornering. A count and a rate include only the trips and stops that Navixy has checked for that violation type. They're `null` when no trip or stop was checked, for example when the GPS device doesn't support the type.
+Navixy checks the rules of the workspace. When the workspace has no rule that Navixy can check, Navixy uses its built-in rules, which don't check harsh turns. A count and a rate include only the trips and stops that Navixy has checked for that violation type. They're `null` when no trip or stop was checked, for example when the GPS device doesn't support the type.
 
 `get_driver_metrics` returns driving figures. `group_by` accepts `asset`, `code`, and `day`. `code` splits the rows by violation type, such as `overspeed`. Where `group_by` names assets or days and no code, every asset of the call and every day of the period has a row. Where it names codes, a code has a row once Navixy has recorded it for a trip or a stop of the period. A code that no trip or stop was checked for, such as a type that the GPS device doesn't support, has every metric `null` except `driver_driving_h` and `driver_distance_km`. A row of a `code` counts that violation type only, and the metrics of the other types are `null` in it. Its `driver_driving_h` and `driver_distance_km` are the same as in the rows of the other codes, so don't add them up across codes. The metrics:
 
@@ -227,10 +227,10 @@ Navixy checks the rules of the workspace. When the workspace has no rule that Na
 | `driver_max_excess_kmh` | The largest excess over the speed limit, in km/h. Don't add it up across rows. |
 | `driver_harsh_brake_count` | The number of harsh braking violations, code `harsh_brake` |
 | `driver_harsh_accel_count` | The number of harsh acceleration violations, code `harsh_accel` |
-| `driver_harsh_corner_count` | The number of harsh cornering violations, code `harsh_turn` |
-| `driver_event_count` | The number of dangerous events: speeding, harsh braking, harsh acceleration, and harsh cornering. In a row of a code, the violations of that code. |
+| `driver_harsh_corner_count` | The number of harsh turn violations, code `harsh_turn` |
+| `driver_event_count` | The number of dangerous events: speeding, harsh braking, harsh acceleration, and harsh turns. In a row of a code, the violations of that code. |
 | `driver_events_per_100km` | Ratio: dangerous events per 100 km |
-| `driver_brake_per_100km`, `driver_accel_per_100km`, `driver_corner_per_100km` | Ratio: harsh braking, acceleration, or cornering per 100 km |
+| `driver_brake_per_100km`, `driver_accel_per_100km`, `driver_corner_per_100km` | Ratio: harsh braking, acceleration, or turns per 100 km |
 | `driver_speeding_share_pct` | Ratio: the share of the driving time over the speed limit, in percent |
 
 The distance of a rate includes only the trips that Navixy has checked for the violation type, so it can be shorter than `driver_distance_km`. Navixy computes no risk score. An AI client can combine the rates, the share, and the largest excess into one.
