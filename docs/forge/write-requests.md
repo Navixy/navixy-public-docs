@@ -1,6 +1,4 @@
 ---
-hidden: true
-noIndex: true
 description: >-
   Describe an app so that Navixy Forge builds what your team needs: what to put
   in a request, what to leave out, and how to change an app step by step.
@@ -57,6 +55,7 @@ When you write your own request, follow these rules:
 * Give numbers. Write "a warning 10% before the limit," not "a warning before the limit."
 * Name the states that an item can have, such as "Open," "In progress," and "Done."
 * Name everything that the app stores and its fields. A later change can add data, but Forge never removes or renames what an app already stores.
+* Write in the language of the app's users. The app's pages are in the language of your request, unless the request names another language. If a language is written from right to left, such as Arabic, Forge builds the app in English.
 * Leave out sign-in, hosting, and addresses. Forge provides them for every app. Users sign in with their Navixy accounts, and the app gets its own address.
 
 ## 3. When an app can't do what you want
@@ -69,6 +68,7 @@ Some requests need different wording, because Forge apps have limits. The table 
 | A rule that runs at a set time, such as a daily check | Work when nobody has it open | A rule that the app checks when someone opens a list or a page. |
 | A change in Navixy, such as an edited asset | Change Navixy data | Data that the app stores itself, such as a note or a status about the asset. |
 | An email or a message to the team | Connect to services outside Navixy | A list or a status in the app that the team checks. |
+| Photos or documents, such as pictures from an inspection | Store files | Text that the app stores, such as a note or the number of a document. |
 
 For example, the following request for a fuel report needs a history of readings, so the app can't show it:
 
@@ -82,9 +82,11 @@ The following rule works, because the app checks it when someone opens a page:
 
 {% code overflow="wrap" %}
 ```text
-Let a plan also be a reading rule, such as engine temperature above 105 °C, that opens one work order per occurrence. Check it when someone opens the due list or a vehicle's page.
+When a vehicle reports a fault code, open one work order for this code. Check it when someone opens the due list or a vehicle's page.
 ```
 {% endcode %}
+
+The app sees only the reading at the moment when someone opens the page. It finds a fault code that the vehicle still reports. It misses a value that rose and fell between 2 visits, such as a high engine temperature.
 
 ## 4. Check the result in the preview
 
@@ -110,7 +112,7 @@ When you write a change request, follow these rules:
 * Say what must stay as it is, if the change touches a page that works well.
 * Check the preview after each change against your list, before you launch it.
 
-Each build uses part of the spending limit, also a build that fails. A clear change request saves a second build to fix the first one.
+Each build that you ask for uses part of your workspace's spending limit, also a build that fails. A clear change request saves a second build to fix the first one.
 
 {% hint style="success" %}
 You know what to put in a request and how to word what an app can't do directly. You can also check the result and change it.
