@@ -956,13 +956,13 @@ If you create a new definition with the same `code` later, existing records don'
 Keep in mind the following:
 
 * **Validation errors reject the entire mutation:** Mutations that include invalid custom field values are rejected in full. See [Error handling](../../error-handling.md) for the error format.
-* `fieldType`\*\* is immutable:\*\* To change a field's type, delete its definition and create a new one. Deleting the definition removes its values from all entity records.
-* `code`\*\* is stable once in use:\*\* `code` must start with `cf_` and be unique within the owner type and workspace. As this is the key used to read and write values across all entity mutations and queries, avoid recreating it under a different name if records contain values paired with it. If you rely on auto-generation, verify the generated code before any records are written under it.
-* `params`\*\* takes exactly one params block:\*\* `FieldParamsInput` is [@oneOf](../../core-api-reference/directives.md#oneof), so provide exactly the block that matches your `fieldType`. Providing `string: { ... }` when `fieldType` is `DECIMAL` returns a validation error.
+* **`fieldType` is immutable:** To change a field's type, delete its definition and create a new one. Deleting the definition removes its values from all entity records.
+* **`code` is stable once in use:** `code` must start with `cf_` and be unique within the owner type and workspace. As this is the key used to read and write values across all entity mutations and queries, avoid recreating it under a different name if records contain values paired with it. If you rely on auto-generation, verify the generated code before any records are written under it.
+* **`params` takes exactly one params block:** `FieldParamsInput` is [@oneOf](../../core-api-reference/directives.md#oneof), so provide exactly the block that matches your `fieldType`. Providing `string: { ... }` when `fieldType` is `DECIMAL` returns a validation error.
 * **Multi-value fields and filtering:** For `OPTIONS` and `REFERENCE` fields configured with `isMulti: true`, a filter matches if _any_ value in the list satisfies the condition. For example, if an asset has `cf_fuel_type` set to `["diesel", "hybrid"]`, filtering with `EQ: "diesel"` matches it.
 * **Predefined fields:** The platform manages `geojson_data` and `tags`. They aren't in `customFields` responses: `geojson_data` is returned through `GeoObject.geojsonData`, and `tags` through `Device.tags`. Their codes are reserved and can't be used for a user-defined field.
 * **Owners are `Customizable` types only:** custom fields are defined on an `AssetType` or a `GeoObjectType`, so assets and geo objects are the entities that have them. `DEVICE` fields are narrower still: they may only be defined on an `AssetType`.
-* `isPrimary`\*\* is required on **`DEVICE`** and **`REFERENCE`** values:\*\* stating it on every write prevents an update from silently demoting the entity's current primary value.
+* **`isPrimary` is required on `DEVICE` and `REFERENCE` values:** stating it on every write prevents an update from silently demoting the entity's current primary value.
 
 ## See also
 
