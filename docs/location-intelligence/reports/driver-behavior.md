@@ -101,6 +101,8 @@ The previous period is the period of the same kind just before yours: the day be
 
 The line under the tiles names the previous period, or says why there is nothing to compare with. For example, the previous period can start before the earliest report data of your workspace.
 
+When the comparison leaves out some trips and stops, the line also says "The previous period doesn't include trips and stops that ended after …", with the time. A report that you run for the previous period alone includes them, so it can show more violations than the comparison.
+
 ## Violation type filter
 
 The buttons next to **Violation types** choose which violation types the report counts. Click a type to leave it out, and click it again to count it again. At least one type stays chosen. The choice applies to everything on the page at once: the **Violations** tile, the chart, and all 3 tabs. The page address keeps the choice.

@@ -76,7 +76,7 @@ The tiles count a visit in the period that it starts in. A visit that crosses mi
 
 ## Assets within geo objects now
 
-**Assets within geo objects now** shows which assets are inside each chosen geo object at the time of the latest data. The line under the heading names this time, for example "Based on the latest data, from Oct 7, 10:00 AM."
+**Assets within geo objects now** shows which assets are inside each chosen geo object at the time of the latest data. The line under the heading names this time, for example "Data up to Oct 7, 10:00 AM."
 
 The section doesn't depend on the period. A report for last month also shows who is inside now. So the section can show a visit that the **Visit log** of the period doesn't list. Every visit that the log shows as **Inside** is also in this section.
 

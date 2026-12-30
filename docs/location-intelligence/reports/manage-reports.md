@@ -126,11 +126,11 @@ The file contains the table as it shows on screen. Hidden columns are left out. 
 * In the files of **Driver behavior**, a cell without a number has the same words as on screen, such as **No rule**. A row with **No data for this period** has empty violation cells.
 * In **Locations and visits**, the file of the **Visit log** gives the duration in minutes, in the **Duration (min)** column, and Excel shows whole minutes. A visit that hasn't ended has **Inside** in the **Exit** column. When the log lists the visits of one asset, the file keeps the **Asset** column, also when you hide it. When it lists the visits to one geo object, the file keeps the **Geo object** column.
 
-The column headings name the unit and the time zone, for example **Distance (km)** and **Start (Europe/Berlin)**. Except in the **Visit log** file, durations are in decimal hours: 1 hour 15 minutes is 1.25. Excel shows two decimals, and the CSV file has up to six, such as 2.083333 for 2 hours 5 minutes.
+The column headings name the unit and the time zone, for example **Distance (km)** and **Start (Europe/Berlin)**. Durations are in decimal hours: 1 hour 15 minutes is 1.25. Two durations are in minutes instead: the duration in the **Visit log** file and **Time on** in the **Readings by interval** file. Excel shows two decimals, and the CSV file has up to six, such as 2.083333 for 2 hours 5 minutes.
 
 The file name has the table and the first and last day of the period, for example `trips-and-stops-log-2026-10-01-2026-10-07.xlsx`. For a period of one day, the name has one date.
 
-If the file isn't saved, the menu shows "Failed to create the file. Try again."
+If the file isn't saved, the menu shows "Failed to create the file. Try again or reload the page."
 
 ## Ask for a report in plain language
 

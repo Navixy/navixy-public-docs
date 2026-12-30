@@ -80,7 +80,7 @@ Stops follow the same rule. Under the **By asset** table, Reports states it as "
 
 ## Which units a report uses
 
-Reports shows distance in kilometers, speed in km/h, and engine speed in rpm. On screen, a duration shows as hours and minutes, such as "2 h 05 min". In a downloaded file, a duration is a decimal number of hours, such as 1.25 for 1 hour 15 minutes. Sensor values use the unit that the GPS device reports.
+Reports shows distance in kilometers, speed in km/h, and engine speed in rpm. On screen, a duration shows as hours and minutes, such as "2 h 05 min". In a downloaded file, most durations are a decimal number of hours, such as 1.25 for 1 hour 15 minutes. See [Download a table](manage-reports.md#download-a-table). Sensor values use the unit that the GPS device reports.
 
 ## See also
 

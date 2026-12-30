@@ -29,7 +29,7 @@ Here's what you can do in the report:
 
 * Choose the assets and the period, and click **Run**.
 * Read the counts in the **Assets**, **Devices**, **Sensors**, and **Readings** tiles.
-* Compare each sensor's figures for the period: **Avg**, **Min**, **Max**, **First**, **Last**, **Change**, **Readings**, and **Coverage**.
+* Compare each sensor's figures for the period: **Avg**, **Min**, **Max**, **First**, **Last**, **Change**, **Readings**, and **Coverage**. An on/off sensor, such as the ignition, also has **Time on**.
 * See a chart of the readings for each unit.
 * Narrow the table with the **Sensors** and **Devices** filters.
 * Click a row to open its reading panel and see the gaps in the readings.
@@ -101,22 +101,26 @@ The table shows one row for each sensor of each GPS device. The values of a row 
 | **First** | The first value in the period |
 | **Last** | The last value in the period |
 | **Change** | **Last** minus **First**, with its sign |
+| **Time on** | The total time that an on/off sensor was on, in hours and minutes |
 | **Readings** | The number of readings in the period |
 | **Coverage** | The share of the period's intervals that have at least one reading |
 
-For a value that is only 0 or 1, such as an on or off state, **Avg** is the share of readings that were 1.
+For a value that is only 0 or 1, such as an on or off state, **Avg** is the share of readings that were 1. This isn't the share of the time. For example, a device can send the ignition state more often while the ignition is on.
+
+**Time on** is only for on/off sensors. A reading of 1 means that the sensor is on. The sensor counts as on until its next reading, for 6 minutes at most. **Time on** shows a dash when the time isn't known for a part of the period, or when the sensor isn't an on/off sensor. A sensor that sent readings but was never on shows 0 min.
 
 For a sensor that counts up, such as mileage, **Change** shows how much the counter grew over the period. When the counter was reset during the period, **Change** is smaller than the real growth.
 
-**Coverage** leaves out the intervals with no report data and the intervals that aren't loaded yet. The interval in which the report data ends counts only when it already has a reading. **Coverage** is rounded down to a whole percent. A coverage above 0 and under 1% shows as <1%.
+**Coverage** leaves out the intervals before the first available reading of the chosen assets and the intervals that aren't loaded yet. The interval in which the report data ends counts only when it already has a reading. **Coverage** is rounded down to a whole percent. A coverage above 0 and under 1% shows as <1%.
 
 Values are rounded to at most 2 decimals and are in the unit that the device reports.
 
 ## Table columns
 
-The table has these columns, all shown by default: **Asset**, **Device**, **Sensor**, **Unit**, **Avg**, **Min**, **Max**, **First**, **Last**, **Change**, **Readings**, and **Coverage**.
+The table has these columns, all shown by default: **Asset**, **Device**, **Sensor**, **Unit**, **Avg**, **Min**, **Max**, **First**, **Last**, **Change**, **Time on**, **Readings**, and **Coverage**.
 
 * **Device** appears when the sensors of an asset come from more than one GPS device.
+* **Time on** appears when the report has an on/off sensor.
 * **Sensor** always shows. You can hide every other column.
 
 A sensor that sent no reading in the period has no row.
@@ -151,7 +155,7 @@ The color next to the sensor in the table row is the color of its line.
 Click a row to open its reading panel. The panel shows the following:
 
 * The sensor, the asset, the GPS device, and the unit
-* All eight figures of the row, from **Avg** to **Coverage**
+* All the figures of the row, from **Avg** to **Coverage**, with **Time on** for an on/off sensor
 * A chart of the readings, with the gaps shaded
 * **Gaps**: The number of gaps and their total duration, then each gap with its start, its end, and its length
 
