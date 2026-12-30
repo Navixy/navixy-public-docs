@@ -380,7 +380,7 @@ The dashboards and their periods:
 | ---- | ---- | ------------------ |
 | `live_status` | Live status | None (`ranges` is `[]`) |
 | `trips` | Trips | `1h`, `6h`, `12h`, `24h`, `7d`, `14d`, `31d` |
-| `conditions` | Conditions | `1h`, `6h`, `12h`, `24h`, `7d`, `14d`, `31d` |
+| `conditions` | Fleet health | `1h`, `6h`, `12h`, `24h`, `7d`, `14d`, `31d` |
 
 When the role includes the **Standard dashboards** feature but no dashboard, `dashboards` is an empty list. The `context` call reads no panel, so it doesn't count toward the limit of dashboard reads.
 
@@ -393,7 +393,7 @@ When the role includes the **Standard dashboards** feature but no dashboard, `da
 | `workspace_id` | Yes | The workspace, as `context` lists it. |
 | `timeZone` | Yes | The time zone of the times in the response, in the IANA format, such as `Europe/Madrid`. Dashboards refuses a fixed offset, such as `+01:00`, except UTC. |
 | `dashboard` | Yes | The dashboard's code, as `context` lists it, such as `trips`. |
-| `range` | For Trips and Conditions | The period's ID, as `context` lists it, such as `7d`. The period ends at the current time. Live status has no periods and accepts no `range`. |
+| `range` | For Trips and Fleet health | The period's ID, as `context` lists it, such as `7d`. The period ends at the current time. Live status has no periods and accepts no `range`. |
 | `previous` | No | `true` reads the period of the same length just before the period in `range`, to compare the 2 periods. `false`, the default, reads the period that ends now. Live status accepts neither `range` nor `previous`. |
 
 The response has the dashboard's code in `dashboard`, its `name`, `range`, and `previous`. The period's start and end are in `from` and `to`, in the call's time zone. For Live status, `range`, `from`, and `to` are `null`. Then `panels` lists every panel of the dashboard, each with its `id`, `type`, and `title`. A panel with data also has these fields:
@@ -405,7 +405,7 @@ The response has the dashboard's code in `dashboard`, its `name`, `range`, and `
 
 A panel without data has `unavailable` in place of these fields, with the reason. For example, the tool doesn't read the panel, or Dashboards has no data source for it yet. A panel whose data is too large for one read also has no data. The other panels of the response still have their data.
 
-The **Asset locations**, **Geo objects**, and **Asset trip details** panels always have `unavailable`, and so do the **SOS events** and **Seatbelt events** panels of Conditions. The **Address** and **Current geo object** columns of **Fleet details** aren't in the response. A distance is in km, a duration in decimal hours, a speed in km/h, and a voltage in V. Coordinates are in degrees, to 5 decimal places.
+The **Asset positions**, **Geo objects**, and **Asset trip details** panels always have `unavailable`, and so do the **SOS events** and **Seatbelt violations** panels of Fleet health. The **Address** and **Current geo object** columns of **Fleet details** aren't in the response. A distance is in km, a duration in decimal hours, a speed in km/h, and a voltage in V. Coordinates are in degrees, to 5 decimal places.
 
 Each `read_dashboard` call counts toward the limit of dashboard reads, also when a panel in it fails or the read takes too long. A call that Dashboards refuses before it reads, such as a call with a wrong `range`, doesn't count.
 

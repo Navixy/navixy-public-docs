@@ -30,7 +30,7 @@
 * [Dashboards](dashboards/README.md)
   * [Live status](dashboards/live-status.md)
   * [Trips](dashboards/trips.md)
-  * [Conditions](dashboards/conditions.md)
+  * [Fleet health](dashboards/conditions.md)
   * [Dashboard tools](dashboards/dashboard-tools.md)
 * [Reports](reports/README.md)
   * [Manage reports](reports/manage-reports.md)

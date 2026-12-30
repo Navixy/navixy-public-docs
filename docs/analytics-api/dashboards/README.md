@@ -29,7 +29,7 @@ Use the API when your code runs for a person who is signed in, such as a script 
 
 ## Key concepts
 
-<table><thead><tr><th width="160">Term</th><th>Definition</th></tr></thead><tbody><tr><td>Dashboard</td><td>A set of panels about one subject. There are 3 dashboards, with the IDs <code>live_status</code>, <code>trips</code>, and <code>conditions</code>. Each workspace has the same 3. To learn what each one shows, see <a href="https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/dashboards">Dashboards</a> in the Location Intelligence documentation.</td></tr><tr><td>Panel</td><td>One number, chart, table, or map on a dashboard, such as <strong>Total distance</strong>. A panel has an ID that is unique in its dashboard.</td></tr><tr><td>Period</td><td>The time that Trips and Conditions cover: the last 1, 6, 12, or 24 hours, or the last 7, 14, or 31 days. Each period ends at the moment of the request. Live status has no periods.</td></tr><tr><td>Definition</td><td>API: the description of a dashboard, with its periods and its panels. It's the same in every workspace.</td></tr><tr><td>Panel data</td><td>API: the rows of one panel for one period.</td></tr><tr><td>Dashboard data</td><td>Tools: what every panel of one dashboard shows for one period, with the units of its values.</td></tr></tbody></table>
+<table><thead><tr><th width="160">Term</th><th>Definition</th></tr></thead><tbody><tr><td>Dashboard</td><td>A set of panels about one subject. There are 3 dashboards, with the IDs <code>live_status</code>, <code>trips</code>, and <code>conditions</code>. Each workspace has the same 3. To learn what each one shows, see <a href="https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/dashboards">Dashboards</a> in the Location Intelligence documentation.</td></tr><tr><td>Panel</td><td>One number, chart, table, or map on a dashboard, such as <strong>Total distance</strong>. A panel has an ID that is unique in its dashboard.</td></tr><tr><td>Period</td><td>The time that Trips and Fleet health cover: the last 1, 6, 12, or 24 hours, or the last 7, 14, or 31 days. Each period ends at the moment of the request. Live status has no periods.</td></tr><tr><td>Definition</td><td>API: the description of a dashboard, with its periods and its panels. It's the same in every workspace.</td></tr><tr><td>Panel data</td><td>API: the rows of one panel for one period.</td></tr><tr><td>Dashboard data</td><td>Tools: what every panel of one dashboard shows for one period, with the units of its values.</td></tr></tbody></table>
 
 ## How each approach works
 
@@ -70,7 +70,7 @@ The API has no daily limit, and the tools count each dashboard read. See [API li
 
 * [Dashboard definitions](dashboard-definitions.md): API. List the dashboards, read the definition of a dashboard, and read what the session may do.
 * [Panel data](panel-data.md): API. Read the rows of one panel for a period, and learn the units of its values.
-* [Dashboard panels](dashboard-panels.md): Every panel of Live status, Trips, and Conditions, with its fields in both approaches.
+* [Dashboard panels](dashboard-panels.md): Every panel of Live status, Trips, and Fleet health, with its fields in both approaches.
 * [Dashboards API reference](api-reference.md): The API operations and their response models.
 * [Dashboards tools](tools/README.md): The tool operations and their response models.
 * [Dashboard data](tools/dashboard-data.md): Tools. Read what every panel of a dashboard shows for a period, with units, line charts, and periods.

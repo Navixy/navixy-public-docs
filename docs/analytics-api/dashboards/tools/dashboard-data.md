@@ -46,7 +46,7 @@ Parameters:
 
 * `timeZone`: `Europe/Berlin` writes every time of the response in the time zone of Berlin. See [Time zone](../../README.md#time-zone).
 * `dashboard`: `live_status` is the code of the Live status dashboard, from the `dashboards` list.
-* No `range`: Live status has no periods. Trips and Conditions need one, such as `"range": "7d"` for the last 7 days.
+* No `range`: Live status has no periods. Trips and Fleet health need one, such as `"range": "7d"` for the last 7 days.
 
 Response from a workspace without assets, shortened to 4 panels:
 
@@ -63,7 +63,7 @@ Response from a workspace without assets, shortened to 4 panels:
       "id": 1,
       "type": "kpi",
       "title": "Total assets",
-      "description": "Total number of unique fleet assets registered for the selected client.",
+      "description": "Number of assets in this workspace that have a device, whether or not they sent data.",
       "fields": [
         {
           "key": "value"
@@ -78,14 +78,14 @@ Response from a workspace without assets, shortened to 4 panels:
     {
       "id": 16,
       "type": "map",
-      "title": "Asset locations",
+      "title": "Asset positions",
       "unavailable": "each asset's last position on a map, whose coordinates Fleet details answers"
     },
     {
       "id": 6,
       "type": "piechart",
-      "title": "Connection",
-      "description": "Breakdown of the fleet by current connection status.\nOnline: Status is online and a message was received within the last 6 minutes.\nOffline: The last message is older than 2 days or missing entirely.\nGPS not updated: Message received less than 6 minutes ago, but online conditions are not met.\nOther: The last message was received between 6 minutes and 2 days ago.",
+      "title": "Connection status",
+      "description": "Breakdown of the fleet by current connection status.\nOnline: A message was received within the last 10 minutes.\nOffline: The last message was received at least 10 minutes ago.\nNever reported: No message was received from the asset's devices yet.",
       "fields": [
         {
           "key": "status"
@@ -100,12 +100,12 @@ Response from a workspace without assets, shortened to 4 panels:
     {
       "id": 10,
       "type": "linechart",
-      "title": "Average and max speed",
-      "description": "Average and maximum speed over the last 24 hours.",
+      "title": "Average and maximum speed",
+      "description": "Average and maximum speed over the last 24 hours. The average leaves out speeds below 3 km/h, so standing assets don't lower it. Speeds above 300 km/h are left out as invalid.",
       "fields": [
         {
           "key": "avg_speed",
-          "label": "Average speed",
+          "label": "Avg speed",
           "unit": "km/h"
         },
         {
@@ -127,7 +127,7 @@ In a workspace with assets, the same panels return values. For example, **Top 10
   "id": 11,
   "type": "barchart",
   "title": "Top 10 assets by distance",
-  "description": "Assets ranked by total distance traveled over the selected period.",
+  "description": "Assets ranked by total distance traveled in the selected period.",
   "fields": [
     { "key": "asset" },
     { "key": "distance", "label": "Distance", "unit": "km" }
@@ -162,11 +162,11 @@ A line returns 48 points at most. Over a period with more steps, each point is t
 
 So 2 lines can have `times` of different lengths. To compare 2 lines, match their points by the value in `times`, not by position. A `null` in `values` means that the line has data at that time but no value for that field.
 
-A chart with one line, such as **Average and max speed** on Live status, returns its series without a name key. A chart without data returns an empty list, as `"series": []` in the Live status response above shows.
+A chart with one line, such as **Average and maximum speed** on Live status, returns its series without a name key. A chart without data returns an empty list, as `"series": []` in the Live status response above shows.
 
 ## Periods and the previous period
 
-On Trips and Conditions, `range` chooses the period: `1h`, `6h`, `12h`, `24h`, `7d`, `14d`, or `31d`. Each period ends at the moment of the request.
+On Trips and Fleet health, `range` chooses the period: `1h`, `6h`, `12h`, `24h`, `7d`, `14d`, or `31d`. Each period ends at the moment of the request.
 
 To compare 2 periods, read the dashboard a second time with `"previous": true`. The data then covers the period of the same length right before: with `"range": "7d"`, the 7 days before the last 7 days. `previous` is a JSON boolean, and it needs `range`.
 
@@ -175,5 +175,5 @@ Each request for dashboard data counts toward a daily limit. A request can take 
 ## See also
 
 * [Dashboards tools](README.md): The 2 tool operations and their response models.
-* [Dashboard panels](../dashboard-panels.md): What each panel of Live status, Trips, and Conditions returns.
+* [Dashboard panels](../dashboard-panels.md): What each panel of Live status, Trips, and Fleet health returns.
 * [Error handling](../../error-handling.md#common-error-codes): The error codes that the tools of both products return.

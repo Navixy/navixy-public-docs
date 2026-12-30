@@ -16,7 +16,7 @@ tags:
 The operations on this page are API operations. They accept the session token of a person signed in to Navixy Dashboards in a browser. See [API access](../authentication.md#api-access).
 {% endhint %}
 
-The dashboards of Navixy Dashboards are the same in every workspace: Live status, Trips, and Conditions. This page shows how to list the dashboards, read the definition of a dashboard, and read what the session may do. A definition lists the periods and the panels of a dashboard. [Panel data](panel-data.md) needs the panel IDs and the period IDs from it. This page is for developers who read dashboards in a signed-in session or in a script that the signed-in person runs.
+The dashboards of Navixy Dashboards are the same in every workspace: Live status, Trips, and Fleet health. This page shows how to list the dashboards, read the definition of a dashboard, and read what the session may do. A definition lists the periods and the panels of a dashboard. [Panel data](panel-data.md) needs the panel IDs and the period IDs from it. This page is for developers who read dashboards in a signed-in session or in a script that the signed-in person runs.
 
 ## List the dashboards
 
@@ -34,7 +34,7 @@ Response:
 [
   { "id": "live_status", "name": "Live status", "actions": ["view"] },
   { "id": "trips", "name": "Trips", "actions": ["view"] },
-  { "id": "conditions", "name": "Conditions", "actions": ["view"] }
+  { "id": "conditions", "name": "Fleet health", "actions": ["view"] }
 ]
 ```
 
@@ -66,7 +66,7 @@ Response, shortened to one period and one panel:
       "id": 11,
       "type": "barchart",
       "title": "Top 10 assets by distance",
-      "description": "Assets ranked by total distance traveled over the selected period.",
+      "description": "Assets ranked by total distance traveled in the selected period.",
       "gridPos": { "x": 10, "y": 6, "w": 10, "h": 8 },
       "fields": [
         { "key": "asset", "kind": "text" },
@@ -80,7 +80,7 @@ Response, shortened to one period and one panel:
 The definition has these parts:
 
 * `refreshSeconds`: how often Navixy Dashboards reads the panels again while the dashboard is open, 90 seconds.
-* `ranges` and `defaultRange`: the periods that the panels can cover, and the one that a panel covers when the request has no period. Trips and Conditions have 7 periods, from `1h` to `31d`. Live status has neither field.
+* `ranges` and `defaultRange`: the periods that the panels can cover, and the one that a panel covers when the request has no period. Trips and Fleet health have 7 periods, from `1h` to `31d`. Live status has neither field.
 * `panels`: each panel with its `id`, its `type`, its texts, its place on the grid, and the `fields` of its rows. The `kind` of a field gives its unit, as [Panel data](panel-data.md#rows-and-values) describes.
 
 A definition is the same in every workspace. Read it once, and keep the panel IDs and the period IDs. [Dashboard panels](dashboard-panels.md) lists every panel and its fields without a request. The operation is [Read dashboard](api-reference.md).

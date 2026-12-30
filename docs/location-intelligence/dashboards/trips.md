@@ -11,7 +11,7 @@ tags:
 
 **Trips** shows how your fleet was used in a period that you choose, the last 14 days by default. It shows how many assets made trips, how far and how long they drove, and which assets drove the most. Use it to review vehicle use and to find assets that stand unused. It's the second dashboard in [Dashboards](./).
 
-<figure><img src="../.gitbook/assets/dashboards-trips.png" alt="The Trips dashboard over 14 days, the period shown in the menu next to the title. Numbers at the top show 29 assets, 27 of them with trips, 12.5K trips, 432.31 trips per asset, and 20.9 km per trip. A second row shows 262K km in total, 9,037 km per asset, 5.9K hours of driving time, and 28 minutes of driving per trip. Below, a donut chart splits the fleet into assets with and without trips, next to a bar chart of the top assets by distance."><figcaption>Trips over the default period of 14 days</figcaption></figure>
+<figure><img src="../.gitbook/assets/dashboards-trips.png" alt="The Trips dashboard over 14 days, the period shown in the menu next to the title. Numbers at the top show 29 assets, 28 of them with trips, 13K trips, 449.1 trips per asset, and 21.4 km per trip. A second row shows 279K km in total, 9,616 km per asset, 6.24K hours of driving time, and 29 minutes of driving per trip. Below, a donut chart splits the fleet into assets with and without trips, next to a bar chart of the top assets by distance."><figcaption>Trips over the default period of 14 days</figcaption></figure>
 
 Here's what you can do:
 
@@ -89,5 +89,5 @@ To find a trip, sort the table by a column or use the search, as described in [D
 ## See also
 
 * [Live status](live-status.md): Learn which assets move or stand right now.
-* [Conditions](conditions.md): Learn which devices report poor GPS accuracy. Poor accuracy affects a trip's distance when the device reports no odometer.
+* [Fleet health](conditions.md): Learn which devices report poor GPS accuracy. Poor accuracy affects a trip's distance when the device reports no odometer.
 * [AI Assistant in Dashboards](https://app.gitbook.com/s/QZR0A6r78SoqVYXZIB0p/navixy-ai-assistant/dashboards): Learn how to compare a period with the one before it.

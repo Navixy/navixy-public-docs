@@ -16,7 +16,7 @@ Dashboards answers the questions that a fleet team asks every day about the whol
 {% hint style="info" %}
 **Ask about your dashboards**
 
-Click **Ask AI** on any dashboard and ask about the figures in plain language, for example "Which assets are offline?" or "What changed from the period before?". Navixy AI Assistant answers from the dashboard panels, with the figures and their units.
+Click **Ask AI** on any dashboard and ask about the figures in plain language, for example "Which assets are offline?" or "What changed from the previous period?". Navixy AI Assistant answers from the dashboard panels, with the figures and their units.
 
 <a href="https://app.gitbook.com/s/QZR0A6r78SoqVYXZIB0p/navixy-ai-assistant/dashboards" class="button primary">Learn how to use AI Assistant</a>
 {% endhint %}
@@ -27,9 +27,9 @@ Click **Ask AI** on any dashboard and ask about the figures in plain language, f
 
 **See how the fleet was used.** For a weekly review, [Trips](trips.md) adds up the trips, distance, and driving time of a period that you choose, such as the last 7 days. It ranks assets by distance, by the number of trips, and by top speed, and it lists the trips with their start and end.
 
-**Watch the health of vehicles and GPS devices.** When you plan maintenance, [Conditions](conditions.md) shows where GPS accuracy is poor. It also marks GPS device batteries and vehicle power supplies whose voltage drops below their own average for the period.
+**Watch the health of vehicles and GPS devices.** When you plan maintenance, [Fleet health](conditions.md) shows where GPS accuracy is poor. It also marks GPS device batteries and vehicle power supplies whose voltage drops below their own average for the period.
 
-On every dashboard, you can search, hide, and arrange the panels. You can also print the dashboard or save it as a PDF file, and save a panel's data as a CSV or Excel file. On Trips and Conditions, you also choose the period. [Dashboard tools](dashboard-tools.md) describes these tools.
+On every dashboard, you can search, hide, and arrange the panels. You can also print the dashboard or save it as a PDF file, and save a panel's data as a CSV or Excel file. On Trips and Fleet health, you also choose the period. [Dashboard tools](dashboard-tools.md) describes these tools.
 
 {% hint style="info" %}
 **Navigation**
@@ -56,7 +56,7 @@ To choose your own metrics and build your own dashboards, use [IoT Query Premium
 * **Panel**: One number, chart, or table on a dashboard. The **?** in the panel header explains what the panel shows.
 * **Asset**: The vehicle, person, or other thing that you track, as you describe it in [Business Data Repository](../bdr/). Most counts on a dashboard are counts of assets, and most table rows are assets. Some panels count trips or device events instead, or list geofences. An asset gets its data from the GPS devices assigned to it. A dashboard shows an asset by its name, or by its ID when the asset has no name. When two assets have the same name, each name gets a short code, such as "Van (20d35946)".
 * **Workspace**: A dashboard shows the assets of the workspace that you work in. You don't choose a workspace in Dashboards.
-* **Period**: Trips and Conditions show a period that ends now: 1, 6, 12, or 24 hours, or 7, 14, or 31 days. Both dashboards show the last 14 days when you open them, and you choose another period in the period menu. Live status shows the current moment and the last 24 hours and has no period menu. For a period that doesn't end now, use [Reports](../reports/).
+* **Period**: Trips and Fleet health show a period that ends now: 1, 6, 12, or 24 hours, or 7, 14, or 31 days. Both dashboards show the last 14 days when you open them, and you choose another period in the period menu. Live status shows the current moment and the last 24 hours and has no period menu. For a period that doesn't end now, use [Reports](../reports/).
 * **Message**: The data that a GPS device sends to Navixy, such as a position, a speed, or a sensor reading. An asset's connection status depends on when Navixy received the last message from its device.
 * **AI Assistant**: A chat next to the dashboard that answers questions about the dashboards from their panels. It's Navixy AI Assistant in Dashboards, and you open it with **Ask AI**. To learn how to use it, see [AI Assistant in Dashboards](https://app.gitbook.com/s/QZR0A6r78SoqVYXZIB0p/navixy-ai-assistant/dashboards).
 
@@ -66,7 +66,7 @@ Each of the three dashboards answers its own question:
 | --- | --- | --- |
 | [**Live status**](live-status.md) | What is the fleet doing now, and which assets stopped reporting? | Now and the last 24 hours |
 | [**Trips**](trips.md) | How was the fleet used, and which vehicles drove the most? | A period that you choose, 14 days by default |
-| [**Conditions**](conditions.md) | Which vehicles and GPS devices need attention? | A period that you choose, 14 days by default |
+| [**Fleet health**](conditions.md) | Which vehicles and GPS devices need attention? | A period that you choose, 14 days by default |
 
 Dashboards shows text in English, distance in kilometers, and speed in km/h. Each value in a table shows its unit. Times show in your browser's time zone.
 
@@ -97,7 +97,7 @@ Start with [Live status](live-status.md). It shows the current state of the flee
 
 * [Live status](live-status.md): Learn what each panel on the Live status dashboard shows and what the connection and asset statuses mean.
 * [Trips](trips.md): Learn how Navixy detects trips and what the totals, rankings, and trip list on the Trips dashboard show.
-* [Conditions](conditions.md): Learn how the Conditions dashboard rates GPS accuracy and power supply and which device data each panel needs.
+* [Fleet health](conditions.md): Learn how the Fleet health dashboard rates GPS accuracy and power supply and which device data each panel needs.
 * [AI Assistant in Dashboards](https://app.gitbook.com/s/QZR0A6r78SoqVYXZIB0p/navixy-ai-assistant/dashboards): Learn which questions AI Assistant answers, how it compares two periods, and what its limits are.
 * [Dashboard tools](dashboard-tools.md): Learn how to search a dashboard, hide and arrange panels, sort tables, and export data.
 * [Dashboards in Analytics MCP](https://app.gitbook.com/s/QZR0A6r78SoqVYXZIB0p/mcp-servers/analytics-mcp/dashboards): Ask your own AI client, such as Claude Code or Cursor, about the figures on your dashboards.

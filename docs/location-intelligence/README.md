@@ -60,7 +60,7 @@ Dashboards shows ready-made dashboards for the whole fleet, so you don't build t
 
 * **Live status** counts your assets by connection status and by movement, and lists the assets that haven't reported the longest. It reloads its data every 90 seconds.
 * **Trips** adds up the trips, distance, and driving time of a period that you choose. It also ranks the assets by distance, number of trips, and top speed.
-* **Conditions** shows where GPS accuracy is poor and marks the batteries and power supplies whose voltage drops below their own average.
+* **Fleet health** shows where GPS accuracy is poor and marks the batteries and power supplies whose voltage drops below their own average.
 
 You can export a dashboard to PDF, or a single panel to CSV or Excel. [Ask AI](https://app.gitbook.com/s/QZR0A6r78SoqVYXZIB0p/navixy-ai-assistant/dashboards) answers questions about the dashboards in plain language.
 

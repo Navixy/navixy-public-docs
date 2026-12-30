@@ -87,7 +87,7 @@
                   },
                   {
                     "id": "conditions",
-                    "name": "Conditions",
+                    "name": "Fleet health",
                     "actions": [
                       "view"
                     ]
@@ -199,7 +199,7 @@
                       "id": 1,
                       "type": "kpi",
                       "title": "Total assets",
-                      "description": "Total number of assets registered in your fleet.",
+                      "description": "Number of assets in this workspace that have a device, whether or not they sent data.",
                       "gridPos": {
                         "x": 0,
                         "y": 0,
@@ -217,7 +217,7 @@
                       "id": 2,
                       "type": "kpi",
                       "title": "Assets with trips",
-                      "description": "Number of assets with at least one recorded trip over the selected period.",
+                      "description": "Number of assets with at least one recorded trip in the selected period.",
                       "gridPos": {
                         "x": 4,
                         "y": 0,
@@ -234,8 +234,8 @@
                     {
                       "id": 3,
                       "type": "kpi",
-                      "title": "Trips count",
-                      "description": "Total number of trips recorded across the fleet over the selected period.",
+                      "title": "Total trips",
+                      "description": "Total number of trips recorded across the fleet in the selected period.",
                       "gridPos": {
                         "x": 8,
                         "y": 0,
@@ -253,7 +253,7 @@
                       "id": 4,
                       "type": "kpi",
                       "title": "Average trips per asset",
-                      "description": "Average number of trips per asset (total trips divided by fleet size) over the selected period.",
+                      "description": "Average number of trips per asset (total trips divided by fleet size) in the selected period.",
                       "gridPos": {
                         "x": 12,
                         "y": 0,
@@ -271,7 +271,7 @@
                       "id": 9,
                       "type": "kpi",
                       "title": "Average distance per trip",
-                      "description": "Average distance per trip (total distance divided by total trips) over the selected period.",
+                      "description": "Average distance per trip (total distance divided by total trips) in the selected period.",
                       "gridPos": {
                         "x": 16,
                         "y": 0,
@@ -289,7 +289,7 @@
                       "id": 5,
                       "type": "kpi",
                       "title": "Total distance",
-                      "description": "Total distance traveled across the fleet over the selected period.",
+                      "description": "Total distance traveled across the fleet in the selected period.",
                       "gridPos": {
                         "x": 0,
                         "y": 3,
@@ -307,7 +307,7 @@
                       "id": 6,
                       "type": "kpi",
                       "title": "Average distance per asset",
-                      "description": "Average distance traveled per asset over the selected period.",
+                      "description": "Average distance traveled per asset in the selected period.",
                       "gridPos": {
                         "x": 5,
                         "y": 3,
@@ -324,8 +324,8 @@
                     {
                       "id": 7,
                       "type": "kpi",
-                      "title": "Total duration",
-                      "description": "Total duration of all trips (hours) across the fleet over the selected period.",
+                      "title": "Total driving time",
+                      "description": "Total time the fleet spent driving in the selected period, not counting short pauses within trips.",
                       "gridPos": {
                         "x": 10,
                         "y": 3,
@@ -342,8 +342,8 @@
                     {
                       "id": 8,
                       "type": "kpi",
-                      "title": "Average duration per trip",
-                      "description": "Average duration of a trip (hours) over the selected period.",
+                      "title": "Average driving time per trip",
+                      "description": "Average driving time of a trip in the selected period, not counting short pauses within it.",
                       "gridPos": {
                         "x": 15,
                         "y": 3,
@@ -361,7 +361,7 @@
                       "id": 10,
                       "type": "piechart",
                       "title": "Assets with and without trips",
-                      "description": "Breakdown of assets with and without recorded trips over the selected period.",
+                      "description": "Breakdown of assets with and without recorded trips in the selected period.",
                       "gridPos": {
                         "x": 0,
                         "y": 6,
@@ -384,7 +384,7 @@
                       "id": 11,
                       "type": "barchart",
                       "title": "Top 10 assets by distance",
-                      "description": "Assets ranked by total distance traveled over the selected period.",
+                      "description": "Assets ranked by total distance traveled in the selected period.",
                       "gridPos": {
                         "x": 10,
                         "y": 6,
@@ -407,7 +407,7 @@
                       "id": 12,
                       "type": "barchart",
                       "title": "Top 10 assets by trips",
-                      "description": "Assets ranked by total number of trips over the selected period.",
+                      "description": "Assets ranked by total number of trips in the selected period.",
                       "gridPos": {
                         "x": 0,
                         "y": 14,
@@ -430,7 +430,7 @@
                       "id": 13,
                       "type": "barchart",
                       "title": "Top 10 assets by speed",
-                      "description": "Assets ranked by maximum speed over the selected period.",
+                      "description": "Assets ranked by maximum speed in the selected period.",
                       "gridPos": {
                         "x": 10,
                         "y": 14,
@@ -452,8 +452,8 @@
                     {
                       "id": 14,
                       "type": "barchart",
-                      "title": "Top 10 assets by idle time",
-                      "description": "Assets ranked by idle time over the selected period: the engine on while stopped or parked.",
+                      "title": "Top 10 assets by idling time",
+                      "description": "Assets ranked by idling time in the selected period: the engine running while the asset stands, at stops and in short pauses within trips.",
                       "gridPos": {
                         "x": 0,
                         "y": 22,
@@ -468,7 +468,7 @@
                         {
                           "key": "idle",
                           "kind": "duration",
-                          "label": "Idle time"
+                          "label": "Idling time"
                         }
                       ]
                     },
@@ -476,7 +476,7 @@
                       "id": 15,
                       "type": "barchart",
                       "title": "Top 10 assets by engine hours",
-                      "description": "Assets ranked by engine hours over the selected period: the time the ignition was on.",
+                      "description": "Assets ranked by engine hours in the selected period: the time the engine ran, by the ignition or the engine hours counter.",
                       "gridPos": {
                         "x": 10,
                         "y": 22,
@@ -499,7 +499,7 @@
                       "id": 16,
                       "type": "table",
                       "title": "Asset trip details",
-                      "description": "Detailed trip telemetry over the selected period, newest first, 1,000 trips at most.\nThe pipeline closes trips every 4 hours, so those of the last few hours may not be here yet. A trip is movement faster than 3 km/h, and a stop of 5 minutes or more ends it. A trip shorter than 100 m, or of fewer than 2 points, is not recorded.",
+                      "description": "Trips in the selected period, newest first, 1,000 trips at most.\nTrips are calculated every 4 hours, so the trips of the last few hours may not be here yet. A trip is movement faster than 3 km/h, and a stop of 5 minutes or more ends it. A trip shorter than 100 m, or of fewer than 2 points, isn't recorded.",
                       "emptyMessage": "No trips found in the selected period.",
                       "gridPos": {
                         "x": 0,
@@ -511,17 +511,17 @@
                         {
                           "key": "asset",
                           "kind": "text",
-                          "label": "Asset label"
+                          "label": "Asset"
                         },
                         {
                           "key": "start",
                           "kind": "time",
-                          "label": "Starting time"
+                          "label": "Start"
                         },
                         {
                           "key": "end",
                           "kind": "time",
-                          "label": "Ending time"
+                          "label": "End"
                         },
                         {
                           "key": "distance",
@@ -536,27 +536,22 @@
                         {
                           "key": "start_latitude",
                           "kind": "coordinate",
-                          "label": "Starting latitude"
+                          "label": "Start latitude"
                         },
                         {
                           "key": "start_longitude",
                           "kind": "coordinate",
-                          "label": "Starting longitude"
+                          "label": "Start longitude"
                         },
                         {
                           "key": "end_latitude",
                           "kind": "coordinate",
-                          "label": "Ending latitude"
+                          "label": "End latitude"
                         },
                         {
                           "key": "end_longitude",
                           "kind": "coordinate",
-                          "label": "Ending longitude"
-                        },
-                        {
-                          "key": "points",
-                          "kind": "count",
-                          "label": "GPS points count"
+                          "label": "End longitude"
                         }
                       ]
                     }
@@ -614,7 +609,7 @@
         ],
         "summary": "Read panel data",
         "operationId": "panelRead",
-        "description": "Returns the rows of one panel for the token's workspace. Each row is an object whose keys are the `key` values of the panel's `fields`, in the order of the fields.\n\nThe rows include only the assets, GPS devices, and geo objects that the token's roles may read in Business Data Repository. So 2 tokens of the same workspace can get different rows from the same panel.\n\nOn Trips and Conditions, the rows cover a period that ends when the request is made. Without `range`, the period is the dashboard's `defaultRange`. Live status has no periods, so its panels accept neither `range` nor `previous`.",
+        "description": "Returns the rows of one panel for the token's workspace. Each row is an object whose keys are the `key` values of the panel's `fields`, in the order of the fields.\n\nThe rows include only the assets, GPS devices, and geo objects that the token's roles may read in Business Data Repository. So 2 tokens of the same workspace can get different rows from the same panel.\n\nOn Trips and Fleet health, the rows cover a period that ends when the request is made. Without `range`, the period is the dashboard's `defaultRange`. Live status has no periods, so its panels accept neither `range` nor `previous`.",
         "parameters": [
           {
             "$ref": "#/components/parameters/DashboardId"
@@ -865,7 +860,7 @@
                     },
                     {
                       "code": "conditions",
-                      "name": "Conditions",
+                      "name": "Fleet health",
                       "ranges": [
                         "1h",
                         "6h",
@@ -960,7 +955,7 @@
                       "id": 1,
                       "type": "kpi",
                       "title": "Total assets",
-                      "description": "Total number of unique fleet assets registered for the selected client.",
+                      "description": "Number of assets in this workspace that have a device, whether or not they sent data.",
                       "fields": [
                         {
                           "key": "value"
@@ -975,14 +970,14 @@
                     {
                       "id": 16,
                       "type": "map",
-                      "title": "Asset locations",
+                      "title": "Asset positions",
                       "unavailable": "each asset's last position on a map, whose coordinates Fleet details answers"
                     },
                     {
                       "id": 6,
                       "type": "piechart",
-                      "title": "Connection",
-                      "description": "Breakdown of the fleet by current connection status.\nOnline: Status is online and a message was received within the last 6 minutes.\nOffline: The last message is older than 2 days or missing entirely.\nGPS not updated: Message received less than 6 minutes ago, but online conditions are not met.\nOther: The last message was received between 6 minutes and 2 days ago.",
+                      "title": "Connection status",
+                      "description": "Breakdown of the fleet by current connection status.\nOnline: A message was received within the last 10 minutes.\nOffline: The last message was received at least 10 minutes ago.\nNever reported: No message was received from the asset's devices yet.",
                       "fields": [
                         {
                           "key": "status"
@@ -997,12 +992,12 @@
                     {
                       "id": 10,
                       "type": "linechart",
-                      "title": "Average and max speed",
-                      "description": "Average and maximum speed over the last 24 hours.",
+                      "title": "Average and maximum speed",
+                      "description": "Average and maximum speed over the last 24 hours. The average leaves out speeds below 3 km/h, so standing assets don't lower it. Speeds above 300 km/h are left out as invalid.",
                       "fields": [
                         {
                           "key": "avg_speed",
-                          "label": "Average speed",
+                          "label": "Avg speed",
                           "unit": "km/h"
                         },
                         {
@@ -1425,6 +1420,13 @@
           "signed": {
             "type": "boolean",
             "description": "`true` when the value is a difference, such as a current value minus its average, which can be negative. Absent otherwise."
+          },
+          "order": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Every text that the value can be, from the least to the greatest, when the texts have an order of their own, such as `10+ minutes` before `24+ hours`. Absent otherwise."
           }
         }
       },
@@ -1669,7 +1671,7 @@
           },
           "range": {
             "type": "string",
-            "description": "The ID of one of the dashboard's periods, such as `7d` for the last 7 days. Required on Trips and Conditions. Leave it out on Live status, which has no periods.",
+            "description": "The ID of one of the dashboard's periods, such as `7d` for the last 7 days. Required on Trips and Fleet health. Leave it out on Live status, which has no periods.",
             "example": "7d"
           },
           "previous": {

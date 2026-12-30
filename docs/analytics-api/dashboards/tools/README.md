@@ -41,7 +41,7 @@ Response:
   "dashboards": [
     { "code": "live_status", "name": "Live status", "ranges": [] },
     { "code": "trips", "name": "Trips", "ranges": ["1h", "6h", "12h", "24h", "7d", "14d", "31d"] },
-    { "code": "conditions", "name": "Conditions", "ranges": ["1h", "6h", "12h", "24h", "7d", "14d", "31d"] }
+    { "code": "conditions", "name": "Fleet health", "ranges": ["1h", "6h", "12h", "24h", "7d", "14d", "31d"] }
   ]
 }
 ```

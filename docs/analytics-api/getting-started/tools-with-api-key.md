@@ -186,7 +186,7 @@ Response, shortened to the first panel:
 Parameters:
 
 * `dashboard`: the code of the dashboard: `live_status`, `trips`, or `conditions`.
-* `range`: the period, such as `7d`. Live status shows the current state, so it has no period. For Trips and Conditions, add `"range": "7d"` to read the last 7 days.
+* `range`: the period, such as `7d`. Live status shows the current state, so it has no period. For Trips and Fleet health, add `"range": "7d"` to read the last 7 days.
 
 The response has every panel of the dashboard, with the same values that the panel shows in Location Intelligence. See [Dashboard data](../dashboards/tools/dashboard-data.md).
 {% endstep %}

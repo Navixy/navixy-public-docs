@@ -1,7 +1,7 @@
 ---
 description: >-
   The tools on every dashboard: search, custom layout, table columns and
-  sorting, export, and refresh, plus the period on Trips and Conditions.
+  sorting, export, and refresh, plus the period on Trips and Fleet health.
 tags:
   - reference
   - beta
@@ -9,13 +9,13 @@ tags:
 
 # Dashboard tools
 
-Every dashboard in [Dashboards](./) has the same tools. You can search it, hide and arrange its panels, choose and sort table columns, export its data, and reload it. Trips and Conditions also have a period menu. **Ask AI** opens a chat about the dashboards. To learn how to use the chat, see [AI Assistant in Dashboards](https://app.gitbook.com/s/QZR0A6r78SoqVYXZIB0p/navixy-ai-assistant/dashboards). This page describes what each tool does and what it changes.
+Every dashboard in [Dashboards](./) has the same tools. You can search it, hide and arrange its panels, choose and sort table columns, export its data, and reload it. Trips and Fleet health also have a period menu. **Ask AI** opens a chat about the dashboards. To learn how to use the chat, see [AI Assistant in Dashboards](https://app.gitbook.com/s/QZR0A6r78SoqVYXZIB0p/navixy-ai-assistant/dashboards). This page describes what each tool does and what it changes.
 
-<figure><img src="../.gitbook/assets/dashboards-toolbar.png" alt="The top of the Trips dashboard. Under the tabs Live status, Trips, and Conditions, the title Trips, 14 days sits next to the period menu, the search field that shows the shortcut ⌘K, and the buttons Customize layout, Print, Refresh, and Ask AI. Each panel header below has a help button."><figcaption>The toolbar and the panel headers of a dashboard</figcaption></figure>
+<figure><img src="../.gitbook/assets/dashboards-toolbar.png" alt="The top of the Trips dashboard. Under the tabs Live status, Trips, and Fleet health, the title Trips, 14 days sits next to the period menu, the search field that shows the shortcut ⌘K, and the buttons Customize layout, Print, Refresh, and Ask AI. Each panel header below has a help button."><figcaption>The toolbar and the panel headers of a dashboard</figcaption></figure>
 
 Here's what you can do:
 
-* Choose the period of Trips and Conditions, in [Period](#period).
+* Choose the period of Trips and Fleet health, in [Period](#period).
 * Find an asset, a value, or a panel, in [Search a dashboard](#search-a-dashboard).
 * Hide, move, and resize panels, and hide whole dashboards, in [Customize layout](#customize-layout).
 * Choose and sort the columns of a table, in [Table columns](#table-columns).
@@ -24,7 +24,7 @@ Here's what you can do:
 
 ## Period
 
-The period menu on Trips and Conditions sets the period that every panel shows. You can choose 1, 6, 12, or 24 hours, or 7, 14, or 31 days. Each period ends at the current time. Both dashboards open with a period of 14 days.
+The period menu on Trips and Fleet health sets the period that every panel shows. You can choose 1, 6, 12, or 24 hours, or 7, 14, or 31 days. Each period ends at the current time. Both dashboards open with a period of 14 days.
 
 The dashboard title shows the period, such as "Trips, 7 days". The page address includes the period, so a reload, a link, or **Back** opens the same period. The period applies only to the dashboard on screen. When you open another dashboard, that dashboard opens with a period of 14 days.
 
@@ -34,7 +34,7 @@ Live status has no period menu. It shows the current moment and the last 24 hour
 
 The search field in the toolbar finds text on the current dashboard. It searches panel titles, the panel explanations under **?**, the values in tables, and the names in charts. Table values include asset names and statuses. Chart names include the bars of a bar chart. It doesn't search the numbers in single-number panels or in charts. Search starts when you stop typing, and capital and small letters count as the same.
 
-Navixy highlights every match, marks the current match with a stronger color, and shows its position, such as "3 of 12". When nothing matches, the field says so. Use the arrows next to the field, or the keys below, to go from one match to the next.
+Navixy highlights every match, marks the current match with a stronger color, and shows its position, such as "3/12". When nothing matches, the field says so. Use the arrows next to the field, or the keys below, to go from one match to the next.
 
 Search highlights matches and dims the panels that have none. It doesn't filter: the values and totals on the panels stay the same. A dashboard has no filters that narrow its panels to some assets, groups, or geo objects.
 
@@ -70,7 +70,7 @@ When Navixy adds panels to a dashboard, the new panels appear below the panels t
 
 A table with more than one column has **Columns** in its header. **Columns** lets you choose which columns you see. At least one column stays visible. When you hide a column, **Show all columns** shows them all again. The search, the export, and the printout also leave out hidden columns. Navixy saves the choice in this browser for your user account, like the layout.
 
-To sort a table, click a column header. Click it again to reverse the order, and a third time to return to the default order. A table sorts by one column at a time. On the first click, text sorts from A to Z. Numbers and times sort from the highest value, and a rating sorts from the value that needs the most attention. Empty cells come last. The export and the printout keep the order. The table returns to its default order when you reload the page or open another dashboard.
+To sort a table, click a column header. Click it again to reverse the order, and a third time to return to the default order. A table sorts by one column at a time. On the first click, text sorts from A to Z. Numbers and times sort from the highest value, and a rating sorts from the value that needs the most attention. The **Offline for** column of **Fleet details** sorts from the shortest time. Empty cells come last. The export and the printout keep the order. The table returns to its default order when you reload the page or open another dashboard.
 
 ## Export
 
@@ -95,5 +95,5 @@ On a screen narrower than 768 pixels, the panels of a dashboard appear in one co
 
 * [Live status](live-status.md): Learn what the panels of the Live status dashboard show.
 * [Trips](trips.md): Learn what the panels of the Trips dashboard show.
-* [Conditions](conditions.md): Learn what the panels of the Conditions dashboard show.
+* [Fleet health](conditions.md): Learn what the panels of the Fleet health dashboard show.
 * [AI Assistant in Dashboards](https://app.gitbook.com/s/QZR0A6r78SoqVYXZIB0p/navixy-ai-assistant/dashboards): Learn how to ask questions about the dashboard on the screen.

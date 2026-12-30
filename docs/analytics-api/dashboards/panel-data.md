@@ -39,7 +39,7 @@ An empty `rows` list means that the panel has no data for the workspace and peri
 
 ## Periods
 
-On Trips and Conditions, the `range` parameter chooses the period: `1h`, `6h`, `12h`, `24h`, `7d`, `14d`, or `31d`. Each period ends at the moment of the request. Without `range`, the panel covers `14d`, the `defaultRange` of both dashboards. **Total assets** counts the whole fleet and doesn't depend on the period.
+On Trips and Fleet health, the `range` parameter chooses the period: `1h`, `6h`, `12h`, `24h`, `7d`, `14d`, or `31d`. Each period ends at the moment of the request. Without `range`, the panel covers `14d`, the `defaultRange` of both dashboards. **Total assets** counts the whole fleet and doesn't depend on the period.
 
 The following request reads **Top 10 assets by distance**, panel 11 of Trips, over the last 7 days:
 
