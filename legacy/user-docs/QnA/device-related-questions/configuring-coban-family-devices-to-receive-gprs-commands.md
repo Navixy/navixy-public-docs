@@ -15,7 +15,7 @@ COBAN family devices commonly support different commands for controlling their o
 
 Before using the GPRS commands, the device must be configured to use the appropriate protocol. According to the COBAN protocol documentation, this can be done by sending the following command via SMS:
 
-**protocol123456 18 out**
+`protocol123456 18 out`
 
 The documentation specifically recommends configuring Protocol 18 before integrating the device with a server.
 
@@ -29,13 +29,13 @@ Once Protocol 18 is enabled and the device is connected to the platform, the doc
 
 Activate the output / Cut off oil and power:
 
-**\*\*,imei:\<IMEI>,109**
+`**,imei:<IMEI>,109`
 
 The device should respond with 109 when the command is successfully accepted. The protocol also defines 509 for the execution of the cut-off when the vehicle speed is below 20 km/h.
 
 Deactivate the output / Resume oil and power:
 
-**\*\*,imei:\<IMEI>,110**
+`**,imei:<IMEI>,110`
 
 A successful command should generate a response containing keyword 110.
 
