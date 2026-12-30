@@ -29,7 +29,7 @@ A trip starts when an asset's speed goes above 3 km/h. It ends when the speed st
 
 Navixy also applies these rules:
 
-* A trip shorter than 50 m doesn't count. Navixy treats it as GPS noise, such as a position that drifts while the vehicle is parked.
+* A trip shorter than 100 m doesn't count. Navixy treats it as GPS noise, such as a position that drifts while the vehicle is parked.
 * When the GPS device sends no position for more than 15 minutes, the trip ends at the last position before the gap. The next position starts a new trip or stop. So a drive through a long tunnel can appear as two trips.
 * A trip lasts at most 24 hours. When an asset drives for more than 24 hours without a stop, each 24 hours of the drive count as a separate trip.
 * A trip appears on the dashboard only after it ends. A vehicle that is driving now has no trip for the current drive yet, unless the drive has lasted more than 24 hours.

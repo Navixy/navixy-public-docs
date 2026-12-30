@@ -106,8 +106,8 @@ Notes on the panels:
 * **SOS events** and **Seatbelt violations** have a count in the API. The `rows` list is empty until Navixy has checked a trip or stop of the period for these events. The tools don't read these 2 panels and say so in `unavailable`.
 * **Fault code events** and **Assets with active fault codes** always have no data. The API returns an empty `rows` list, and the tools return the panel's empty message in `unavailable`.
 * The line charts of the top 10 assets return one row for each asset and time step in the API. The tools return one series for each asset. The step is 5 minutes over a period in hours and 1 hour over a period in days.
-* In the 3 health tables, **GPS health**, **Battery voltage health**, and **Board voltage health**, `attention` is `critical`, `warning`, or `normal`. **GPS health** also returns `no_fix` for a GPS device without a position.
-* The 3 health tables and **Latest diagnostics** return 1,000 rows at most, the ones that need attention most first. The tools return the first 50, and `rowsLeftOut` counts the rest of those 1,000.
+* In the 3 health tables, **GPS health**, **Battery voltage health**, and **Board voltage health**, `attention` is `critical`, `warning`, or `normal`. **GPS health** also returns `no_fix` when the latest fix type is no fix, dead reckoning, or a last known position.
+* The 3 health tables and **Latest diagnostics** return 1,000 rows at most. The tools return the first 50, and `rowsLeftOut` counts the rest of those 1,000.
   * **GPS health** lists `no_fix` first, then `critical`, `warning`, and `normal`, and within each the highest HDOP first.
   * **Battery voltage health** and **Board voltage health** list the assets whose `average` is 0 first, with `change` as `null`. Then they list the largest drop of `change` first.
   * **Latest diagnostics** lists the latest update first.

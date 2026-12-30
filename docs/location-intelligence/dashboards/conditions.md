@@ -37,7 +37,7 @@ The numbers at the top of the dashboard describe the whole fleet over the period
 | Panel | What it shows |
 | --- | --- |
 | **Total assets** | The assets that have a GPS device and that your roles let you see. |
-| **Assets with messages** | Assets that sent at least one message in the period. Sensor values alone don't count as a message. |
+| **Assets with messages** | Assets that sent at least one message in the period. |
 | **Assets without messages** | **Total assets** minus **Assets with messages**. |
 | **Degraded GPS hours** | Hours with poor GPS accuracy, as described in [GPS accuracy](#gps-accuracy). |
 | **SOS events** | The number of times GPS devices reported SOS. Consecutive SOS readings from one device count once. |

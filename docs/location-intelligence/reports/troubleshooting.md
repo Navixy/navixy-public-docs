@@ -48,7 +48,7 @@ If the GPS device stopped sending data during the trip, the trip appears later. 
 Check the following:
 
 * **The GPS device was offline.** When the GPS device was offline, Navixy ended the trip that was in progress. The trip stays shorter, and the positions that the GPS device sends afterwards appear as separate trips and stops. See [Late data in sensor readings and trips](how-report-data-works.md#late-data-in-sensor-readings-and-trips).
-* **The distance was under 50 m.** A movement shorter than 50 m isn't a trip.
+* **The distance was under 100 m.** A movement shorter than 100 m isn't a trip.
 * **The GPS device was assigned later.** Trips from before the GPS device was assigned to the asset never appear. If you moved the GPS device from another asset, the earlier trips stay with the other asset.
 * **The positions were unreliable.** Navixy doesn't use positions from a mobile network or Wi-Fi, or positions with poor satellite reception. A trip in an area with poor reception can be shorter or missing.
 * **The GPS device reports rarely.** A trip ends when the GPS device sends no data for longer than the gap described in [How a trip is detected](trips-and-stops.md#how-a-trip-is-detected). Some devices are set to send positions less often than that gap while moving. Such a device gives split or missing trips, although it keeps sending data. When the device sends no odometer reading, too few positions also make the distance too short. The reason is that the straight lines between distant positions are shorter than the road. Shorten the reporting interval in the configuration of the GPS device, both for moving and for standing still. A shorter interval uses more mobile data on the SIM card.

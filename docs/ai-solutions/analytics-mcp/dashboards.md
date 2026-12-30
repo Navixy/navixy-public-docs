@@ -73,7 +73,6 @@ The client can tell you what changed, where, and by how much. The dashboards rec
 
 The AI client reads the **Latitude** and **Longitude** columns of **Fleet details**. So it can give the last coordinates of the 50 assets that updated most recently. It leaves out this data:
 
-* The **Asset positions** map of Live status. Its positions are the coordinates in **Fleet details**.
 * The **Geo objects** panel of Live status
 * The **Address** and **Current geo object** columns of **Fleet details**
 * The **SOS events** and **Seatbelt violations** panels of Fleet health. The dashboard shows their counts, but the tools don't read them.
