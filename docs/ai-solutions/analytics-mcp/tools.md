@@ -55,7 +55,7 @@ The other tools read one product's data. Each tool calls the product with the ke
 
 ## Reports tools
 
-Reports has 12 tools and its part of the `context` response. 11 tools read data by topic. The tools call a topic a domain: `fuel`, `places`, `driver`, `trips`, and `sensors`. The 12th tool, `propose_report`, returns a link to a report. To learn which questions the tools answer, see [Reports in Analytics MCP](reports.md).
+Reports has 14 tools and its part of the `context` response. 11 tools read data by topic. The tools call a topic a domain: `fuel`, `places`, `driver`, `trips`, and `sensors`. `situation_list` and `situation_get` read what the rules of the workspace detected: see [The situation tools](#the-situation-tools). `propose_report` returns a link to a report. To learn which questions the tools answer, see [Reports in Analytics MCP](reports.md).
 
 | Domain | Tools | Report template that the role needs |
 | ------ | ----- | ----------------------------------- |
@@ -247,7 +247,9 @@ The response has `events`. Each event has `event_type`, the code, and `asset_id`
 
 ### The trip tools
 
-The trip tools read trips and stops as Trips and stops detects them. A trip is at least 100 m long, a stop lasts at least 300 seconds, and neither is longer than 24 hours. A trip or a stop counts in full on the day when it starts. A trip still in progress isn't included.
+The trip tools read trips and stops as Trips and stops detects them. A trip is at least 100 m long, a stop lasts at least 300 seconds, and neither is longer than 24 hours. A trip or a stop counts in full on the day when it starts.
+
+No row and no line counts a trip still in progress. The responses of `get_trip_metrics` and of the first page of `list_trips` list these trips separately, in `trips_in_progress`: at most 50 that overlap the period. `trips_in_progress_omitted` counts the others. When `trips_in_progress` is `null`, Reports can't tell which trips are in progress.
 
 `get_trip_metrics` returns trip figures. `group_by` accepts `asset` and `day`. Every asset of the call and every day of the period has a row. A row with no trip and no stop has 0 when its days have data, but no top speed, and its ratios' `value` is `null`. It has `null` metrics when its days have no data. The metrics:
 
@@ -261,9 +263,13 @@ The trip tools read trips and stops as Trips and stops detects them. A trip is a
 | `trip_max_speed_kmh` | The top speed of the trips, in km/h. Don't add it up across rows. |
 | `trip_avg_speed_kmh` | Ratio: the distance over the driving time of the trips that have both, in km/h |
 | `trip_stops_per_100km` | Ratio: stops per 100 km. Its `value` is `null` when a trip in the row has no distance. |
-| `trip_idle_h`, `trip_ignition_h`, `trip_idle_ratio_pct`, `trip_active_asset_days`, `trip_utilization_pct` | Always `null`: Navixy detects trips by speed, not by the engine state. |
+| `trip_ignition_h` | The hours that the engine ran during the trips and stops |
+| `trip_idle_h` | The part of `trip_ignition_h` when the asset stood still |
+| `trip_idle_ratio_pct`, `trip_active_asset_days`, `trip_utilization_pct` | Always `null`: Navixy doesn't calculate these figures. |
 | `trip_after_hours_km`, `trip_route_adherence_pct`, `trip_distance_gap_pct` | Always `null`: Navixy has no work calendar, planned route, or second source of distance. |
 | `trip_night_share_pct`, `trip_weekend_share_pct`, `trip_long_count`, `trip_short_count` | Always `null`: Navixy doesn't sort trips into these groups. |
+
+`trip_ignition_h` and `trip_idle_h` need a GPS device that sends the ignition state or the engine hours. They leave out the trips and stops without this data, and the trips and stops from before December 8, 2026. They're `null` when no trip or stop of the row has this data.
 
 `list_trips` returns single trips and stops, in time order. Besides the parameters of the domain tools, it has these parameters:
 
@@ -302,7 +308,8 @@ The tools identify a sensor by its `sensor` code, its `unit`, and its `type`, an
 | `sensor_offline_h` | The hours of the gaps |
 | `sensor_hours_above`, `sensor_hours_below`, `sensor_hours_critical`, `sensor_breach_count`, `sensor_compliance_pct` | Always `null`: Navixy has no sensor limits. |
 | `sensor_anomaly_count` | Always `null`: Navixy has no valid range of a sensor. |
-| `sensor_discrete_count`, `sensor_discrete_h` | Always `null`: Navixy doesn't count the switches of an on/off sensor. |
+| `sensor_discrete_h` | The hours that an on/off sensor, such as the ignition, was on. It has the same value as **Time on** in the **Sensor readings** report. A reading of 1 counts as on until the next reading, for 6 minutes at most. The value is 0 when the sensor sent readings but was never on. It's `null` for every other sensor, and when the row includes days from before Navixy started to count this time. Then `note` gives the start time. |
+| `sensor_discrete_count` | Always `null`: Navixy doesn't count the switches of an on/off sensor. |
 
 The coverage and the gaps are counted in intervals, as the **Sensor readings** report counts them. The response gives the interval in `coverage_step_seconds`. A longer period has a longer interval, so the coverage of the same day can differ between a week and a quarter. When reading the period at this interval needs more data or more time than one call has, `sensor_coverage_pct`, `sensor_pause_count`, `sensor_offline_h`, and `coverage_step_seconds` are `null`. Every metric of a day with no reading is `null` too, and `note` says why. Name fewer assets or sensors, or a shorter period, or call again.
 
@@ -315,6 +322,52 @@ The coverage and the gaps are counted in intervals, as the **Sensor readings** r
 The response has `step_seconds` and `series`. Each series is one sensor of one GPS device, with `asset_id`, `asset_title`, `device_id`, `sensor`, `unit`, `type`, and `points`. Each point is an interval with a reading: `at`, the start of the interval, and `average`, `min`, `max`, `first`, `last`, and `samples`, the number of readings. A point's `at` can be compared with a trip's `start` and `end`.
 
 A response has whole series only: up to 50 series and 150 points in all. `series_omitted` counts the series left out. To read them, name fewer sensors or assets. Or, when the response has fewer than 50 series, choose a shorter period with `step` set to the response's `step_seconds`, or a longer `step` while `step_seconds` is under 86400. Reports returns an error for a `step` that gives a series more than 150 points, and the error names the shortest `step` that works.
+
+### The situation tools
+
+A situation is something that a rule of the workspace detected, such as speeding or a door that was open too long. A situation starts when the rule's condition has been true for as long as the rule requires. The situation tools read these situations. They don't list, create, or change rules.
+
+The situation tools belong to no domain, so `context` doesn't list them, and they need no **Report template**. The key's role needs Reports with the **Standard reporting** feature. In Business Data Repository, it needs the **View** action for the asset and for the GPS device of the latest event. For a situation in a geo object, it also needs the **View** action for that geo object.
+
+{% hint style="warning" %}
+The events of a situation have the values that the rule read, such as a fuel level or the position of the asset. A key can read them here even when its role has no report template.
+{% endhint %}
+
+`situation_list` returns the situations that are open now and the situations that closed in the last 90 days, the latest opened first. It returns 50 situations at a time and has these parameters:
+
+| Parameter | Required | Description |
+| --------- | -------- | ----------- |
+| `workspace_id` | Yes | The workspace, as `context` lists it. |
+| `timeZone` | Yes | The user's time zone in the IANA format. The times in the response are in UTC all the same. |
+| `open` | No | `true` for the open situations, or `false` for the closed ones. By default, both. |
+| `rule` | No | The name of a rule, as a situation returns it in `rule.name`. |
+| `subject` | No | The ID of an asset or a GPS device. |
+| `severity` | No | `"info"`, `"warning"`, or `"critical"`. |
+| `after` | No | The `next` value of the previous page. |
+
+The tool has no parameter for a period. A `rule` or a `subject` that matches nothing returns an empty list, not an error. The list is also empty when the workspace has no rules, so an empty list doesn't prove that nothing happened.
+
+The response has `items`, `next`, and `as_of`, the time when Reports read the situations. Each item has these fields:
+
+| Field | Description |
+| ----- | ----------- |
+| `id` | The ID of the situation, for `situation_get`. |
+| `rule` | The `name` and the `version` of the rule. |
+| `subject` | The asset or the GPS device, with its `type`, `id`, and `label`. |
+| `severity` | `info`, `warning`, or `critical`. |
+| `began`, `opened` | When the condition became true, and when it had been true for as long as the rule requires. |
+| `ended`, `closed` | When the condition stopped being true, and when the situation closed. Both are `null` while the situation is open. |
+| `ongoing` | `true` while the situation is open. |
+| `duration_s` | The seconds from `began` to `ended`, or to `as_of` while the situation is open. |
+| `known` | When Navixy recorded the first event. It's `null` when Navixy no longer has this event or the role doesn't allow it. |
+| `began_before_watch` | `true` when the condition was already true when the rule started to check it. The condition can have started earlier than `began`. |
+| `certainty` | `unknown` when the data doesn't show whether an open situation continues. |
+
+`situation_get` returns one situation with its events. Besides `workspace_id` and `timeZone`, it has the required parameter `situation`, the ID of the situation. The response has `situation`: the fields of the item and `events`, in time order. An event says what the rule read in `causes`, next to the limits in `thresholds`. The first event says why the situation opened. The last event of a closed situation has a `reason`, for example that the condition ended or that the rule was turned off.
+
+A response has at most 50 events: the first one and the 49 latest. `events_omitted` counts the others. Events that the role doesn't allow aren't in the response, and `events_omitted` doesn't count them.
+
+`list_driving_events` also returns speeding, but from the check of trips and stops. The same speeding can be in both tools, so don't add up their numbers.
 
 ### The propose\_report tool
 
@@ -346,7 +399,7 @@ The link opens the report in Reports, in the call's workspace. A link to `locati
 
 ### Reports errors
 
-Each call of a domain tool counts toward the limit of calls that read data: each metrics call, each page of a list, each track, and each series. A call that Reports refuses before it reads, such as a call with a wrong period, doesn't count. A call refused for `size` counts, because Reports refuses it after it starts to read. A `get_trip_track` call that Reports refuses under `trip_id`, or for a track too large to read, counts for the same reason.
+Each call of a domain tool counts toward the limit of calls that read data: each metrics call, each page of a list, each track, each series, and each situation. This includes the situation tools. A call that Reports refuses before it reads, such as a call with a wrong period, doesn't count. A call refused for `size` counts, because Reports refuses it after it starts to read. A `get_trip_track` call that Reports refuses under `trip_id`, or for a track too large to read, counts for the same reason.
 
 Besides the [errors from the products](#errors-from-the-products), the Reports tools return these errors:
 
@@ -357,6 +410,7 @@ Besides the [errors from the products](#errors-from-the-products), the Reports t
 | 400 | `invalid_tool_call` | The details name `after`: the value isn't a `next` that this tool returned, or in `list_place_visits` it's a `next` of the other `sort`. Reports doesn't check the other parameters, so keep them the same on every page. | Read the list again from the first page. |
 | 400 | `invalid_tool_call` | The details name `place_ids`: the role doesn't allow the geo object. | Use the IDs that `get_place_metrics` returns. |
 | 400 | `invalid_tool_call` | The details name `trip_id`: no trip of this ID, or the role doesn't allow its asset. A stop's ID returns this error too. | Use a `trip_id` that `list_trips` returns. |
+| 400 | `invalid_tool_call` | The details name `situation`: no situation of this ID, or the role doesn't allow it. | Use an `id` that `situation_list` returns. |
 | 403 | `insufficient_rights` | The role doesn't allow the domain's report template with **execute**. | Use a key whose role allows the report template. |
 | 503 | `report_source_unavailable` | Reports can't read the data at the moment, or a track is too large to read, or the workspace has more assets or geo objects than Reports can list. | Try again later. When the workspace is too large, trying again doesn't help. |
 

@@ -101,6 +101,8 @@ When AI Assistant can't reply, or can't show or save its notice, the **AI Assist
 | "AI Assistant is busy. Try again in a minute." | Wait a minute and send the question again. |
 | "AI Assistant is still answering your last question." | Wait for the reply to your last question, then send the next question. |
 | "You asked N questions in the last 24 hours, the most that AI Assistant allows. Try again later." | N is your workspace's limit, which is 50 questions in 24 hours by default. Wait until the earliest of those questions is more than 24 hours old. |
+| "Failed to send the question. Try again." | Send the question again. If the message appears again, contact Navixy support. |
+| "Failed to load the response. Reload the page." | Reload the page. Your conversation stays in the panel. |
 | "AI Assistant can't accept this question." | Reload the page and send the question again. If the message appears again, contact Navixy support. |
 | "Conversation not found. Start a new conversation." | Click <picture><source srcset="../.gitbook/assets/icons/reports-add-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/reports-add.svg" alt="New conversation" data-size="line"></picture> to start a new conversation. |
 | "Conversation not found. AI Assistant deletes a conversation 30 days after its last question." | Click **New conversation**. |
@@ -122,11 +124,12 @@ When voice input doesn't fill in the question, the panel shows one of the follow
 | Message | What to do |
 | --- | --- |
 | "The browser doesn't let this page use the microphone. Allow it in the site settings, then try again." | Allow the microphone for Reports in your browser's site settings, then click <picture><source srcset="../.gitbook/assets/icons/reports-mic-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/reports-mic.svg" alt="Speak a question" data-size="line"></picture> again. |
-| "Microphone not found. Connect a microphone or close the app that uses it. Then try again." | Connect a microphone. If a microphone is connected, close the other app that uses it. |
+| "The microphone isn't available. Connect a microphone or close the app that uses it. Then try again." | Connect a microphone. If a microphone is connected, close the other app that uses it. |
 | "No speech was detected. Speak closer to the microphone and try again." | Speak closer to the microphone, and check that the microphone isn't muted. |
 | "A question can have up to 2000 characters. Shorten the question and speak again." | Delete part of the text in the question box, then speak again. |
 | "You used voice input N times in the last 24 hours, the most that AI Assistant allows. Enter the question instead." | You can record up to 100 phrases in a workspace in 24 hours. Type the question instead. |
 | "Voice input is unavailable right now. Try again later or enter the question." | Try again later, or type the question. |
+| "Voice input failed. Try again or enter the question." | Record the question again, or type it. |
 
 ## See also
 
