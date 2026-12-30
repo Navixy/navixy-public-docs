@@ -12,7 +12,7 @@ The Initiate attribute node in IoT Logic supports a wide range of calculations t
 
 When creating calculations, keep these points in mind:
 
-* **Attribute names validity**: Make sure you use correct attribute names in calculations. You can look up existing attribute names using [Data Stream Analyzer](../../data-stream-analyzer.md), or insert them with [#short-syntax](managing-attributes.md#short-syntax "mention") using [autocomplete](managing-attributes.md#autofill-attribute-names).
+* **Attribute names validity**: Make sure you use correct attribute names in calculations. You can look up existing attribute names using [Data Stream Analyzer](../../data-stream-analyzer.md), or insert them with [Short syntax](managing-attributes.md#short-syntax) using [autocomplete](managing-attributes.md#autofill-attribute-names).
 * **Data validity**: A formula that reads a value that the packet doesn't carry produces nothing, and the attribute then has no value for that packet. Guard the calculation with `!= null`, or substitute a fallback with `??`. See [Missing values in expressions](../missing-values-in-expressions.md).
 * **Performance impact**: Complex calculations with many nested functions may impact processing speed for high-frequency data
 * **Mathematical constraints**: Functions like logarithm and square root require positive input values

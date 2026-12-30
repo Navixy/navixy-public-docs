@@ -6,15 +6,15 @@ tags:
 
 # Workflow YAML reference
 
-This page documents the YAML format that Transformation Builder uses to save and load\
-workflow configurations. The YAML is the Builder's internal representation of a workflow\
-design: it captures the node graph, parameters, and edges so a workflow can be exported,\
+This page documents the YAML format that Transformation Builder uses to save and load\
+workflow configurations. The YAML is the Builder's internal representation of a workflow\
+design: it captures the node graph, parameters, and edges so a workflow can be exported,\
 stored, shared, or re-imported into the Builder.
 
-When you schedule a workflow, the Builder compiles the node graph into a single SQL query\
-and registers it as a scheduled database function. That SQL query and its pg\_cron job are\
-what execute on your database. The YAML is not involved at runtime. If you want to build\
-or run transformations independently of the Builder, write and schedule the SQL directly\
+When you schedule a workflow, the Builder compiles the node graph into a single SQL query\
+and registers it as a scheduled database function. That SQL query and its pg\_cron job are\
+what execute on your database. The YAML is not involved at runtime. If you want to build\
+or run transformations independently of the Builder, write and schedule the SQL directly\
 on your database without using this format.
 
 The format has two versions. **Version 2** is the current format that Transformation Builder produces on export. It organizes nodes as a flat array in topological order (`cte_nodes`) with a separate `edges` array for connections. **Version 1** is an older format that uses a `nodes` key with inline `depends_on` references for connections. Transformation Builder can import both versions, but always exports version 2.
@@ -23,7 +23,7 @@ The format has two versions. **Version 2** is the current format that Transforma
 {% column %}
 #### **Export**&#x20;
 
-Produces a YAML file in version 2 format. You can trigger an export from the **Export** button in the Transformation Builder toolbar, or through the API. The exported file can be stored in a repository, shared with colleagues, or re-imported\
+Produces a YAML file in version 2 format. You can trigger an export from the **Export** button in the Transformation Builder toolbar, or through the API. The exported file can be stored in a repository, shared with colleagues, or re-imported\
 into Transformation Builder in another environment.
 {% endcolumn %}
 
