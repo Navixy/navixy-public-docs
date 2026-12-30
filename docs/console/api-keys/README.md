@@ -65,6 +65,8 @@ A key stops working in any of these cases:
 
 Nobody can give a key more access rights than their role has. Any change to the roles of the person who created the key deletes all their keys. This includes a change that gives that person more access rights. This is a security measure. A key can't get more access rights than its creator has, and nobody can keep using a key after the creator's access rights change.
 
+When a person leaves, remove them from the organization in Console. Disabling their account in another system doesn't delete their API keys.
+
 An expired key can't be renewed, and a deleted key can't be restored. The only way to keep the app working is to create a new key.
 
 A session starts each time the app signs in with the key. A key that stops working doesn't end the sessions that already started. Each session keeps working until it ends. The exception is a deleted role: the sessions that already started lose the role's access, usually within seconds. No session lasts past the key's expiration date. After that, every request from the app fails until the app gets a new key.
@@ -78,6 +80,16 @@ An app built on a key must accept a new key. A key belongs to the person who cre
 The app must read its key from a setting: a configuration value, an environment variable, or a field on its settings screen. The key must not be written into the app's code. After Console deletes the key, a member creates a new key with the role that the app needs. The people who run the app put the new key into the setting, and the app works again without a code change. See [Give an app a new key](manage-api-keys.md#give-an-app-a-new-key).
 
 Console doesn't stop anyone from building an app that works with one key only. So whoever sets the task for the app must require that it accepts a new key, and check it on delivery. For example, a contractor builds the app and leaves your organization when the work is done. Console deletes every key that they created, including the app's key. A member creates a new key, and the app keeps working with it.
+
+When an app is ready to share with colleagues, you can publish it in Marketplace so that it no longer depends on anyone's API key. An application from Marketplace belongs to the organization, not to a person. It signs in to each workspace with its own installation secret in place of an API key. If the person who added the application leaves, it keeps working.
+
+Before the app can work without a key:
+
+* The app's developer changes it to sign in with the installation secret.
+* Navixy reviews and approves the application.
+* Someone adds the application to each workspace that needs it and enables it there.
+
+By default, only your organization sees the application in Marketplace. At the moment, applications can get access rights only to Business Data Repository, Tracking, and IoT Logic. See [Publish applications](../marketplace/publish-applications.md).
 
 ## See also
 
