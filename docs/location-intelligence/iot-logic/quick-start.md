@@ -11,7 +11,7 @@ By the end of this page, you will have a working flow. The flow takes a reading 
 
 The example converts the reading of a temperature sensor from Celsius to Fahrenheit. The same three nodes cover most first flows, and only the formula changes.
 
-Before you start, you need at least one device that sends data into your workspace and a role that lets you create flows in IoT Logic. See [Access to flows](flow-management/README.md#access-to-flows).
+Before you start, you need at least one device that sends data into your workspace and a role that lets you create flows in IoT Logic. See [Access to flows](flow-management/README.md#access-to-flows). If you have no device yet, create an [emulator](../device-management/emulators.md), a virtual device that sends data.
 
 ## 1. Create the flow
 

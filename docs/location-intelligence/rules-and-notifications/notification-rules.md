@@ -209,3 +209,4 @@ A rule can also cover assets that your role doesn't let you see. The editor does
 
 * [How rules work](how-rules-work.md): Learn which data a rule checks and when Navixy sends a notification.
 * [Schedules](../bdr/schedules/README.md): Learn how schedules and their time slots work.
+* [Emulators](../device-management/emulators.md): Test a rule with a virtual device that sends the values you choose.

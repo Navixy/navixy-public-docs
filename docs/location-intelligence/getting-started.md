@@ -23,6 +23,8 @@ Before you start, make sure that you have the following:
 * The access point name (APN) of the mobile carrier of the SIM card, and the IMEI of the device
 * Access to the configuration of the device, for example through the configuration tool of the manufacturer
 
+If you don't have a GPS device yet, create an [emulator](device-management/emulators.md) in place of the device in step 1. An emulator is a virtual device that sends data along a city route.
+
 The SIM card needs mobile data. If you don't know the APN, the mobile carrier publishes it, usually on its website. The IMEI is printed on the device and on its box.
 
 ## How to get started with Location Intelligence

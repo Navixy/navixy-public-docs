@@ -710,6 +710,7 @@ Find the device that has the number with `devices(filter: { search: "<phone numb
 ## See also
 
 * [Getting started](../../getting-started.md): The shortest path from a token to one activated device.
+* [Emulating a device](emulating-a-device.md): Test your integration with a virtual device when you have no GPS device.
 * [Managing device records and identifiers](managing-device-records-and-identifiers.md): Update and delete devices, and manage their identifiers.
 * [Creating assets and assigning devices](creating-assets-and-assigning-devices.md): Link the activated devices to the vehicles they track.
 * [Devices](../api-reference/devices/README.md): Every device operation and type, including `deviceActivate` and `DeviceActivation`.

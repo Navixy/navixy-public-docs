@@ -31,7 +31,7 @@ To see only some assets on the map, select their checkboxes in the list. Then cl
 
 ## Find a GPS device on the map
 
-The device list shows every GPS device of your workspace, including the devices that aren't assigned to an asset. You can find a device by its name, its IMEI, or its SIM card's phone number.
+The device list shows every GPS device of your workspace, including the devices that aren't assigned to an asset. You can find a device by its name, its IMEI, or its SIM card's phone number. The list also shows [emulators](../device-management/emulators.md), which are virtual devices for tests.
 
 To find a device, follow these steps:
 
