@@ -18,7 +18,7 @@ The guide is for developers who are comfortable with HTTP and JSON. It doesn't a
 Before you start, make sure that you have the following:
 
 * An API key. Your organization's administrator creates it in Navixy Console and gives it a role. For this guide, the role must allow `read`, `create`, and `update` on devices (`bdr.device`) and `read` on catalog items (`bdr.catalog`). Ask the administrator for the key and for the example request that Console shows next to it. The example request has the ID of your workspace, which the first step needs. See [Get an API key](authentication/README.md#get-an-api-key).
-* A GPS device of a model supported by the Navixy platform, its IMEI, and a SIM card with a known phone number. This guide uses a Teltonika model, because the platform sends the setup SMS to Teltonika models only. The third step shows how to list the supported models.
+* A GPS device of a model supported by the Navixy platform, its IMEI, and a SIM card with a known phone number. This guide uses a Teltonika model, because the platform can send the setup SMS to Teltonika models. The third step shows how to list the supported models.
 * The APN settings of your SIM carrier: the APN name and, if the carrier requires them, the user name and the password.
 * The region of your organization: `eu` for the European Union or `us` for the United States. The example request that Console shows next to the API key already has the addresses of your region. Replace `<REGION>` with your region in every command of this guide. See [Endpoint and region](graphql-basics/#endpoint-and-region).
 * A terminal with `curl` and [`jq`](https://jqlang.org/). The examples use `jq` to read the access token from a JSON response.
