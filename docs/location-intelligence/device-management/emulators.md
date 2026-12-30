@@ -169,7 +169,7 @@ If no data arrives within 2 minutes, the device page shows **Device deletion** w
 
 ## Create emulators from your own app
 
-A developer can create emulators through Navixy GraphQL API, for example, to prepare a demo workspace. The API can also change the route and the parameters of an emulator that already works, and send text parameters. See [Emulating a device](https://app.gitbook.com/s/eaPUYn5ATRhY1fALtOkq/products/business-data-repository/guides/emulating-a-device).
+A developer can create emulators through Navixy GraphQL API, for example, to prepare a demo workspace. The API can also change the route and the parameters of an emulator that already works, and send text parameters. For the requests and responses, see [Emulating a device](https://app.gitbook.com/s/eaPUYn5ATRhY1fALtOkq/products/business-data-repository/guides/emulating-a-device).
 
 ## Next steps
 

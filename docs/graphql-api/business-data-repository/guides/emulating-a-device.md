@@ -11,7 +11,7 @@ tags:
 
 A device emulator is a virtual device. Navixy generates its data: the emulator drives along a route in a city and sends its position and the readings that you choose. Use emulators to test your integration without a GPS device, or to fill a demo workspace with moving vehicles.
 
-In this guide, you will create an emulator, check that its data arrives, change what it sends, and delete it. To do the same in the Navixy interface, see [Emulators](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/device-management/emulators).
+In this guide, you will create an emulator, check that its data arrives, change what it sends, and delete it. To create an emulator in the Navixy interface instead, see [Emulators](https://app.gitbook.com/s/6RLA9o0EecKpLxHiaeR4/products/device-management/emulators).
 
 ## Prerequisites
 
