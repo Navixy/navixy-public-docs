@@ -126,6 +126,10 @@ Optional. Check **Name**, **Email**, or both. The application then gets this inf
 | **Require a role to open it** | On by default. When it's on, only people whose role includes the application can open it. The application appears on the role's page, in the **Applications** group, after someone enables the application in one of the role's workspaces. When it's off, everyone with access to the workspace can open it. |
 | **Visibility** | Which organizations see the application in Marketplace. **Own organization**, the default, means only your organization. **Selected organizations** means your organization and up to 100 organizations that you select from the ones you belong to and the ones under them. An organization under a selected one sees the application only if you select it too. **Public** means every organization. To change the visibility, submit a new version. |
 
+{% hint style="info" %}
+At the moment, Marketplace has only free applications. If you want to charge for your application, write to <support@navixy.com>.
+{% endhint %}
+
 ## How Navixy reviews a version
 
 Navixy reviews every version of an application. A reviewer approves the version or rejects it with a comment. The comment can start with the part of the application that it's about, such as **Addresses** or **Access rights**. A rejected version stays rejected: fix what the comment describes, and submit the fix as a new version.
