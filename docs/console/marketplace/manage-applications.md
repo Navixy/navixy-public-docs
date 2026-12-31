@@ -56,13 +56,13 @@ Console reports a failure when the application's server doesn't respond to the c
 
 ## Give people access to an application
 
-By default, a person can open an application only when one of their roles includes it. The application is in the role's list of products, next to the Navixy products. A role with **Products** set to **All** already includes every application. To edit a role, you need the Owner role or a role that includes the **Console** and **IAM** products.
+By default, a person can open an application only when one of their roles includes it. On the role's page, the application is under **Products**, in the **Applications** group. The group shows only the applications that are enabled in the role's workspaces, so enable the application first. A role with **Products** set to **All** already includes every application. To edit a role, you need the Owner role or a role that includes the **Console** and **IAM** products.
 
 To add an application to a role, follow these steps:
 
 1. Go to **Users and roles** and open the **Roles** tab.
 2. Click <picture><source srcset="../.gitbook/assets/icons/edit-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/icons/edit.svg" alt="Edit" data-size="line"></picture> next to the role to open its page.
-3. Under **Products**, check the application.
+3. Under **Products**, open the **Applications** group and check the application.
 4. Click **Save changes**.
 
 Everyone who has the role can now open the application in the workspaces that the role covers. To open it, click **Open** in the Console hub. A person without access to the workspace can't open it. If the application's developer allows everyone with access to the workspace to open it, you can skip this instruction.

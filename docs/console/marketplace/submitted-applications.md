@@ -123,7 +123,7 @@ Optional. Check **Name**, **Email**, or both. The application then gets this inf
 | Setting | Description |
 | --- | --- |
 | **Bill this application** | Off. At the moment, every application is free, and you can't turn this setting on. |
-| **Require a role to open it** | On by default. When it's on, only people whose role includes the application can open it, and the application appears in the role's list of products. When it's off, everyone with access to the workspace can open it. |
+| **Require a role to open it** | On by default. When it's on, only people whose role includes the application can open it. The application appears on the role's page, in the **Applications** group, after someone enables the application in one of the role's workspaces. When it's off, everyone with access to the workspace can open it. |
 | **Visibility** | Which organizations see the application in Marketplace. **Own organization**, the default, means only your organization. **Selected organizations** means your organization and up to 100 organizations that you select from the ones you belong to and the ones under them. An organization under a selected one sees the application only if you select it too. **Public** means every organization. To change the visibility, submit a new version. |
 
 ## How Navixy reviews a version

@@ -70,6 +70,8 @@ The product code is `billing`. The following table lists every code that Billing
 | Code | Operation | Aggregate type | Meaning |
 | --- | --- | --- | --- |
 | `invoice_issued` | `CREATED` | `invoice` | An invoice was issued |
+| `invoice_paid` | `UPDATED` | `invoice` | Payments covered an invoice |
+| `invoice_overdue` | `UPDATED` | `invoice` | An invoice became overdue |
 | `manual_adjustment_created` | `CREATED` | `manual_adjustment` | Navixy adjusted a balance by hand |
 | `manual_payment_created` | `CREATED` | `manual_payment` | Navixy recorded a payment by hand |
 | `metric_created` | `CREATED` | `metric` | A usage metric was created |
@@ -84,6 +86,7 @@ The product code is `billing`. The following table lists every code that Billing
 | `product_domain_updated` | `UPDATED` | `product_domain` | A product domain was changed |
 | `subscription_created` | `CREATED` | `subscription` | A workspace subscribed to a plan |
 | `subscription_cancelled` | `UPDATED` | `subscription` | A subscription was cancelled |
+| `workspace_currency_changed` | `UPDATED` | `workspace` | Navixy changed the currency of a workspace |
 
 ## IAM
 
@@ -115,20 +118,31 @@ The product code is `console`. An invitation event is filed under the invited pe
 | `organization_updated` | `UPDATED` | `organization` | An organization was changed |
 | `organization_detached` | `UPDATED` | `organization` | An organization was detached from its parent organization |
 | `organization_deleted` | `DELETED` | `organization` | An organization was deleted |
+| `organization_quotas_updated` | `UPDATED` | `organization` | Navixy changed the limits on an organization's child organizations |
+| `organization_navixy_entity_updated` | `UPDATED` | `organization` | Navixy changed the Navixy legal entity that sells to an organization |
+| `organization_suspended` | `UPDATED` | `organization` | Navixy suspended an organization or changed the suspension |
+| `organization_reactivated` | `UPDATED` | `organization` | Navixy ended the suspension of an organization |
 | `workspace_created` | `CREATED` | `workspace` | A workspace was created |
 | `workspace_updated` | `UPDATED` | `workspace` | A workspace was changed |
+| `workspace_suspended` | `UPDATED` | `workspace` | Navixy suspended a workspace |
+| `workspace_reactivated` | `UPDATED` | `workspace` | Navixy ended the suspension of a workspace |
+| `workspace_requisite_set_changed` | `UPDATED` | `workspace` | The invoice recipient of a workspace was selected or cleared |
 | `workspace_termination_requested` | `UPDATED` | `workspace` | The termination of a workspace was requested |
 | `workspace_terminated` | `DELETED` | `workspace` | A workspace was terminated |
 | `workspace_product_enable_requested` | `UPDATED` | `workspace` | Enabling a product in a workspace was requested |
 | `workspace_product_disable_requested` | `UPDATED` | `workspace` | Disabling a product in a workspace was requested |
 | `member_removed` | `DELETED` | `member` | A member was removed from an organization |
 | `member_renamed` | `UPDATED` | `member` | A member was renamed |
+| `member_signed_out` | `UPDATED` | `member` | Someone requested to sign out a member on every device |
 | `invitation_sent` | `CREATED` | `member` | A person was invited |
 | `invitation_revoked` | `DELETED` | `member` | An invitation was revoked |
 | `invitation_accepted` | `UPDATED` | `member` | An invitation was accepted |
 | `invitation_expired` | `UPDATED` | `member` | An invitation expired |
 | `api_key_created` | `CREATED` | `api_key` | An API key was created |
 | `api_key_revoked` | `DELETED` | `api_key` | An API key was revoked |
+| `requisite_set_created` | `CREATED` | `requisite_set` | An invoice recipient was created |
+| `requisite_set_updated` | `UPDATED` | `requisite_set` | An invoice recipient was changed |
+| `requisite_set_deleted` | `DELETED` | `requisite_set` | An invoice recipient was deleted |
 
 ## See also
 

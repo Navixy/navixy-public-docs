@@ -28,7 +28,9 @@ To create a role, follow these steps:
 
 The role becomes active immediately. There is no separate publishing step.
 
-**Products** lists the products of the plan of the workspace that you selected in the top navigation bar, together with the products that administer Navixy itself, such as **Console** and **IAM**. Selecting a product grants full access to it: every feature and every data resource, current and future. To give access to every product, set **Products** to **All**. If you select no product, the page warns that the role allows nothing. You can still save the role, but it gives no access until you edit it.
+**Products** lists the products and applications that are enabled in the role's workspaces. **Console**, **IAM**, **Billing**, and **Marketplace** are always in the list, and so is every product that the role already includes. Applications are in a separate group, **Applications**. To give access to a product that isn't in the list, [enable the product](../organization/manage-workspaces.md#enable-or-disable-a-product) in one of the role's workspaces first. If Console can't read the products of a workspace, the page warns that the list can be incomplete.
+
+Selecting a product grants full access to it: every feature and every data resource, current and future. To give access to every product, set **Products** to **All**. If you select no product, the page warns that the role allows nothing. You can still save the role, but it gives no access until you edit it.
 
 {% hint style="warning" %}
 A role that manages the organization, its workspaces, and its users needs the **Console** product. To create, edit, delete, assign, or revoke roles, to change when an assignment expires, or to invite users, the role needs the **IAM** product as well. The same goes for removing, renaming, or signing out members and for changing their security profile. Without **Console**, Console refuses every request from the people who have the role, including read-only requests. Without **IAM**, they can't do any of these things.
