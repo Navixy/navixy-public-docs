@@ -79,7 +79,7 @@ For each version, Forge lists what the version reads from Navixy and what it sto
 
 Forge asks before you open the version's preview, in the **Preview** panel. **Reads from Navixy** lists the Navixy data that the version reads. **Stores** lists each table and field that the app stores. The mark **New** shows data that the launched version doesn't read. If you launch a version without confirming it, the launch window shows the same list, and launching confirms it.
 
-Every user who sees the app in **Solutions** can confirm access. A version that tries to connect to a service outside Navixy fails its checks, so it never reaches the preview.
+Every user who sees the app in **Forge apps** can confirm access. A version that tries to connect to a service outside Navixy fails its checks, so it never reaches the preview.
 
 ## Limits
 

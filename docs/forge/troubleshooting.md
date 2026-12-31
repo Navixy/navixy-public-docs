@@ -67,7 +67,7 @@ A build can also end with the state **Launch failed**. In that case, Forge built
 
 ## The app doesn't open
 
-In **Solutions**, click <picture><source srcset=".gitbook/assets/icons/monitor_heart-dark.svg" media="(prefers-color-scheme: dark)"><img src=".gitbook/assets/icons/monitor_heart.svg" alt="Health" data-size="line"></picture> in the app's entry. The control panel shows the health of the launched app:
+In **Forge apps**, click <picture><source srcset=".gitbook/assets/icons/monitor_heart-dark.svg" media="(prefers-color-scheme: dark)"><img src=".gitbook/assets/icons/monitor_heart.svg" alt="Health" data-size="line"></picture> in the app's entry. The control panel shows the health of the launched app:
 
 * **Asleep** or **Starting**: The app starts when someone opens it. Wait a moment and reload the app's page.
 * **Stopped**: Someone stopped the app. Click **Start**, then open the app.
@@ -80,7 +80,7 @@ A user can see one of these pages instead of the app:
 | What the page says | What to do |
 | --- | --- |
 | The user has no access to the app. | Check that the user signed in with the right account and is a member of the app's workspace. Check that the user has the address of the launched app, not of the preview. Then check in the control panel who can open the app. If only its creator can, see [Change who can open an app](manage-apps.md#change-who-can-open-an-app). |
-| The request failed. | Check that the address is correct. Then check in the control panel that the app isn't stopped. If the address is of the preview, the app's creator must first confirm what the version can access. If the creator can't find the app in **Solutions** of its workspace, the app was deleted. |
+| The request failed. | Check that the address is correct. Then check in the control panel that the app isn't stopped. If the address is of the preview, the app's creator must first confirm what the version can access. If the creator can't find the app in **Forge apps** of its workspace, the app was deleted. |
 | Access is denied. | The sign-in took too long. Open the app's address again and sign in within 3 minutes. |
 | Too many requests came in at once, or the server didn't answer. | Wait a minute and click **Try again**. |
 

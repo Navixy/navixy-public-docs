@@ -9,11 +9,11 @@ tags:
 
 # Manage apps
 
-After Navixy Forge builds an app, you can keep working on it from **Solutions**. You can change the app, launch new versions, choose who can open it, and check that it works. Each task described on this page assumes that the app already has at least one version.
+After Navixy Forge builds an app, you can keep working on it from **Forge apps**. You can change the app, launch new versions, choose who can open it, and check that it works. Each task described on this page assumes that the app already has at least one version.
 
-**Solutions** lists the apps of the [workspace](https://app.gitbook.com/s/9BfYVQ80Aby5RbZ9vQVj/organization/manage-workspaces) that is selected in the navigation menu. You see every app that you created and the apps that other members launched for everyone in the workspace. You can change such an app and launch its new versions, but only its creator can open its preview.
+**Forge apps** lists the apps of the [workspace](https://app.gitbook.com/s/9BfYVQ80Aby5RbZ9vQVj/organization/manage-workspaces) that is selected in the navigation menu. You see every app that you created and the apps that other members launched for everyone in the workspace. You can change such an app and launch its new versions, but only its creator can open its preview.
 
-<figure><img src=".gitbook/assets/forge-solutions.png" alt="The Solutions page of Forge with a search field, filters by state, and the entry of an app. The entry shows the state and the health of the app and has icons that open the builder, the control panel, and the launched app."><figcaption></figcaption></figure>
+<figure><img src=".gitbook/assets/forge-solutions.png" alt="The Forge apps page with a search field, filters by state, and the entries of two apps. Each entry shows the state and the health of the app and has icons that open the builder, the control panel, and the launched app."><figcaption></figcaption></figure>
 
 ## Change an app
 
@@ -21,7 +21,7 @@ You change an app with a request, the same way that you created it. Forge builds
 
 To change an app, follow these steps:
 
-1. Go to **Solutions** and open the app.
+1. Go to **Forge apps** and open the app.
 2. In the request field, describe the change.
 3. Click <picture><source srcset=".gitbook/assets/icons/arrow_upward-dark.svg" media="(prefers-color-scheme: dark)"><img src=".gitbook/assets/icons/arrow_upward.svg" alt="Send" data-size="line"></picture>.
 
@@ -35,7 +35,7 @@ An app with a new version in the preview has the state **Changes not launched**.
 
 To launch the new version, follow these steps:
 
-1. Go to **Solutions** and open the app.
+1. Go to **Forge apps** and open the app.
 2. Click **Launch changes**. A window asks whether to launch the new version.
 3. If the window lists what the version reads and stores, check the list.
 4. Click **Launch**.
@@ -48,7 +48,7 @@ Forge keeps a list of what each version reads from Navixy and what it stores. Yo
 
 To open the list, follow these steps:
 
-1. Go to **Solutions** and open the app.
+1. Go to **Forge apps** and open the app.
 2. Click <picture><source srcset=".gitbook/assets/icons/verified_user-dark.svg" media="(prefers-color-scheme: dark)"><img src=".gitbook/assets/icons/verified_user.svg" alt="Open what this app can access" data-size="line"></picture> next to the launch button. The panel **What this app can access** opens.
 
 The panel shows the version in the preview: the data under **Reads from Navixy**, the data under **Stores**, and whether the version is confirmed.
@@ -59,7 +59,7 @@ You choose who can open an app at its first launch. The control panel shows this
 
 To change who can open an app, follow these steps:
 
-1. Go to **Solutions** and click <picture><source srcset=".gitbook/assets/icons/monitor_heart-dark.svg" media="(prefers-color-scheme: dark)"><img src=".gitbook/assets/icons/monitor_heart.svg" alt="Health" data-size="line"></picture> in the app's entry. The app's control panel opens.
+1. Go to **Forge apps** and click <picture><source srcset=".gitbook/assets/icons/monitor_heart-dark.svg" media="(prefers-color-scheme: dark)"><img src=".gitbook/assets/icons/monitor_heart.svg" alt="Health" data-size="line"></picture> in the app's entry. The app's control panel opens.
 2. Under the text that says who can open the app, click **Change**.
 3. Select who the app is for and click **Change**.
 
@@ -71,7 +71,7 @@ The control panel shows the health of the preview and of the launched app separa
 
 <figure><img src=".gitbook/assets/forge-control-panel.png" alt="The control panel of an app. It shows who can open the app, and the health, version, and address of the preview and of the launched app. The buttons Open the builder, Stop, and Delete are at the top."><figcaption></figcaption></figure>
 
-To check an app, go to **Solutions** and click <picture><source srcset=".gitbook/assets/icons/monitor_heart-dark.svg" media="(prefers-color-scheme: dark)"><img src=".gitbook/assets/icons/monitor_heart.svg" alt="Health" data-size="line"></picture> in the app's entry. The health has one of these values:
+To check an app, go to **Forge apps** and click <picture><source srcset=".gitbook/assets/icons/monitor_heart-dark.svg" media="(prefers-color-scheme: dark)"><img src=".gitbook/assets/icons/monitor_heart.svg" alt="Health" data-size="line"></picture> in the app's entry. The health has one of these values:
 
 | Value | Meaning |
 | --- | --- |
@@ -90,7 +90,7 @@ The control panel has the buttons that restart, stop, and delete an app. You can
 * **Stop** closes the preview and the launched app for all users. The data stays. While the app is stopped, Forge accepts no change requests and no launches for it. To open the app again, click **Start**. The health is **Asleep** until someone opens the app.
 * **Delete** removes the app, both of its addresses, and its data for good. You can't restore them. Copies of the data can stay in backups for up to 5 days. Only the person who created the app has this button.
 
-Every user who sees the app in **Solutions** can restart, stop, and start it.
+Every user who sees the app in **Forge apps** can restart, stop, and start it.
 
 ## Open a launched app
 
@@ -98,7 +98,7 @@ A launched app opens at its own address, for its creator only or for everyone in
 
 To open the app, follow these steps:
 
-1. Go to **Solutions**.
+1. Go to **Forge apps**.
 2. Click <picture><source srcset=".gitbook/assets/icons/open_in_new-dark.svg" media="(prefers-color-scheme: dark)"><img src=".gitbook/assets/icons/open_in_new.svg" alt="Open the launched app" data-size="line"></picture> in the app's entry. The app opens in a new browser tab.
 
 To give the app to your team, send them the address under **Launched app** in the control panel. Each user signs in with a Navixy account.

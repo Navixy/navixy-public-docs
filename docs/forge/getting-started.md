@@ -25,7 +25,7 @@ Before you start, make sure that you have the following:
 
 ### 1. Open Forge
 
-Forge has 2 sections. **Home** is where you start a new app. **Solutions** lists the apps that already exist.
+Forge has 2 sections. **Home** is where you start a new app. **Forge apps** lists the apps that already exist.
 
 To open Forge, follow these steps:
 
