@@ -83,8 +83,6 @@ These errors come in addition to the [general error codes](../../../../../genera
 
 ***
 
-current sub-user.
-
 {% openapi-operation spec="navixy-platform" path="/task/form/read" method="post" %}
 [OpenAPI navixy-platform](../../../../reference/Navixy_Platform.json)
 {% endopenapi-operation %}
@@ -93,7 +91,7 @@ current sub-user.
 
 These errors come in addition to the [general error codes](../../../../../general/errors.md#error-codes):
 
-* 201 - Not found in the database - if there is no task with such an ID, or task assigned to tracker unavailable to\
+* 201 - Not found in the database - if there is no task with such an ID, or task assigned to tracker unavailable to current sub-user.
 
 ## More in this section
 

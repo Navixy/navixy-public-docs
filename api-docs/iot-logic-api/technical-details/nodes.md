@@ -678,7 +678,7 @@ The output endpoint node supports different destination types:
 }
 ```
 
-**MQTT output for sending data to to external systems**
+**MQTT output for sending data to external systems**
 
 ```json
 {

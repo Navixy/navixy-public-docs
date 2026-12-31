@@ -13,7 +13,9 @@ A tracker is a device registered in the Navixy platform: the physical unit fitte
 
 The operations here cover the tracker as a whole. Registering one and replacing its hardware, reading its current state and last readings, sending commands to it, and deleting it. Everything narrower lives on its own page: [sensors](sensor/README.md), [counters](counter.md), [rules](rules/rule.md), [settings](settings/README.md), [groups](group.md), and the rest of this section.
 
-{% include "https://app.gitbook.com/s/446mKak1zDrGv70ahuYZ/~/reusable/nl6xxobcEsdA5WkJrhd8/" %}
+{% hint style="warning" %}
+The number of devices per account is restricted to 25,000, not including the deleted or hidden devices.
+{% endhint %}
 
 ## Tracker object structure
 
